@@ -22,8 +22,7 @@ export default function HomePage() {
           <p className={styles.eyebrow}>Registration database</p>
           <h1 className={styles.title}>RegNum</h1>
           <p className={styles.lede}>
-            The registration database for phylogenetic names established under the{" "}
-            <cite>PhyloCode</cite>.
+            The registration database for clade names established under the <cite>PhyloCode</cite>.
           </p>
         </header>
         <div className={prose()}>

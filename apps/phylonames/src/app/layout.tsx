@@ -11,7 +11,8 @@ export const metadata: Metadata = {
     default: "International Society for Phylogenetic Nomenclature",
     template: "%s | ISPN",
   },
-  description: "The International Society for Phylogenetic Nomenclature and the PhyloCode.",
+  description:
+    "The International Society for Phylogenetic Nomenclature encourages the development and use of phylogenetic nomenclature and oversees the implementation of a code of rules to govern phylogenetic nomenclature — the PhyloCode.",
 };
 
 const page = css({ display: "flex", flexDirection: "column", minHeight: "100vh" });

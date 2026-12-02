@@ -18,13 +18,13 @@ export const sites: Record<SiteKey, Site> = {
     name: "ISPN",
     fullName: "International Society for Phylogenetic Nomenclature",
     tagline: "International Society for Phylogenetic Nomenclature",
-    origin: "https://phylonames.org",
+    origin: "https://www.phylonames.org",
   },
   phyloregnum: {
     name: "RegNum",
     fullName: "RegNum: Registration Database of Phylogenetic Names",
     tagline: "Registration database of the PhyloCode",
-    origin: "https://phyloregnum.org",
+    origin: "https://www.phyloregnum.org",
   },
 };
 
@@ -38,14 +38,14 @@ export interface NavItem {
 
 /** Navigation shared by both sites, in display order. */
 export const nav: readonly NavItem[] = [
-  { key: "about", label: "About", site: "phylonames", path: "/about/" },
-  { key: "membership", label: "Join", site: "phylonames", path: "/membership/" },
-  { key: "code", label: "PhyloCode", site: "phylonames", path: "/code/" },
+  { key: "about", label: "About", site: "phylonames", path: "/about" },
+  { key: "membership", label: "Join", site: "phylonames", path: "/membership" },
+  { key: "code", label: "PhyloCode", site: "phylonames", path: "/code" },
   { key: "regnum", label: "RegNum", site: "phyloregnum", path: "/" },
-  { key: "news", label: "News", site: "phylonames", path: "/news/" },
-  { key: "literature", label: "Literature", site: "phylonames", path: "/literature/" },
-  { key: "events", label: "Events", site: "phylonames", path: "/events/" },
-  { key: "documents", label: "Documents", site: "phylonames", path: "/documents/" },
+  { key: "news", label: "News", site: "phylonames", path: "/news" },
+  { key: "literature", label: "Literature", site: "phylonames", path: "/literature" },
+  { key: "events", label: "Events", site: "phylonames", path: "/events" },
+  { key: "documents", label: "Documents", site: "phylonames", path: "/documents" },
 ];
 
 /** A path when the target is on the current site, otherwise an absolute URL. */

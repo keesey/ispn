@@ -64,10 +64,12 @@ export function SiteFooter({ site, children }: SiteFooterProps) {
         </div>
         <ul className={styles.links}>
           <li>
-            <a href={hrefFrom(site, "phylonames", "/")}>phylonames.org</a>
+            <a href={hrefFrom(site, "phylonames", "/")}>
+              <abbr title="International Society for Phylogenetric Nomenclature">ISPN</abbr>
+            </a>
           </li>
           <li>
-            <a href={hrefFrom(site, "phylonames", "/code/")}>PhyloCode</a>
+            <a href={hrefFrom(site, "phylonames", "/code")}>PhyloCode</a>
           </li>
           <li>
             <a href={hrefFrom(site, "phyloregnum", "/")}>RegNum</a>

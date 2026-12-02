@@ -30,14 +30,18 @@ export default function HomePage() {
       <section className={styles.section}>
         <div className={cx(container(), styles.hero)}>
           <div className={styles.stack}>
-            <h1 className={styles.title}>Naming clades by their phylogenetic definitions</h1>
-            <p className={styles.lede}>
-              The ISPN promotes phylogenetic nomenclature and supports the <cite>PhyloCode</cite>{" "}
-              and RegNum, its registration database.
-            </p>
+            <h1 className={styles.title}>
+              The International Society for Phylogenetic Nomenclature
+            </h1>
+            <h2 className={styles.lede}>
+              The <abbr title="International Society for Phylogenetic Nomenclature">ISPN</abbr>{" "}
+              encourages the development and use of phylogenetic nomenclature and oversees the
+              implementation of a code of rules to govern phylogenetic nomenclature — the{" "}
+              <cite>PhyloCode</cite>.
+            </h2>
             <p className={styles.actions}>
               <Link className={button()} href="/code/">
-                Read the PhyloCode
+                Read the <cite>PhyloCode</cite>
               </Link>
               <Link className={button({ variant: "secondary" })} href="/membership/">
                 Become a member
@@ -55,23 +59,23 @@ export default function HomePage() {
               <Link href="/code/">The PhyloCode</Link>
             </h2>
             <p>
-              The International Code of Phylogenetic Nomenclature: rules for naming clades and
-              species based on phylogeny.
+              <cite>The International Code of Phylogenetic Nomenclature</cite>: rules for
+              establishing the names of clades.
             </p>
           </article>
           <article className={card({ accent: true })}>
             <h2>
-              <a href="https://phyloregnum.org/">RegNum</a>
+              <a href="https://www.phyloregnum.org/">RegNum</a>
             </h2>
-            <p>The registration database for names established under the PhyloCode.</p>
+            <p>
+              The registration database for names established under the <cite>PhyloCode</cite>.
+            </p>
           </article>
           <article className={card({ accent: true })}>
             <h2>
               <Link href="/news/">News</Link>
             </h2>
-            <p>
-              Announcements from the Society, the Committee on Phylogenetic Nomenclature and RegNum.
-            </p>
+            <p>Announcements from the Society.</p>
           </article>
         </div>
       </section>
