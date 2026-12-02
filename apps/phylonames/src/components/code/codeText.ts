@@ -104,6 +104,19 @@ export const codeText = css({
     "& li": { marginTop: "0.25em" },
   },
 
+  // Numbered headings (Appendix A: "1. Registration procedures"): the list item's number in the
+  // same type as the heading that starts it.
+  "& ol > li:has(> h2:first-child)::marker": {
+    color: "heading",
+    fontFamily: "serif",
+    fontSize: "3xl",
+    fontWeight: "600",
+  },
+  "& ol > li > h2:first-child": { marginTop: "0" },
+  "& ol > li + li:has(> h2:first-child)": { marginTop: "2em" },
+  // Paragraphs within a list item (prose spaces only top-level blocks).
+  "& li > p + p": { marginTop: "0.75em" },
+
   // Footnotes.
   "& .footnote-link": {
     fontSize: "0.7em",
