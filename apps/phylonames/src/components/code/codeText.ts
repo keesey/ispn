@@ -3,8 +3,6 @@ import { css } from "@ispn/ui/css";
 /** Sections headed by a short label ("8.1", "Note 8.1.1", "Recommendation 8A"). */
 const labelled =
   'section:is([id^="article-"][id*="."], [id^="note-"], [id^="recommendation-"], [id^="example-"])';
-/** A whole article within a page (Chapter I holds Articles 1 to 3). */
-const wholeArticle = 'section[id^="article-"]:not([id*="."])';
 /** Notes, recommendations and examples that belong to a numbered paragraph: shown as boxes. */
 const boxed =
   'section[id*="."] > section:is([id^="note-"], [id^="recommendation-"], [id^="example-"])';
@@ -18,19 +16,13 @@ const boxed =
  *     <section id="note-8.1.1"><h3>Note 8.1.1</h3><p>…</p></section>
  *   </section>
  *   <section id="recommendation-8a"><h2>Recommendation 8A</h2><p>…</p></section>
- *
- * Chapter I holds three whole articles, so there <section id="article-1"> wraps the above.
+
  */
 export const codeText = css({
   "& :is(section, dt, li)[id]": { scrollMarginTop: "6" },
   "& section > *": { marginBlock: "0" },
   "& section > * + *": { marginTop: "0.75em" },
   "& section + section": { marginTop: "2em" },
-
-  // A whole article within a page (Chapter I): a full heading.
-  [`& ${wholeArticle} + ${wholeArticle}`]: { marginTop: "3.5em" },
-  [`& ${wholeArticle} > h2`]: { marginTop: "0", fontSize: "2xl" },
-  [`& ${wholeArticle} > h2 + *`]: { marginTop: "1em" },
 
   // Article and recommendation numbers: small interface labels rather than large headings.
   [`& ${labelled} > :is(h2, h3, h4, h5, h6)`]: {
@@ -74,7 +66,7 @@ export const codeText = css({
     "&:is(:hover, :focus-visible)::after": { opacity: "1" },
   },
 
-  // Whatever a cited link points to, e.g. /code/articles/8/#note-8.3.1 or /code/glossary/#clade.
+  // Whatever a cited link points to, e.g. /code/articles/8#note-8.3.1 or /code/glossary#clade.
   "& section:target": {
     outline: "2px solid {colors.logo.aqua}",
     outlineOffset: "0.5em",

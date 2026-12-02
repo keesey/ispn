@@ -40,10 +40,10 @@ export default function HomePage() {
               <cite>PhyloCode</cite>.
             </h2>
             <p className={styles.actions}>
-              <Link className={button()} href="/code/">
+              <Link className={button()} href="/code">
                 Read the <cite>PhyloCode</cite>
               </Link>
-              <Link className={button({ variant: "secondary" })} href="/membership/">
+              <Link className={button({ variant: "secondary" })} href="/membership">
                 Become a member
               </Link>
             </p>
@@ -56,7 +56,7 @@ export default function HomePage() {
         <div className={cx(container(), styles.cards)}>
           <article className={card({ accent: true })}>
             <h2>
-              <Link href="/code/">The PhyloCode</Link>
+              <Link href="/code">The PhyloCode</Link>
             </h2>
             <p>
               <cite>The International Code of Phylogenetic Nomenclature</cite>: rules for
@@ -73,7 +73,7 @@ export default function HomePage() {
           </article>
           <article className={card({ accent: true })}>
             <h2>
-              <Link href="/news/">News</Link>
+              <Link href="/news">News</Link>
             </h2>
             <p>Announcements from the Society.</p>
           </article>

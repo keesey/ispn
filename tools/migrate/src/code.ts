@@ -6,7 +6,7 @@
 //   content/code/<path>/index.html    body of each Code page (see content/code/README.md)
 //   content/code/index.html           the Code's title page
 //
-// and prints the old site's moved URLs as redirects, now kept in apps/phylonames/redirects.ts.
+// and prints the old site's moved URLs as redirects, now kept in apps/phylonames/next.config.ts.
 //
 // A one-time import, kept for the record. content/code/ has since been corrected by hand (ids
 // that disagreed with their headings, broken anchors, heading levels), so rerunning this would
@@ -63,16 +63,16 @@ for (const file of htmlFiles(path.join(legacyDir, "code"))) {
 }
 
 /**
- * The current address of a link on the old site: follows the old redirect pages, and adds the
- * trailing slash the new site uses. A fragment on the link wins over one on the redirect.
+ * The current address of a link on the old site: follows the old redirect pages, and drops any
+ * trailing slash, as the new site does. A fragment on the link wins over one on the redirect.
  */
 function currentUrl(url: string): string {
   if (url.startsWith("//")) return `https:${url}`;
   const [pathname = "", fragment] = url.split("#");
   let page = codePath(pathname);
   if (page === undefined) {
-    return pathname.startsWith("/") && pathname !== "/" && !pathname.endsWith("/")
-      ? `${pathname}/${fragment ? `#${fragment}` : ""}`
+    return pathname.length > 1 && pathname.endsWith("/")
+      ? `${pathname.slice(0, -1)}${fragment ? `#${fragment}` : ""}`
       : url;
   }
   let redirectFragment: string | undefined;
@@ -83,7 +83,7 @@ function currentUrl(url: string): string {
     redirectFragment = targetFragment;
   }
   const hash = fragment ?? redirectFragment;
-  return `/code/${page ? `${page}/` : ""}${hash ? `#${hash}` : ""}`;
+  return `/code${page ? `/${page}` : ""}${hash ? `#${hash}` : ""}`;
 }
 
 // --- Cleaning page bodies --------------------------------------------------------------------
@@ -176,7 +176,7 @@ for (const file of htmlFiles(path.join(legacyDir, "code"))) {
 
 // --- Redirects ------------------------------------------------------------------------------
 
-// The old site's moved URLs, printed for apps/phylonames/redirects.ts (which now maintains them).
+// The old site's moved URLs, printed for apps/phylonames/next.config.ts (which now maintains them).
 const redirects: [string, string][] = [
   // Moved Code pages, e.g. /code/chapters/2 and /code/articles/1.
   ...[...codeRedirects.keys()].map((page): [string, string] => [

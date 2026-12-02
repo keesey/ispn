@@ -8,7 +8,7 @@ import path from "node:path";
  *   <path>/index.html          body of the page at /code/<path>/ (an HTML fragment)
  *
  * Page bodies are HTML rather than Markdown so that every section id, which the Code is cited
- * by (e.g. /code/articles/8/#note-8.3.1), carries over from the old site exactly.
+ * by (e.g. /code/articles/8#note-8.3.1), carries over from the old site exactly.
  */
 const CONTENT_DIR = path.join(process.cwd(), "../../content/code");
 
@@ -53,7 +53,7 @@ export function getToc(): Toc {
 /** URL of an entry on phylonames.org. */
 export function codeHref(entryPath: string): string {
   const [page, fragment] = entryPath.split("#");
-  return `/code/${page ? `${page}/` : ""}${fragment ? `#${fragment}` : ""}`;
+  return `/code${page ? `/${page}` : ""}${fragment ? `#${fragment}` : ""}`;
 }
 
 /** "Article 8. Registration" */
@@ -109,4 +109,21 @@ export function linkSectionHeadings(html: string): string {
 /** The page's body, with linked section headings. Trusted HTML from this repository. */
 export function readPageHtml(pagePath: string): string {
   return linkSectionHeadings(readFileSync(contentFile(pagePath), "utf8"));
+}
+
+/** The ids in a page's body: the anchors other pages can link to. */
+export function pageIds(pagePath: string): string[] {
+  return [...readFileSync(contentFile(pagePath), "utf8").matchAll(/\bid="([^"]+)"/g)].map(
+    (match) => match[1]!,
+  );
+}
+
+/** The entry at a path in toc.json, at any depth. */
+export function findEntry(entryPath: string, entries = getToc().entries): TocEntry | undefined {
+  for (const entry of entries) {
+    if (entry.path === entryPath) return entry;
+    const found = findEntry(entryPath, entry.children ?? []);
+    if (found) return found;
+  }
+  return undefined;
 }

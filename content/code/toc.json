@@ -26,10 +26,11 @@
           "path": "chapters/1",
           "label": "Chapter I",
           "title": "Taxa",
+          "redirect": true,
           "children": [
-            { "path": "chapters/1#article-1", "label": "Article 1", "title": "Categories of Taxa" },
-            { "path": "chapters/1#article-2", "label": "Article 2", "title": "Clades" },
-            { "path": "chapters/1#article-3", "label": "Article 3", "title": "Hierarchy and Rank" }
+            { "path": "articles/1", "label": "Article 1", "title": "Categories of Taxa" },
+            { "path": "articles/2", "label": "Article 2", "title": "Clades" },
+            { "path": "articles/3", "label": "Article 3", "title": "Hierarchy and Rank" }
           ]
         },
         {

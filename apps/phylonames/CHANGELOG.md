@@ -14,4 +14,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   every page of the Code with a table-of-contents sidebar, breadcrumbs, and previous and next
   links. Each section heading links to its own section, for citing.
 - Permanent redirects, in `next.config.ts`, for every moved URL of the old Code site (e.g.
-  `/art8.html`, `/code/chapters/2/`).
+  `/art8.html`, `/code/chapters/2`).
+- Articles 1 to 3 each have their own page, like the other articles, instead of sharing the
+  Chapter I page. `/code/chapters/1` sends each of its old fragments (e.g. `#note-2.1.1`) to the
+  article page that now holds it.
+- URLs have no trailing slash (`/code/articles/8`). Addresses with one, as the old site used,
+  redirect permanently.

@@ -7,14 +7,14 @@ the migration over them.
 
 - `toc.json`: the structure of the Code. The sidebar, breadcrumbs, previous and next links,
   and the contents on the title page are all generated from it. Entries marked
-  `"redirect": true` (Division II, Chapters II–XI, the appendices) have no page of their own.
+  `"redirect": true` (Division II, the chapters, the appendices) have no page of their own.
   Maintained by hand.
 - `index.html`: the text of the title page at `/code/`, under the title.
 - `<path>/index.html`: the body of the page at `/code/<path>/`, as an HTML fragment. The title
   and navigation come from `toc.json`, so the fragment holds only the text.
 
 Page bodies are HTML so that every `id` carries over unchanged: the Code is cited by these
-addresses (e.g. `/code/articles/8/#note-8.3.1`). Conventions:
+addresses (e.g. `/code/articles/8#note-8.3.1`). Conventions:
 
 - Numbered paragraphs are `<section id="article-8.1">`; notes, recommendations and examples
   are `<section id="note-8.1.1">` and so on, nested in the paragraph they belong to. The first
@@ -24,11 +24,13 @@ addresses (e.g. `/code/articles/8/#note-8.3.1`). Conventions:
   `<parent id>-example-<n>` for "Example <n>", e.g. `article-9.11-example-1`.
 - A section's heading level follows its nesting: `<h2>` for a top-level section, `<h3>` for a
   section within it, and so on. The page title is the `<h1>`.
-- Links to other pages of the Code end in a slash: `/code/articles/22/#article-22.2`.
+- Links to other pages of the Code have no trailing slash: `/code/articles/22#article-22.2`.
 - Classes from the old site are kept and styled: `em.author`, `em.volume`, `cite.journal`,
   `li.citation`, `.footnotes`, `.footnote-link` and others.
 
-Old URLs that moved (e.g. `/art8.html`, `/code/chapters/2/`, `/code/articles/1/`) redirect to
-their pages; the list is in `apps/phylonames/redirects.ts`.
+Old URLs that moved (e.g. `/art8.html`, `/code/chapters/2`) redirect to their pages; the list
+is in `apps/phylonames/next.config.ts`. Chapter I was one page holding Articles 1 to 3 until they
+were split; `/code/chapters/1` now forwards each of its old fragments to the article page that
+holds it.
 
 A page listed in `toc.json` is only built once its `index.html` exists.
