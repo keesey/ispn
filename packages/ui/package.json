@@ -11,11 +11,11 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "eslint": "catalog:",
-    "typescript": "catalog:",
-    "@types/react": "catalog:"
+    "eslint": "^10.16.0",
+    "typescript": "^6.0.3",
+    "@types/react": "^19.3.3"
   },
   "peerDependencies": {
-    "react": "catalog:"
+    "react": "^19.0.0"
   }
 }

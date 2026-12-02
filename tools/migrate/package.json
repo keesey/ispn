@@ -11,8 +11,8 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "eslint": "catalog:",
-    "typescript": "catalog:",
-    "@types/node": "catalog:"
+    "eslint": "^10.16.0",
+    "typescript": "^6.0.3",
+    "@types/node": "^26.6.11"
   }
 }
