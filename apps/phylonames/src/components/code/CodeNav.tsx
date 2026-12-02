@@ -1,5 +1,5 @@
 import { css } from "@ispn/ui/css";
-import { codeHref, toc, type TocEntry } from "@/lib/code";
+import { codeHref, getToc, type TocEntry } from "@/lib/code";
 
 const styles = {
   list: css({
@@ -103,5 +103,5 @@ function EntryList({ entries, current }: { entries: TocEntry[]; current: string 
 
 /** The Code's table of contents as a navigation tree, opened down to the current page. */
 export function CodeNav({ current }: { current: string }) {
-  return <EntryList entries={toc.entries} current={current} />;
+  return <EntryList entries={getToc().entries} current={current} />;
 }

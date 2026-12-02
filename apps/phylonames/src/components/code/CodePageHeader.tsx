@@ -1,5 +1,5 @@
 import { css } from "@ispn/ui/css";
-import { codeHref, entryName, toc, type TocEntry } from "@/lib/code";
+import { codeHref, entryName, getToc, type TocEntry } from "@/lib/code";
 
 const styles = {
   header: css({
@@ -31,7 +31,7 @@ export function CodePageHeader({ entry, ancestors }: { entry: TocEntry; ancestor
         <ol className={styles.crumbs}>
           <li>
             <a href={codeHref("")}>
-              <cite>{toc.shortTitle}</cite>
+              <cite>{getToc().shortTitle}</cite>
             </a>
           </li>
           {ancestors.map((ancestor) => (

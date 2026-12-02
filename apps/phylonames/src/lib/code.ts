@@ -40,7 +40,15 @@ export interface CodePage {
   next?: TocEntry;
 }
 
-export const toc: Toc = JSON.parse(readFileSync(path.join(CONTENT_DIR, "toc.json"), "utf8"));
+/**
+ * The structure of the Code. Read on every call rather than once per process: the dev server
+ * does not reload modules when content files change, so a cached copy would go stale (e.g. a
+ * page added to toc.json would 404 until a restart). The file is small; a build reads it a few
+ * dozen times.
+ */
+export function getToc(): Toc {
+  return JSON.parse(readFileSync(path.join(CONTENT_DIR, "toc.json"), "utf8"));
+}
 
 /** URL of an entry on phylonames.org. */
 export function codeHref(entryPath: string): string {
@@ -65,11 +73,13 @@ function walk(entries: TocEntry[], ancestors: TocEntry[] = []): CodePage[] {
   ]);
 }
 
-const pages: CodePage[] = walk(toc.entries).map((page, i, all) => ({
-  ...page,
-  previous: all[i - 1]?.entry,
-  next: all[i + 1]?.entry,
-}));
+function allPages(): CodePage[] {
+  return walk(getToc().entries).map((page, i, all) => ({
+    ...page,
+    previous: all[i - 1]?.entry,
+    next: all[i + 1]?.entry,
+  }));
+}
 
 function contentFile(pagePath: string): string {
   return path.join(CONTENT_DIR, pagePath, "index.html");
@@ -77,11 +87,11 @@ function contentFile(pagePath: string): string {
 
 /** Pages whose text has been migrated. Others are listed in the navigation but not built yet. */
 export function migratedPages(): CodePage[] {
-  return pages.filter(({ entry }) => existsSync(contentFile(entry.path)));
+  return allPages().filter(({ entry }) => existsSync(contentFile(entry.path)));
 }
 
 export function findPage(pagePath: string): CodePage | undefined {
-  return pages.find(({ entry }) => entry.path === pagePath);
+  return allPages().find(({ entry }) => entry.path === pagePath);
 }
 
 /**

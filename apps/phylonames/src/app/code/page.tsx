@@ -3,12 +3,15 @@ import { css, cx } from "@ispn/ui/css";
 import { container, prose } from "@ispn/ui/recipes";
 import type { Metadata } from "next";
 import { codeText } from "@/components/code/codeText";
-import { codeHref, readPageHtml, toc, type TocEntry } from "@/lib/code";
+import { codeHref, getToc, readPageHtml, type TocEntry } from "@/lib/code";
 
-export const metadata: Metadata = {
-  title: `${toc.title} (${toc.shortTitle})`,
-  authors: toc.authors.map((name) => ({ name })),
-};
+export function generateMetadata(): Metadata {
+  const toc = getToc();
+  return {
+    title: `${toc.title} (${toc.shortTitle})`,
+    authors: toc.authors.map((name) => ({ name })),
+  };
+}
 
 const styles = {
   page: css({ paddingBlock: "12" }),
@@ -61,6 +64,7 @@ function Entries({ entries }: { entries: TocEntry[] }) {
 }
 
 export default function CodeHomePage() {
+  const toc = getToc();
   return (
     <div className={cx(container(), styles.page)}>
       <div className={styles.titlePage}>
