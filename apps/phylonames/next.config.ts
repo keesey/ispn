@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 /**
- * Old URLs of the PhyloCode, as [source, destination]. The Code is cited by its URLs, so every
+ * Old URLs of the site, as [source, destination]. The Code is cited by its URLs, so every
  * address the old site served still works.
  *
  * Browsers keep the fragment of the requested URL, so /code/chapters/2#article-4.1 lands on
@@ -26,6 +26,8 @@ const legacy: [source: string, destination: string][] = [
   ["/code/chapters/10", "/code/articles/21"],
   ["/code/chapters/11", "/code/articles/22"],
   ["/code/divisions/2", "/code/articles/1"],
+  // News articles, which had their own pages under /news/items/.
+  ["/news/items/:id", "/news/:id"],
   // The site before the Code moved under /code/.
   ["/appendixa.html", "/code/appendices/a"],
   ["/appendixb.html", "/code/appendices/b"],

@@ -26,3 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Membership page at `/membership`: how to join, each membership type with its PayPal button,
   and the Treasurer's address. The Treasurer's name and email come from the council list. The
   membership form stays at `/pdf/ispn_membership.pdf`.
+- News at `/news`: all 35 items, newest first, grouped by year, from `content/society/news/`. The
+  eight with full articles have pages at `/news/<id>`; their old URLs (`/news/items/<id>`)
+  redirect there. Email addresses in Society text appear as "name at domain".
+- Latest News on the home page: the news items marked `featured`, with a link to all news.

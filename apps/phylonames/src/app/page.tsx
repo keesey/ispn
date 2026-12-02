@@ -2,6 +2,7 @@ import { PhyloCodeLogo } from "@ispn/ui";
 import { css, cx } from "@ispn/ui/css";
 import { button, card, container } from "@ispn/ui/recipes";
 import Link from "next/link";
+import { FeaturedNews } from "@/components/FeaturedNews";
 
 const styles = {
   section: css({ paddingBlock: "12" }),
@@ -79,6 +80,8 @@ export default function HomePage() {
           </article>
         </div>
       </section>
+
+      <FeaturedNews />
     </>
   );
 }

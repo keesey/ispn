@@ -11,8 +11,13 @@ repository.
 - `membership.md`: `/membership`. Its frontmatter lists the membership types (each `id` is its
   anchor, e.g. `/membership#student`; leave out `amount` for a donation) and the Treasurer's
   mailing address. The Treasurer's name and email come from `governance.json`.
+- `news/<id>.md`: one news item each, named by date (`2024-10-02`, or `2020-06-08-a` and `-b`
+  for two on one day). Frontmatter: `title`, `date`, `summary`, optional `link` (`href` and
+  `label`), and `featured` (shown on the home page). An item with text below its frontmatter gets
+  its own page at `/news/<id>`.
 - `paypal.json`: the PayPal account that membership and donation buttons pay into. It changes
   with the treasurer.
 
-Email addresses are stored whole; the site assembles them in the browser so they do not appear
-in the HTML.
+Email addresses are stored whole. In lists of people the site assembles them in the browser; in
+Markdown text (e.g. `<cantino@ohio.edu>`) it shows them as "cantino at ohio.edu". Either way they
+do not appear whole in the HTML.

@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { marked } from "marked";
 import { parse } from "yaml";
@@ -16,17 +16,37 @@ export interface SocietyPage<Data> {
   html: string;
 }
 
-export function readSocietyPage<Data = object>(name: string): SocietyPage<Data> {
-  const source = readFileSync(path.join(CONTENT_DIR, `${name}.md`), "utf8");
-  const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(source);
-  if (!match) throw new Error(`content/society/${name}.md has no frontmatter`);
-  return {
-    data: parse(match[1]!),
-    html: marked.parse(match[2]!, { async: false }),
-  };
+/**
+ * Email addresses in Markdown (e.g. <cantino@ohio.edu>) become "cantino at ohio.edu", so they
+ * do not appear whole in the HTML. (Lists of people use the Email component instead.)
+ */
+function maskEmails(html: string): string {
+  return html.replace(
+    /<a href="mailto:([^"@]+)@([^"]+)">[^<]*<\/a>/g,
+    (_, user: string, domain: string) => `${user} at ${domain}`,
+  );
+}
+
+function markdown(source: string): string {
+  return maskEmails(marked.parse(source, { async: false }));
 }
 
 /** Inline Markdown from frontmatter (e.g. a membership type's description) as HTML. */
 export function inlineMarkdown(source: string): string {
-  return marked.parseInline(source, { async: false });
+  return maskEmails(marked.parseInline(source, { async: false }));
+}
+
+/** A page's file, e.g. "about" for content/society/about.md or "news/2024-10-02". */
+export function readSocietyPage<Data = object>(name: string): SocietyPage<Data> {
+  const source = readFileSync(path.join(CONTENT_DIR, `${name}.md`), "utf8");
+  const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(source);
+  if (!match) throw new Error(`content/society/${name}.md has no frontmatter`);
+  return { data: parse(match[1]!), html: markdown(match[2]!) };
+}
+
+/** The names of the pages in a folder, e.g. "news" → ["news/2024-10-02", ...]. */
+export function listSocietyPages(folder: string): string[] {
+  return readdirSync(path.join(CONTENT_DIR, folder))
+    .filter((file) => file.endsWith(".md"))
+    .map((file) => `${folder}/${file.slice(0, -".md".length)}`);
 }
