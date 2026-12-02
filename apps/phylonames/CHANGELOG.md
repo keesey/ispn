@@ -37,3 +37,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   mailto links in the browser, as on the About page, without appearing whole in the HTML.
 - Events at `/events`: the Society's three meetings (2004, 2006, 2008), each with its dates, venue,
   program and published report, from `content/society/events.md`.
+- Documents at `/documents`: earlier drafts of the _PhyloCode_ and an earlier version of the
+  literature list, as PDF and Word files, from `content/society/documents.md`. The files keep
+  their URLs under `/documents/`. The Halifax meeting's announcement is linked from Events.

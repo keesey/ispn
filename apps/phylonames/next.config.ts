@@ -26,6 +26,10 @@ const legacy: [source: string, destination: string][] = [
   ["/code/chapters/10", "/code/articles/21"],
   ["/code/chapters/11", "/code/articles/22"],
   ["/code/divisions/2", "/code/articles/1"],
+  // Meeting programs, which /documents/ also served: the same files as these.
+  ["/documents/IPNM.pdf", "/pdf/ispn_meeting_1.pdf"],
+  ["/documents/ISPN_Meeting_Program.pdf", "/pdf/ispn_meeting_2.pdf"],
+  ["/documents/ISPN3_Halifax_2008.pdf", "/pdf/ispn_meeting_3.pdf"],
   // News articles, which had their own pages under /news/items/.
   ["/news/items/:id", "/news/:id"],
   // The site before the Code moved under /code/.

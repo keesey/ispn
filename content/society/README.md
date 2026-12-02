@@ -6,8 +6,13 @@ repository.
 
 - `<page>.md`: a page's text, in Markdown, with YAML frontmatter for its title, description and
   any page settings. E.g. `about.md` for `/about`.
+- `documents.md`: `/documents`. Its frontmatter lists sections (`id`, `title`, optional `text`),
+  each with documents: `title`, `date` (to the day or the month), `files` (paths of files in
+  `apps/phylonames/public/`, e.g. `/documents/PhyloCode5.pdf`) and an optional `note`. The page
+  shows each file's format and size.
 - `events.md`: `/events`. Its frontmatter lists the meetings: `id` (its anchor, e.g. `/events#ipnm1`),
-  `title`, `start` and `end` dates, `location`, `program` (a link, e.g. to a PDF), and `report`, a
+  `title`, `start` and `end` dates, `location`, `program` and `announcement` (links, e.g. to PDFs),
+  and `report`, a
   citation in the same form as in `literature.json`. Text below the frontmatter appears above the
   list.
 - `governance.json`: the council (officers and members at large) and the committees, shown on

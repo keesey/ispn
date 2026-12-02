@@ -15,6 +15,8 @@ interface SocietyEvent {
   location: string;
   /** The programme, e.g. a PDF under /pdf/. */
   program?: string;
+  /** The announcement of the event, e.g. a PDF under /documents/. */
+  announcement?: string;
   /** A published report on the event, in the same form as the literature list. */
   report?: Citation;
 }
@@ -64,6 +66,7 @@ const styles = {
     "& > * + *": { marginTop: "3" },
     "& > h2": { color: "heading", fontFamily: "serif", fontSize: "2xl", fontWeight: "600" },
   }),
+  links: css({ display: "flex", flexWrap: "wrap", gap: "3" }),
   when: css({ color: "brand", fontWeight: "600" }),
   where: css({ color: "text.muted" }),
   report: css({
@@ -107,11 +110,18 @@ export default function EventsPage() {
               <br />
               <span className={styles.where}>{event.location}</span>
             </p>
-            {event.program && (
-              <p>
-                <a className={button({ variant: "secondary" })} href={event.program}>
-                  Program (PDF)
-                </a>
+            {(event.program || event.announcement) && (
+              <p className={styles.links}>
+                {event.program && (
+                  <a className={button({ variant: "secondary" })} href={event.program}>
+                    Program (PDF)
+                  </a>
+                )}
+                {event.announcement && (
+                  <a className={button({ variant: "secondary" })} href={event.announcement}>
+                    Announcement (PDF)
+                  </a>
+                )}
               </p>
             )}
             {event.report && (

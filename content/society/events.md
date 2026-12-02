@@ -8,6 +8,7 @@ events:
     end: 2008-07-23
     location: Dalhousie University, Halifax, Nova Scotia, Canada
     program: /pdf/ispn_meeting_3.pdf
+    announcement: /documents/ISPN_Halifax_2008.pdf
     report:
       authors: Laurin, M., & H. N. Bryant
       year: 2009
