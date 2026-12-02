@@ -25,3 +25,8 @@ export function readSocietyPage<Data = object>(name: string): SocietyPage<Data> 
     html: marked.parse(match[2]!, { async: false }),
   };
 }
+
+/** Inline Markdown from frontmatter (e.g. a membership type's description) as HTML. */
+export function inlineMarkdown(source: string): string {
+  return marked.parseInline(source, { async: false });
+}

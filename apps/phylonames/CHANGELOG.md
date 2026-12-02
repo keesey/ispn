@@ -23,3 +23,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - About page at `/about`: the Society's purpose, a donation button, and the council and
   committees, from `content/society/`. Email addresses are assembled in the browser, so they do
   not appear whole in the HTML. The Bylaws stay at `/pdf/ispn_bylaws.pdf`.
+- Membership page at `/membership`: how to join, each membership type with its PayPal button,
+  and the Treasurer's address. The Treasurer's name and email come from the council list. The
+  membership form stays at `/pdf/ispn_membership.pdf`.
