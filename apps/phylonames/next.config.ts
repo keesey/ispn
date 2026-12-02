@@ -74,6 +74,7 @@ const redirects = legacy.map(([source, destination]) => ({
 }));
 
 const nextConfig: NextConfig = {
+  agentRules: false,
   // URLs have no trailing slash: /code/articles/8. Next answers /code/articles/8/ (the form the
   // old site redirected to, so also cited) with a permanent redirect, keeping any fragment.
   transpilePackages: ["@ispn/ui"],
