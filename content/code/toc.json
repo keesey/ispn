@@ -1,0 +1,199 @@
+{
+  "title": "International Code of Phylogenetic Nomenclature",
+  "shortTitle": "PhyloCode",
+  "version": "Version 6",
+  "authors": ["Philip D. Cantino", "Kevin de Queiroz"],
+  "entries": [
+    {
+      "path": "preface",
+      "label": "Preface",
+      "children": [
+        { "path": "preface#properties", "label": "Properties of Phylogenetic Nomenclature" },
+        { "path": "preface#advantages", "label": "Advantages of Phylogenetic Nomenclature" },
+        { "path": "preface#history", "label": "History" },
+        { "path": "preface#acknowledgments", "label": "Acknowledgments" },
+        { "path": "preface/literature-cited", "label": "Literature Cited" }
+      ]
+    },
+    { "path": "preamble", "label": "Preamble" },
+    { "path": "divisions/1", "label": "Division I", "title": "Principles" },
+    {
+      "path": "divisions/2",
+      "label": "Division II",
+      "title": "Rules",
+      "redirect": true,
+      "children": [
+        {
+          "path": "chapters/1",
+          "label": "Chapter I",
+          "title": "Taxa",
+          "redirect": true,
+          "children": [
+            { "path": "articles/1", "label": "Article 1", "title": "Categories of Taxa" },
+            { "path": "articles/2", "label": "Article 2", "title": "Clades" },
+            { "path": "articles/3", "label": "Article 3", "title": "Hierarchy and Rank" }
+          ]
+        },
+        {
+          "path": "chapters/2",
+          "label": "Chapter II",
+          "title": "Publication",
+          "redirect": true,
+          "children": [
+            { "path": "articles/4", "label": "Article 4", "title": "Publication Requirements" },
+            { "path": "articles/5", "label": "Article 5", "title": "Publication Date" }
+          ]
+        },
+        {
+          "path": "chapters/3",
+          "label": "Chapter III",
+          "title": "Names",
+          "redirect": true,
+          "children": [
+            { "path": "articles/6", "label": "Article 6", "title": "Categories of Names" },
+            {
+              "path": "articles/7",
+              "label": "Article 7",
+              "title": "General Requirements for Establishment"
+            },
+            { "path": "articles/8", "label": "Article 8", "title": "Registration" }
+          ]
+        },
+        {
+          "path": "chapters/4",
+          "label": "Chapter IV",
+          "title": "Establishment of Clade Names",
+          "redirect": true,
+          "children": [
+            {
+              "path": "articles/9",
+              "label": "Article 9",
+              "title": "General Requirements and Phylogenetic Definitions"
+            },
+            {
+              "path": "articles/10",
+              "label": "Article 10",
+              "title": "Selection of Clade Names for Establishment"
+            },
+            {
+              "path": "articles/11",
+              "label": "Article 11",
+              "title": "Specifiers and Qualifying Clauses"
+            }
+          ]
+        },
+        {
+          "path": "chapters/5",
+          "label": "Chapter V",
+          "title": "Selection of Accepted Clade Names",
+          "redirect": true,
+          "children": [
+            { "path": "articles/12", "label": "Article 12", "title": "Precedence" },
+            { "path": "articles/13", "label": "Article 13", "title": "Homonymy" },
+            { "path": "articles/14", "label": "Article 14", "title": "Synonymy" },
+            {
+              "path": "articles/15",
+              "label": "Article 15",
+              "title": "Conservation, Suppression and Emendation"
+            }
+          ]
+        },
+        {
+          "path": "chapters/6",
+          "label": "Chapter VI",
+          "title": "Hybrids",
+          "redirect": true,
+          "children": [
+            { "path": "articles/16", "label": "Article 16", "title": "Provisions for Hybrids" }
+          ]
+        },
+        {
+          "path": "chapters/7",
+          "label": "Chapter VII",
+          "title": "Orthography",
+          "redirect": true,
+          "children": [
+            {
+              "path": "articles/17",
+              "label": "Article 17",
+              "title": "Orthographic Requirements for Establishment"
+            },
+            {
+              "path": "articles/18",
+              "label": "Article 18",
+              "title": "Subsequent Use and Correction of Established Names"
+            }
+          ]
+        },
+        {
+          "path": "chapters/8",
+          "label": "Chapter VIII",
+          "title": "Authorship",
+          "redirect": true,
+          "children": [
+            {
+              "path": "articles/19",
+              "label": "Article 19",
+              "title": "Authorship of Names and Definitions"
+            }
+          ]
+        },
+        {
+          "path": "chapters/9",
+          "label": "Chapter IX",
+          "title": "Citation",
+          "redirect": true,
+          "children": [
+            {
+              "path": "articles/20",
+              "label": "Article 20",
+              "title": "Citation of Authors and Registration Numbers"
+            }
+          ]
+        },
+        {
+          "path": "chapters/10",
+          "label": "Chapter X",
+          "title": "Species Names",
+          "redirect": true,
+          "children": [
+            { "path": "articles/21", "label": "Article 21", "title": "Provisions for Species Names" }
+          ]
+        },
+        {
+          "path": "chapters/11",
+          "label": "Chapter XI",
+          "title": "Governance",
+          "redirect": true,
+          "children": [
+            {
+              "path": "articles/22",
+              "label": "Article 22",
+              "title": "Governance of Phylogenetically Defined Names"
+            }
+          ]
+        }
+      ]
+    },
+    { "path": "glossary", "label": "Glossary" },
+    {
+      "path": "appendices",
+      "label": "Appendices",
+      "redirect": true,
+      "children": [
+        {
+          "path": "appendices/a",
+          "label": "Appendix A",
+          "title": "Registration Procedures and Data Requirements"
+        },
+        { "path": "appendices/b", "label": "Appendix B", "title": "Code of Ethics" },
+        {
+          "path": "appendices/c",
+          "label": "Appendix C",
+          "title": "Equivalence of Nomenclatural Terms Among Codes"
+        }
+      ]
+    },
+    { "path": "index", "label": "Index" }
+  ]
+}
