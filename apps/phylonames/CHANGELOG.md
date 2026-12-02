@@ -9,4 +9,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - Next.js app for phylonames.org, built as a static export, with placeholder home page.
-- Shared header, footer and styles from `@ispn/ui`; new home page.
+- Panda CSS, using the `@ispn/ui` design system; shared header and footer; new home page.

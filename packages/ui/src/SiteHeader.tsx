@@ -1,6 +1,9 @@
 import type { ComponentType, ReactNode } from "react";
+import { css, cx } from "../styled-system/css";
+import { container } from "../styled-system/recipes";
 import { CladeMark } from "./Logo";
 import { hrefFrom, nav, sites, type NavKey, type SiteKey } from "./sites";
+import { cladeBand } from "./theme/band";
 
 export interface LinkProps {
   href: string;
@@ -19,46 +22,153 @@ export interface SiteHeaderProps {
   linkComponent?: LinkComponent;
 }
 
+const styles = {
+  header: css({
+    position: "relative",
+    background: "brand.dark",
+    color: "onBrand",
+    _after: { content: '""', display: "block", height: "1", background: cladeBand },
+    "@media print": { display: "none" },
+  }),
+  skipLink: css({
+    position: "absolute",
+    left: "4",
+    top: "-24",
+    zIndex: "10",
+    paddingInline: "4",
+    paddingBlock: "2",
+    background: "surface",
+    color: "link",
+    fontWeight: "600",
+    _focus: { top: "4" },
+  }),
+  inner: css({
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "6",
+    minHeight: "16",
+  }),
+  brand: css({
+    display: "flex",
+    alignItems: "center",
+    gap: "3",
+    color: "inherit",
+    textDecoration: "none",
+    _visited: { color: "inherit" },
+    _hover: { color: "inherit" },
+  }),
+  mark: css({ width: "9", flex: "none" }),
+  name: css({
+    fontFamily: "display",
+    fontSize: "2xl",
+    fontStyle: "italic",
+    lineHeight: "1",
+  }),
+  tagline: css({
+    // Hidden on phones, and on narrow desktops where the full navigation needs the room.
+    display: { base: "none", sm: "block", lg: "none", xl: "block" },
+    marginTop: "0.5",
+    color: "onBrand.accent",
+    fontFamily: "sans",
+    fontSize: "xs",
+    letterSpacing: "0.02em",
+  }),
+  list: css({
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "1",
+    margin: "0",
+    padding: "0",
+    listStyle: "none",
+  }),
+  link: css({
+    display: "block",
+    paddingInline: "3",
+    paddingBlock: "2",
+    borderRadius: "control",
+    color: "onBrand",
+    fontSize: "ui",
+    fontWeight: "500",
+    textDecoration: "none",
+    _visited: { color: "onBrand" },
+    _hover: { background: "white/10", color: "onBrand" },
+    _focusVisible: { outlineColor: "onBrand.accent" },
+    "&[aria-current]": {
+      borderRadius: "0",
+      color: "onBrand.accent",
+      boxShadow: "inset 0 -2px 0 {colors.onBrand.accent}",
+    },
+  }),
+  fullNav: css({ display: { base: "none", lg: "block" } }),
+  compactNav: css({
+    display: { base: "block", lg: "none" },
+    "& > summary": {
+      paddingInline: "3",
+      paddingBlock: "2",
+      borderWidth: "1px",
+      borderStyle: "solid",
+      borderColor: "white/40",
+      borderRadius: "control",
+      cursor: "pointer",
+      fontSize: "ui",
+      fontWeight: "500",
+      listStyle: "none",
+    },
+    "& > summary::-webkit-details-marker": { display: "none" },
+    "&[open] > summary": { background: "white/10" },
+  }),
+  compactList: css({
+    position: "absolute",
+    top: "100%",
+    left: "0",
+    right: "0",
+    zIndex: "5",
+    flexDirection: "column",
+    paddingInline: "6",
+    paddingTop: "2",
+    paddingBottom: "4",
+    background: "brand.dark",
+    boxShadow: "0 8px 16px rgb(4 41 61 / 0.25)",
+  }),
+};
+
 export function SiteHeader({ site, current, linkComponent: Link = "a" }: SiteHeaderProps) {
   const info = sites[site];
 
-  const list = (
-    <ul className="ispn-nav__list">
-      {nav.map((item) => {
-        const props: LinkProps = {
-          href: hrefFrom(site, item.site, item.path),
-          className: "ispn-nav__link",
-          children: item.label,
-          ...(item.key === current ? { "aria-current": "page" } : {}),
-        };
-        return (
-          <li key={item.key}>{item.site === site ? <Link {...props} /> : <a {...props} />}</li>
-        );
-      })}
-    </ul>
-  );
+  const items = nav.map((item) => {
+    const props: LinkProps = {
+      href: hrefFrom(site, item.site, item.path),
+      className: styles.link,
+      children: item.label,
+      ...(item.key === current ? { "aria-current": "page" } : {}),
+    };
+    return <li key={item.key}>{item.site === site ? <Link {...props} /> : <a {...props} />}</li>;
+  });
 
   return (
-    <header className="ispn-header">
-      <a className="ispn-skip-link" href="#main">
+    <header className={styles.header}>
+      <a className={styles.skipLink} href="#main">
         Skip to content
       </a>
-      <div className="ispn-container ispn-header__inner">
-        <Link href="/" className="ispn-brand">
-          <CladeMark className="ispn-brand__mark" />
+      <div className={cx(container(), styles.inner)}>
+        <Link href="/" className={styles.brand}>
+          <CladeMark className={styles.mark} />
           <span>
-            <abbr className="ispn-brand__name" title={info.fullName}>
+            <abbr className={styles.name} title={info.fullName}>
               {info.name}
             </abbr>
-            <span className="ispn-brand__tagline">{info.tagline}</span>
+            <span className={styles.tagline}>{info.tagline}</span>
           </span>
         </Link>
-        <nav className="ispn-nav ispn-nav--full" aria-label="Main">
-          {list}
+        <nav className={styles.fullNav} aria-label="Main">
+          <ul className={styles.list}>{items}</ul>
         </nav>
-        <details className="ispn-nav ispn-nav--compact">
+        <details className={styles.compactNav}>
           <summary>Menu</summary>
-          <nav aria-label="Main">{list}</nav>
+          <nav aria-label="Main">
+            <ul className={cx(styles.list, styles.compactList)}>{items}</ul>
+          </nav>
         </details>
       </div>
     </header>

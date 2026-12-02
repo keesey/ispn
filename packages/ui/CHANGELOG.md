@@ -8,7 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- Design tokens from the PhyloCode logo palette, as CSS custom properties (`styles.css`) and TypeScript constants (`tokens.ts`). Text colors meet WCAG AA contrast on white.
-- Base stylesheet: typography (serif for reading text, sans-serif for interface), links, focus rings, layout helpers, long-form prose styles, notes, cards, buttons and print styles.
+- Panda CSS design system, packaged with `panda lib`; apps opt in with `designSystem: "@ispn/ui"`.
+- Tokens from the PhyloCode logo palette, with semantic color tokens whose text colors meet WCAG AA contrast on white; font, size, radius and text-style tokens.
+- Recipes: `container`, `button`, `card`, `note` and `prose` (long-form text, styled from plain HTML so CMS content needs no classes).
+- Global styles for links, focus rings, selection and print.
 - `PhyloCodeLogo` and `CladeMark` components.
 - `SiteHeader` and `SiteFooter` shared by phylonames.org and phyloregnum.org, with navigation that links across the two sites and a small-screen menu that needs no JavaScript.

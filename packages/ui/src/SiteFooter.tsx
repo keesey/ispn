@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { css, cx } from "../styled-system/css";
+import { container } from "../styled-system/recipes";
 import { CladeMark } from "./Logo";
 import { hrefFrom, sites, type SiteKey } from "./sites";
 
@@ -8,22 +10,59 @@ export interface SiteFooterProps {
   children?: ReactNode;
 }
 
+const styles = {
+  footer: css({
+    marginTop: "16",
+    borderTop: "1px solid {colors.border}",
+    background: "surface.raised",
+    color: "text.muted",
+    fontSize: "sm",
+    "@media print": { display: "none" },
+  }),
+  inner: css({
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "flex-start",
+    justifyContent: "space-between",
+    gap: "6",
+    columnGap: "12",
+    paddingBlock: "8",
+  }),
+  org: css({
+    display: "flex",
+    gap: "3",
+    maxWidth: "md",
+    "& p": { margin: "0" },
+  }),
+  mark: css({ width: "8", flex: "none" }),
+  name: css({ color: "heading", fontWeight: "600" }),
+  links: css({
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "2",
+    columnGap: "6",
+    margin: "0",
+    padding: "0",
+    listStyle: "none",
+  }),
+};
+
 export function SiteFooter({ site, children }: SiteFooterProps) {
   const year = new Date().getFullYear();
   return (
-    <footer className="ispn-footer">
-      <div className="ispn-container ispn-footer__inner">
-        <div className="ispn-footer__org">
-          <CladeMark />
+    <footer className={styles.footer}>
+      <div className={cx(container(), styles.inner)}>
+        <div className={styles.org}>
+          <CladeMark className={styles.mark} />
           <div>
-            <p className="ispn-footer__name">{sites.phylonames.fullName}</p>
+            <p className={styles.name}>{sites.phylonames.fullName}</p>
             <p>
               © {year} ISPN · <a href="mailto:webmaster@phylonames.org">webmaster@phylonames.org</a>
             </p>
             {children}
           </div>
         </div>
-        <ul className="ispn-footer__links">
+        <ul className={styles.links}>
           <li>
             <a href={hrefFrom(site, "phylonames", "/")}>phylonames.org</a>
           </li>

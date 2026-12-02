@@ -1,34 +1,57 @@
 import { PhyloCodeLogo } from "@ispn/ui";
+import { css, cx } from "@ispn/ui/css";
+import { button, card, container } from "@ispn/ui/recipes";
 import Link from "next/link";
+
+const styles = {
+  section: css({ paddingBlock: "12" }),
+  sectionAfter: css({ paddingBottom: "12" }),
+  hero: css({
+    display: "grid",
+    gridTemplateColumns: { base: "1fr", md: "3fr 2fr" },
+    alignItems: "center",
+    gap: "10",
+  }),
+  stack: css({ "& > *": { marginBlock: "0" }, "& > * + *": { marginTop: "4" } }),
+  title: css({ textStyle: "title", color: "heading" }),
+  lede: css({ textStyle: "lede", color: "text.muted" }),
+  actions: css({ display: "flex", flexWrap: "wrap", gap: "3" }),
+  logo: css({ width: "full", maxWidth: "sm", justifySelf: "center" }),
+  cards: css({
+    display: "grid",
+    gridTemplateColumns: { base: "1fr", lg: "repeat(3, 1fr)" },
+    gap: "6",
+  }),
+};
 
 export default function HomePage() {
   return (
     <>
-      <section className="ispn-section">
-        <div className="ispn-container ispn-grid" style={{ alignItems: "center" }}>
-          <div className="ispn-stack">
-            <h1 className="ispn-title">Naming clades by their phylogenetic definitions</h1>
-            <p className="ispn-lede">
+      <section className={styles.section}>
+        <div className={cx(container(), styles.hero)}>
+          <div className={styles.stack}>
+            <h1 className={styles.title}>Naming clades by their phylogenetic definitions</h1>
+            <p className={styles.lede}>
               The ISPN promotes phylogenetic nomenclature and supports the <cite>PhyloCode</cite>{" "}
               and RegNum, its registration database.
             </p>
-            <p>
-              <Link className="ispn-button" href="/code/">
+            <p className={styles.actions}>
+              <Link className={button()} href="/code/">
                 Read the PhyloCode
-              </Link>{" "}
-              <Link className="ispn-button ispn-button--secondary" href="/membership/">
+              </Link>
+              <Link className={button({ variant: "secondary" })} href="/membership/">
                 Become a member
               </Link>
             </p>
           </div>
-          <PhyloCodeLogo style={{ width: "100%", maxWidth: "24rem", justifySelf: "center" }} />
+          <PhyloCodeLogo className={styles.logo} />
         </div>
       </section>
 
-      <section className="ispn-section">
-        <div className="ispn-container ispn-grid">
-          <article className="ispn-card">
-            <h2 className="ispn-card__title">
+      <section className={styles.sectionAfter}>
+        <div className={cx(container(), styles.cards)}>
+          <article className={card({ accent: true })}>
+            <h2>
               <Link href="/code/">The PhyloCode</Link>
             </h2>
             <p>
@@ -36,14 +59,14 @@ export default function HomePage() {
               species based on phylogeny.
             </p>
           </article>
-          <article className="ispn-card">
-            <h2 className="ispn-card__title">
+          <article className={card({ accent: true })}>
+            <h2>
               <a href="https://phyloregnum.org/">RegNum</a>
             </h2>
             <p>The registration database for names established under the PhyloCode.</p>
           </article>
-          <article className="ispn-card">
-            <h2 className="ispn-card__title">
+          <article className={card({ accent: true })}>
+            <h2>
               <Link href="/news/">News</Link>
             </h2>
             <p>

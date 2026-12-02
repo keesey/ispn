@@ -1,6 +1,7 @@
-// Shared design system for the ISPN sites. Styles: import "@ispn/ui/styles.css".
+// Shared design system for the ISPN sites.
+// Components come from here. Panda's css(), cx() and the recipes (button, card, container,
+// note, prose) come from "@ispn/ui/css" and "@ispn/ui/recipes", which `panda lib` generates.
 export { CladeMark, PhyloCodeLogo } from "./Logo";
 export { SiteFooter, type SiteFooterProps } from "./SiteFooter";
 export { SiteHeader, type LinkComponent, type LinkProps, type SiteHeaderProps } from "./SiteHeader";
 export { hrefFrom, nav, sites, type NavItem, type NavKey, type Site, type SiteKey } from "./sites";
-export { color, font, measure, palette } from "./tokens";

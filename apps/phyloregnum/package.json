@@ -1,6 +1,7 @@
 {
   "name": "@ispn/phyloregnum",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev --port 3001",
     "build": "next build",
@@ -16,11 +17,13 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@pandacss/dev": "^2.6.0",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.16.0",
     "eslint-config-next": "^16.4.6",
+    "postcss": "^8.5.34",
     "typescript": "^6.0.3"
   }
 }

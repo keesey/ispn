@@ -3,3 +3,5 @@ yarn.lock
 .pnp.*
 # Content is edited through the CMS; leave its formatting alone.
 content/
+styled-system/
+dist/

@@ -1,6 +1,7 @@
-import "@ispn/ui/styles.css";
+import "./globals.css";
 
 import { SiteFooter, SiteHeader } from "@ispn/ui";
+import { css } from "@ispn/ui/css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -13,13 +14,18 @@ export const metadata: Metadata = {
   description: "The International Society for Phylogenetic Nomenclature and the PhyloCode.",
 };
 
+const page = css({ display: "flex", flexDirection: "column", minHeight: "100vh" });
+const main = css({ flex: "1" });
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <div className="ispn-page">
+        <div className={page}>
           <SiteHeader site="phylonames" linkComponent={Link} />
-          <main id="main">{children}</main>
+          <main id="main" className={main}>
+            {children}
+          </main>
           <SiteFooter site="phylonames" />
         </div>
       </body>
