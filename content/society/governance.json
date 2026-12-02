@@ -1,0 +1,174 @@
+{
+  "officers": [
+    {
+      "title": "President-Elect",
+      "name": "Michel Laurin",
+      "organization": "Muséum National d'Histoire Naturelle",
+      "email": "michel.laurin@mnhn.fr"
+    },
+    {
+      "title": "President",
+      "name": "Mieczysław Wolsan",
+      "organization": "Polish Academy of Sciences",
+      "email": "wolsan@miiz.waw.pl"
+    },
+    {
+      "title": "Past-President",
+      "name": "Pamela Soltis",
+      "organization": "University of Florida",
+      "email": "psoltis@flmnh.ufl.edu"
+    },
+    {
+      "title": "Secretary",
+      "name": "Wendy Clement",
+      "organization": "The College of New Jersey",
+      "email": "clementw@tcnj.edu"
+    },
+    {
+      "title": "Treasurer",
+      "name": "Nico Cellinese",
+      "organization": "University of Florida",
+      "email": "ncellinese@flmnh.ufl.edu"
+    },
+    {
+      "title": "Webmaster",
+      "name": "T. Michael Keesey",
+      "email": "keesey@gmail.com"
+    }
+  ],
+  "atLarge": [
+    {
+      "name": "David Marjanović",
+      "organization": "Museum für Naturkunde",
+      "email": "david.marjanovic@gmx.at"
+    },
+    {
+      "name": "Qiu-Yun (Jenny) Xiang",
+      "organization": "North Carolina State University",
+      "email": "jenny_xiang@ncsu.edu"
+    },
+    {
+      "name": "Christopher Brochu",
+      "organization": "University of Iowa",
+      "email": "chris-brochu@uiowa.edu"
+    },
+    {
+      "name": "Philip Cantino",
+      "organization": "Ohio University",
+      "email": "cantino@ohio.edu"
+    },
+    {
+      "name": "Kevin de Queiroz",
+      "organization": "Smithsonian Institution",
+      "email": "dequeirozk@si.edu"
+    },
+    {
+      "name": "Richard Olmstead",
+      "organization": "University of Washington",
+      "email": "olmstead@uw.edu"
+    }
+  ],
+  "committees": [
+    {
+      "id": "cpn",
+      "name": "Committee on Phylogenetic Nomenclature",
+      "groups": [
+        {
+          "name": "Members",
+          "members": [
+            {
+              "name": "Andrew Crowl",
+              "organization": "Florida Museum of Natural History",
+              "email": "andy.crowl@gmail.com"
+            },
+            {
+              "name": "David Hibbett",
+              "organization": "Clark University",
+              "email": "dhibbett@clarku.edu"
+            },
+            {
+              "name": "Richard Olmstead",
+              "organization": "University of Washington",
+              "email": "olmstead@uw.edu"
+            },
+            {
+              "name": "Gregory Stull",
+              "organization": "U.S. Department of Agriculture",
+              "email": "stullg@si.edu"
+            },
+            {
+              "name": "Sina Adl",
+              "organization": "University of Saskatchewan",
+              "email": "sina.adl@usask.ca"
+            },
+            {
+              "name": "Kevin de Queiroz",
+              "organization": "Smithsonian Institution",
+              "email": "dequeirozk@si.edu"
+            },
+            {
+              "name": "Micah Dunthorn",
+              "organization": "Naturhistorisk museum, Universitet i Oslo",
+              "email": "micah.dunthorn@nhm.uio.no"
+            },
+            {
+              "name": "Max Cardoso Langer",
+              "organization": "Universidade de São Paulo",
+              "email": "mclanger@ffclrp.usp.br"
+            },
+            {
+              "name": "Michael Lee",
+              "organization": "Flinders University and South Australian Museum",
+              "email": "mike.lee@samuseum.sa.gov.au"
+            },
+            {
+              "name": "David Marjanović",
+              "organization": "Museum für Naturkunde",
+              "email": "david.marjanovic@gmx.at"
+            },
+            {
+              "name": "Gregory Rouse",
+              "organization": "University of California, San Diego",
+              "email": "grouse@ucsd.edu"
+            },
+            {
+              "name": "Mieczysław Wolsan",
+              "organization": "Polish Academy of Sciences",
+              "email": "wolsan@miiz.waw.pl"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reg",
+      "name": "Registration Committee",
+      "groups": [
+        {
+          "name": "Chair",
+          "members": [
+            {
+              "name": "Nico Cellinese",
+              "organization": "Florida Museum of Natural History",
+              "email": "ncellinese@flmnh.ufl.edu"
+            }
+          ]
+        },
+        {
+          "name": "Members",
+          "members": [
+            {
+              "name": "T. Michael Keesey",
+              "email": "keesey@gmail.com"
+            },
+            {
+              "name": "William Piel",
+              "organization": "Yale University",
+              "email": "william.piel@yale.edu"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

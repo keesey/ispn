@@ -20,3 +20,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   article page that now holds it.
 - URLs have no trailing slash (`/code/articles/8`). Addresses with one, as the old site used,
   redirect permanently.
+- About page at `/about`: the Society's purpose, a donation button, and the council and
+  committees, from `content/society/`. Email addresses are assembled in the browser, so they do
+  not appear whole in the HTML. The Bylaws stay at `/pdf/ispn_bylaws.pdf`.

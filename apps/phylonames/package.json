@@ -10,9 +10,11 @@
   },
   "dependencies": {
     "@ispn/ui": "workspace:*",
+    "marked": "^18.4.0",
     "next": "^16.4.6",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@pandacss/dev": "^2.6.0",
