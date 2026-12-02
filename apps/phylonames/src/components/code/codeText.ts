@@ -1,22 +1,39 @@
 import { css } from "@ispn/ui/css";
 
+/** Sections headed by a short label ("8.1", "Note 8.1.1", "Recommendation 8A"). */
+const labelled =
+  'section:is([id^="article-"][id*="."], [id^="note-"], [id^="recommendation-"], [id^="example-"])';
+/** A whole article within a page (Chapter I holds Articles 1 to 3). */
+const wholeArticle = 'section[id^="article-"]:not([id*="."])';
+/** Notes, recommendations and examples that belong to a numbered paragraph: shown as boxes. */
+const boxed =
+  'section[id*="."] > section:is([id^="note-"], [id^="recommendation-"], [id^="example-"])';
+
 /**
  * Styles for the body of a Code page, applied together with the `prose` recipe. The bodies are
- * migrated HTML, so this styles their markup rather than adding classes to it:
+ * migrated HTML, so this styles their markup (section ids, and the classes of the old site)
+ * rather than adding classes to it:
  *
  *   <section id="article-8.1"><h2>8.1</h2><p>…</p>
  *     <section id="note-8.1.1"><h3>Note 8.1.1</h3><p>…</p></section>
  *   </section>
  *   <section id="recommendation-8a"><h2>Recommendation 8A</h2><p>…</p></section>
+ *
+ * Chapter I holds three whole articles, so there <section id="article-1"> wraps the above.
  */
 export const codeText = css({
-  "& section": { scrollMarginTop: "6" },
+  "& :is(section, dt, li)[id]": { scrollMarginTop: "6" },
   "& section > *": { marginBlock: "0" },
   "& section > * + *": { marginTop: "0.75em" },
-  "& > section + section": { marginTop: "2em" },
+  "& section + section": { marginTop: "2em" },
+
+  // A whole article within a page (Chapter I): a full heading.
+  [`& ${wholeArticle} + ${wholeArticle}`]: { marginTop: "3.5em" },
+  [`& ${wholeArticle} > h2`]: { marginTop: "0", fontSize: "2xl" },
+  [`& ${wholeArticle} > h2 + *`]: { marginTop: "1em" },
 
   // Article and recommendation numbers: small interface labels rather than large headings.
-  "& section > h2": {
+  [`& ${labelled} > :is(h2, h3, h4, h5, h6)`]: {
     marginTop: "0",
     color: "brand",
     fontFamily: "sans",
@@ -25,8 +42,7 @@ export const codeText = css({
     letterSpacing: "0.01em",
   },
 
-  // Notes, recommendations and examples within an article.
-  "& section section": {
+  [`& ${boxed}`]: {
     marginTop: "1.25em",
     paddingInline: "5",
     paddingBlock: "3",
@@ -34,25 +50,96 @@ export const codeText = css({
     borderRadius: "0 {radii.card} {radii.card} 0",
     background: "surface.raised",
     fontSize: "0.9375em",
-  },
-  "& section section[id^='recommendation-']": { borderLeftColor: "logo.steel" },
-  "& section section > h3": {
-    marginTop: "0",
-    color: "text.muted",
-    fontFamily: "sans",
-    fontSize: "sm",
-    fontWeight: "700",
+    '&[id^="recommendation-"]': { borderLeftColor: "logo.steel" },
+    "& > :is(h3, h4, h5, h6)": { color: "text.muted", fontSize: "sm" },
   },
 
-  // A section reached through a cited link, e.g. /code/articles/8/#note-8.3.1.
+  // Each section heading links to its own section, so clicking it puts a citable URL in the
+  // address bar. The link looks like the heading; a "#" appears on hover and focus.
+  "& .section-link": {
+    color: "inherit",
+    textDecoration: "none",
+    _visited: { color: "inherit" },
+    _hover: { color: "inherit", textDecoration: "underline" },
+    _after: {
+      content: '"#"',
+      // inline-block keeps the heading's hover underline off the "#".
+      display: "inline-block",
+      marginLeft: "0.35em",
+      color: "logo.steel",
+      fontWeight: "400",
+      opacity: "0",
+      transition: "opacity 0.15s",
+    },
+    "&:is(:hover, :focus-visible)::after": { opacity: "1" },
+  },
+
+  // Whatever a cited link points to, e.g. /code/articles/8/#note-8.3.1 or /code/glossary/#clade.
   "& section:target": {
     outline: "2px solid {colors.logo.aqua}",
     outlineOffset: "0.5em",
     borderRadius: "card",
   },
-  "& section section:target": {
-    outline: "none",
+  [`& ${boxed}:target`]: { outline: "none", background: "surface.tint", borderLeftColor: "brand" },
+  "& :is(dt, li):target": {
     background: "surface.tint",
-    borderLeftColor: "brand",
+    boxShadow: "-0.5em 0 0 {colors.surface.tint}, 0.5em 0 0 {colors.surface.tint}",
+  },
+
+  // Bibliographic markup from the old site: authors and editors in roman, volumes in bold,
+  // titles of articles (as opposed to books and journals) in roman.
+  "& em:is(.author, .editor)": { fontStyle: "normal" },
+  "& em.volume": { fontStyle: "normal", fontWeight: "700" },
+  "& cite.article-title": { fontStyle: "normal" },
+  "& cite cite": { fontStyle: "normal" },
+  "& .symbol": { fontFamily: '"MS Mincho", serif' },
+
+  // Literature Cited: one citation per item, with a hanging indent.
+  "& li.citation": {
+    listStyle: "none",
+    paddingLeft: "1.5em",
+    textIndent: "-1.5em",
+  },
+
+  // Glossary.
+  "& dl > dd": { marginBottom: "1em" },
+
+  // Index: nested lists without bullets.
+  "& section > ul:not(.footnotes)": {
+    paddingLeft: "0",
+    listStyle: "none",
+    "& ul": { listStyle: "none", paddingLeft: "1.5em" },
+    "& li": { marginTop: "0.25em" },
+  },
+
+  // Footnotes.
+  "& .footnote-link": {
+    fontSize: "0.7em",
+    lineHeight: "0",
+    verticalAlign: "super",
+    textDecoration: "none",
+  },
+  "& .footnotes": {
+    marginTop: "3em",
+    paddingTop: "1em",
+    paddingLeft: "1.5em",
+    borderTop: "1px solid {colors.border}",
+    color: "text.muted",
+    fontSize: "0.875em",
+    "& li + li": { marginTop: "0.5em" },
+  },
+  "& ul.footnotes": { listStyle: "none" },
+  "& .list-marker": { display: "inline-block", width: "1.5em", marginLeft: "-1.5em" },
+
+  // Figures (inline SVG) and Appendix C's table.
+  "& figure": { marginInline: "0", textAlign: "center", breakInside: "avoid" },
+  "& figure > :is(svg, img)": { maxWidth: "full", height: "auto" },
+  "& figcaption": { textAlign: "left" },
+  "& td:empty::after": { content: '"—"', color: "text.muted" },
+  "& td.section-header": {
+    paddingTop: "4",
+    background: "surface.raised",
+    color: "heading",
+    fontWeight: "700",
   },
 });

@@ -7,6 +7,7 @@
     ".": "./src/index.ts"
   },
   "scripts": {
+    "code": "node src/code.ts",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },

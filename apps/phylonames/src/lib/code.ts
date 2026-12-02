@@ -84,7 +84,19 @@ export function findPage(pagePath: string): CodePage | undefined {
   return pages.find(({ entry }) => entry.path === pagePath);
 }
 
-/** The page's body. Trusted HTML from this repository. */
+/**
+ * Makes the heading of each identified section a link to that section, e.g. "8.1" becomes
+ * <a href="#article-8.1">8.1</a>, so readers can click a heading to get a citable URL.
+ */
+export function linkSectionHeadings(html: string): string {
+  return html.replace(
+    /(<section\b[^>]*\bid="([^"]+)"[^>]*>\s*<h([1-6])\b[^>]*>)([\s\S]*?)(<\/h\3>)/g,
+    (_, open: string, id: string, _level: string, text: string, close: string) =>
+      `${open}<a class="section-link" href="#${id}">${text.trim()}</a>${close}`,
+  );
+}
+
+/** The page's body, with linked section headings. Trusted HTML from this repository. */
 export function readPageHtml(pagePath: string): string {
-  return readFileSync(contentFile(pagePath), "utf8");
+  return linkSectionHeadings(readFileSync(contentFile(pagePath), "utf8"));
 }
