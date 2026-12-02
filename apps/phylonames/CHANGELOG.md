@@ -35,3 +35,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   category for the 14 items published so far in the _Bulletin of Phylogenetic Nomenclature_.
 - Email addresses in Society text (e.g. in news items and the literature introduction) become
   mailto links in the browser, as on the About page, without appearing whole in the HTML.
+- Events at `/events`: the Society's three meetings (2004, 2006, 2008), each with its dates, venue,
+  program and published report, from `content/society/events.md`.

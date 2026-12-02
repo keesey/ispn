@@ -6,6 +6,10 @@ repository.
 
 - `<page>.md`: a page's text, in Markdown, with YAML frontmatter for its title, description and
   any page settings. E.g. `about.md` for `/about`.
+- `events.md`: `/events`. Its frontmatter lists the meetings: `id` (its anchor, e.g. `/events#ipnm1`),
+  `title`, `start` and `end` dates, `location`, `program` (a link, e.g. to a PDF), and `report`, a
+  citation in the same form as in `literature.json`. Text below the frontmatter appears above the
+  list.
 - `governance.json`: the council (officers and members at large) and the committees, shown on
   `/about`. Each committee's `id` is its anchor there (`/about#cpn`).
 - `literature.md`: the introduction to `/literature`, with its byline in the frontmatter.
