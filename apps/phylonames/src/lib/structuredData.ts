@@ -27,62 +27,56 @@ export function plainText(source: string): string {
     .trim();
 }
 
-export function organization(): Thing {
-  return {
-    "@type": "Organization",
-    "@id": ORGANIZATION_ID,
-    name: sites.phylonames.fullName,
-    alternateName: "ISPN",
-    url: absolute("/"),
-    logo: absolute("/logo.png"),
-    description:
-      "The International Society for Phylogenetic Nomenclature encourages the development and use of phylogenetic nomenclature and oversees the implementation of a code of rules to govern it, the PhyloCode.",
-    contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "webmaster",
-      name: "Mike Keesey",
-      email: "keesey+phylonames@gmail.com",
-      availableLanguage: "en",
-    },
-  };
-}
+export const ORGANIZATION: Thing = {
+  "@type": "Organization",
+  "@id": ORGANIZATION_ID,
+  name: sites.phylonames.fullName,
+  alternateName: "ISPN",
+  url: absolute("/"),
+  logo: absolute("/logo.png"),
+  description:
+    "The International Society for Phylogenetic Nomenclature encourages the development and use of phylogenetic nomenclature and oversees the implementation of a code of rules to govern it, the PhyloCode.",
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "webmaster",
+    name: "Mike Keesey",
+    email: "keesey+phylonames@gmail.com",
+    availableLanguage: "en",
+  },
+};
 
-export function website(): Thing {
-  return {
-    "@type": "WebSite",
-    "@id": WEBSITE_ID,
-    name: sites.phylonames.fullName,
-    alternateName: "ISPN",
-    url: absolute("/"),
-    publisher: { "@id": ORGANIZATION_ID },
-    inLanguage: "en",
-  };
-}
+export const WEBSITE: Thing = {
+  "@type": "WebSite",
+  "@id": WEBSITE_ID,
+  name: sites.phylonames.fullName,
+  alternateName: "ISPN",
+  url: absolute("/"),
+  publisher: { "@id": ORGANIZATION_ID },
+  inLanguage: "en",
+};
 
 /** The PhyloCode as a book */
-export function codeBook(title: string, shortTitle: string, authors: string[]): Thing {
-  return {
-    "@type": "Book",
-    "@id": CODE_ID,
-    name: title,
-    alternateName: shortTitle,
-    url: absolute("/code"),
-    author: authors.map((name) => ({ "@type": "Person", name })),
-    publisher: {
-      "@type": "Organization",
-      "@id": "https://www.routledge.com/about-us/crc-press",
-      name: "CRC Press",
-      alternateName: "CRC Press (Taylor & Francis Group)",
-      logo: {
-        "@type": "ImageObject",
-        url: "https://www.routledge.com/rsc/images/crccms/blog/crc-press-logo.png",
-      },
+export const CODE_BOOK: Thing = {
+  "@type": "Book",
+  "@id": CODE_ID,
+  name: "International Code of Phylogenetic Nomenclature",
+  alternateName: ["PhyloCode", "ICPN"],
+  url: absolute("/code"),
+  author: ["Philip D. Cantino", "Kevin de Queiroz"].map((name) => ({ "@type": "Person", name })),
+  publisher: {
+    "@type": "Organization",
+    "@id": "https://www.routledge.com/about-us/crc-press",
+    name: "CRC Press",
+    alternateName: "CRC Press (Taylor & Francis Group)",
+    logo: {
+      "@type": "ImageObject",
+      url: "https://www.routledge.com/rsc/images/crccms/blog/crc-press-logo.png",
     },
-    datePublished: "2020-04-29",
-    inLanguage: "en",
-    sameAs: "https://doi.org/10.1201/9780429446320",
-  };
-}
+  },
+  datePublished: "2020-04-29",
+  inLanguage: "en",
+  sameAs: "https://doi.org/10.1201/9780429446320",
+};
 
 /**
  * A breadcrumb trail. Every item needs a URL except the last (the current page), so steps

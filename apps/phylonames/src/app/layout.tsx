@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 import { EmailLinks } from "@/components/EmailLinks";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
-import { ORIGIN, organization, website } from "@/lib/structuredData";
+import { ORIGIN, ORGANIZATION, WEBSITE } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
   // Makes canonical and Open Graph URLs absolute.
@@ -34,7 +34,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </main>
           <SiteFooter site="phylonames" />
           <EmailLinks />
-          <JsonLd data={[organization(), website()]} />
+          <JsonLd data={[ORGANIZATION, WEBSITE]} />
         </div>
       </body>
     </html>

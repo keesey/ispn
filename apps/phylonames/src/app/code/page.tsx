@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { codeText } from "@/components/code/codeText";
 import { JsonLd } from "@/components/JsonLd";
 import { codeHref, getToc, readPageHtml, type TocEntry } from "@/lib/code";
-import { codeBook } from "@/lib/structuredData";
+import { CODE_BOOK } from "@/lib/structuredData";
 import { pageMetadata } from "@/lib/pageMetadata";
 
 export function generateMetadata(): Metadata {
@@ -74,7 +74,7 @@ export default function CodeHomePage() {
   const toc = getToc();
   return (
     <div className={cx(container(), styles.page)}>
-      <JsonLd data={codeBook(toc.title, toc.shortTitle, toc.authors)} />
+      <JsonLd data={CODE_BOOK} />
       <div className={styles.titlePage}>
         <PhyloCodeLogo className={styles.logo} />
         <div>
