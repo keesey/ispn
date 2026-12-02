@@ -60,8 +60,8 @@ export default function HomePage() {
               <Link href="/code">The PhyloCode</Link>
             </h2>
             <p>
-              <cite>The International Code of Phylogenetic Nomenclature</cite>: rules for
-              establishing the names of clades.
+              <cite>The International Code of Phylogenetic Nomenclature</cite> is a precise,
+              coherent system for naming clades.
             </p>
           </article>
           <article className={card({ accent: true })}>
@@ -69,14 +69,19 @@ export default function HomePage() {
               <a href="https://www.phyloregnum.org/">RegNum</a>
             </h2>
             <p>
-              The registration database for names established under the <cite>PhyloCode</cite>.
+              The registration database is a repository of clade names maintained under the auspices
+              of the <abbr title="International Society for Phylogenetic Nomenclature">ISPN</abbr>.
             </p>
           </article>
           <article className={card({ accent: true })}>
             <h2>
-              <Link href="/news">News</Link>
+              <a href="https://mapress.com/bpn">The Bulletin</a>
             </h2>
-            <p>Announcements from the Society.</p>
+            <p>
+              <cite>The Bulletin of Phylogenetic Nomenclature</cite> is peer-reviewed journal of the{" "}
+              <abbr title="International Society for Phylogenetic Nomenclature">ISPN</abbr> that
+              aims to publish articles essential to the operation of the <cite>PhyloCode</cite>.
+            </p>
           </article>
         </div>
       </section>
