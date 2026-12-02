@@ -2,8 +2,10 @@ import { css, cx } from "@ispn/ui/css";
 import { button, container, prose } from "@ispn/ui/recipes";
 import type { Metadata } from "next";
 import { CitationEntry } from "@/components/CitationEntry";
+import { JsonLd } from "@/components/JsonLd";
 import type { Citation } from "@/lib/literature";
 import { readSocietyPage } from "@/lib/society";
+import { absolute, ORGANIZATION_ID } from "@/lib/structuredData";
 
 interface SocietyEvent {
   /** Anchor on this page, e.g. "ipnm1" for /events#ipnm1. */
@@ -89,8 +91,29 @@ export default function EventsPage() {
   // Newest first.
   const events = [...data.events].sort((a, b) => String(b.start).localeCompare(String(a.start)));
 
+  const structuredData = events.map((event) => {
+    // "Dalhousie University, Halifax, Nova Scotia, Canada": the venue, then where it is.
+    const [venue, ...place] = event.location.split(", ");
+    return {
+      "@type": "Event",
+      name: event.title,
+      startDate: String(event.start),
+      ...(event.end ? { endDate: String(event.end) } : {}),
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      eventStatus: "https://schema.org/EventScheduled",
+      location: {
+        "@type": "Place",
+        name: venue,
+        ...(place.length ? { address: place.join(", ") } : {}),
+      },
+      organizer: { "@id": ORGANIZATION_ID },
+      url: absolute(`/events#${event.id}`),
+    };
+  });
+
   return (
     <div className={cx(container(), styles.page)}>
+      <JsonLd data={structuredData} />
       <header className={styles.header}>
         <p className={styles.eyebrow}>Events</p>
         <h1 className={styles.title}>Meetings of the ISPN</h1>

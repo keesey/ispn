@@ -40,3 +40,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Documents at `/documents`: earlier drafts of the _PhyloCode_ and an earlier version of the
   literature list, as PDF and Word files, from `content/society/documents.md`. The files keep
   their URLs under `/documents/`. The Halifax meeting's announcement is linked from Events.
+- Structured data (schema.org JSON-LD) for search engines: the Society, with its webmaster as
+  contact, and the site on every page; the _PhyloCode_ as a book, with each of its pages as a chapter and breadcrumbs; news
+  articles; the meetings on the Events page; and the About page.

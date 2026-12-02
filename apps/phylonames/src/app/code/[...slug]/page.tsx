@@ -6,7 +6,9 @@ import { CodePageHeader } from "@/components/code/CodePageHeader";
 import { CodePager } from "@/components/code/CodePager";
 import { CodeShell } from "@/components/code/CodeShell";
 import { codeText } from "@/components/code/codeText";
-import { entryName, findPage, migratedPages, readPageHtml, getToc } from "@/lib/code";
+import { JsonLd } from "@/components/JsonLd";
+import { codeHref, entryName, findPage, getToc, migratedPages, readPageHtml } from "@/lib/code";
+import { absolute, breadcrumbs, CODE_ID } from "@/lib/structuredData";
 
 type Props = { params: Promise<{ slug: string[] }> };
 
@@ -30,9 +32,27 @@ export default async function CodePage({ params }: Props) {
   const page = findPage((await params).slug.join("/"));
   if (!page) notFound();
   const { entry, ancestors, previous, next } = page;
+  const structuredData = [
+    {
+      "@type": "Chapter",
+      name: entryName(entry),
+      url: absolute(codeHref(entry.path)),
+      isPartOf: { "@id": CODE_ID },
+      inLanguage: "en",
+    },
+    breadcrumbs([
+      { name: getToc().shortTitle, path: "/code" },
+      ...ancestors.map((ancestor) => ({
+        name: entryName(ancestor),
+        path: ancestor.redirect ? undefined : codeHref(ancestor.path),
+      })),
+      { name: entryName(entry) },
+    ]),
+  ];
 
   return (
     <CodeShell current={entry.path}>
+      <JsonLd data={structuredData} />
       <CodePageHeader entry={entry} ancestors={ancestors} />
       <article
         className={cx(prose(), codeText)}

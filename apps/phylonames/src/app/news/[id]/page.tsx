@@ -3,8 +3,10 @@ import { container, prose } from "@ispn/ui/recipes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/JsonLd";
 import { formatDate, listNews, readNewsItem } from "@/lib/news";
 import { inlineMarkdown } from "@/lib/society";
+import { absolute, breadcrumbs, ORGANIZATION_ID, plainText } from "@/lib/structuredData";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -26,8 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const item = article((await params).id);
   if (!item) return {};
   // Titles and summaries are inline Markdown; metadata wants plain text.
-  const plain = (source: string) => source.replace(/[_*]/g, "");
-  return { title: plain(item.title), description: item.summary && plain(item.summary) };
+  return { title: plainText(item.title), description: item.summary && plainText(item.summary) };
 }
 
 const styles = {
@@ -46,9 +47,25 @@ const styles = {
 export default async function NewsArticlePage({ params }: Props) {
   const item = article((await params).id);
   if (!item) notFound();
+  const headline = plainText(item.title);
+  const structuredData = [
+    {
+      "@type": "NewsArticle",
+      headline,
+      datePublished: item.date,
+      ...(item.summary ? { description: plainText(item.summary) } : {}),
+      url: absolute(`/news/${item.id}`),
+      mainEntityOfPage: absolute(`/news/${item.id}`),
+      publisher: { "@id": ORGANIZATION_ID },
+      author: { "@id": ORGANIZATION_ID },
+      inLanguage: "en",
+    },
+    breadcrumbs([{ name: "News", path: "/news" }, { name: headline }]),
+  ];
 
   return (
     <article className={cx(container(), styles.page)}>
+      <JsonLd data={structuredData} />
       <header>
         <p className={styles.crumbs}>
           <Link href="/news">News</Link>

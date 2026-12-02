@@ -1,10 +1,12 @@
 import { css, cx } from "@ispn/ui/css";
 import { container, prose } from "@ispn/ui/recipes";
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
 import { PayPalButton } from "@/components/PayPalButton";
 import { PeopleList } from "@/components/PeopleList";
 import { getGovernance } from "@/lib/governance";
 import { readSocietyPage } from "@/lib/society";
+import { absolute, ORGANIZATION_ID } from "@/lib/structuredData";
 
 interface AboutData {
   donation?: { label: string; button: string; itemName: string };
@@ -56,6 +58,14 @@ export default function AboutPage() {
 
   return (
     <div className={cx(container(), styles.page)}>
+      <JsonLd
+        data={{
+          "@type": "AboutPage",
+          name: data.title,
+          url: absolute("/about"),
+          mainEntity: { "@id": ORGANIZATION_ID },
+        }}
+      />
       <header className={styles.header}>
         <p className={styles.eyebrow}>About</p>
         <h1 className={styles.title}>{data.title}</h1>
