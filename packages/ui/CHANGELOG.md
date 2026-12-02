@@ -14,3 +14,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Global styles for links, focus rings, selection and print.
 - `PhyloCodeLogo` and `CladeMark` components.
 - `SiteHeader` and `SiteFooter` shared by phylonames.org and phyloregnum.org, with navigation that links across the two sites and a small-screen menu that needs no JavaScript.
+- Footer links to the _Bulletin of Phylogenetic Nomenclature_ and to _Phylonyms_, beside ISPN, PhyloCode and RegNum.
+- Removed the webmaster email address from the footer; the address does not work.

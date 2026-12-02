@@ -56,16 +56,14 @@ export function SiteFooter({ site, children }: SiteFooterProps) {
           <CladeMark className={styles.mark} />
           <div>
             <p className={styles.name}>{sites.phylonames.fullName}</p>
-            <p>
-              © {year} ISPN · <a href="mailto:webmaster@phylonames.org">webmaster@phylonames.org</a>
-            </p>
+            <p>© {year} ISPN</p>
             {children}
           </div>
         </div>
         <ul className={styles.links}>
           <li>
             <a href={hrefFrom(site, "phylonames", "/")}>
-              <abbr title="International Society for Phylogenetric Nomenclature">ISPN</abbr>
+              <abbr title="International Society for Phylogenetic Nomenclature">ISPN</abbr>
             </a>
           </li>
           <li>
@@ -73,6 +71,19 @@ export function SiteFooter({ site, children }: SiteFooterProps) {
           </li>
           <li>
             <a href={hrefFrom(site, "phyloregnum", "/")}>RegNum</a>
+          </li>
+          <li>
+            <a href="https://mapress.com/bpn">
+              <abbr title="Bulletin of Phylogenetic Nomenclature">Bulletin</abbr>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://doi.org/10.1201/9780429446276"
+              title="Phylonyms: A Companion to the PhyloCode"
+            >
+              Phylonyms
+            </a>
           </li>
         </ul>
       </div>
