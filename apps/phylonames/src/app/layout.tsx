@@ -5,6 +5,7 @@ import { css } from "@ispn/ui/css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { EmailLinks } from "@/components/EmailLinks";
 
 export const metadata: Metadata = {
   title: {
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             {children}
           </main>
           <SiteFooter site="phylonames" />
+          <EmailLinks />
         </div>
       </body>
     </html>

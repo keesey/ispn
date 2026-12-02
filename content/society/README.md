@@ -8,6 +8,13 @@ repository.
   any page settings. E.g. `about.md` for `/about`.
 - `governance.json`: the council (officers and members at large) and the committees, shown on
   `/about`. Each committee's `id` is its anchor there (`/about#cpn`).
+- `literature.md`: the introduction to `/literature`, with its byline in the frontmatter.
+- `literature.json`: the literature list, by category (each `id` is its anchor, e.g.
+  `/literature#species`; titles take inline Markdown). A citation has `authors`, `year` and `title`, then either a `journal`
+  (with `volume`, `issue` and `pages`), a `book` it is a chapter of (`title`, `editors`,
+  `publisher`; `pages` gives the chapter's pages), or, for a whole book or thesis, `publisher` and
+  `pageCount`. Optional: `url`, `doi`, `note`. Text fields take inline Markdown, e.g.
+  `_Pyramidellidae_` for italics.
 - `membership.md`: `/membership`. Its frontmatter lists the membership types (each `id` is its
   anchor, e.g. `/membership#student`; leave out `amount` for a donation) and the Treasurer's
   mailing address. The Treasurer's name and email come from `governance.json`.
@@ -18,6 +25,6 @@ repository.
 - `paypal.json`: the PayPal account that membership and donation buttons pay into. It changes
   with the treasurer.
 
-Email addresses are stored whole. In lists of people the site assembles them in the browser; in
-Markdown text (e.g. `<cantino@ohio.edu>`) it shows them as "cantino at ohio.edu". Either way they
-do not appear whole in the HTML.
+Email addresses are stored whole, including in Markdown text (e.g. `<cantino@ohio.edu>`). The
+site never puts them whole in the HTML: it sends "cantino at ohio.edu" and turns that into a
+mailto link in the browser.

@@ -30,3 +30,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   eight with full articles have pages at `/news/<id>`; their old URLs (`/news/items/<id>`)
   redirect there. Email addresses in Society text appear as "name at domain".
 - Latest News on the home page: the three newest news items, with a link to all news.
+- Literature at `/literature`: the list of publications on phylogenetic nomenclature, by category,
+  from `content/society/literature.json`, with the introduction from `literature.md`. Adds a
+  category for the 14 items published so far in the _Bulletin of Phylogenetic Nomenclature_.
+- Email addresses in Society text (e.g. in news items and the literature introduction) become
+  mailto links in the browser, as on the About page, without appearing whole in the HTML.

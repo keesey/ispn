@@ -17,13 +17,15 @@ export interface SocietyPage<Data> {
 }
 
 /**
- * Email addresses in Markdown (e.g. <cantino@ohio.edu>) become "cantino at ohio.edu", so they
- * do not appear whole in the HTML. (Lists of people use the Email component instead.)
+ * Email addresses in Markdown (e.g. <cantino@ohio.edu>) become "cantino at ohio.edu", with the
+ * two halves in data attributes, so they do not appear whole in the HTML. EmailLinks turns them
+ * into mailto links in the browser, as the Email component does for lists of people.
  */
 function maskEmails(html: string): string {
   return html.replace(
     /<a href="mailto:([^"@]+)@([^"]+)">[^<]*<\/a>/g,
-    (_, user: string, domain: string) => `${user} at ${domain}`,
+    (_, user: string, domain: string) =>
+      `<span data-email-user="${user}" data-email-domain="${domain}">${user} at ${domain}</span>`,
   );
 }
 
