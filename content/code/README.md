@@ -1,8 +1,9 @@
 # PhyloCode text
 
 Text of the PhyloCode, rendered by `apps/phylonames` under `/code/`. Migrated from the
-hand-written HTML in the old `keesey/phylocode` repository by `tools/migrate` (`yarn workspace
-@ispn/migrate code <path to phylocode/src>`).
+hand-written HTML in the old `keesey/phylocode` repository by `tools/migrate`, then corrected by
+hand. These files are now the source of the Code's text; edit them directly, and do not rerun
+the migration over them.
 
 - `toc.json`: the structure of the Code. The sidebar, breadcrumbs, previous and next links,
   and the contents on the title page are all generated from it. Entries marked
@@ -18,7 +19,11 @@ addresses (e.g. `/code/articles/8/#note-8.3.1`). Conventions:
 - Numbered paragraphs are `<section id="article-8.1">`; notes, recommendations and examples
   are `<section id="note-8.1.1">` and so on, nested in the paragraph they belong to. The first
   heading of a section is its label, and the app turns it into a link to the section.
-- The top heading level in a body is `<h2>`; the page title is the `<h1>`.
+- Every `id` is unique within its page, and agrees with its heading: `article-8.1` for "8.1",
+  `note-8.3.1` for "Note 8.3.1", `recommendation-8a` for "Recommendation 8A" (lowercase), and
+  `<parent id>-example-<n>` for "Example <n>", e.g. `article-9.11-example-1`.
+- A section's heading level follows its nesting: `<h2>` for a top-level section, `<h3>` for a
+  section within it, and so on. The page title is the `<h1>`.
 - Links to other pages of the Code end in a slash: `/code/articles/22/#article-22.2`.
 - Classes from the old site are kept and styled: `em.author`, `em.volume`, `cite.journal`,
   `li.citation`, `.footnotes`, `.footnote-link` and others.

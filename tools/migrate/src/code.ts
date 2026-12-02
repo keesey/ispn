@@ -7,7 +7,9 @@
 //   content/code/index.html           the Code's title page
 //   apps/phylonames/public/...        redirect stubs for the old site's moved URLs
 //
-// Safe to rerun: it overwrites what it wrote before. content/code/toc.json is maintained by hand.
+// A one-time import, kept for the record. content/code/ has since been corrected by hand (ids
+// that disagreed with their headings, broken anchors, heading levels), so rerunning this would
+// undo those corrections. content/code/toc.json was always maintained by hand.
 import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
