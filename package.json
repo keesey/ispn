@@ -3,6 +3,11 @@
   "private": true,
   "description": "Websites of the International Society for Phylogenetic Nomenclature",
   "license": "MIT",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "tools/*"
+  ],
   "engines": {
     "node": ">=24"
   },
@@ -11,9 +16,9 @@
     "dev": "turbo run dev",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
-    "check": "turbo run lint typecheck build",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "verify": "turbo run lint typecheck build"
   },
   "devDependencies": {
     "@eslint/js": "catalog:",

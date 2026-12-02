@@ -1,3 +1,5 @@
-pnpm-lock.yaml
+yarn.lock
+.yarn/
+.pnp.*
 # Content is edited through the CMS; leave its formatting alone.
 content/

@@ -26,29 +26,29 @@ docs/               planning documents
 
 ## Getting started
 
-Requires Node.js 24 (see `.nvmrc`) and pnpm (version pinned in `package.json`; `corepack enable` will pick it up).
+Requires Node.js 24 (see `.nvmrc`) and Yarn 4 (version pinned in `package.json`; run `corepack enable` once and Yarn picks it up).
 
 ```sh
-pnpm install
-pnpm dev          # phylonames on :3000, phyloregnum on :3001
+yarn install
+yarn dev          # phylonames on :3000, phyloregnum on :3001
 ```
 
 Run one app only:
 
 ```sh
-pnpm --filter @ispn/phylonames dev
+yarn workspace @ispn/phylonames dev
 ```
 
 ## Commands
 
 | Command          | What it does                              |
 | ---------------- | ----------------------------------------- |
-| `pnpm dev`       | Start every app in development mode       |
-| `pnpm build`     | Build everything                          |
-| `pnpm lint`      | Lint every workspace                      |
-| `pnpm typecheck` | Type-check every workspace                |
-| `pnpm check`     | Lint, type-check and build (what CI runs) |
-| `pnpm format`    | Format with Prettier                      |
+| `yarn dev`       | Start every app in development mode       |
+| `yarn build`     | Build everything                          |
+| `yarn lint`      | Lint every workspace                      |
+| `yarn typecheck` | Type-check every workspace                |
+| `yarn verify`    | Lint, type-check and build (what CI runs) |
+| `yarn format`    | Format with Prettier                      |
 
 ## Deployment
 

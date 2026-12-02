@@ -61,7 +61,7 @@ Taken from the PhyloCode logo SVG:
 
 ## 3. Monorepo
 
-TypeScript throughout, pnpm workspaces, Turborepo, GitHub Actions for checks. Each app deploys separately.
+TypeScript throughout, Yarn workspaces, Turborepo, GitHub Actions for checks. Each app deploys separately.
 
 ```
 ispn/
