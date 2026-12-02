@@ -1,154 +1,6 @@
 {
   "categories": [
     {
-      "id": "bpn",
-      "title": "Articles in the _Bulletin of Phylogenetic Nomenclature_",
-      "citations": [
-        {
-          "authors": "Cantino, P. D., K. de Queiroz, & J. A. Gauthier",
-          "year": 2024,
-          "title": "An Errata for _Phylonyms: A Companion to the PhyloCode_.",
-          "journal": "Bulletin of Phylogenetic Nomenclature",
-          "volume": "1",
-          "issue": "3",
-          "pages": "42–43",
-          "doi": "10.11646/bpn.1.3.1"
-        },
-        {
-          "authors": "Cantino, P. D., K. de Queiroz, & N. Cellinese",
-          "year": 2023,
-          "title": "A Brief Guide to Establishing Phylogenetically Defined Names under the _International Code of Phylogenetic Nomenclature (PhyloCode)_.",
-          "journal": "Bulletin of Phylogenetic Nomenclature",
-          "volume": "1",
-          "issue": "2",
-          "pages": "31–38",
-          "doi": "10.11646/bpn.1.2.1"
-        },
-        {
-          "authors": "Donoghue, M.",
-          "year": 2025,
-          "title": "Biological Nomenclature in Perspective: Prospects for the _PhyloCode_.",
-          "journal": "Bulletin of Phylogenetic Nomenclature",
-          "volume": "2",
-          "issue": "1",
-          "pages": "3–6",
-          "doi": "10.11646/bpn.2.1.2",
-          "note": "[Book review.]"
-        },
-        {
-          "authors": "Donoghue, M. J.",
-          "year": 2026,
-          "title": "Phylogenetic definitions for _Dipsacales_, _Adoxaceae_, and _Caprifoliaceae_.",
-          "journal": "Bulletin of Phylogenetic Nomenclature",
-          "volume": "2",
-          "issue": "2",
-          "pages": "11–27",
-          "doi": "10.11646/bpn.2.2.2"
-        },
-        {
-          "authors": "Du, Z.-Y., Q.-Y. J. Xiang, P. S. Soltis, & D. E. Soltis",
-          "year": 2024,
-          "title": "Addition to “An updated phylogeny, biogeography, and _PhyloCode_-based classification of _Cornaceae_ based on three sets of genomic data”.",
-          "journal": "Bulletin of Phylogenetic Nomenclature",
-          "volume": "1",
-          "issue": "3",
-          "pages": "83–92",
-          "doi": "10.11646/bpn.1.3.3"
-        },
-        {
-          "authors": "Johnson, M. M., M. T. Young, A. Brignon, & S. L. Brusatte",
-          "year": 2022,
-          "title": "Addition to “The Phylogenetics of _Teleosauroidea_ (_Crocodylomorpha_; _Thalattosuchia_) and Implications for Their Ecology and Evolution”.",
-          "journal": "Bulletin of Phylogenetic Nomenclature",
-          "volume": "1",
-          "issue": "1",
-          "pages": "1–7",
-          "doi": "10.11646/bpn.1.1.1"
-        },
-        {
-          "authors": "Laurin, M.",
-          "year": 2026,
-          "title": "What Constitutes a Publication under the _PhyloCode_: Discussion and Proposed Clarifications.",
-          "journal": "Bulletin of Phylogenetic Nomenclature",
-          "volume": "2",
-          "issue": "2",
-          "pages": "28–34",
-          "doi": "10.11646/bpn.2.2.3"
-        },
-        {
-          "authors": "Leardi, J. M., D. Pol, F. Montefeltro, T. da Silva Marinho, J. V. Ruiz, G. G. Bravo, A. E. P. Pinheiro, P. L. Godoy, C. S. C. Nicholl, A. Lecuona, & H. C. E. Larsson",
-          "year": 2024,
-          "title": "Phylogenetic nomenclature of _Notosuchia_ (_Crocodylomorpha_; _Crocodyliformes_).",
-          "journal": "Bulletin of Phylogenetic Nomenclature",
-          "volume": "1",
-          "issue": "3",
-          "pages": "44–82",
-          "doi": "10.11646/bpn.1.3.2"
-        },
-        {
-          "authors": "de Queiroz, K.",
-          "year": 2023,
-          "title": "Introducing the _Bulletin of Phylogenetic Nomenclature_.",
-          "journal": "Bulletin of Phylogenetic Nomenclature",
-          "volume": "1",
-          "issue": "1",
-          "pages": "29–30",
-          "doi": "10.11646/bpn.1.1.3",
-          "note": "[Editorial.]"
-        },
-        {
-          "authors": "de Queiroz, K.",
-          "year": 2025,
-          "title": "Proposed Modifications of Articles Concerning the Publication of Proposals to the Committee on Phylogenetic Nomenclature and Its Decisions on those Proposals.",
-          "journal": "Bulletin of Phylogenetic Nomenclature",
-          "volume": "2",
-          "issue": "1",
-          "pages": "7–8",
-          "doi": "10.11646/bpn.2.1.3"
-        },
-        {
-          "authors": "de Queiroz, K., & P. D. Cantino",
-          "year": 2026,
-          "title": "Proposed Modification of the _ICPN_ (_PhyloCode_) to Clarify an Issue Concerning the Authorship of Some Preexisting Names.",
-          "journal": "Bulletin of Phylogenetic Nomenclature",
-          "volume": "2",
-          "issue": "2",
-          "pages": "9–10",
-          "doi": "10.11646/bpn.2.2.1"
-        },
-        {
-          "authors": "de Queiroz, K., P. Cantino, & N. Cellinese",
-          "year": 2023,
-          "title": "Proposed New Article on the Date and Authorship of Names Originally Published with Incomplete Protologues.",
-          "journal": "Bulletin of Phylogenetic Nomenclature",
-          "volume": "1",
-          "issue": "2",
-          "pages": "39–41",
-          "doi": "10.11646/bpn.1.2.2"
-        },
-        {
-          "authors": "Torres-Carvajal, O., F. Werneck, I. Y. Fernandes, & K. de Queiroz",
-          "year": 2023,
-          "title": "Spiny Tails and Clades: A Fully Sampled Phylogeny of Hoplocercine Lizards (_Iguanidae_/_Hoplocercinae_) and its Taxonomic and Nomenclatural Implications.",
-          "journal": "Bulletin of Phylogenetic Nomenclature",
-          "volume": "1",
-          "issue": "1",
-          "pages": "8–28",
-          "doi": "10.11646/bpn.1.1.2"
-        },
-        {
-          "authors": "Vlachos, E.",
-          "year": 2025,
-          "title": "A Proposal to Uniquely Distinguish Established Clade Names under the _PhyloCode_.",
-          "journal": "Bulletin of Phylogenetic Nomenclature",
-          "volume": "2",
-          "issue": "1",
-          "pages": "1–2",
-          "doi": "10.11646/bpn.2.1.1"
-        }
-      ]
-    },
-    {
       "id": "reportsoverviews",
       "title": "News Reports and Overviews",
       "citations": [
@@ -168,7 +20,8 @@
           "title": "Pushing PhyloCode.",
           "journal": "Discover",
           "issue": "April 2005",
-          "pages": "46–51"
+          "pages": "46–51",
+          "book": {}
         },
         {
           "authors": "Härlin, M.",
@@ -186,19 +39,22 @@
           "title": "Attacks on taxonomy.",
           "journal": "Amer. Scientist",
           "volume": "93",
-          "pages": "311–312"
+          "pages": "311–312",
+          "book": {}
         },
         {
           "authors": "Holmes, B.",
           "year": 2004,
           "title": "Time for Linnaeus to leave the stage.",
           "journal": "New Scientist",
-          "issue": "11 Sep 2004"
+          "issue": "11 Sep 2004",
+          "book": {}
         },
         {
           "authors": "Laurin, M.",
           "year": 2024,
           "title": "The Advent of _PhyloCode_: The Continuing Evolution of Biological Nomenclature",
+          "book": {},
           "publisher": "CRC Press, Boca Raton, FL",
           "pageCount": "226",
           "doi": "10.1201/9781003092827"
@@ -209,7 +65,8 @@
           "title": "Third meeting of the International Society for Phylogenetic Nomenclature: a report.",
           "journal": "Zool. Scr.",
           "volume": "38",
-          "pages": "333–337"
+          "pages": "333–337",
+          "book": {}
         },
         {
           "authors": "Laurin, M., & A. de Ricqlès",
@@ -217,7 +74,8 @@
           "title": "Compte rendu sur le premier congrès international de nomenclature phylogénétique: 6–9 juillet 2004, MNHN.",
           "journal": "Paris. Bull. Soc. Française Syst.",
           "volume": "32",
-          "pages": "9–10"
+          "pages": "9–10",
+          "book": {}
         },
         {
           "authors": "Laurin, M., & P. D. Cantino",
@@ -225,7 +83,8 @@
           "title": "Second Congrès International de la Société de Nomenclature Phylogénétique: 28 juin–2 juillet, 2006, Université de Yale, USA.",
           "journal": "Journal de l'Association Paléontologique Française",
           "volume": "50",
-          "pages": "18–21"
+          "pages": "18–21",
+          "book": {}
         },
         {
           "authors": "Laurin, M., & P. D. Cantino",
@@ -233,7 +92,8 @@
           "title": "Second meeting of the International Society for Phylogenetic Nomenclature: a report.",
           "journal": "Zool. Scr.",
           "volume": "36",
-          "pages": "109–117"
+          "pages": "109–117",
+          "book": {}
         },
         {
           "authors": "Laurin, M., & P. D. Cantino",
@@ -241,7 +101,8 @@
           "title": "First International Phylogenetic Nomenclature Meeting: a report.",
           "journal": "Zool. Scr.",
           "volume": "33",
-          "pages": "475–479"
+          "pages": "475–479",
+          "book": {}
         },
         {
           "authors": "Milius, S.",
@@ -249,7 +110,8 @@
           "title": "Should we junk Linnaeus?",
           "journal": "Science News",
           "volume": "156",
-          "pages": "268–270"
+          "pages": "268–270",
+          "book": {}
         },
         {
           "authors": "Nyffeler, R.",
@@ -257,7 +119,8 @@
           "title": "A new ordinal classification of the flowering plants.",
           "journal": "Trends Ecol. Evol.",
           "volume": "14",
-          "pages": "168–170"
+          "pages": "168–170",
+          "book": {}
         },
         {
           "authors": "Pennisi, E.",
@@ -265,7 +128,8 @@
           "title": "Linnaeus's last stand?",
           "journal": "Science",
           "volume": "291",
-          "pages": "2304–2307"
+          "pages": "2304–2307",
+          "book": {}
         },
         {
           "authors": "Pleijel, F.",
@@ -273,7 +137,8 @@
           "title": "Nomenclature linnéenne et nomenclature phylogénétique.",
           "journal": "Bull. Soc. Fran. Syst.",
           "volume": "24",
-          "pages": "25–28"
+          "pages": "25–28",
+          "book": {}
         },
         {
           "authors": "Pleijel, F., & B. Dayrat",
@@ -281,7 +146,8 @@
           "title": "De l'évolution dans la nomenclature?",
           "journal": "La Recherche",
           "volume": "333",
-          "pages": "48–50"
+          "pages": "48–50",
+          "book": {}
         },
         {
           "authors": "Soares, C.",
@@ -289,7 +155,8 @@
           "title": "What's in a name?",
           "journal": "Scientific American",
           "issue": "Nov 2004",
-          "pages": "36–37"
+          "pages": "36–37",
+          "book": {}
         },
         {
           "authors": "Spooner, D., W. L. A. Hetterscheid, R. G. van den Berg, & W. Brandenburg",
@@ -297,7 +164,8 @@
           "title": "Plant nomenclature and taxonomy: an horticultural and agronomic perspective.",
           "journal": "Horticultural Reviews",
           "volume": "28",
-          "pages": "1–60"
+          "pages": "1–60",
+          "book": {}
         },
         {
           "authors": "Withgott, J.",
@@ -305,7 +173,8 @@
           "title": "Is it \"So long, Linnaeus\"?",
           "journal": "BioScience",
           "volume": "50",
-          "pages": "646–651"
+          "pages": "646–651",
+          "book": {}
         }
       ]
     },
@@ -319,7 +188,8 @@
           "title": "Systematics and the Darwinian revolution.",
           "journal": "Philos. Sci.",
           "volume": "55",
-          "pages": "238–259"
+          "pages": "238–259",
+          "book": {}
         },
         {
           "authors": "de Queiroz, K., & J. Gauthier",
@@ -327,7 +197,8 @@
           "title": "Phylogeny as a central principle in taxonomy: Phylogenetic definitions of taxon names.",
           "journal": "Syst. Zool.",
           "volume": "39",
-          "pages": "307–322"
+          "pages": "307–322",
+          "book": {}
         },
         {
           "authors": "de Queiroz, K., & J. Gauthier",
@@ -335,7 +206,8 @@
           "title": "Phylogenetic taxonomy.",
           "journal": "Annu. Rev. Ecol. Syst.",
           "volume": "23",
-          "pages": "449–480"
+          "pages": "449–480",
+          "book": {}
         },
         {
           "authors": "de Queiroz, K., & J. Gauthier",
@@ -343,7 +215,8 @@
           "title": "Toward a phylogenetic system of biological nomenclature.",
           "journal": "Trends Ecol. Evol.",
           "volume": "9",
-          "pages": "27–31"
+          "pages": "27–31",
+          "book": {}
         },
         {
           "authors": "Estes, R., K. de Queiroz, & J. Gauthier",
@@ -373,7 +246,8 @@
           "title": "\"Definition,\" \"character,\" and other equivocal terms.",
           "journal": "Syst. Zool.",
           "volume": "33",
-          "pages": "104–110"
+          "pages": "104–110",
+          "book": {}
         },
         {
           "authors": "Rowe, T.",
@@ -381,7 +255,8 @@
           "title": "Definition and diagnosis in the phylogenetic system.",
           "journal": "Syst. Zool.",
           "volume": "36",
-          "pages": "208–211"
+          "pages": "208–211",
+          "book": {}
         }
       ]
     },
@@ -395,7 +270,8 @@
           "title": "Use of well-known names in phylogenetic nomenclature: a reply to Laurin.",
           "journal": "Syst. Biol.",
           "volume": "51",
-          "pages": "822–827"
+          "pages": "822–827",
+          "book": {}
         },
         {
           "authors": "Bertrand, Y., & M. Härlin",
@@ -403,7 +279,8 @@
           "title": "Stability and universality in the application of taxon names in phylogenetic nomenclature.",
           "journal": "Syst. Biol.",
           "volume": "55",
-          "pages": "848–858"
+          "pages": "848–858",
+          "book": {}
         },
         {
           "authors": "Brochu, C. A., & C. D. Sumrall",
@@ -411,7 +288,8 @@
           "title": "Phylogenetic nomenclature and paleontology.",
           "journal": "J. Paleont.",
           "volume": "75",
-          "pages": "754–757"
+          "pages": "754–757",
+          "book": {}
         },
         {
           "authors": "Bryant, H. N.",
@@ -419,7 +297,8 @@
           "title": "Comments on the phylogenetic definition of taxon names and conventions regarding the naming of crown clades.",
           "journal": "Syst. Biol.",
           "volume": "43",
-          "pages": "124–130"
+          "pages": "124–130",
+          "book": {}
         },
         {
           "authors": "Bryant, H. N.",
@@ -427,7 +306,8 @@
           "title": "Explicitness, stability, & universality in the phylogenetic definition and usage of taxon names: a case study of the phylogenetic taxonomy of the _Carnivora_ (_Mammalia_).",
           "journal": "Syst. Biol.",
           "volume": "45",
-          "pages": "174–189"
+          "pages": "174–189",
+          "book": {}
         },
         {
           "authors": "Bryant, H. N.",
@@ -435,7 +315,8 @@
           "title": "Cladistic information in phylogenetic definitions and designated phylogenetic contexts for the use of taxon names.",
           "journal": "Biol. J. Linn. Soc.",
           "volume": "62",
-          "pages": "495–503"
+          "pages": "495–503",
+          "book": {}
         },
         {
           "authors": "Bryant, H. N., & P. D. Cantino.",
@@ -443,7 +324,8 @@
           "title": "A review of criticisms of phylogenetic nomenclature: is taxonomic freedom the fundamental issue?",
           "journal": "Biol. Rev.",
           "volume": "77",
-          "pages": "39–55"
+          "pages": "39–55",
+          "book": {}
         },
         {
           "authors": "Cantino, P. D.",
@@ -451,7 +333,8 @@
           "title": "Phylogenetic nomenclature: addressing some concerns.",
           "journal": "Taxon",
           "volume": "49",
-          "pages": "85–93"
+          "pages": "85–93",
+          "book": {}
         },
         {
           "authors": "Cantino, P. D.",
@@ -459,7 +342,8 @@
           "title": "Classifying species versus naming clades.",
           "journal": "Taxon",
           "volume": "53",
-          "pages": "795–798"
+          "pages": "795–798",
+          "book": {}
         },
         {
           "authors": "Cantino, P. D., & R. G. Olmstead",
@@ -467,7 +351,8 @@
           "title": "Application of phylogenetically defined names does not require that every specifier be present on a tree.",
           "journal": "Syst. Biol.",
           "volume": "57",
-          "pages": "157–160"
+          "pages": "157–160",
+          "book": {}
         },
         {
           "authors": "Cantino, P. D., R. G. Olmstead, & S. J. Wagstaff.",
@@ -475,7 +360,8 @@
           "title": "A comparison of phylogenetic nomenclature with the current system: a botanical case study.",
           "journal": "Syst. Biol.",
           "volume": "46",
-          "pages": "313–331"
+          "pages": "313–331",
+          "book": {}
         },
         {
           "authors": "Christofferson, M. L.",
@@ -483,7 +369,8 @@
           "title": "Cladistic taxonomy, phylogenetic systematics, & evolutionary ranking.",
           "journal": "Syst. Biol.",
           "volume": "44",
-          "pages": "440–454"
+          "pages": "440–454",
+          "book": {}
         },
         {
           "authors": "de Queiroz, K.",
@@ -491,7 +378,8 @@
           "title": "Phylogenetic definitions and taxonomic philosophy.",
           "journal": "Biol. Phil.",
           "volume": "7",
-          "pages": "295–313"
+          "pages": "295–313",
+          "book": {}
         },
         {
           "authors": "de Queiroz, K.",
@@ -499,7 +387,8 @@
           "title": "Replacement of an essentialistic perspective on taxonomic definitions as exemplified by the definition of \"_Mammalia_\".",
           "journal": "Syst. Biol.",
           "volume": "43",
-          "pages": "497–510"
+          "pages": "497–510",
+          "book": {}
         },
         {
           "authors": "de Queiroz, K.",
@@ -507,7 +396,8 @@
           "title": "The Linnaean hierarchy and the evolutionization of taxonomy, with emphasis on the problem of nomenclature.",
           "journal": "Aliso",
           "volume": "15",
-          "pages": "125–144"
+          "pages": "125–144",
+          "book": {}
         },
         {
           "authors": "de Queiroz, K.",
@@ -515,7 +405,8 @@
           "title": "Linnaean, rank-based, & phylogenetic nomenclature: Restoring primacy to the link between names and taxa.",
           "journal": "Symb. Bot. Ups.",
           "volume": "33",
-          "pages": "127–140"
+          "pages": "127–140",
+          "book": {}
         },
         {
           "authors": "de Queiroz, K.",
@@ -523,7 +414,8 @@
           "title": "The PhyloCode and the distinction between taxonomy and nomenclature.",
           "journal": "Syst. Biol.",
           "volume": "55",
-          "pages": "160–162"
+          "pages": "160–162",
+          "book": {}
         },
         {
           "authors": "de Queiroz, K.",
@@ -531,7 +423,8 @@
           "title": "Toward an integrated system of clade names.",
           "journal": "Syst. Biol.",
           "volume": "56",
-          "pages": "956–974"
+          "pages": "956–974",
+          "book": {}
         },
         {
           "authors": "de Queiroz, K.",
@@ -550,7 +443,8 @@
           "title": "Phylogenetic nomenclature and the PhyloCode.",
           "journal": "Bull. Zool. Nom.",
           "volume": "58",
-          "pages": "254–271"
+          "pages": "254–271",
+          "book": {}
         },
         {
           "authors": "Donoghue, M. J.",
@@ -569,7 +463,8 @@
           "title": "Saving the stem group—a contradiction in terms?",
           "journal": "Paleobiology",
           "volume": "31",
-          "pages": "553–558"
+          "pages": "553–558",
+          "book": {}
         },
         {
           "authors": "Ereshefsky, M.",
@@ -577,12 +472,14 @@
           "title": "The evolution of the Linnaean hierarchy.",
           "journal": "Biol. Phil.",
           "volume": "12",
-          "pages": "493–519"
+          "pages": "493–519",
+          "book": {}
         },
         {
           "authors": "Ereshefsky, M.",
           "year": 2001,
           "title": "The Poverty of the Linnaean Hierarchy: a Philosophical Study of Biological Taxonomy.",
+          "book": {},
           "publisher": "Cambridge: Cambridge University Press"
         },
         {
@@ -591,7 +488,8 @@
           "title": "Linnaean ranks: vestiges of a bygone era.",
           "journal": "Philos. Sci.",
           "volume": "69",
-          "pages": "S305–S315"
+          "pages": "S305–S315",
+          "book": {}
         },
         {
           "authors": "Ereshefsky, M.",
@@ -599,7 +497,8 @@
           "title": "Foundational issues concerning taxa and taxon names.",
           "journal": "Syst. Biol.",
           "volume": "56",
-          "pages": "295–301"
+          "pages": "295–301",
+          "book": {}
         },
         {
           "authors": "Gauthier, J., & K. de Queiroz",
@@ -616,6 +515,7 @@
           "authors": "Härlin, M.",
           "year": 1996,
           "title": "Tree-thinking and nemertean systematics.",
+          "book": {},
           "note": "Ph.D. thesis, Göteborg University."
         },
         {
@@ -624,7 +524,8 @@
           "title": "Taxonomic names and phylogenetic trees.",
           "journal": "Zool. Scr.",
           "volume": "27",
-          "pages": "381–390"
+          "pages": "381–390",
+          "book": {}
         },
         {
           "authors": "Härlin, M.",
@@ -632,7 +533,8 @@
           "title": "Phylogenetic approaches to nomenclature: a comparison based on a nemertean case study.",
           "journal": "Proc. Royal Soc. London, Ser. B",
           "volume": "266",
-          "pages": "2201–2207"
+          "pages": "2201–2207",
+          "book": {}
         },
         {
           "authors": "Härlin, M.",
@@ -640,7 +542,8 @@
           "title": "The logical priority of the tree over characters and some of its consequences for taxonomy.",
           "journal": "Biol. J. Linn. Soc.",
           "volume": "68",
-          "pages": "497–503"
+          "pages": "497–503",
+          "book": {}
         },
         {
           "authors": "Härlin, M.",
@@ -648,7 +551,8 @@
           "title": "Towards a new biological taxonomy—let us give up the Linnean hierarchy! [Review of Ereshefsky, M. (2001). The poverty of the Linnean hierarchy].",
           "journal": "Zool. Scr.",
           "volume": "30",
-          "pages": "337–339"
+          "pages": "337–339",
+          "book": {}
         },
         {
           "authors": "Härlin, M.",
@@ -656,7 +560,8 @@
           "title": "Taxon names as paradigms: the structure of nomenclatural revolutions.",
           "journal": "Cladistics",
           "volume": "19",
-          "pages": "138–143"
+          "pages": "138–143",
+          "book": {}
         },
         {
           "authors": "Härlin, M.",
@@ -664,7 +569,8 @@
           "title": "On the relationship between content, ancestor, and ancestry in phylogenetic nomenclature.",
           "journal": "Cladistics",
           "volume": "19",
-          "pages": "144–147"
+          "pages": "144–147",
+          "book": {}
         },
         {
           "authors": "Härlin, M.",
@@ -672,7 +578,8 @@
           "title": "Definitions and phylogenetic nomenclature.",
           "journal": "Proc. California Acad. Sci.",
           "volume": "56",
-          "pages": "216–224"
+          "pages": "216–224",
+          "book": {}
         },
         {
           "authors": "Härlin, M., & M. Thollesson",
@@ -680,7 +587,8 @@
           "title": "Fundamentals of phylogenetic nomenclatures: an exchange of views.",
           "journal": "Symb. Bot. Ups.",
           "volume": "33",
-          "pages": "141–151"
+          "pages": "141–151",
+          "book": {}
         },
         {
           "authors": "Härlin, M., & P. Sundberg",
@@ -688,7 +596,8 @@
           "title": "Taxonomy and philosophy of names.",
           "journal": "Biol. & Philos.",
           "volume": "13",
-          "pages": "233–244"
+          "pages": "233–244",
+          "book": {}
         },
         {
           "authors": "Hibbett, D. S., & M. J. Donoghue",
@@ -696,7 +605,8 @@
           "title": "Integrating phylogenetic analysis and classification in fungi.",
           "journal": "Mycologia",
           "volume": "90",
-          "pages": "347–356"
+          "pages": "347–356",
+          "book": {}
         },
         {
           "authors": "Hibbett, D. S., R. H. Nilsson, M. Snyder, M. Fonseca, J. Costanzo, & M. Shonfeld",
@@ -704,7 +614,8 @@
           "title": "Automated phylogenetic taxonomy: an example in the _Homobasidiomycetes_ (mushroom-forming fungi).",
           "journal": "Syst. Biol.",
           "volume": "54",
-          "pages": "660–668"
+          "pages": "660–668",
+          "book": {}
         },
         {
           "authors": "Joyce, W. G., J. F. Parham, & J. A. Gauthier",
@@ -712,7 +623,8 @@
           "title": "Developing a protocol for the conversion of rank-based taxon names to phylogenetically defined clade names, as exemplified by turtles.",
           "journal": "J. Paleontol.",
           "volume": "78",
-          "pages": "989–1013"
+          "pages": "989–1013",
+          "book": {}
         },
         {
           "authors": "Keesey, T. M.",
@@ -720,7 +632,8 @@
           "title": "A mathematical approach to defining clade names, with potential applications to computer storage and processing.",
           "journal": "Zool. Scr.",
           "volume": "36",
-          "pages": "607–621"
+          "pages": "607–621",
+          "book": {}
         },
         {
           "authors": "Kron, K. A.",
@@ -728,7 +641,8 @@
           "title": "Exploring alternative systems of classification.",
           "journal": "Aliso",
           "volume": "15",
-          "pages": "105–112"
+          "pages": "105–112",
+          "book": {}
         },
         {
           "authors": "Kuntner, M. and I. Agnarsson",
@@ -736,7 +650,8 @@
           "title": "Are the Linnean and phylogenetic nomenclatural systems combinable? Recommendations for biological nomenclature.",
           "journal": "Syst. Biol.",
           "volume": "55",
-          "pages": "774–784"
+          "pages": "774–784",
+          "book": {}
         },
         {
           "authors": "Langer, M. C.",
@@ -744,12 +659,14 @@
           "title": "Linnaeus and the _PhyloCode_: where are the differences?",
           "journal": "Taxon",
           "volume": "50",
-          "pages": "1091–1096"
+          "pages": "1091–1096",
+          "book": {}
         },
         {
           "authors": "LaPorte, J.",
           "year": 2004,
           "title": "Natural kinds and conceptual change.",
+          "book": {},
           "publisher": "Cambridge: Cambridge University Press"
         },
         {
@@ -758,7 +675,8 @@
           "title": "L'utilisation de la taxonomie phylogénétique en paléontologie: avantages et inconvénients.",
           "journal": "Biosystema (Systématique et Paléontologie)",
           "volume": "19",
-          "pages": "197–211"
+          "pages": "197–211",
+          "book": {}
         },
         {
           "authors": "Laurin, M.",
@@ -766,7 +684,8 @@
           "title": "Tetrapod phylogeny, amphibian origins, and the definition of the name _Tetrapoda_.",
           "journal": "Syst. Biol.",
           "volume": "51",
-          "pages": "364–369"
+          "pages": "364–369",
+          "book": {}
         },
         {
           "authors": "Laurin, M.",
@@ -785,7 +704,8 @@
           "title": "The splendid isolation of biological nomenclature.",
           "journal": "Zool. Scr.",
           "volume": "37",
-          "pages": "223–233"
+          "pages": "223–233",
+          "book": {}
         },
         {
           "authors": "Laurin, M.",
@@ -816,12 +736,14 @@
           "title": "The subjective nature of Linnaean categories and its impact in evolutionary biology and biodiversity studies.",
           "journal": "Contributions to Zoology",
           "volume": "79",
-          "pages": "131–146"
+          "pages": "131–146",
+          "book": {}
         },
         {
           "authors": "Laurin, M.",
           "year": 2024,
           "title": "The Advent of _PhyloCode_: The Continuing Evolution of Biological Nomenclature",
+          "book": {},
           "publisher": "CRC Press, Boca Raton, FL",
           "pageCount": "226",
           "doi": "10.1201/9781003092827"
@@ -832,7 +754,8 @@
           "title": "Meaning of the name _Tetrapoda_ in the scientific literature: an exchange.",
           "journal": "Syst. Biol.",
           "volume": "53",
-          "pages": "68–80"
+          "pages": "68–80",
+          "book": {}
         },
         {
           "authors": "Lee, M. S. Y.",
@@ -840,7 +763,8 @@
           "title": "The phylogenetic approach to biological taxonomy: practical aspects.",
           "journal": "Zool. Scr.",
           "volume": "25",
-          "pages": "187–190"
+          "pages": "187–190",
+          "book": {}
         },
         {
           "authors": "Lee, M. S. Y.",
@@ -848,7 +772,8 @@
           "title": "Stability in meaning and content of taxon names: an evaluation of crown-clade definitions.",
           "journal": "Proc. R. Soc. Lond. B. Biol. Sci.",
           "volume": "263",
-          "pages": "1103–1109"
+          "pages": "1103–1109",
+          "book": {}
         },
         {
           "authors": "Lee, M. S. Y.",
@@ -856,7 +781,8 @@
           "title": "Phylogenetic uncertainty, molecular sequences, and the definition of taxon names.",
           "journal": "Syst. Biol.",
           "volume": "47",
-          "pages": "719–726"
+          "pages": "719–726",
+          "book": {}
         },
         {
           "authors": "Lee, M. S. Y.",
@@ -864,7 +790,8 @@
           "title": "Ancestors and taxonomy.",
           "journal": "Trends Ecol. Evol.",
           "volume": "13",
-          "pages": "26"
+          "pages": "26",
+          "book": {}
         },
         {
           "authors": "Lee, M. S. Y.",
@@ -872,7 +799,8 @@
           "title": "Reference taxa and phylogenetic nomenclature.",
           "journal": "Taxon",
           "volume": "48",
-          "pages": "31–34"
+          "pages": "31–34",
+          "book": {}
         },
         {
           "authors": "Lee, M. S. Y.",
@@ -880,7 +808,8 @@
           "title": "Stability of higher taxa in phylogenetic nomenclature—some comments on Moore (1998).",
           "journal": "Zool. Scr.",
           "volume": "28",
-          "pages": "361–366"
+          "pages": "361–366",
+          "book": {}
         },
         {
           "authors": "Lee, M. S. Y.",
@@ -888,7 +817,8 @@
           "title": "On recent arguments for phylogenetic nomenclature.",
           "journal": "Taxon",
           "volume": "50",
-          "pages": "175–180"
+          "pages": "175–180",
+          "book": {}
         },
         {
           "authors": "Lee, M. S. Y.",
@@ -896,7 +826,8 @@
           "title": "Choosing reference taxa in phylogenetic nomenclature.",
           "journal": "Zool. Scr.",
           "volume": "34",
-          "pages": "329–331"
+          "pages": "329–331",
+          "book": {}
         },
         {
           "authors": "Lee, M. S. Y., & A. Skinner",
@@ -904,7 +835,8 @@
           "title": "Stability, ranks, and the _PhyloCode_.",
           "journal": "Acta Palaeontol. Pol.",
           "volume": "52",
-          "pages": "643–650"
+          "pages": "643–650",
+          "book": {}
         },
         {
           "authors": "Lee, M. S. Y., & A. Skinner",
@@ -912,7 +844,8 @@
           "title": "Hierarchy and clade definitions in phylogenetic taxonomy.",
           "journal": "Organisms, Diversity & Evol.",
           "volume": "8",
-          "pages": "17–20"
+          "pages": "17–20",
+          "book": {}
         },
         {
           "authors": "Lucas, S. G.",
@@ -920,7 +853,8 @@
           "title": "Extinction and the definition of Class _Mammalia_.",
           "journal": "Syst. Biol.",
           "volume": "41",
-          "pages": "370–371"
+          "pages": "370–371",
+          "book": {}
         },
         {
           "authors": "Minelli, A.",
@@ -928,7 +862,8 @@
           "title": "The changing paradigms of biological systematics: new challenges to the principles and practice of biological nomenclature.",
           "journal": "Bull. Zool. Nomen.",
           "volume": "52",
-          "pages": "303–309"
+          "pages": "303–309",
+          "book": {}
         },
         {
           "authors": "Moore, G.",
@@ -936,7 +871,8 @@
           "title": "A comparison of traditional and phylogenetic nomenclature.",
           "journal": "Taxon",
           "volume": "47",
-          "pages": "561–579"
+          "pages": "561–579",
+          "book": {}
         },
         {
           "authors": "Pleijel, F., & G. W. Rouse",
@@ -944,7 +880,8 @@
           "title": "Ceci n'est pas une pipe: names, clades and phylogenetic nomenclature.",
           "journal": "J. Zool. Syst. Evol. Research",
           "volume": "41",
-          "pages": "162–174"
+          "pages": "162–174",
+          "book": {}
         },
         {
           "authors": "Pleijel, F., & M. Härlin",
@@ -952,7 +889,8 @@
           "title": "Phylogenetic nomenclature is compatible with diverse philosophical perspectives.",
           "journal": "Zool. Scr.",
           "volume": "33",
-          "pages": "587–591"
+          "pages": "587–591",
+          "book": {}
         },
         {
           "authors": "Rowe, T., & J. Gauthier",
@@ -960,7 +898,8 @@
           "title": "Ancestry, paleontology and definition of the name _Mammalia_.",
           "journal": "Syst. Biol.",
           "volume": "41",
-          "pages": "372–378"
+          "pages": "372–378",
+          "book": {}
         },
         {
           "authors": "Schander, C.",
@@ -968,7 +907,8 @@
           "title": "Mandatory categories and impossible hierarchies—a reply to Sosef.",
           "journal": "Taxon",
           "volume": "47",
-          "pages": "407–410"
+          "pages": "407–410",
+          "book": {}
         },
         {
           "authors": "Schander, C., & M. Thollesson",
@@ -976,7 +916,8 @@
           "title": "Phylogenetic taxonomy—some comments.",
           "journal": "Zool. Scr.",
           "volume": "24",
-          "pages": "263–268"
+          "pages": "263–268",
+          "book": {}
         },
         {
           "authors": "Sereno, P. C.",
@@ -984,7 +925,8 @@
           "title": "A rationale for phylogenetic definitions, with application to the higher-level taxonomy of _Dinosauria_.",
           "journal": "N. Jb. Geol. Paläont. Abh.",
           "volume": "210",
-          "pages": "41–83"
+          "pages": "41–83",
+          "book": {}
         },
         {
           "authors": "Sereno, P. C.",
@@ -992,7 +934,8 @@
           "title": "Definitions in phylogenetic taxonomy: critique and rationale.",
           "journal": "Syst. Biol.",
           "volume": "48",
-          "pages": "329–351"
+          "pages": "329–351",
+          "book": {}
         },
         {
           "authors": "Sereno, P. C.",
@@ -1000,7 +943,8 @@
           "title": "The logical basis of phylogenetic taxonomy.",
           "journal": "Syst. Biol.",
           "volume": "54",
-          "pages": "595–619"
+          "pages": "595–619",
+          "book": {}
         },
         {
           "authors": "Stevens, P. F.",
@@ -1008,7 +952,8 @@
           "title": "Why do we name organisms? Some reminders from the past.",
           "journal": "Taxon",
           "volume": "51",
-          "pages": "11–26"
+          "pages": "11–26",
+          "book": {}
         },
         {
           "authors": "Sundberg, P., & F. Pleijel.",
@@ -1016,7 +961,8 @@
           "title": "Phylogenetic classification and the definition of taxon names.",
           "journal": "Zool. Scr.",
           "volume": "23",
-          "pages": "19–25"
+          "pages": "19–25",
+          "book": {}
         },
         {
           "authors": "Taylor, M. P.",
@@ -1024,7 +970,8 @@
           "title": "Phylogenetic definitions in the pre-_PhyloCode_ era; implications for naming clades under the _PhyloCode_.",
           "journal": "PaleoBios",
           "volume": "27",
-          "pages": "1–6"
+          "pages": "1–6",
+          "book": {}
         },
         {
           "authors": "Wilkinson, M.",
@@ -1032,7 +979,8 @@
           "title": "Identifying stable reference taxa for phylogenetic nomenclature.",
           "journal": "Zool. Scr.",
           "volume": "35",
-          "pages": "109–112"
+          "pages": "109–112",
+          "book": {}
         },
         {
           "authors": "Wyss, A. R., & J. Meng.",
@@ -1040,7 +988,8 @@
           "title": "Application of phylogenetic taxonomy to poorly resolved crown clades: a stem-modified node-based definition of _Rodentia_.",
           "journal": "Syst. Biol.",
           "volume": "45",
-          "pages": "559–568"
+          "pages": "559–568",
+          "book": {}
         }
       ]
     },
@@ -1054,7 +1003,8 @@
           "title": "Phylogenetic nomenclature: the end of binomial nomenclature?",
           "journal": "Belg. J. Zool.",
           "volume": "131",
-          "pages": "87–89"
+          "pages": "87–89",
+          "book": {}
         },
         {
           "authors": "Bethoux, O.",
@@ -1062,7 +1012,8 @@
           "title": "Revision and phylogenetic affinities of the Lobeattid species _bronsoni_ Dana, 1864 and _silvatica_ Laurentiaux & Laurentiaux-Vieira, 1980 (Pennsylvanian: _Archaeorthoptera_).",
           "journal": "Arthropod Systematics & Phylogeny",
           "volume": "66",
-          "pages": "145–163"
+          "pages": "145–163",
+          "book": {}
         },
         {
           "authors": "Bethoux, O., R. de la Horra, M. I. Benito, J. F. Barrenechea, A. B. Galan, & J. Lopez-Gomez",
@@ -1070,7 +1021,8 @@
           "title": "A new triadotypomorphan insect from the Anisian (Middle Triassic), Buntsandstein facies, Spain.",
           "journal": "J. Iberian Geol.",
           "volume": "35",
-          "pages": "179–184"
+          "pages": "179–184",
+          "book": {}
         },
         {
           "authors": "Brandley, M. C., & K. de Queiroz",
@@ -1078,7 +1030,8 @@
           "title": "Phylogeny, ecomorphological evolution, and historical biogeography of the _Anolis cristatellus_ series.",
           "journal": "Herpetol. Monogr.",
           "volume": "18",
-          "pages": "90–126"
+          "pages": "90–126",
+          "book": {}
         },
         {
           "authors": "Cantino, P. D.",
@@ -1086,7 +1039,8 @@
           "title": "Binomials, hyphenated uninomials, and phylogenetic nomenclature.",
           "journal": "Taxon",
           "volume": "47",
-          "pages": "425–429"
+          "pages": "425–429",
+          "book": {}
         },
         {
           "authors": "Cantino, P. D., H. N. Bryant, K. de Queiroz, M. J. Donoghue, T. Eriksson, D. M. Hillis, & M. S. Y. Lee",
@@ -1094,7 +1048,8 @@
           "title": "Species names in phylogenetic nomenclature.",
           "journal": "Syst. Biol.",
           "volume": "48",
-          "pages": "790–807"
+          "pages": "790–807",
+          "book": {}
         },
         {
           "authors": "Cantino, P. D., S. J. Wagstaff, & R. G. Olmstead",
@@ -1102,7 +1057,8 @@
           "title": "_Caryopteris_ (_Lamiaceae_) and the conflict between phylogenetic and pragmatic considerations in botanical nomenclature.",
           "journal": "Syst. Bot.",
           "volume": "23",
-          "pages": "369–386"
+          "pages": "369–386",
+          "book": {}
         },
         {
           "authors": "Clarke J. A.",
@@ -1110,7 +1066,8 @@
           "title": "The morphology, phylogenetic taxonomy and systematics of _Ichthyornis_ and _Apatornis_ (_Avialae_: _Ornithurae_).",
           "journal": "Bull. Am. Mus. Nat. Hist.",
           "volume": "286",
-          "pages": "1–179"
+          "pages": "1–179",
+          "book": {}
         },
         {
           "authors": "Dayrat, B.",
@@ -1118,7 +1075,8 @@
           "title": "Advantages of naming species under the _PhyloCode_: an example of how a new species of _Discodorididae_ (_Mollusca_, _Gastropoda_, _Euthyneura_, _Nudibranchia_, _Doridina_) may be named.",
           "journal": "Marine Biol. Res.",
           "volume": "1",
-          "pages": "216–232"
+          "pages": "216–232",
+          "book": {}
         },
         {
           "authors": "Dayrat, B., & T. M. Gosliner",
@@ -1126,7 +1084,8 @@
           "title": "Species names and metaphyly: a case study in _Discodorididae_ (_Mollusca_, _Gastropoda_, _Euthyneura_, _Nudibranchia_, _Doridina_).",
           "journal": "Zool. Scr.",
           "volume": "34",
-          "pages": "199–224"
+          "pages": "199–224",
+          "book": {}
         },
         {
           "authors": "Dayrat, B., C. Schander, & K. D. Angielczyk",
@@ -1134,7 +1093,8 @@
           "title": "Suggestions for a new species nomenclature.",
           "journal": "Taxon",
           "volume": "53",
-          "pages": "485–591"
+          "pages": "485–591",
+          "book": {}
         },
         {
           "authors": "de Queiroz, K.",
@@ -1142,7 +1102,8 @@
           "title": "Phylogenetic definitions and taxonomic philosophy.",
           "journal": "Biol. Phil.",
           "volume": "7",
-          "pages": "295–313"
+          "pages": "295–313",
+          "book": {}
         },
         {
           "authors": "de Queiroz, K.",
@@ -1150,7 +1111,8 @@
           "title": "The definitions of species and clade names: A reply to Ghiselin.",
           "journal": "Biol. Phil.",
           "volume": "10",
-          "pages": "223–228"
+          "pages": "223–228",
+          "book": {}
         },
         {
           "authors": "de Queiroz, K., & J. Gauthier",
@@ -1158,7 +1120,8 @@
           "title": "Phylogenetic taxonomy.",
           "journal": "Annu. Rev. Ecol. Syst.",
           "volume": "23",
-          "pages": "449–480"
+          "pages": "449–480",
+          "book": {}
         },
         {
           "authors": "Fisher, K.",
@@ -1166,7 +1129,8 @@
           "title": "Rank-free monography: a practical example from the moss clade _Leucophanella_ (_Calymperaceae_).",
           "journal": "Syst. Bot.",
           "volume": "31",
-          "pages": "13–30"
+          "pages": "13–30",
+          "book": {}
         },
         {
           "authors": "Ghiselin, M. T.",
@@ -1174,7 +1138,8 @@
           "title": "Ostensive definitions of the names of species and clades.",
           "journal": "Biol. Phil.",
           "volume": "10",
-          "pages": "219–222"
+          "pages": "219–222",
+          "book": {}
         },
         {
           "authors": "Hillis, D. M., D. A. Chamberlain, T. P. Wilcox, & P. T. Chippindale",
@@ -1182,7 +1147,8 @@
           "title": "A new species of subterranean blind salamander (_Plethodontidae_: _Hemidactyliini_: _Eurycea_: _Typhlomolge_) from Austin, Texas, and a systematic revision of central Texas paedomorphic salamanders.",
           "journal": "Herpetologica",
           "volume": "57",
-          "pages": "266–280"
+          "pages": "266–280",
+          "book": {}
         },
         {
           "authors": "Lee, M. S. Y.",
@@ -1190,7 +1156,8 @@
           "title": "Species and phylogenetic nomenclature.",
           "journal": "Taxon",
           "volume": "51",
-          "pages": "507–510"
+          "pages": "507–510",
+          "book": {}
         },
         {
           "authors": "Mishler, B. D.",
@@ -1209,7 +1176,8 @@
           "title": "Phylogenetic analysis and a test of the current infrageneric classification of _Norops_ (beta _Anolis_).",
           "journal": "Herpetol. Monogr.",
           "volume": "16",
-          "pages": "93–120"
+          "pages": "93–120",
+          "book": {}
         },
         {
           "authors": "Pleijel, F.",
@@ -1217,7 +1185,8 @@
           "title": "Phylogenetic taxonomy, a farewell to species, and a revision of _Heteropodarke_ (_Hesionidae_, _Polychaeta_, _Annelida_).",
           "journal": "Syst. Biol.",
           "volume": "48",
-          "pages": "755–789"
+          "pages": "755–789",
+          "book": {}
         },
         {
           "authors": "Pleijel, F., & G. W. Rouse",
@@ -1225,7 +1194,8 @@
           "title": "A new taxon, _capricornia_ (_Hesionidae_, _Polychaeta_), illustrating the LITU ('least-inclusive taxonomic unit') concept.",
           "journal": "Zool. Scr.",
           "volume": "29",
-          "pages": "157–168"
+          "pages": "157–168",
+          "book": {}
         },
         {
           "authors": "Pleijel, F., & G. W. Rouse",
@@ -1233,7 +1203,8 @@
           "title": "Least-inclusive taxonomic unit: a new taxonomic concept for biology.",
           "journal": "Proc. R. Soc. London B",
           "volume": "267",
-          "pages": "627–630"
+          "pages": "627–630",
+          "book": {}
         },
         {
           "authors": "Spangler, R. E.",
@@ -1241,7 +1212,8 @@
           "title": "Taxonomy of _Sarga_, _Sorghum_ and _Vacoparis_ (_Poaceae_: _Andropogoneae_).",
           "journal": "Australian Syst. Bot.",
           "volume": "16",
-          "pages": "279–299"
+          "pages": "279–299",
+          "book": {}
         },
         {
           "authors": "Wolsan, M.",
@@ -1249,7 +1221,8 @@
           "title": "Naming species in phylogenetic nomenclature.",
           "journal": "Syst. Biol.",
           "volume": "56",
-          "pages": "1011–1021"
+          "pages": "1011–1021",
+          "book": {}
         },
         {
           "authors": "Wolsan, M.",
@@ -1257,7 +1230,8 @@
           "title": "Impracticality and instability of species names under Lanham's method.",
           "journal": "Taxon",
           "volume": "56",
-          "pages": "292–294"
+          "pages": "292–294",
+          "book": {}
         },
         {
           "authors": "Wolsan, M.",
@@ -1265,7 +1239,8 @@
           "title": "Naming species in phylogenetic nomenclature.",
           "journal": "Syst. Biol.",
           "volume": "56",
-          "pages": "1011–1021"
+          "pages": "1011–1021",
+          "book": {}
         }
       ]
     },
@@ -1279,7 +1254,8 @@
           "title": "Evidence for a clade of nematodes, arthropods, and other moulting animals.",
           "journal": "Nature",
           "volume": "387",
-          "pages": "489–493"
+          "pages": "489–493",
+          "book": {}
         },
         {
           "authors": "Alverson, W. S., B. A. Whitlock, R. Nyffeler, C. Bayer, & D. A. Baum",
@@ -1287,7 +1263,8 @@
           "title": "Phylogeny of the core _Malvales_: evidence from ndhF sequence data.",
           "journal": "Amer. J. Bot.",
           "volume": "86",
-          "pages": "1474–1486"
+          "pages": "1474–1486",
+          "book": {}
         },
         {
           "authors": "Archibald, J. D.",
@@ -1295,7 +1272,8 @@
           "title": "Fossil evidence for a Late Cretaceous origin of \"hoofed\" mammals.",
           "journal": "Science",
           "volume": "272",
-          "pages": "1150–1153"
+          "pages": "1150–1153",
+          "book": {}
         },
         {
           "authors": "Baum, D. A., W. S. Alverson, & R. Nyffeler.",
@@ -1303,7 +1281,8 @@
           "title": "A durian by any other name: taxonomy and nomenclature of the core _Malvales_.",
           "journal": "Harv. Pap. Bot.",
           "volume": "3",
-          "pages": "315–330"
+          "pages": "315–330",
+          "book": {}
         },
         {
           "authors": "Berta, A.",
@@ -1311,7 +1290,8 @@
           "title": "What is a whale?",
           "journal": "Science",
           "volume": "263",
-          "pages": "180–181"
+          "pages": "180–181",
+          "book": {}
         },
         {
           "authors": "Bremer, K.",
@@ -1330,7 +1310,8 @@
           "title": "Synonymy, redundancy, and the name of the crocodile stem-group.",
           "journal": "J. Vertebrate Paleontology",
           "volume": "17",
-          "pages": "448–449"
+          "pages": "448–449",
+          "book": {}
         },
         {
           "authors": "Brochu, C. A.",
@@ -1338,7 +1319,8 @@
           "title": "Phylogenetics, taxonomy, and historical biogeography of _Alligatoroidea_.",
           "journal": "J. Vert. Paleontol.",
           "volume": "19",
-          "pages": "9–100"
+          "pages": "9–100",
+          "book": {}
         },
         {
           "authors": "Brochu, C. A.",
@@ -1346,7 +1328,8 @@
           "title": "Phylogenetic approaches toward crocodylian history.",
           "journal": "Annu. Rev. Earth Planet Sci.",
           "volume": "31",
-          "pages": "357–397"
+          "pages": "357–397",
+          "book": {}
         },
         {
           "authors": "Bryant, J. D., & M. C. McKenna",
@@ -1354,7 +1337,8 @@
           "title": "Cranial anatomy and phylogenetic position of _Tsaganomys altaicus_ (_Mammalia_: _Rodentia_) from the Hsanda Gol Formation (Oligocene), Mongolia.",
           "journal": "Am. Mus. Novit.",
           "volume": "3156",
-          "pages": "1–42"
+          "pages": "1–42",
+          "book": {}
         },
         {
           "authors": "Cannatella, D. C., & D. M. Hillis.",
@@ -1362,7 +1346,8 @@
           "title": "Amphibian relationships: phylogenetic analysis of morphology and molecules.",
           "journal": "Herpetol. Monogr.",
           "volume": "7",
-          "pages": "1–7"
+          "pages": "1–7",
+          "book": {}
         },
         {
           "authors": "Cantino, P. D., J. A. Doyle, S. W. Graham, W. S. Judd, R. G. Olmstead, D. E. Soltis, P. A. Soltis, & M. J. Donoghue",
@@ -1370,7 +1355,8 @@
           "title": "Towards a phylogenetic nomenclature of _Tracheophyta_.",
           "journal": "Taxon",
           "volume": "56",
-          "pages": "822–846"
+          "pages": "822–846",
+          "book": {}
         },
         {
           "authors": "Caterino, M. S.",
@@ -1378,7 +1364,8 @@
           "title": "A phylogenetic revision of _Spilodiscus_ Lewis (_Coleoptera_: _Histeridae_).",
           "journal": "J. Nat. Hist.",
           "volume": "32",
-          "pages": "1129–1168"
+          "pages": "1129–1168",
+          "book": {}
         },
         {
           "authors": "Chiappe, L. M., J. Shu'an, J. Qiang, & M. Norell",
@@ -1386,7 +1373,8 @@
           "title": "Anatomy and systematics of the _Confuciusornithidae_ (_Theropoda_: _Aves_) from the Late Mesozoic of northeastern China.",
           "journal": "Bull. Am. Mus. Nat. Hist.",
           "volume": "242",
-          "pages": "1–89"
+          "pages": "1–89",
+          "book": {}
         },
         {
           "authors": "Cochrane, S. J.",
@@ -1394,12 +1382,14 @@
           "title": "Snowflakes and feather-dusters: some challenges for fanworm systematics.",
           "journal": "Hydrobiologia",
           "volume": "496",
-          "pages": "49–62"
+          "pages": "49–62",
+          "book": {}
         },
         {
           "authors": "de Queiroz, K.",
           "year": 1985,
           "title": "Phylogenetic Systematics of Iguanine Lizards: A Comparative Osteological Study.",
+          "book": {},
           "note": "Master's thesis, San Diego State University."
         },
         {
@@ -1408,7 +1398,8 @@
           "title": "Phylogenetic systematics of iguanine lizards: a comparative osteological study.",
           "journal": "Univ. Calif. Publ. Zool.",
           "volume": "118",
-          "pages": "1–203"
+          "pages": "1–203",
+          "book": {}
         },
         {
           "authors": "Deméré, T. A.",
@@ -1416,7 +1407,8 @@
           "title": "The family _Odobenidae_: A phylogenetic analysis of fossil and living taxa.",
           "journal": "Proc. San Diego Soc. Nat. Hist.",
           "volume": "29",
-          "pages": "99–123"
+          "pages": "99–123",
+          "book": {}
         },
         {
           "authors": "Dilkes, D. W.",
@@ -1424,7 +1416,8 @@
           "title": "The Early Triassic rhynchosaur _Mesosuchus browni_ and the interrelationships of basal archosauromorph reptiles.",
           "journal": "Phil. Trans. R. Soc. London B",
           "volume": "353",
-          "pages": "501–541"
+          "pages": "501–541",
+          "book": {}
         },
         {
           "authors": "Donoghue, M. J., T. Eriksson, P. A. Reeves, & R. G. Olmstead",
@@ -1432,7 +1425,8 @@
           "title": "Phylogeny and phylogenetic taxonomy of _Dipsacales_, with special reference to _Sinadoxa_ and _Tetradoxa_ (_Adoxaceae_).",
           "journal": "Harvard Pap. Bot.",
           "volume": "6",
-          "pages": "459–479"
+          "pages": "459–479",
+          "book": {}
         },
         {
           "authors": "Doyle, J. A., & M. J. Donoghue",
@@ -1440,7 +1434,8 @@
           "title": "Phylogenies and angiosperm diversification.",
           "journal": "Paleobiology",
           "volume": "19",
-          "pages": "141–167"
+          "pages": "141–167",
+          "book": {}
         },
         {
           "authors": "Eriksson, T., M. J. Donoghue, & M. S. Hibbs",
@@ -1448,7 +1443,8 @@
           "title": "Phylogenetic analysis of _Potentilla_ using DNA sequences of nuclear ribosomal internal transcribed spacers (ITS), and implications for the classification of Rosoideae (Rosaceae).",
           "journal": "Plant Syst. Evol.",
           "volume": "211",
-          "pages": "155–179"
+          "pages": "155–179",
+          "book": {}
         },
         {
           "authors": "Estes, R., K. de Queiroz, & J. Gauthier",
@@ -1467,7 +1463,8 @@
           "title": "A Middle Jurassic mammal from Madagascar.",
           "journal": "Nature",
           "volume": "401",
-          "pages": "57–60"
+          "pages": "57–60",
+          "book": {}
         },
         {
           "authors": "Flynn, J. J., J. M. Parrish, B. Rakotosamimanana, W. F. Simpson, R. L. Whatley, & A. R. Wyss.",
@@ -1475,7 +1472,8 @@
           "title": "A Triassic fauna from Madagascar, including early dinosaurs.",
           "journal": "Science",
           "volume": "286",
-          "pages": "763–765"
+          "pages": "763–765",
+          "book": {}
         },
         {
           "authors": "Ford, L. S., & D. C. Cannatella.",
@@ -1483,7 +1481,8 @@
           "title": "The major clades of frogs.",
           "journal": "Herpetol. Monogr.",
           "volume": "7",
-          "pages": "94–117"
+          "pages": "94–117",
+          "book": {}
         },
         {
           "authors": "Gauthier J., A. G. Kluge, & T. Rowe",
@@ -1491,12 +1490,14 @@
           "title": "Amniote phylogeny and the importance of fossils.",
           "journal": "Cladistics",
           "volume": "4",
-          "pages": "105–209"
+          "pages": "105–209",
+          "book": {}
         },
         {
           "authors": "Gauthier, J.",
           "year": 1984,
           "title": "A Cladistic Analysis of the Higher Systematic Categories of the _Diapsida_.",
+          "book": {},
           "note": "Ph.D. dissertation, University of California at Berkeley."
         },
         {
@@ -1549,7 +1550,8 @@
           "title": "The phylogenetic position of fossils assigned to the _Gerrhonotinae_ (_Squamata_: _Anguidae_).",
           "journal": "J. Vert. Paleontol.",
           "volume": "8",
-          "pages": "188–195"
+          "pages": "188–195",
+          "book": {}
         },
         {
           "authors": "Härlin, M.",
@@ -1557,7 +1559,8 @@
           "title": "Tree-thinking and nemertean systematics, with a systematization of the eureptantic nemerteans.",
           "journal": "Hydrobiologia",
           "volume": "365",
-          "pages": "33–46"
+          "pages": "33–46",
+          "book": {}
         },
         {
           "authors": "Härlin, M., & C. Härlin",
@@ -1565,7 +1568,8 @@
           "title": "Phylogeny of the eureptantic nemerteans revisited.",
           "journal": "Zool. Scr.",
           "volume": "30",
-          "pages": "49–58"
+          "pages": "49–58",
+          "book": {}
         },
         {
           "authors": "Hillis, D. M., & T. P. Wilcox",
@@ -1573,7 +1577,8 @@
           "title": "Phylogeny of the New World true frogs (_Rana_).",
           "journal": "Mol. Phyl. Evol.",
           "volume": "34",
-          "pages": "299–314"
+          "pages": "299–314",
+          "book": {}
         },
         {
           "authors": "Hollingsworth, B. D.",
@@ -1581,7 +1586,8 @@
           "title": "The systematics of chuckwallas (_Sauromalus_) with a phylogenetic analysis of other iguanid lizards.",
           "journal": "Herpetol. Monogr.",
           "volume": "12",
-          "pages": "38–191"
+          "pages": "38–191",
+          "book": {}
         },
         {
           "authors": "Holtz, T. R.",
@@ -1589,7 +1595,8 @@
           "title": "The phylogenetic position of the _Tyrannosauridae_: Implications for theropod systematics.",
           "journal": "J. Paleontol.",
           "volume": "68",
-          "pages": "1100–1117"
+          "pages": "1100–1117",
+          "book": {}
         },
         {
           "authors": "Holtz, T. R.",
@@ -1597,7 +1604,8 @@
           "title": "Phylogenetic taxonomy of the _Coelurosauria_ (_Dinosauria_: _Theropoda_).",
           "journal": "J. Paleontol.",
           "volume": "70",
-          "pages": "536–538"
+          "pages": "536–538",
+          "book": {}
         },
         {
           "authors": "Jondelius, U., & M. Thollesson",
@@ -1605,7 +1613,8 @@
           "title": "Phylogeny of the _Rhabdocoela_ (_Platyhelminthes_): a working hypothesis.",
           "journal": "Can. J. Zool.",
           "volume": "71",
-          "pages": "298–308"
+          "pages": "298–308",
+          "book": {}
         },
         {
           "authors": "Judd, W. S., R. W. Sanders, & M. J. Donoghue",
@@ -1613,7 +1622,8 @@
           "title": "Angiosperm family pairs: preliminary phylogenetic analyses.",
           "journal": "Harvard Pap. Bot.",
           "volume": "5",
-          "pages": "1–51"
+          "pages": "1–51",
+          "book": {}
         },
         {
           "authors": "Judd, W. S., W. L. Stern, & V. I. Cheadle",
@@ -1621,7 +1631,8 @@
           "title": "Phylogenetic position of _Apostasia_ and _Neuwiedia_ (_Orchidaceae_).",
           "journal": "Bot. J. Linn. Soc.",
           "volume": "113",
-          "pages": "87–94"
+          "pages": "87–94",
+          "book": {}
         },
         {
           "authors": "Kay, R. F., & B. A. Williams",
@@ -1629,7 +1640,8 @@
           "title": "Cladistics, computers, and character analysis. [Review of W. P. Maddison and D. R. Maddison. 1992. MacClade, version 3].",
           "journal": "Evol. Anthropol.",
           "volume": "3",
-          "pages": "32–35"
+          "pages": "32–35",
+          "book": {}
         },
         {
           "authors": "Keesey, T. M.",
@@ -1637,7 +1649,8 @@
           "title": "A mathematical approach to defining clade names, with potential applications to computer storage and processing.",
           "journal": "Zool. Scr.",
           "volume": "36",
-          "pages": "607–621"
+          "pages": "607–621",
+          "book": {}
         },
         {
           "authors": "Laurin, M.",
@@ -1645,7 +1658,8 @@
           "title": "The osteology of a Lower Permian eosuchian from Texas and a review of diapsid phylogeny.",
           "journal": "Zool. J. Linn. Soc.",
           "volume": "101",
-          "pages": "59–95"
+          "pages": "59–95",
+          "book": {}
         },
         {
           "authors": "Laurin, M.",
@@ -1653,7 +1667,8 @@
           "title": "A redescription of the cranial anatomy of _Seymouria baylorensis_, the best known seymouriamorph (_Vertebrata_: _Seymouriamorpha_).",
           "journal": "PaleoBios",
           "volume": "17",
-          "pages": "1–16"
+          "pages": "1–16",
+          "book": {}
         },
         {
           "authors": "Laurin, M.",
@@ -1661,7 +1676,8 @@
           "title": "A reevaluation of the origin of pentadactyly.",
           "journal": "Evolution",
           "volume": "52",
-          "pages": "1476–1482"
+          "pages": "1476–1482",
+          "book": {}
         },
         {
           "authors": "Laurin, M.",
@@ -1669,7 +1685,8 @@
           "title": "The importance of global parsimony and historical bias in understanding tetrapod evolution. Part I—systematics, middle ear evolution, and jaw suspension.",
           "journal": "Annales de Sciences Naturelles, Zoologie, 13ème Série",
           "volume": "19",
-          "pages": "1–42"
+          "pages": "1–42",
+          "book": {}
         },
         {
           "authors": "Laurin, M.",
@@ -1677,7 +1694,8 @@
           "title": "Travaux récents sur l'évolution et la paléoécologie des stégocéphales.",
           "journal": "Bull. Soc. Herp. France",
           "volume": "96",
-          "pages": "25–37"
+          "pages": "25–37",
+          "book": {}
         },
         {
           "authors": "Laurin, M., & R. R. Reisz",
@@ -1685,7 +1703,8 @@
           "title": "A reevaluation of early amniote phylogeny.",
           "journal": "Zool. J. Linn. Soc.",
           "volume": "113",
-          "pages": "165–223"
+          "pages": "165–223",
+          "book": {}
         },
         {
           "authors": "Laurin, M., & R. R. Reisz",
@@ -1693,7 +1712,8 @@
           "title": "The osteology and relationships of _Tetraceratops insignis_, the oldest known therapsid.",
           "journal": "J. Vert. Paleontol.",
           "volume": "16",
-          "pages": "95–102"
+          "pages": "95–102",
+          "book": {}
         },
         {
           "authors": "Laurin, M., & R. R. Reisz",
@@ -1712,7 +1732,8 @@
           "title": "A new study of _Solenodonsaurus janenschi_, and a reconsideration of amniote origins and stegocephalian evolution.",
           "journal": "Can. J. Earth Sci.",
           "volume": "36",
-          "pages": "1239–1255"
+          "pages": "1239–1255",
+          "book": {}
         },
         {
           "authors": "Laurin, M., & R. Soler-Gijon",
@@ -1720,7 +1741,8 @@
           "title": "The oldest stegocephalian from the Iberian Peninsula: evidence that temnospondyls were euryhaline.",
           "journal": "Comptes Rendus Acad. Sci. Paris, Sciences de la vie/Life sciences",
           "volume": "324",
-          "pages": "495–501"
+          "pages": "495–501",
+          "book": {}
         },
         {
           "authors": "Laurin, M., M. Girondot, & A. de Ricqlès.",
@@ -1728,7 +1750,8 @@
           "title": "Early tetrapod evolution.",
           "journal": "Trends Ecol. Evol.",
           "volume": "15",
-          "pages": "118–123"
+          "pages": "118–123",
+          "book": {}
         },
         {
           "authors": "Laurin, M., M. Girondot, & A. de Ricqlès.",
@@ -1736,7 +1759,8 @@
           "title": "Reply from M. Laurin, M. Girondot and A. de Ricqlès.",
           "journal": "Trends Ecol. Evol.",
           "volume": "15",
-          "pages": "328"
+          "pages": "328",
+          "book": {}
         },
         {
           "authors": "Lee, M. S. Y., & M. W. Caldwell",
@@ -1744,7 +1768,8 @@
           "title": "Anatomy and relationships of _Pachyrachis problematicus_, a primitive snake with hindlimbs.",
           "journal": "Phil. Trans. R. Soc. London B",
           "volume": "353",
-          "pages": "1521–1552"
+          "pages": "1521–1552",
+          "book": {}
         },
         {
           "authors": "Lucas, S. G.",
@@ -1752,7 +1777,8 @@
           "title": "Extinction and the definition of Class _Mammalia_.",
           "journal": "Syst. Biol.",
           "volume": "41",
-          "pages": "370–371"
+          "pages": "370–371",
+          "book": {}
         },
         {
           "authors": "Maryańska, T., H. Osmólska, & M. Wolsan",
@@ -1760,7 +1786,8 @@
           "title": "Avialan status for _Oviraptorosauria_.",
           "journal": "Acta Palaeontologica Polonica",
           "volume": "47",
-          "pages": "97–116"
+          "pages": "97–116",
+          "book": {}
         },
         {
           "authors": "McGuire, J. A.",
@@ -1768,7 +1795,8 @@
           "title": "Phylogenetic systematics of crotaphytid lizards (_Reptilia_: _Iguania_: _Crotaphytidae_).",
           "journal": "Bull. Carnegie Mus. Nat. Hist.",
           "volume": "32",
-          "pages": "1–143"
+          "pages": "1–143",
+          "book": {}
         },
         {
           "authors": "Modesto, S. P., & J. S. Anderson",
@@ -1776,7 +1804,8 @@
           "title": "The phylogenetic definition of _Reptilia_.",
           "journal": "Syst. Biol.",
           "volume": "53",
-          "pages": "815–821"
+          "pages": "815–821",
+          "book": {}
         },
         {
           "authors": "Norell, M. A., & G. Keqin.",
@@ -1784,7 +1813,8 @@
           "title": "Braincase and phylogenetic relationships of _Estesia mongoliensis_ from the Late Cretaceous of the Gobi Desert and the recognition of a new clade of lizards.",
           "journal": "Am. Mus. Noviates.",
           "volume": "3211",
-          "pages": "1–25"
+          "pages": "1–25",
+          "book": {}
         },
         {
           "authors": "Norell, M. A., J. M. Clark, & J. H. Hutchison",
@@ -1792,7 +1822,8 @@
           "title": "The Late Cretaceous alligatoroid _Brachychampsa montana_ (_Crocodylia_): new material and putative relationships.",
           "journal": "Am. Mus. Novitates",
           "volume": "3116",
-          "pages": "1–26"
+          "pages": "1–26",
+          "book": {}
         },
         {
           "authors": "Norell, M., J. Clark, & L. Chiappe.",
@@ -1800,7 +1831,8 @@
           "title": "Naming names.",
           "journal": "Nature",
           "volume": "366",
-          "pages": "518"
+          "pages": "518",
+          "book": {}
         },
         {
           "authors": "Novas F.",
@@ -1808,7 +1840,8 @@
           "title": "Phylogenetic relationships of the basal dinosaurs, the _Herrerasauridae_.",
           "journal": "Palaeontology",
           "volume": "35",
-          "pages": "51–62"
+          "pages": "51–62",
+          "book": {}
         },
         {
           "authors": "Olmstead, R. G., C. W. Depamphilis, A. D. Wolfe, N. D. Young, W. J. Elison, & P. A. Reeves",
@@ -1816,7 +1849,8 @@
           "title": "Disintegration of the _Scrophulariaceae_.",
           "journal": "Amer. J. Bot.",
           "volume": "88",
-          "pages": "348–361"
+          "pages": "348–361",
+          "book": {}
         },
         {
           "authors": "Padian, K., & C. L. May",
@@ -1835,7 +1869,8 @@
           "title": "Bird or dinosaur?",
           "journal": "Nature",
           "volume": "365",
-          "pages": "21–22"
+          "pages": "21–22",
+          "book": {}
         },
         {
           "authors": "Patterson, C.",
@@ -1843,7 +1878,8 @@
           "title": "Naming names. [Reply to Norell & al., 1993.]",
           "journal": "Nature",
           "volume": "366",
-          "pages": "518"
+          "pages": "518",
+          "book": {}
         },
         {
           "authors": "Pfeil, B. E. & M. D. Crisp",
@@ -1852,6 +1888,7 @@
           "journal": "Australian. Syst. Bot.",
           "volume": "18",
           "pages": "49–60",
+          "book": {},
           "note": "[This paper applies rankless nomenclature, but not phylogenetic definitions; The _PhyloCode_ is discussed.]"
         },
         {
@@ -1860,7 +1897,8 @@
           "title": "Revision of _Amphiduros_ Hartman, 1959 (_Polychaeta_, _Hesionidae_, _Gyptini_).",
           "journal": "Ophelia",
           "volume": "54",
-          "pages": "15–27"
+          "pages": "15–27",
+          "book": {}
         },
         {
           "authors": "Ponder, W. F., & D. R. Lindberg",
@@ -1868,7 +1906,8 @@
           "title": "Towards a phylogeny of gastropod mollusks: an analysis using morphological characters.",
           "journal": "Zool. J. Linn. Soc.",
           "volume": "119",
-          "pages": "83–265"
+          "pages": "83–265",
+          "book": {}
         },
         {
           "authors": "Reisz, R. R.",
@@ -1876,7 +1915,8 @@
           "title": "The origin and early evolutionary history of amniotes.",
           "journal": "Trends Ecol. Evol.",
           "volume": "12",
-          "pages": "218–222"
+          "pages": "218–222",
+          "book": {}
         },
         {
           "authors": "Reisz, R. R., D. S. Berman, & D. Scott",
@@ -1884,7 +1924,8 @@
           "title": "The cranial anatomy and relationships of _Secodontosaurus_, an unusual mammal-like reptile (_Synapsida_: _Sphenacodontidae_) from the early Permian of Texas.",
           "journal": "Zool. J. Linn. Soc.",
           "volume": "104",
-          "pages": "127–184"
+          "pages": "127–184",
+          "book": {}
         },
         {
           "authors": "Richardson, S. L.",
@@ -1892,7 +1933,8 @@
           "title": "Endosymbiont change as a key innovation in the adaptive radiation of _Sortida_ (_Foraminifera_).",
           "journal": "Paleobiology",
           "volume": "27",
-          "pages": "262–289"
+          "pages": "262–289",
+          "book": {}
         },
         {
           "authors": "Ricqlés, A. D., & M. Laurin",
@@ -1911,7 +1953,8 @@
           "title": "Homoplastic loss of dart apparatus, phylogeny of the genera, and a phylogenetic taxonomy of the _Helminthoglyptidae_ (_Gastropoda_: _Pulmonata_).",
           "journal": "Veliger",
           "volume": "39",
-          "pages": "18–42"
+          "pages": "18–42",
+          "book": {}
         },
         {
           "authors": "Rowe, T.",
@@ -1919,7 +1962,8 @@
           "title": "Definition, diagnosis, and origin of _Mammalia_.",
           "journal": "J. Vert. Paleontol.",
           "volume": "8",
-          "pages": "241–264"
+          "pages": "241–264",
+          "book": {}
         },
         {
           "authors": "Ruta, M., M. I. Coates, & D. L. J. Quicke",
@@ -1927,7 +1971,8 @@
           "title": "Early tetrapod relationships revisited.",
           "journal": "Biol. Rev.",
           "volume": "78",
-          "pages": "251–345"
+          "pages": "251–345",
+          "book": {}
         },
         {
           "authors": "Sangster, G.",
@@ -1935,12 +1980,14 @@
           "title": "A name for the clade formed by owlet-nightjars, swifts and hummingbirds (_Aves_).",
           "journal": "Zootaxa",
           "volume": "799",
-          "pages": "1–6"
+          "pages": "1–6",
+          "book": {}
         },
         {
           "authors": "Schander, C.",
           "year": 1997,
           "title": "Taxonomy and phylogeny of the _Pyramidellidae_ (_Mollusca_, _Gastropoda_, _Heterobranchia_).",
+          "book": {},
           "note": "Ph.D. dissertation, Department of Zoology, Göteborg University"
         },
         {
@@ -1949,7 +1996,8 @@
           "title": "Systematics and subjectivity: The phylogeny and classification of iguanian lizards revisited.",
           "journal": "Herpetol. Rev.",
           "volume": "24",
-          "pages": "53–57"
+          "pages": "53–57",
+          "book": {}
         },
         {
           "authors": "Senter, P.",
@@ -1957,7 +2005,8 @@
           "title": "Phylogenetic taxonomy and the names of the major archosaurian (_Reptilia_) clades.",
           "journal": "PaleoBios",
           "volume": "25",
-          "pages": "1–7"
+          "pages": "1–7",
+          "book": {}
         },
         {
           "authors": "Sereno, P. C.",
@@ -1966,7 +2015,8 @@
           "journal": "J. Vert. Paleontol.",
           "volume": "11",
           "issue": "supplement",
-          "pages": "1–53"
+          "pages": "1–53",
+          "book": {}
         },
         {
           "authors": "Smedmark, J. E. E., & T. Eriksson",
@@ -1974,7 +2024,8 @@
           "title": "Phylogenetic relationships of _Geum_ (_Rosaceae_) and relatives inferred from the _nrITS_ and _trnL-trnF_ regions.",
           "journal": "Syst. Bot.",
           "volume": "27",
-          "pages": "303–317"
+          "pages": "303–317",
+          "book": {}
         },
         {
           "authors": "Stefanovic, S., D. F. Austin, & R. G. Olmstead",
@@ -1982,7 +2033,8 @@
           "title": "Classification of _Convolvulaceae_: a phylogenetic approach.",
           "journal": "Syst. Bot.",
           "volume": "28",
-          "pages": "791–806"
+          "pages": "791–806",
+          "book": {}
         },
         {
           "authors": "Swann, E. C., E. M. Frieder., & D. J. McLaughlin",
@@ -1990,7 +2042,8 @@
           "title": "_Microbotryum_, _Kriegeria_ and the changing paradigm in basidiomycete classification.",
           "journal": "Mycologia",
           "volume": "91",
-          "pages": "51–66"
+          "pages": "51–66",
+          "book": {}
         },
         {
           "authors": "Taylor, M. P., & D. Naish",
@@ -1998,7 +2051,8 @@
           "title": "The phylogenetic taxonomy of _Diplodocoidea_ (_Dinosauria_: _Sauropoda_).",
           "journal": "PaleoBios",
           "volume": "25",
-          "pages": "1–7"
+          "pages": "1–7",
+          "book": {}
         },
         {
           "authors": "Vallin, G., & M. Laurin.",
@@ -2006,7 +2060,8 @@
           "title": "Cranial morphology and affinities of _Microbrachis_, and a reappraisal of the phylogeny and lifestyle of the first amphibians.",
           "journal": "J. Vert. Paleontol.",
           "volume": "24",
-          "pages": "56–72"
+          "pages": "56–72",
+          "book": {}
         },
         {
           "authors": "Waddell, P. J., Y. Cao, J. Hauf, & M. Hasegawa.",
@@ -2014,7 +2069,8 @@
           "title": "Using novel phylogenetic methods to evaluate mammalian mtDNA, including amino acid-invariant sites-LogDet plus site stripping, to detect internal conflicts in the data, with special reference to the positions of hedgehog, armadillo, and elephant.",
           "journal": "Syst. Biol.",
           "volume": "48",
-          "pages": "31–53"
+          "pages": "31–53",
+          "book": {}
         },
         {
           "authors": "Warheit, K. I.",
@@ -2022,12 +2078,14 @@
           "title": "The role of morphometrics and cladistics in the taxonomy of fossils: a paleornithological example.",
           "journal": "Syst. Biol.",
           "volume": "41",
-          "pages": "345–369"
+          "pages": "345–369",
+          "book": {}
         },
         {
           "authors": "Wójcik, J. M., & M. Wolsan",
           "year": 1998,
           "title": "Evolution of shrews.",
+          "book": {},
           "publisher": "Białowieża, Poland: Mammal Research Institute, Polish Academy of Sciences"
         },
         {
@@ -2036,7 +2094,8 @@
           "title": "Filling a gap in the phylogeny of flatworms: relationships within the _Rhabdocoela_ (_Platyhelminthes_), inferred from 18S ribosomal DNA sequences.",
           "journal": "Zool. Scr.",
           "volume": "35",
-          "pages": "1–17"
+          "pages": "1–17",
+          "book": {}
         },
         {
           "authors": "Williams, B. A., & R. F. Kay",
@@ -2044,7 +2103,8 @@
           "title": "The taxon _Anthropoidea_ and the crown clade concept.",
           "journal": "Evol. Anthropol.",
           "volume": "3",
-          "pages": "188–190"
+          "pages": "188–190",
+          "book": {}
         },
         {
           "authors": "Wilson, J. A., & P. C. Sereno",
@@ -2053,7 +2113,8 @@
           "journal": "J. Vert. Paleontol.",
           "volume": "18",
           "issue": "supplement",
-          "pages": "1–68"
+          "pages": "1–68",
+          "book": {}
         },
         {
           "authors": "Wolfe, A. D., S. L. Datwyler, & C. P. Randle",
@@ -2061,7 +2122,8 @@
           "title": "A phylogenetic and biogeographic analysis of the _Cheloneae_ (_Scrophulariaceae_) based on ITS and matK sequence data.",
           "journal": "Syst. Bot.",
           "volume": "27",
-          "pages": "138–148"
+          "pages": "138–148",
+          "book": {}
         },
         {
           "authors": "Wolsan, M.",
@@ -2069,7 +2131,8 @@
           "title": "Phylogeny and classification of early European _Mustelida_ (_Mammalia_: _Carnivora_).",
           "journal": "Acta Theriol.",
           "volume": "38",
-          "pages": "345–384"
+          "pages": "345–384",
+          "book": {}
         },
         {
           "authors": "Wyss, A. R.",
@@ -2077,7 +2140,8 @@
           "title": "Digging up fresh clues about the origin of mammals.",
           "journal": "Science",
           "volume": "292",
-          "pages": "1496–1497"
+          "pages": "1496–1497",
+          "book": {}
         },
         {
           "authors": "Wyss, A. R., & J. J. Flynn",
@@ -2096,7 +2160,8 @@
           "title": "\"_Anthropoidea_:\" a name, not an entity.",
           "journal": "Evol. Anthropol.",
           "volume": "3",
-          "pages": "187–188"
+          "pages": "187–188",
+          "book": {}
         }
       ]
     },
@@ -2110,7 +2175,8 @@
           "title": "Linnaean nomenclature in the 21st Century: a report from a workshop on integrating traditional nomenclature and phylogenetic classification.",
           "journal": "Taxon",
           "volume": "53",
-          "pages": "153–158"
+          "pages": "153–158",
+          "book": {}
         },
         {
           "authors": "Benton, M. J.",
@@ -2118,7 +2184,8 @@
           "title": "Stems, nodes, crown clades, and rank-free lists: is Linnaeus dead?",
           "journal": "Biol. Rev.",
           "volume": "75",
-          "pages": "633–648"
+          "pages": "633–648",
+          "book": {}
         },
         {
           "authors": "Benton, M. J.",
@@ -2126,7 +2193,8 @@
           "title": "The Phylocode: beating a dead horse?",
           "journal": "Acta Palaeontol. Pol.",
           "volume": "52",
-          "pages": "651–655"
+          "pages": "651–655",
+          "book": {}
         },
         {
           "authors": "Berry, P. E.",
@@ -2134,7 +2202,8 @@
           "title": "Biological inventories and the PhyloCode.",
           "journal": "Taxon",
           "volume": "51",
-          "pages": "27–29"
+          "pages": "27–29",
+          "book": {}
         },
         {
           "authors": "Carpenter, J. M.",
@@ -2142,7 +2211,8 @@
           "title": "Critique of pure folly.",
           "journal": "Bot. Rev.",
           "volume": "69",
-          "pages": "79–92"
+          "pages": "79–92",
+          "book": {}
         },
         {
           "authors": "Dominguez, E., & Q. D. Wheeler",
@@ -2150,7 +2220,8 @@
           "title": "Taxonomic stability is ignorance.",
           "journal": "Cladistics",
           "volume": "13",
-          "pages": "367–372"
+          "pages": "367–372",
+          "book": {}
         },
         {
           "authors": "Dubois, A.",
@@ -2158,7 +2229,8 @@
           "title": "Proposed rules for the incorporation of nomina of higher-ranked zoological taxa in the _International Code of Zoological Nomenclature_. 1. Some general questions, concepts and terms of biological nomenclature.",
           "journal": "Zoosystema",
           "volume": "27",
-          "pages": "365–426"
+          "pages": "365–426",
+          "book": {}
         },
         {
           "authors": "Dubois, A.",
@@ -2166,7 +2238,8 @@
           "title": "Naming taxa from cladograms: a cautionary tale.",
           "journal": "Molec. Phyl. Evol.",
           "volume": "42",
-          "pages": "317–330"
+          "pages": "317–330",
+          "book": {}
         },
         {
           "authors": "Dyke, G. J.",
@@ -2174,7 +2247,8 @@
           "title": "Should paleontologists use \"phylogenetic\" nomenclature?",
           "journal": "J. Paleontol.",
           "volume": "76",
-          "pages": "793–796"
+          "pages": "793–796",
+          "book": {}
         },
         {
           "authors": "Forey, P. L.",
@@ -2182,7 +2256,8 @@
           "title": "The PhyloCode: description and commentary.",
           "journal": "Bull. Zool. Nom.",
           "volume": "58",
-          "pages": "81–96"
+          "pages": "81–96",
+          "book": {}
         },
         {
           "authors": "Forey, P. L.",
@@ -2190,7 +2265,8 @@
           "title": "PhyloCode—pain, no gain.",
           "journal": "Taxon",
           "volume": "51",
-          "pages": "43–54"
+          "pages": "43–54",
+          "book": {}
         },
         {
           "authors": "Gao, K. Q., & Y. L. Sun",
@@ -2198,7 +2274,8 @@
           "title": "Is the PhyloCode better than Linnaean system? New development and debate on biological nomenclatural issues.",
           "journal": "Chinese Sci. Bull.",
           "volume": "48",
-          "pages": "308–312"
+          "pages": "308–312",
+          "book": {}
         },
         {
           "authors": "Ghiselin, M. T.",
@@ -2206,7 +2283,8 @@
           "title": "Ostensive definitions of the names of species and clades.",
           "journal": "Biol. Phil.",
           "volume": "10",
-          "pages": "219–222"
+          "pages": "219–222",
+          "book": {}
         },
         {
           "authors": "Greuter, W.",
@@ -2214,7 +2292,8 @@
           "title": "Recent developments in international biological nomenclature.",
           "journal": "Turk. J. Bot.",
           "volume": "28",
-          "pages": "17–26"
+          "pages": "17–26",
+          "book": {}
         },
         {
           "authors": "Janovec, J. P., L. G. Clark, & S. A. Mori",
@@ -2222,7 +2301,8 @@
           "title": "Is the neotropical flora ready for the PhyloCode?",
           "journal": "Bot. Rev.",
           "volume": "69",
-          "pages": "22–43"
+          "pages": "22–43",
+          "book": {}
         },
         {
           "authors": "Jörgensen, P. M.",
@@ -2230,7 +2310,8 @@
           "title": "Two nomenclatural systems?",
           "journal": "Taxon",
           "volume": "51",
-          "pages": "737"
+          "pages": "737",
+          "book": {}
         },
         {
           "authors": "Jörgensen, P. M.",
@@ -2238,7 +2319,8 @@
           "title": "Rankless names in the Code?",
           "journal": "Taxon",
           "volume": "53",
-          "pages": "162"
+          "pages": "162",
+          "book": {}
         },
         {
           "authors": "Keller, R. A., R. N. Boyd, & Q. D. Wheeler",
@@ -2246,7 +2328,8 @@
           "title": "The illogical basis of phylogenetic nomenclature.",
           "journal": "Bot. Rev.",
           "volume": "69",
-          "pages": "93–110"
+          "pages": "93–110",
+          "book": {}
         },
         {
           "authors": "Kojima, J.",
@@ -2254,7 +2337,8 @@
           "title": "Apomorphy-based definition also pinpoints a node, and PhyloCode names prevent effective communication.",
           "journal": "Bot. Rev.",
           "volume": "69",
-          "pages": "44–58"
+          "pages": "44–58",
+          "book": {}
         },
         {
           "authors": "Lidén, M., & B. Oxelman",
@@ -2262,7 +2346,8 @@
           "title": "Do we need phylogenetic taxonomy?",
           "journal": "Zool. Scr.",
           "volume": "25",
-          "pages": "183–185"
+          "pages": "183–185",
+          "book": {}
         },
         {
           "authors": "Lidén, M., B. Oxelman, A. Backlund, L. Andersson, B. Bremer, R. Eriksson, R. Moberg, I. Nordal, K. Persson, M. Thulin, & B. Zimmer",
@@ -2270,7 +2355,8 @@
           "title": "Charlie is our darling.",
           "journal": "Taxon",
           "volume": "46",
-          "pages": "735–738"
+          "pages": "735–738",
+          "book": {}
         },
         {
           "authors": "Lobl, I.",
@@ -2278,7 +2364,8 @@
           "title": "Les nomenclatures \"linéenne\" et \"phylogénetique\", et d'autres problèmes artificiels.",
           "journal": "Bull. Soc. Fr. Syst.",
           "volume": "26",
-          "pages": "16–21"
+          "pages": "16–21",
+          "book": {}
         },
         {
           "authors": "Monsch, K. A.",
@@ -2286,7 +2373,8 @@
           "title": "The use of apomorphies in taxonomic defining.",
           "journal": "Taxon",
           "volume": "52",
-          "pages": "105–107"
+          "pages": "105–107",
+          "book": {}
         },
         {
           "authors": "Monsch, K. A.",
@@ -2294,7 +2382,8 @@
           "title": "The PhyloCode, or alternative nomenclature: why it is not beneficial to palaeontology, either.",
           "journal": "Acta Palaeontol. Pol.",
           "volume": "51",
-          "pages": "521–524"
+          "pages": "521–524",
+          "book": {}
         },
         {
           "authors": "Moore, G.",
@@ -2302,7 +2391,8 @@
           "title": "Should taxon names be explicitly defined?",
           "journal": "Bot. Rev.",
           "volume": "69",
-          "pages": "2–21"
+          "pages": "2–21",
+          "book": {}
         },
         {
           "authors": "Nixon, K. C., & J. M. Carpenter",
@@ -2310,7 +2400,8 @@
           "title": "On the other \"phylogenetic systematics\".",
           "journal": "Cladistics",
           "volume": "16",
-          "pages": "298–318"
+          "pages": "298–318",
+          "book": {}
         },
         {
           "authors": "Nixon, K. C., J. M. Carpenter, & D. W. Stevenson.",
@@ -2318,7 +2409,8 @@
           "title": "The PhyloCode is fatally flawed, and the \"Linnaean\" system can easily be fixed.",
           "journal": "Bot. Rev.",
           "volume": "69",
-          "pages": "111–120"
+          "pages": "111–120",
+          "book": {}
         },
         {
           "authors": "Pickett, K. M.",
@@ -2326,7 +2418,8 @@
           "title": "The new and improved PhyloCode, now with types, ranks, and even polyphyly: a conference report from the First International Phylogenetic Nomenclature Meeting.",
           "journal": "Cladistics",
           "volume": "21",
-          "pages": "79–82"
+          "pages": "79–82",
+          "book": {}
         },
         {
           "authors": "Polaszek, A., & E. O. Wilson",
@@ -2334,7 +2427,8 @@
           "title": "Sense and stability in animal names.",
           "journal": "Trends Ecol. Evol.",
           "volume": "20",
-          "pages": "421–422"
+          "pages": "421–422",
+          "book": {}
         },
         {
           "authors": "Rieppel, O.",
@@ -2342,7 +2436,8 @@
           "title": "The PhyloCode: a critical discussion of its theoretical foundation.",
           "journal": "Cladistics",
           "volume": "22",
-          "pages": "186–197"
+          "pages": "186–197",
+          "book": {}
         },
         {
           "authors": "Schuh, R. T.",
@@ -2350,7 +2445,8 @@
           "title": "The Linnaean system and its 250-year persistence.",
           "journal": "Bot. Rev.",
           "volume": "69",
-          "pages": "59–78"
+          "pages": "59–78",
+          "book": {}
         },
         {
           "authors": "Sluys, R., K. Martens, & F. R. Schram",
@@ -2358,7 +2454,8 @@
           "title": "The PhyloCode: naming of biodiversity at a crossroads.",
           "journal": "Trends Ecol. Evol.",
           "volume": "19",
-          "pages": "280–281"
+          "pages": "280–281",
+          "book": {}
         },
         {
           "authors": "Stevens, P. F.",
@@ -2366,7 +2463,8 @@
           "title": "An end to all things?—plants and their names.",
           "journal": "Australian Syst. Bot.",
           "volume": "19",
-          "pages": "115–133"
+          "pages": "115–133",
+          "book": {}
         },
         {
           "authors": "Stuessy, T. F.",
@@ -2374,7 +2472,8 @@
           "title": "Taxon names are not defined.",
           "journal": "Taxon",
           "volume": "49",
-          "pages": "231–233"
+          "pages": "231–233",
+          "book": {}
         },
         {
           "authors": "Stuessy, T. F.",
@@ -2382,7 +2481,8 @@
           "title": "Taxon names are still not defined.",
           "journal": "Taxon",
           "volume": "50",
-          "pages": "185–186"
+          "pages": "185–186",
+          "book": {}
         },
         {
           "authors": "Tang, Y.-C., & A.-M. Lu",
@@ -2390,7 +2490,8 @@
           "title": "Paraphyletic group, PhyloCode and phylogenetic species—the current debate and a preliminary commentary.",
           "journal": "Acta Phytotax. Sin.",
           "volume": "43",
-          "pages": "403–419"
+          "pages": "403–419",
+          "book": {}
         },
         {
           "authors": "Wenzel, J. W., K. C. Nixon, & G. Cuccodoro",
@@ -2398,7 +2499,8 @@
           "title": "Dites non au PhyloCode!",
           "journal": "Bull. Soc. Fr. Syst.",
           "volume": "31",
-          "pages": "19–23"
+          "pages": "19–23",
+          "book": {}
         }
       ]
     },
@@ -2412,7 +2514,8 @@
           "title": "Nomenclature phylogénétique: une reponse.",
           "journal": "Bull. Soc. Fr. Syst.",
           "volume": "29",
-          "pages": "25–28"
+          "pages": "25–28",
+          "book": {}
         },
         {
           "authors": "Bryant, H. N., & P. D. Cantino",
@@ -2420,7 +2523,8 @@
           "title": "A review of criticisms of phylogenetic nomenclature: is taxonomic freedom the fundamental issue?",
           "journal": "Biol. Rev.",
           "volume": "77",
-          "pages": "39–55"
+          "pages": "39–55",
+          "book": {}
         },
         {
           "authors": "Cantino, P. D.",
@@ -2428,7 +2532,8 @@
           "title": "Phylogenetic nomenclature: addressing some concerns.",
           "journal": "Taxon",
           "volume": "49",
-          "pages": "85–93"
+          "pages": "85–93",
+          "book": {}
         },
         {
           "authors": "Cantino, P. D.",
@@ -2436,7 +2541,8 @@
           "title": "Classifying species versus naming clades.",
           "journal": "Taxon",
           "volume": "53",
-          "pages": "795–798"
+          "pages": "795–798",
+          "book": {}
         },
         {
           "authors": "de Queiroz, K.",
@@ -2444,7 +2550,8 @@
           "title": "The definitions of species and clade names: a reply to Ghiselin.",
           "journal": "Biol. Phil.",
           "volume": "10",
-          "pages": "223–228"
+          "pages": "223–228",
+          "book": {}
         },
         {
           "authors": "de Queiroz, K.",
@@ -2452,7 +2559,8 @@
           "title": "Misunderstandings about the phylogenetic approach to biological nomenclature: a reply to Lidén and Oxelman.",
           "journal": "Zool. Scr.",
           "volume": "26",
-          "pages": "67–70"
+          "pages": "67–70",
+          "book": {}
         },
         {
           "authors": "de Queiroz, K.",
@@ -2460,7 +2568,8 @@
           "title": "The definitions of taxon names: a reply to Stuessy.",
           "journal": "Taxon",
           "volume": "49",
-          "pages": "533–536"
+          "pages": "533–536",
+          "book": {}
         },
         {
           "authors": "de Queiroz, K.",
@@ -2468,7 +2577,8 @@
           "title": "The PhyloCode and the distinction between taxonomy and nomenclature.",
           "journal": "Syst. Biol.",
           "volume": "55",
-          "pages": "160–162"
+          "pages": "160–162",
+          "book": {}
         },
         {
           "authors": "de Queiroz, K., & M. J. Donoghue",
@@ -2476,7 +2586,8 @@
           "title": "Phylogenetic nomenclature, three-taxon statements, and unnecessary name changes.",
           "journal": "Systematic Biology",
           "volume": "60",
-          "pages": "887–892"
+          "pages": "887–892",
+          "book": {}
         },
         {
           "authors": "de Queiroz, K., & P. D. Cantino",
@@ -2484,7 +2595,8 @@
           "title": "Phylogenetic nomenclature and the PhyloCode.",
           "journal": "Bull. Zool. Nom.",
           "volume": "58",
-          "pages": "254–271"
+          "pages": "254–271",
+          "book": {}
         },
         {
           "authors": "de Queiroz, K., & P. D. Cantino",
@@ -2492,7 +2604,8 @@
           "title": "Taxon names, not taxa, are defined.",
           "journal": "Taxon",
           "volume": "50",
-          "pages": "821–826"
+          "pages": "821–826",
+          "book": {}
         },
         {
           "authors": "Donoghue, M. J., & J. A. Gauthier",
@@ -2500,7 +2613,8 @@
           "title": "Implementing the PhyloCode.",
           "journal": "Trends Ecol. Evol.",
           "volume": "19",
-          "pages": "281–282"
+          "pages": "281–282",
+          "book": {}
         },
         {
           "authors": "Hillis, D. M.",
@@ -2508,7 +2622,8 @@
           "title": "Constraints in naming parts of the tree of life.",
           "journal": "Molec. Phyl. Evol.",
           "volume": "42",
-          "pages": "331–338"
+          "pages": "331–338",
+          "book": {}
         },
         {
           "authors": "Laurin, M.",
@@ -2516,7 +2631,8 @@
           "title": "Dites oui au PhyloCode.",
           "journal": "Bull. Soc. Fr. Syst.",
           "volume": "34",
-          "pages": "25–31"
+          "pages": "25–31",
+          "book": {}
         },
         {
           "authors": "Laurin, M., K. de Queiroz, & P. D. Cantino",
@@ -2524,7 +2640,8 @@
           "title": "Sense and stability of taxon names.",
           "journal": "Zool. Scr.",
           "volume": "35",
-          "pages": "113–114"
+          "pages": "113–114",
+          "book": {}
         },
         {
           "authors": "Laurin, M., K. de Queiroz, P. Cantino, N. Cellinese, & R. Olmstead",
@@ -2532,7 +2649,8 @@
           "title": "The PhyloCode, types, ranks, and monophyly: a response to Pickett.",
           "journal": "Cladistics",
           "volume": "21",
-          "pages": "605–607"
+          "pages": "605–607",
+          "book": {}
         },
         {
           "authors": "Lee, M. S. Y.",
@@ -2540,7 +2658,8 @@
           "title": "The phylogenetic approach to biological taxonomy: practical aspects.",
           "journal": "Zool. Scr.",
           "volume": "25",
-          "pages": "187–190"
+          "pages": "187–190",
+          "book": {}
         },
         {
           "authors": "Lee, M. S. Y.",
@@ -2548,7 +2667,8 @@
           "title": "On recent arguments for phylogenetic nomenclature.",
           "journal": "Taxon",
           "volume": "50",
-          "pages": "175–180"
+          "pages": "175–180",
+          "book": {}
         },
         {
           "authors": "Lee, M. S. Y., & A. Skinner",
@@ -2556,7 +2676,8 @@
           "title": "Stability, ranks, and the PhyloCode.",
           "journal": "Acta Palaeontol. Pol.",
           "volume": "52",
-          "pages": "643–650"
+          "pages": "643–650",
+          "book": {}
         },
         {
           "authors": "Schander, C.",
@@ -2564,7 +2685,8 @@
           "title": "Types, emendations and names—a reply to Lidén et al.",
           "journal": "Taxon",
           "volume": "47",
-          "pages": "401–406"
+          "pages": "401–406",
+          "book": {}
         }
       ]
     },
@@ -2578,7 +2700,170 @@
           "title": "Book Review: Laurin, M. _The Advent of PhyloCode: The Continuing Evolution of Biological Nomenclature_",
           "journal": "Foss. Stud.",
           "volume": "3",
-          "pages": "3–3"
+          "pages": "3–3",
+          "book": {}
+        }
+      ]
+    },
+    {
+      "id": "bpn",
+      "title": "Articles in the _Bulletin of Phylogenetic Nomenclature_",
+      "citations": [
+        {
+          "authors": "Cantino, P. D., K. de Queiroz, & J. A. Gauthier",
+          "year": 2024,
+          "title": "An Errata for _Phylonyms: A Companion to the PhyloCode_.",
+          "journal": "Bulletin of Phylogenetic Nomenclature",
+          "volume": "1",
+          "issue": "3",
+          "pages": "42–43",
+          "book": {},
+          "doi": "10.11646/bpn.1.3.1"
+        },
+        {
+          "authors": "Cantino, P. D., K. de Queiroz, & N. Cellinese",
+          "year": 2023,
+          "title": "A Brief Guide to Establishing Phylogenetically Defined Names under the _International Code of Phylogenetic Nomenclature (PhyloCode)_.",
+          "journal": "Bulletin of Phylogenetic Nomenclature",
+          "volume": "1",
+          "issue": "2",
+          "pages": "31–38",
+          "book": {},
+          "doi": "10.11646/bpn.1.2.1"
+        },
+        {
+          "authors": "Donoghue, M.",
+          "year": 2025,
+          "title": "Biological Nomenclature in Perspective: Prospects for the _PhyloCode_.",
+          "journal": "Bulletin of Phylogenetic Nomenclature",
+          "volume": "2",
+          "issue": "1",
+          "pages": "3–6",
+          "book": {},
+          "doi": "10.11646/bpn.2.1.2",
+          "note": "[Book review.]"
+        },
+        {
+          "authors": "Donoghue, M. J.",
+          "year": 2026,
+          "title": "Phylogenetic definitions for _Dipsacales_, _Adoxaceae_, and _Caprifoliaceae_.",
+          "journal": "Bulletin of Phylogenetic Nomenclature",
+          "volume": "2",
+          "issue": "2",
+          "pages": "11–27",
+          "book": {},
+          "doi": "10.11646/bpn.2.2.2"
+        },
+        {
+          "authors": "Du, Z.-Y., Q.-Y. J. Xiang, P. S. Soltis, & D. E. Soltis",
+          "year": 2024,
+          "title": "Addition to “An updated phylogeny, biogeography, and _PhyloCode_-based classification of _Cornaceae_ based on three sets of genomic data”.",
+          "journal": "Bulletin of Phylogenetic Nomenclature",
+          "volume": "1",
+          "issue": "3",
+          "pages": "83–92",
+          "book": {},
+          "doi": "10.11646/bpn.1.3.3"
+        },
+        {
+          "authors": "Johnson, M. M., M. T. Young, A. Brignon, & S. L. Brusatte",
+          "year": 2022,
+          "title": "Addition to “The Phylogenetics of _Teleosauroidea_ (_Crocodylomorpha_; _Thalattosuchia_) and Implications for Their Ecology and Evolution”.",
+          "journal": "Bulletin of Phylogenetic Nomenclature",
+          "volume": "1",
+          "issue": "1",
+          "pages": "1–7",
+          "book": {},
+          "doi": "10.11646/bpn.1.1.1"
+        },
+        {
+          "authors": "Laurin, M.",
+          "year": 2026,
+          "title": "What Constitutes a Publication under the _PhyloCode_: Discussion and Proposed Clarifications.",
+          "journal": "Bulletin of Phylogenetic Nomenclature",
+          "volume": "2",
+          "issue": "2",
+          "pages": "28–34",
+          "book": {},
+          "doi": "10.11646/bpn.2.2.3"
+        },
+        {
+          "authors": "Leardi, J. M., D. Pol, F. Montefeltro, T. da Silva Marinho, J. V. Ruiz, G. G. Bravo, A. E. P. Pinheiro, P. L. Godoy, C. S. C. Nicholl, A. Lecuona, & H. C. E. Larsson",
+          "year": 2024,
+          "title": "Phylogenetic nomenclature of _Notosuchia_ (_Crocodylomorpha_; _Crocodyliformes_).",
+          "journal": "Bulletin of Phylogenetic Nomenclature",
+          "volume": "1",
+          "issue": "3",
+          "pages": "44–82",
+          "book": {},
+          "doi": "10.11646/bpn.1.3.2"
+        },
+        {
+          "authors": "de Queiroz, K.",
+          "year": 2023,
+          "title": "Introducing the _Bulletin of Phylogenetic Nomenclature_.",
+          "journal": "Bulletin of Phylogenetic Nomenclature",
+          "volume": "1",
+          "issue": "1",
+          "pages": "29–30",
+          "book": {},
+          "doi": "10.11646/bpn.1.1.3",
+          "note": "[Editorial.]"
+        },
+        {
+          "authors": "de Queiroz, K.",
+          "year": 2025,
+          "title": "Proposed Modifications of Articles Concerning the Publication of Proposals to the Committee on Phylogenetic Nomenclature and Its Decisions on those Proposals.",
+          "journal": "Bulletin of Phylogenetic Nomenclature",
+          "volume": "2",
+          "issue": "1",
+          "pages": "7–8",
+          "book": {},
+          "doi": "10.11646/bpn.2.1.3"
+        },
+        {
+          "authors": "de Queiroz, K., & P. D. Cantino",
+          "year": 2026,
+          "title": "Proposed Modification of the _ICPN_ (_PhyloCode_) to Clarify an Issue Concerning the Authorship of Some Preexisting Names.",
+          "journal": "Bulletin of Phylogenetic Nomenclature",
+          "volume": "2",
+          "issue": "2",
+          "pages": "9–10",
+          "book": {},
+          "doi": "10.11646/bpn.2.2.1"
+        },
+        {
+          "authors": "de Queiroz, K., P. Cantino, & N. Cellinese",
+          "year": 2023,
+          "title": "Proposed New Article on the Date and Authorship of Names Originally Published with Incomplete Protologues.",
+          "journal": "Bulletin of Phylogenetic Nomenclature",
+          "volume": "1",
+          "issue": "2",
+          "pages": "39–41",
+          "book": {},
+          "doi": "10.11646/bpn.1.2.2"
+        },
+        {
+          "authors": "Torres-Carvajal, O., F. Werneck, I. Y. Fernandes, & K. de Queiroz",
+          "year": 2023,
+          "title": "Spiny Tails and Clades: A Fully Sampled Phylogeny of Hoplocercine Lizards (_Iguanidae_/_Hoplocercinae_) and its Taxonomic and Nomenclatural Implications.",
+          "journal": "Bulletin of Phylogenetic Nomenclature",
+          "volume": "1",
+          "issue": "1",
+          "pages": "8–28",
+          "book": {},
+          "doi": "10.11646/bpn.1.1.2"
+        },
+        {
+          "authors": "Vlachos, E.",
+          "year": 2025,
+          "title": "A Proposal to Uniquely Distinguish Established Clade Names under the _PhyloCode_.",
+          "journal": "Bulletin of Phylogenetic Nomenclature",
+          "volume": "2",
+          "issue": "1",
+          "pages": "1–2",
+          "book": {},
+          "doi": "10.11646/bpn.2.1.1"
         }
       ]
     }
