@@ -1,5 +1,4 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
+import { readSocietyJson } from "./society";
 
 /**
  * The Society's council and committees, from content/society/governance.json (edited in the
@@ -31,6 +30,5 @@ export interface Governance {
 }
 
 export function getGovernance(): Governance {
-  const file = path.join(process.cwd(), "../../content/society/governance.json");
-  return JSON.parse(readFileSync(file, "utf8"));
+  return readSocietyJson("governance.json");
 }

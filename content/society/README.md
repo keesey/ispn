@@ -32,7 +32,23 @@ repository.
   `label`). The three newest items appear on the home page. An item with text below its frontmatter gets
   its own page at `/news/<id>`.
 - `paypal.json`: the PayPal account that membership and donation buttons pay into. It changes
-  with the treasurer.
+  with the treasurer. Deliberately not editable in the CMS: change it in the repository.
+
+## Editing in the CMS
+
+Editors use [Pages CMS](https://pagescms.org), configured by `.pages.yml` at the root of the
+repository. Each save is a commit to `main`, which Vercel deploys. When a file's shape changes
+here, change its fields in `.pages.yml` to match: the CMS only shows the fields listed there
+(it keeps other keys, since `settings.content.merge` is on, but editors cannot see or change
+them).
+
+The CMS may save an optional field an editor cleared as an empty string. The app reads empty
+strings, nulls and empty lists as absent (`compact()` in `apps/phylonames/src/lib/society.ts`).
+
+Uploaded files go to `apps/phylonames/public/documents/` (the Documents library) and
+`apps/phylonames/public/pdf/` (Society PDFs: bylaws, forms, meeting programmes).
+
+## Email addresses
 
 Email addresses are stored whole, including in Markdown text (e.g. `<cantino@ohio.edu>`). The
 site never puts them whole in the HTML: it sends "cantino at ohio.edu" and turns that into a

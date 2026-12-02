@@ -1,5 +1,4 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
+import { readSocietyJson } from "./society";
 
 /**
  * The literature list, from content/society/literature.json (edited in the CMS). Text fields
@@ -36,6 +35,5 @@ export interface LiteratureCategory {
 }
 
 export function getLiterature(): LiteratureCategory[] {
-  const file = path.join(process.cwd(), "../../content/society/literature.json");
-  return JSON.parse(readFileSync(file, "utf8")).categories;
+  return readSocietyJson<{ categories: LiteratureCategory[] }>("literature.json").categories;
 }

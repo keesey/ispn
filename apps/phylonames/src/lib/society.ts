@@ -9,6 +9,43 @@ import { parse } from "yaml";
  */
 const CONTENT_DIR = path.join(process.cwd(), "../../content/society");
 
+/**
+ * Content as the app reads it: empty strings, nulls and empty lists removed, so an optional field
+ * an editor cleared in the CMS reads as absent rather than as "".
+ */
+export function compact<T>(value: T): T {
+  if (Array.isArray(value)) {
+    return value.map(compact).filter((item) => !isEmpty(item)) as T;
+  }
+  if (isPlainObject(value)) {
+    return Object.fromEntries(
+      Object.entries(value)
+        .map(([key, item]) => [key, compact(item)])
+        .filter(([, item]) => !isEmpty(item)),
+    ) as T;
+  }
+  return value;
+}
+
+function isEmpty(value: unknown): boolean {
+  return (
+    value === null ||
+    value === undefined ||
+    (typeof value === "string" && value.trim() === "") ||
+    (Array.isArray(value) && value.length === 0) ||
+    (isPlainObject(value) && Object.keys(value).length === 0)
+  );
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return Object.prototype.toString.call(value) === "[object Object]";
+}
+
+/** A JSON data file in content/society/, e.g. "governance.json". */
+export function readSocietyJson<T>(file: string): T {
+  return compact(JSON.parse(readFileSync(path.join(CONTENT_DIR, file), "utf8")));
+}
+
 export interface SocietyPage<Data> {
   /** Frontmatter. */
   data: Data & { title: string; description?: string };
@@ -41,9 +78,10 @@ export function inlineMarkdown(source: string): string {
 /** A page's file, e.g. "about" for content/society/about.md or "news/2024-10-02". */
 export function readSocietyPage<Data = object>(name: string): SocietyPage<Data> {
   const source = readFileSync(path.join(CONTENT_DIR, `${name}.md`), "utf8");
-  const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(source);
+  // Lenient about line endings and a missing final newline, which the CMS may write.
+  const match = /^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)([\s\S]*)$/.exec(source);
   if (!match) throw new Error(`content/society/${name}.md has no frontmatter`);
-  return { data: parse(match[1]!), html: markdown(match[2]!) };
+  return { data: compact(parse(match[1]!) ?? {}), html: markdown(match[2]!) };
 }
 
 /** The names of the pages in a folder, e.g. "news" → ["news/2024-10-02", ...]. */

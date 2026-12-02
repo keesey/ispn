@@ -1,0 +1,459 @@
+# Pages CMS (https://pagescms.org): web forms for editing the Society site's content in
+# content/society/. Saving commits to the repository, and Vercel deploys the change.
+# Field names and shapes must match what apps/phylonames reads; see content/society/README.md.
+
+settings:
+  content:
+    # Keep any keys in a file that these forms don't describe, rather than deleting them.
+    merge: true
+  commit:
+    # Record the editor, not the Pages CMS app, as the commit's author.
+    identity: user
+
+media:
+  - name: documents
+    label: Documents
+    input: apps/phylonames/public/documents
+    output: /documents
+    categories: [document, spreadsheet, image]
+    rename: safe
+  - name: pdf
+    label: Society PDFs
+    input: apps/phylonames/public/pdf
+    output: /pdf
+    extensions: [pdf]
+    rename: safe
+
+components:
+  # Text that takes inline Markdown: _underscores_ for italics, **asterisks** for bold,
+  # [text](https://example.org) for links.
+  inline:
+    type: string
+    description: "Inline Markdown: _italics_, **bold**, [link text](https://…)."
+
+  anchor:
+    type: string
+    required: true
+    description: Short id used as its link anchor on the page, e.g. "cpn" for /about#cpn. Lowercase letters, digits and hyphens. Changing it breaks existing links.
+    pattern:
+      regex: "^[a-z0-9-]+$"
+      message: Lowercase letters, digits and hyphens only.
+
+  email:
+    type: string
+    label: Email
+    description: Shown on the site in a form that spam harvesters can't read.
+    pattern:
+      regex: "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+      message: Enter an email address, e.g. name@example.org.
+
+  person:
+    type: object
+    fields:
+      - name: name
+        type: string
+        required: true
+      - name: organization
+        type: string
+      - name: email
+        component: email
+
+  body:
+    type: rich-text
+    label: Text
+    options:
+      media: false
+
+  citation:
+    type: object
+    description: Fill in the fields for one kind of publication; leave the others empty. An article has a journal; a chapter has a book; a whole book or thesis has a publisher and page count.
+    fields:
+      - name: authors
+        type: string
+        required: true
+        description: 'As they should appear, e.g. "Cantino, P. D., & K. de Queiroz".'
+      - name: year
+        type: number
+        required: true
+      - name: title
+        component: inline
+        required: true
+      - name: journal
+        component: inline
+        description: For an article.
+      - name: volume
+        type: string
+      - name: issue
+        type: string
+      - name: pages
+        type: string
+        description: 'E.g. "242–244". For a chapter, its pages in the book.'
+      - name: book
+        type: object
+        label: Book (for a chapter)
+        fields:
+          - name: title
+            component: inline
+          - name: editors
+            type: string
+          - name: publisher
+            type: string
+          - name: url
+            type: string
+            label: URL
+      - name: publisher
+        type: string
+        description: For a whole book or thesis.
+      - name: pageCount
+        type: string
+        label: Page count
+        description: 'For a whole book, e.g. "226" or "xv + 209".'
+      - name: doi
+        type: string
+        label: DOI
+        description: 'Just the DOI, e.g. "10.1080/10635150490522232".'
+      - name: url
+        type: string
+        label: URL
+        description: Only when there is no DOI.
+      - name: note
+        component: inline
+        description: 'E.g. "Ph.D. thesis, Göteborg University."'
+
+content:
+  - name: news
+    label: News
+    type: collection
+    path: content/society/news
+    format: yaml-frontmatter
+    exclude: [README.md]
+    filename:
+      template: "{fields.date}.md"
+      field: create
+    view:
+      fields: [title, date]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        component: inline
+        required: true
+      - name: date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+        description: The file is named by this date. For a second item on the same day, end the file name with -b (and rename the first to end with -a).
+      - name: summary
+        component: inline
+        description: Shown in the news list and, for the three newest items, on the home page.
+      - name: link
+        type: object
+        description: Where the item leads, if it has no text of its own (e.g. a new article in the Bulletin).
+        fields:
+          - name: href
+            type: string
+            label: URL
+          - name: label
+            type: string
+            description: 'Link text, e.g. "Read the article".'
+      - name: body
+        component: body
+        description: Optional. An item with text gets its own page.
+
+  - name: pages
+    label: Pages
+    type: group
+    items:
+      - name: about
+        label: About
+        type: file
+        path: content/society/about.md
+        operations: { create: false, delete: false }
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: description
+            type: text
+            description: For search engines and link previews.
+          - name: donation
+            type: object
+            label: Donation button
+            fields:
+              - name: label
+                type: string
+              - name: button
+                type: string
+                label: Button text
+              - name: itemName
+                type: string
+                label: PayPal item name
+          - name: body
+            component: body
+
+      - name: membership
+        label: Membership
+        type: file
+        path: content/society/membership.md
+        operations: { create: false, delete: false }
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: description
+            type: text
+            description: For search engines and link previews.
+          - name: types
+            type: object
+            label: Membership types
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{name}"
+            fields:
+              - name: id
+                component: anchor
+              - name: name
+                type: string
+                required: true
+              - name: amount
+                type: number
+                description: In US dollars. Leave empty for a donation, where the payer chooses.
+              - name: itemName
+                type: string
+                required: true
+                label: PayPal item name
+              - name: description
+                component: inline
+              - name: note
+                component: inline
+                description: Shown smaller, under the description.
+          - name: paymentNote
+            type: text
+            label: Payment note
+          - name: treasurerAddress
+            type: string
+            label: Treasurer's mailing address
+            description: One line per entry. The Treasurer's name and email come from Council & committees.
+            list: true
+          - name: body
+            component: body
+
+      - name: events
+        label: Events
+        type: file
+        path: content/society/events.md
+        operations: { create: false, delete: false }
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: description
+            type: text
+            description: For search engines and link previews.
+          - name: events
+            type: object
+            label: Meetings
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: id
+                component: anchor
+                description: Link anchor, e.g. "ipnm1" for /events#ipnm1. Changing it breaks existing links.
+              - name: title
+                type: string
+                required: true
+              - name: start
+                type: date
+                required: true
+                options:
+                  format: yyyy-MM-dd
+              - name: end
+                type: date
+                default: ""
+                options:
+                  format: yyyy-MM-dd
+              - name: location
+                type: string
+                required: true
+              - name: program
+                type: file
+                options:
+                  media: pdf
+              - name: announcement
+                type: file
+                options:
+                  media: documents
+              - name: report
+                component: citation
+                label: Published report
+          - name: body
+            component: body
+            description: Shown above the list of meetings.
+
+      - name: documents
+        label: Documents
+        type: file
+        path: content/society/documents.md
+        operations: { create: false, delete: false }
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: description
+            type: text
+            description: For search engines and link previews.
+          - name: sections
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: id
+                component: anchor
+                description: Link anchor, e.g. "drafts" for /documents#drafts. Changing it breaks existing links.
+              - name: title
+                component: inline
+                required: true
+              - name: text
+                component: inline
+              - name: documents
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{title}"
+                fields:
+                  - name: title
+                    type: string
+                    required: true
+                  - name: date
+                    type: string
+                    description: To the day or the month, e.g. "2010-01-12" or "2014-01".
+                    pattern:
+                      regex: "^\\d{4}-\\d{2}(-\\d{2})?$"
+                      message: Use YYYY-MM-DD or YYYY-MM.
+                  - name: files
+                    type: file
+                    required: true
+                    description: Each format of the document, e.g. a PDF and a Word file. The page shows each file's format and size.
+                    options:
+                      media: documents
+                      multiple: true
+                  - name: note
+                    component: inline
+          - name: body
+            component: body
+
+      - name: literature-page
+        label: Literature (introduction)
+        type: file
+        path: content/society/literature.md
+        operations: { create: false, delete: false }
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: description
+            type: text
+            description: For search engines and link previews.
+          - name: byline
+            type: string
+          - name: body
+            component: body
+
+  - name: literature
+    label: Literature list
+    type: file
+    path: content/society/literature.json
+    format: json
+    operations: { create: false, delete: false }
+    fields:
+      - name: categories
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: id
+            component: anchor
+            description: Link anchor, e.g. "species" for /literature#species. Changing it breaks existing links.
+          - name: title
+            component: inline
+            required: true
+          - name: citations
+            component: citation
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{authors} {year}. {title}"
+
+  - name: governance
+    label: Council & committees
+    type: file
+    path: content/society/governance.json
+    format: json
+    operations: { create: false, delete: false }
+    fields:
+      - name: officers
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}: {name}"
+        fields:
+          - name: title
+            type: string
+            required: true
+            description: E.g. "President", "Treasurer". The Treasurer's name and email also appear on the Membership page.
+          - name: name
+            type: string
+            required: true
+          - name: organization
+            type: string
+          - name: email
+            component: email
+      - name: atLarge
+        label: Members at large
+        component: person
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+      - name: committees
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - name: id
+            component: anchor
+          - name: name
+            type: string
+            required: true
+          - name: groups
+            type: object
+            description: E.g. "Chair", "Members".
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{name}"
+            fields:
+              - name: name
+                type: string
+                required: true
+              - name: members
+                component: person
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{name}"

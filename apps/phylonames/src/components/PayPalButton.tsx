@@ -1,7 +1,6 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import { button } from "@ispn/ui/recipes";
 import type { ReactNode } from "react";
+import { readSocietyJson } from "@/lib/society";
 
 /** The Society's PayPal account, in content/society/paypal.json (it changes with the treasurer). */
 interface PayPalAccount {
@@ -10,8 +9,7 @@ interface PayPalAccount {
 }
 
 function account(): PayPalAccount {
-  const file = path.join(process.cwd(), "../../content/society/paypal.json");
-  return JSON.parse(readFileSync(file, "utf8"));
+  return readSocietyJson("paypal.json");
 }
 
 export interface PayPalButtonProps {
