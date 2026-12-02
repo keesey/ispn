@@ -18,3 +18,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Removed the webmaster email address from the footer; the address does not work.
 - `CladeMark` no longer clips the sides of the outer clade (its viewBox was too narrow).
 - `SiteHeader` takes the current `pathname` and marks the section it falls under (`aria-current="page"` on the section's own page, `"true"` below it); `navItemForPath` finds it.
+- The header's mark is as tall as the name and tagline beside it (or the name alone, where the tagline is hidden), so it lines up with them.

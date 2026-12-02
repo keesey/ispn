@@ -63,7 +63,13 @@ const styles = {
     _visited: { color: "inherit" },
     _hover: { color: "inherit" },
   }),
-  mark: css({ width: "9", flex: "none" }),
+  // As tall as the name and tagline beside it, so its top and bottom line up with theirs; as tall
+  // as the name alone where the tagline is hidden.
+  mark: css({
+    flex: "none",
+    width: "auto",
+    height: { base: "7", sm: "11", lg: "7", xl: "11" },
+  }),
   name: css({
     fontFamily: "display",
     fontSize: "2xl",
