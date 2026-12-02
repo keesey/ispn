@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+out/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# Turborepo
+.turbo/
+
+# Vercel
+.vercel/
+
+# Environment
+.env*
+!.env.example
+
+# Logs and OS files
+*.log
+.DS_Store
+coverage/

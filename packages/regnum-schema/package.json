@@ -1,0 +1,18 @@
+{
+  "name": "@ispn/regnum-schema",
+  "private": true,
+  "description": "RegNum registration data model, validation and OpenAPI description",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "@types/node": "catalog:"
+  }
+}
