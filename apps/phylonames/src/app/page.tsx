@@ -1,8 +1,16 @@
 import { PhyloCodeLogo } from "@ispn/ui";
 import { css, cx } from "@ispn/ui/css";
 import { button, card, container } from "@ispn/ui/recipes";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { FeaturedNews } from "@/components/FeaturedNews";
+import { pageMetadata } from "@/lib/pageMetadata";
+
+export const metadata: Metadata = pageMetadata({
+  description:
+    "The International Society for Phylogenetic Nomenclature encourages the development and use of phylogenetic nomenclature and oversees the implementation of a code of rules to govern phylogenetic nomenclature — the PhyloCode.",
+  path: "/",
+});
 
 const styles = {
   section: css({ paddingBlock: "12" }),

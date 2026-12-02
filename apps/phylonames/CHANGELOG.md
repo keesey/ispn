@@ -43,3 +43,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Structured data (schema.org JSON-LD) for search engines: the Society, with its webmaster as
   contact, and the site on every page; the _PhyloCode_ as a book, with each of its pages as a chapter and breadcrumbs; news
   articles; the meetings on the Events page; and the About page.
+- `/sitemap.xml` (every page, generated from the content) and `/robots.txt`.
+- Canonical URLs, and Open Graph and Twitter card tags, on every page, with a generated preview
+  image (`/opengraph-image`) setting the Society's name in Gelasio italic, an open-source match
+  for Georgia (bundled in `src/fonts/` with its license).
+- Site icon (`icon.svg`, the tree from the logo), an Apple touch icon, and `/logo.png` for the
+  organization in the structured data.

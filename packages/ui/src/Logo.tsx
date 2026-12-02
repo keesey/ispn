@@ -83,7 +83,7 @@ export function PhyloCodeLogo({ title = "PhyloCode", ...props }: SvgProps) {
 export function CladeMark({ title = "", ...props }: SvgProps) {
   const id = useId();
   return (
-    <svg viewBox="82 6 230 214" {...a11y(title, `${id}-title`)} {...props}>
+    <svg viewBox="70 6 254 214" {...a11y(title, `${id}-title`)} {...props}>
       {title ? <title id={`${id}-title`}>{title}</title> : null}
       <Tree gradientId={`${id}-branches`} />
     </svg>

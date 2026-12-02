@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { CitationEntry } from "@/components/CitationEntry";
 import { getLiterature } from "@/lib/literature";
 import { inlineMarkdown, readSocietyPage } from "@/lib/society";
+import { pageMetadata } from "@/lib/pageMetadata";
 
 interface LiteratureData {
   byline?: string;
@@ -11,7 +12,7 @@ interface LiteratureData {
 
 export function generateMetadata(): Metadata {
   const { data } = readSocietyPage<LiteratureData>("literature");
-  return { title: data.title, description: data.description };
+  return pageMetadata({ title: data.title, description: data.description, path: "/literature" });
 }
 
 const styles = {

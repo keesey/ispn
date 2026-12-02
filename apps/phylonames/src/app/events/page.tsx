@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import type { Citation } from "@/lib/literature";
 import { readSocietyPage } from "@/lib/society";
 import { absolute, ORGANIZATION_ID } from "@/lib/structuredData";
+import { pageMetadata } from "@/lib/pageMetadata";
 
 interface SocietyEvent {
   /** Anchor on this page, e.g. "ipnm1" for /events#ipnm1. */
@@ -29,7 +30,7 @@ interface EventsData {
 
 export function generateMetadata(): Metadata {
   const { data } = readSocietyPage<EventsData>("events");
-  return { title: data.title, description: data.description };
+  return pageMetadata({ title: data.title, description: data.description, path: "/events" });
 }
 
 function parts(date: string) {

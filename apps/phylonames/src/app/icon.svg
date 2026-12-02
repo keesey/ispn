@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="70 6 254 214">
+  <!-- The tree from the PhyloCode logo (CladeMark in packages/ui/src/Logo.tsx). Next.js serves
+       this as the site's icon, and the generated images (logo.png, social previews) draw it. -->
+  <defs>
+    <linearGradient id="branches" gradientUnits="userSpaceOnUse" x1="152" y1="113.5" x2="287" y2="30">
+      <stop offset="0" stop-color="#b2eced"/>
+      <stop offset="1" stop-color="#4888ad"/>
+    </linearGradient>
+  </defs>
+  <path d="M197,10C347,10 347,10 272,121.5C197,233 197,233 122,121.5C47,10 47,10 197,10Z" fill="#9cadf7"/>
+  <path d="M227,15C337,15 337,15 282,94.5C227,174 227,174 172,94.5C117,15 117,15 227,15Z" fill="#ce84ef"/>
+  <path d="M257,20C327,20 327,20 292,65.5C257,111 257,111 222,65.5C187,20 187,20 257,20Z" fill="#b5ffff"/>
+  <g fill="url(#branches)">
+    <path d="M187,197L97,30H117L207,197Z"/>
+    <path d="M216.77,140.91L157,30H177L236.77,140.91Z"/>
+    <path d="M246.89,85.46L217,30H237L266.89,85.46Z"/>
+    <path d="M176,216L277,30H297L196,216Z"/>
+  </g>
+</svg>

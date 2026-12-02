@@ -9,6 +9,7 @@ import { codeText } from "@/components/code/codeText";
 import { JsonLd } from "@/components/JsonLd";
 import { codeHref, entryName, findPage, getToc, migratedPages, readPageHtml } from "@/lib/code";
 import { absolute, breadcrumbs, CODE_ID } from "@/lib/structuredData";
+import { pageMetadata } from "@/lib/pageMetadata";
 
 type Props = { params: Promise<{ slug: string[] }> };
 
@@ -22,8 +23,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = findPage((await params).slug.join("/"));
   if (!page) return {};
   const toc = getToc();
+  const name = entryName(page.entry);
   return {
-    title: `${entryName(page.entry)} · ${toc.shortTitle}`,
+    ...pageMetadata({
+      title: `${name} · ${toc.shortTitle}`,
+      description: `${[...page.ancestors.map(entryName), name].join(", ")}, of the ${toc.title} (${toc.shortTitle}).`,
+      path: codeHref(page.entry.path),
+    }),
     authors: toc.authors.map((name) => ({ name })),
   };
 }

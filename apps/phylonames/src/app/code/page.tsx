@@ -6,11 +6,16 @@ import { codeText } from "@/components/code/codeText";
 import { JsonLd } from "@/components/JsonLd";
 import { codeHref, getToc, readPageHtml, type TocEntry } from "@/lib/code";
 import { codeBook } from "@/lib/structuredData";
+import { pageMetadata } from "@/lib/pageMetadata";
 
 export function generateMetadata(): Metadata {
   const toc = getToc();
   return {
-    title: `${toc.title} (${toc.shortTitle})`,
+    ...pageMetadata({
+      title: `${toc.title} (${toc.shortTitle})`,
+      description: `The ${toc.title} (${toc.shortTitle}), by ${toc.authors.join(" and ")}: the rules for naming clades by their phylogenetic definitions.`,
+      path: "/code",
+    }),
     authors: toc.authors.map((name) => ({ name })),
   };
 }

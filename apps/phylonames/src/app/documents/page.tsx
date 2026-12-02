@@ -4,6 +4,7 @@ import { css, cx } from "@ispn/ui/css";
 import { container } from "@ispn/ui/recipes";
 import type { Metadata } from "next";
 import { inlineMarkdown, readSocietyPage } from "@/lib/society";
+import { pageMetadata } from "@/lib/pageMetadata";
 
 interface SocietyDocument {
   title: string;
@@ -31,7 +32,7 @@ interface DocumentsData {
 
 export function generateMetadata(): Metadata {
   const { data } = readSocietyPage<DocumentsData>("documents");
-  return { title: data.title, description: data.description };
+  return pageMetadata({ title: data.title, description: data.description, path: "/documents" });
 }
 
 const FORMATS: Record<string, string> = {

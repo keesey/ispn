@@ -7,9 +7,11 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { EmailLinks } from "@/components/EmailLinks";
 import { JsonLd } from "@/components/JsonLd";
-import { organization, website } from "@/lib/structuredData";
+import { ORIGIN, organization, website } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
+  // Makes canonical and Open Graph URLs absolute.
+  metadataBase: new URL(ORIGIN),
   title: {
     default: "International Society for Phylogenetic Nomenclature",
     template: "%s | ISPN",

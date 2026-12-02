@@ -3,11 +3,13 @@ import { container } from "@ispn/ui/recipes";
 import type { Metadata } from "next";
 import { formatDate, listNews, newsHref, type NewsItem } from "@/lib/news";
 import { inlineMarkdown } from "@/lib/society";
+import { pageMetadata } from "@/lib/pageMetadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "News",
   description: "News about the International Society for Phylogenetic Nomenclature.",
-};
+  path: "/news",
+});
 
 const styles = {
   page: css({ paddingBlock: "12" }),

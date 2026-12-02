@@ -34,6 +34,7 @@ export function organization(): Thing {
     name: sites.phylonames.fullName,
     alternateName: "ISPN",
     url: absolute("/"),
+    logo: absolute("/logo.png"),
     description:
       "The International Society for Phylogenetic Nomenclature encourages the development and use of phylogenetic nomenclature and oversees the implementation of a code of rules to govern it, the PhyloCode.",
     // Who to contact about the site. (schema.org has no SiteContact type; a ContactPoint on the

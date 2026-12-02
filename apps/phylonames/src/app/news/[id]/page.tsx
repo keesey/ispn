@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { formatDate, listNews, readNewsItem } from "@/lib/news";
 import { inlineMarkdown } from "@/lib/society";
 import { absolute, breadcrumbs, ORGANIZATION_ID, plainText } from "@/lib/structuredData";
+import { pageMetadata } from "@/lib/pageMetadata";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -28,7 +29,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const item = article((await params).id);
   if (!item) return {};
   // Titles and summaries are inline Markdown; metadata wants plain text.
-  return { title: plainText(item.title), description: item.summary && plainText(item.summary) };
+  return pageMetadata({
+    title: plainText(item.title),
+    description: item.summary && plainText(item.summary),
+    path: `/news/${item.id}`,
+    type: "article",
+    publishedTime: item.date,
+  });
 }
 
 const styles = {

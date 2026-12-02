@@ -5,6 +5,7 @@ import { Email } from "@/components/Email";
 import { PayPalButton } from "@/components/PayPalButton";
 import { getGovernance } from "@/lib/governance";
 import { inlineMarkdown, readSocietyPage } from "@/lib/society";
+import { pageMetadata } from "@/lib/pageMetadata";
 
 interface MembershipType {
   /** Anchor on this page, e.g. "student" for /membership#student. */
@@ -28,7 +29,7 @@ interface MembershipData {
 
 export function generateMetadata(): Metadata {
   const { data } = readSocietyPage<MembershipData>("membership");
-  return { title: data.title, description: data.description };
+  return pageMetadata({ title: data.title, description: data.description, path: "/membership" });
 }
 
 const styles = {

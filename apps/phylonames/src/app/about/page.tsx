@@ -7,6 +7,7 @@ import { PeopleList } from "@/components/PeopleList";
 import { getGovernance } from "@/lib/governance";
 import { readSocietyPage } from "@/lib/society";
 import { absolute, ORGANIZATION_ID } from "@/lib/structuredData";
+import { pageMetadata } from "@/lib/pageMetadata";
 
 interface AboutData {
   donation?: { label: string; button: string; itemName: string };
@@ -14,7 +15,7 @@ interface AboutData {
 
 export function generateMetadata(): Metadata {
   const { data } = readSocietyPage<AboutData>("about");
-  return { title: data.title, description: data.description };
+  return pageMetadata({ title: data.title, description: data.description, path: "/about" });
 }
 
 const styles = {
