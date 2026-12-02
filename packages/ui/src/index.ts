@@ -4,4 +4,13 @@
 export { CladeMark, PhyloCodeLogo } from "./Logo";
 export { SiteFooter, type SiteFooterProps } from "./SiteFooter";
 export { SiteHeader, type LinkComponent, type LinkProps, type SiteHeaderProps } from "./SiteHeader";
-export { hrefFrom, nav, sites, type NavItem, type NavKey, type Site, type SiteKey } from "./sites";
+export {
+  hrefFrom,
+  nav,
+  navItemForPath,
+  sites,
+  type NavItem,
+  type NavKey,
+  type Site,
+  type SiteKey,
+} from "./sites";

@@ -45,5 +45,5 @@ export function formatDate(date: string): string {
 
 /** Where an item leads: its own page, or its link. */
 export function newsHref(item: NewsItem): string | undefined {
-  return item.html ? `/news/${item.id}` : item.link?.href;
+  return item.html ? `/news/${encodeURIComponent(item.id)}` : item.link?.href;
 }

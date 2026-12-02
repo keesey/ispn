@@ -17,3 +17,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Footer links to the _Bulletin of Phylogenetic Nomenclature_ and to _Phylonyms_, beside ISPN, PhyloCode and RegNum.
 - Removed the webmaster email address from the footer; the address does not work.
 - `CladeMark` no longer clips the sides of the outer clade (its viewBox was too narrow).
+- `SiteHeader` takes the current `pathname` and marks the section it falls under (`aria-current="page"` on the section's own page, `"true"` below it); `navItemForPath` finds it.

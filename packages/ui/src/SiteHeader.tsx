@@ -2,7 +2,7 @@ import type { ComponentType, ReactNode } from "react";
 import { css, cx } from "../styled-system/css";
 import { container } from "../styled-system/recipes";
 import { CladeMark } from "./Logo";
-import { hrefFrom, nav, sites, type NavKey, type SiteKey } from "./sites";
+import { hrefFrom, nav, navItemForPath, sites, type NavKey, type SiteKey } from "./sites";
 import { cladeBand } from "./theme/band";
 
 export interface LinkProps {
@@ -19,6 +19,11 @@ export interface SiteHeaderProps {
   site: SiteKey;
   /** Section of the site the page belongs to; marked as current in the navigation. */
   current?: NavKey;
+  /**
+   * The current path, e.g. from Next.js's usePathname(). Used to find the current section when
+   * `current` is not given, and to tell a section's own page from the pages below it.
+   */
+  pathname?: string;
   linkComponent?: LinkComponent;
 }
 
@@ -133,15 +138,24 @@ const styles = {
   }),
 };
 
-export function SiteHeader({ site, current, linkComponent: Link = "a" }: SiteHeaderProps) {
+export function SiteHeader({
+  site,
+  current,
+  pathname,
+  linkComponent: Link = "a",
+}: SiteHeaderProps) {
   const info = sites[site];
+  const found = pathname === undefined ? undefined : navItemForPath(site, pathname);
+  const currentKey = current ?? found?.key;
+  // "page" on the section's own page; "true" on a page within it (e.g. an article of the Code).
+  const currentValue = found?.key === currentKey && found?.exact === false ? "true" : "page";
 
   const items = nav.map((item) => {
     const props: LinkProps = {
       href: hrefFrom(site, item.site, item.path),
       className: styles.link,
       children: item.label,
-      ...(item.key === current ? { "aria-current": "page" } : {}),
+      ...(item.key === currentKey ? { "aria-current": currentValue } : {}),
     };
     return <li key={item.key}>{item.site === site ? <Link {...props} /> : <a {...props} />}</li>;
   });

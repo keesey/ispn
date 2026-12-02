@@ -1,11 +1,11 @@
 import "./globals.css";
 
-import { SiteFooter, SiteHeader } from "@ispn/ui";
+import { SiteFooter } from "@ispn/ui";
 import { css } from "@ispn/ui/css";
 import type { Metadata } from "next";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { EmailLinks } from "@/components/EmailLinks";
+import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { ORIGIN, organization, website } from "@/lib/structuredData";
 
@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en">
       <body>
         <div className={page}>
-          <SiteHeader site="phylonames" linkComponent={Link} />
+          <Header />
           <main id="main" className={main}>
             {children}
           </main>
