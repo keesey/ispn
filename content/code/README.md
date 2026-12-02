@@ -10,6 +10,8 @@ the migration over them.
   `"redirect": true` (Division II, the chapters, the appendices) have no page of their own.
   Maintained by hand.
 - `index.html`: the text of the title page at `/code/`, under the title.
+- `errata.html`: corrections to the print edition, listed on the title page under the
+  contents. Add an entry whenever the text here departs from the printed Code.
 - `<path>/index.html`: the body of the page at `/code/<path>/`, as an HTML fragment. The title
   and navigation come from `toc.json`, so the fragment holds only the text.
 

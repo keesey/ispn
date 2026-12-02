@@ -4,7 +4,7 @@ import { container, prose } from "@ispn/ui/recipes";
 import type { Metadata } from "next";
 import { codeText } from "@/components/code/codeText";
 import { JsonLd } from "@/components/JsonLd";
-import { codeHref, getToc, readPageHtml, type TocEntry } from "@/lib/code";
+import { codeHref, getToc, readErrataHtml, readPageHtml, type TocEntry } from "@/lib/code";
 import { CODE_BOOK } from "@/lib/structuredData";
 import { pageMetadata } from "@/lib/pageMetadata";
 
@@ -46,6 +46,13 @@ const styles = {
     "& li": { marginTop: "1.5" },
     "& > ul > li": { marginTop: "3" },
     "& a": { textDecoration: "none", _hover: { textDecoration: "underline" } },
+  }),
+  errata: css({
+    maxWidth: "measure",
+    marginTop: "12",
+    paddingTop: "10",
+    borderTop: "1px solid {colors.border}",
+    "& h2": { marginBottom: "4", color: "heading", fontFamily: "serif", fontSize: "2xl" },
   }),
 };
 
@@ -92,6 +99,13 @@ export default function CodeHomePage() {
       <section id="toc" className={styles.contents}>
         <h2>Contents</h2>
         <Entries entries={toc.entries} />
+      </section>
+      <section id="errata" className={styles.errata}>
+        <h2>Errata</h2>
+        <div
+          className={cx(prose(), codeText)}
+          dangerouslySetInnerHTML={{ __html: readErrataHtml() }}
+        />
       </section>
     </div>
   );

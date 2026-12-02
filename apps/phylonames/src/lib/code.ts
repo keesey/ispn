@@ -111,6 +111,11 @@ export function readPageHtml(pagePath: string): string {
   return linkSectionHeadings(readFileSync(contentFile(pagePath), "utf8"));
 }
 
+/** Corrections to the print edition, listed on the title page. */
+export function readErrataHtml(): string {
+  return readFileSync(path.join(CONTENT_DIR, "errata.html"), "utf8");
+}
+
 /** The ids in a page's body: the anchors other pages can link to. */
 export function pageIds(pagePath: string): string[] {
   return [...readFileSync(contentFile(pagePath), "utf8").matchAll(/\bid="([^"]+)"/g)].map(
