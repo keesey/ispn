@@ -1,13 +1,12 @@
 import type { NextConfig } from "next";
+import { redirects } from "./redirects";
 
 const nextConfig: NextConfig = {
-  // phylonames.org is fully static: `next build` writes plain files to out/.
-  output: "export",
   // Existing Code URLs end in a slash (e.g. /code/articles/8/) and are cited in print.
   trailingSlash: true,
-  // Static export has no image optimization server.
-  images: { unoptimized: true },
   transpilePackages: ["@ispn/ui"],
+  // Old URLs of the Code (e.g. /art8.html, /code/chapters/2/).
+  redirects: async () => redirects,
 };
 
 export default nextConfig;

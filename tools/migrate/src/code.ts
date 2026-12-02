@@ -5,7 +5,8 @@
 // Writes:
 //   content/code/<path>/index.html    body of each Code page (see content/code/README.md)
 //   content/code/index.html           the Code's title page
-//   apps/phylonames/public/...        redirect stubs for the old site's moved URLs
+//
+// and prints the old site's moved URLs as redirects, now kept in apps/phylonames/redirects.ts.
 //
 // A one-time import, kept for the record. content/code/ has since been corrected by hand (ids
 // that disagreed with their headings, broken anchors, heading levels), so rerunning this would
@@ -13,10 +14,8 @@
 import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-const ORIGIN = "https://www.phylonames.org";
 const repoRoot = path.resolve(import.meta.dirname, "../../..");
 const contentDir = path.join(repoRoot, "content/code");
-const publicDir = path.join(repoRoot, "apps/phylonames/public");
 
 const legacyDir = process.argv[2];
 if (!legacyDir) {
@@ -175,46 +174,23 @@ for (const file of htmlFiles(path.join(legacyDir, "code"))) {
   pageCount++;
 }
 
-// --- Redirect stubs --------------------------------------------------------------------------
+// --- Redirects ------------------------------------------------------------------------------
 
-function redirectStub(target: string): string {
-  const [pathname, fragment] = target.split("#");
-  // A fragment on the requested URL (e.g. /code/articles/2/#article-2.1, a citation) wins over
-  // the redirect's own. Meta refresh alone would drop it, so a script goes first.
-  return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Moved</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="${ORIGIN}${target}">
-<script>location.replace(${JSON.stringify(pathname)} + (location.hash || ${JSON.stringify(fragment ? `#${fragment}` : "")}));</script>
-<meta http-equiv="refresh" content="0; url=${target}">
-</head>
-<body>
-<p>This page has moved to <a href="${target}">${ORIGIN}${target}</a>.</p>
-</body>
-</html>
-`;
-}
+// The old site's moved URLs, printed for apps/phylonames/redirects.ts (which now maintains them).
+const redirects: [string, string][] = [
+  // Moved Code pages, e.g. /code/chapters/2 and /code/articles/1.
+  ...[...codeRedirects.keys()].map((page): [string, string] => [
+    `/code/${page}`,
+    currentUrl(`/code/${page}`),
+  ]),
+  // Pages of the site before /code/ existed, e.g. /art8.html.
+  ...readdirSync(legacyDir)
+    .filter((name) => name.endsWith(".html"))
+    .flatMap((file): [string, string][] => {
+      const target = refreshTarget(readFileSync(path.join(legacyDir, file), "utf8"));
+      return target ? [[`/${file}`, currentUrl(target)]] : [];
+    }),
+];
+for (const [source, destination] of redirects) console.log(`["${source}", "${destination}"],`);
 
-let stubCount = 0;
-// Moved Code pages, e.g. /code/chapters/2/ and /code/articles/1/.
-for (const page of codeRedirects.keys()) {
-  write(
-    path.join(publicDir, "code", page, "index.html"),
-    redirectStub(currentUrl(`/code/${page}`)),
-  );
-  stubCount++;
-}
-// Pages of the site before /code/ existed, e.g. /art8.html.
-for (const file of readdirSync(legacyDir).filter((name) => name.endsWith(".html"))) {
-  const target = refreshTarget(readFileSync(path.join(legacyDir, file), "utf8"));
-  if (!target) continue;
-  write(path.join(publicDir, file), redirectStub(currentUrl(target)));
-  stubCount++;
-}
-
-console.log(
-  `Wrote ${pageCount} pages to ${contentDir} and ${stubCount} redirects to ${publicDir}.`,
-);
+console.log(`Wrote ${pageCount} pages to ${contentDir}; ${redirects.length} redirects above.`);

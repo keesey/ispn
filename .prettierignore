@@ -5,5 +5,3 @@ yarn.lock
 content/
 styled-system/
 dist/
-# Redirect pages written by tools/migrate.
-apps/phylonames/public/

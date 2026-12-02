@@ -11,7 +11,7 @@ See [docs/REBUILD_PLAN.md](docs/REBUILD_PLAN.md) for the plan behind this reposi
 
 ```
 apps/
-  phylonames/       phylonames.org: Society pages and the static Code (Next.js, static export)
+  phylonames/       phylonames.org: Society pages and the Code (Next.js, statically generated)
   phyloregnum/      phyloregnum.org: web app and public API (Next.js)
 packages/
   ui/               design tokens, base CSS, shared header, footer, logo

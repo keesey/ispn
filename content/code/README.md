@@ -28,7 +28,7 @@ addresses (e.g. `/code/articles/8/#note-8.3.1`). Conventions:
 - Classes from the old site are kept and styled: `em.author`, `em.volume`, `cite.journal`,
   `li.citation`, `.footnotes`, `.footnote-link` and others.
 
-Old URLs that moved (e.g. `/art8.html`, `/code/chapters/2/`, `/code/articles/1/`) are served by
-redirect pages in `apps/phylonames/public/`, also written by the migration.
+Old URLs that moved (e.g. `/art8.html`, `/code/chapters/2/`, `/code/articles/1/`) redirect to
+their pages; the list is in `apps/phylonames/redirects.ts`.
 
 A page listed in `toc.json` is only built once its `index.html` exists.

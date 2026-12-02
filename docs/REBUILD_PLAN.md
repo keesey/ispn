@@ -17,7 +17,7 @@ Decisions made:
 - RegNum stack: TypeScript, Next.js, PostgreSQL.
 - RegNum moves to hosting controlled by ISPN.
 - RegNum keeps its own domain, phyloregnum.org.
-- The Code stays inside phylonames.org and is fully static.
+- The Code stays inside phylonames.org. Its pages are statically generated.
 - The Society site is built with Next.js as well, so both apps share one framework and one set of components.
 
 Recommendations still to confirm:
@@ -121,7 +121,7 @@ Supporting services:
 
 - Next.js, statically generated. No database and no runtime dependencies.
 - Code pages become content files rendered through one layout, with the navigation generated from the table of contents.
-- Every existing Code URL and anchor is preserved, including the legacy redirect stubs. The Code is cited by these addresses.
+- Every existing Code URL and anchor is preserved. The old redirect stubs become permanent HTTP redirects in the Next.js config. The Code is cited by these addresses.
 - `/events` and `/documents` and all PDFs move over unchanged.
 - PayPal membership buttons are kept as they are.
 - HTTP redirects to HTTPS on phylonames.org and phylocode.org.
