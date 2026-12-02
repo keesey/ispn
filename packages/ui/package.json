@@ -4,7 +4,8 @@
   "description": "Design tokens, base CSS and shared components for the ISPN sites",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles.css"
   },
   "scripts": {
     "lint": "eslint .",
@@ -17,5 +18,8 @@
   },
   "peerDependencies": {
     "react": "^19.0.0"
-  }
+  },
+  "sideEffects": [
+    "*.css"
+  ]
 }
