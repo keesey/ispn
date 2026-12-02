@@ -53,10 +53,10 @@ function FeaturedItem({ item }: { item: NewsItem }) {
   );
 }
 
-/** News items marked `featured`, newest first, for the home page. */
+/** The three newest news items, for the home page. */
 export function FeaturedNews() {
-  const featured = listNews().filter((item) => item.featured);
-  if (featured.length === 0) return null;
+  const latest = listNews().slice(0, 3);
+  if (latest.length === 0) return null;
   return (
     <section className={cx(container(), styles.section)} aria-labelledby="latest-news">
       <div className={styles.heading}>
@@ -66,7 +66,7 @@ export function FeaturedNews() {
         </Link>
       </div>
       <ul className={styles.list}>
-        {featured.map((item) => (
+        {latest.map((item) => (
           <FeaturedItem key={item.id} item={item} />
         ))}
       </ul>

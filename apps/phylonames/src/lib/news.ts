@@ -15,8 +15,6 @@ export interface NewsItem {
   summary?: string;
   /** Where the item leads, when it has no page of its own. */
   link?: { href: string; label: string };
-  /** Shown on the home page. */
-  featured?: boolean;
   /** The article, as HTML, if the item has a page of its own. */
   html?: string;
 }

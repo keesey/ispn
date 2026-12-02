@@ -78,8 +78,8 @@ export default function HomePage() {
               <a href="https://mapress.com/bpn">The Bulletin</a>
             </h2>
             <p>
-              <cite>The Bulletin of Phylogenetic Nomenclature</cite> is peer-reviewed journal of the{" "}
-              <abbr title="International Society for Phylogenetic Nomenclature">ISPN</abbr> that
+              <cite>The Bulletin of Phylogenetic Nomenclature</cite> is a peer-reviewed journal of
+              the <abbr title="International Society for Phylogenetic Nomenclature">ISPN</abbr> that
               aims to publish articles essential to the operation of the <cite>PhyloCode</cite>.
             </p>
           </article>

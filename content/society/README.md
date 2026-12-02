@@ -13,7 +13,7 @@ repository.
   mailing address. The Treasurer's name and email come from `governance.json`.
 - `news/<id>.md`: one news item each, named by date (`2024-10-02`, or `2020-06-08-a` and `-b`
   for two on one day). Frontmatter: `title`, `date`, `summary`, optional `link` (`href` and
-  `label`), and `featured` (shown on the home page). An item with text below its frontmatter gets
+  `label`). The three newest items appear on the home page. An item with text below its frontmatter gets
   its own page at `/news/<id>`.
 - `paypal.json`: the PayPal account that membership and donation buttons pay into. It changes
   with the treasurer.
