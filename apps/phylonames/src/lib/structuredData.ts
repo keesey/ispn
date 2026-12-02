@@ -37,8 +37,6 @@ export function organization(): Thing {
     logo: absolute("/logo.png"),
     description:
       "The International Society for Phylogenetic Nomenclature encourages the development and use of phylogenetic nomenclature and oversees the implementation of a code of rules to govern it, the PhyloCode.",
-    // Who to contact about the site. (schema.org has no SiteContact type; a ContactPoint on the
-    // organization is the standard form.)
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "webmaster",
@@ -61,7 +59,7 @@ export function website(): Thing {
   };
 }
 
-/** The PhyloCode as a book: the web version, with the printed edition as the same work. */
+/** The PhyloCode as a book */
 export function codeBook(title: string, shortTitle: string, authors: string[]): Thing {
   return {
     "@type": "Book",
@@ -70,12 +68,18 @@ export function codeBook(title: string, shortTitle: string, authors: string[]): 
     alternateName: shortTitle,
     url: absolute("/code"),
     author: authors.map((name) => ({ "@type": "Person", name })),
-    publisher: { "@id": ORGANIZATION_ID },
-    bookEdition: "Version 6",
-    // Ratified by the Committee on Phylogenetic Nomenclature.
-    datePublished: "2019-01-20",
+    publisher: {
+      "@type": "Organization",
+      "@id": "https://www.routledge.com/about-us/crc-press",
+      name: "CRC Press",
+      alternateName: "CRC Press (Taylor & Francis Group)",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://www.routledge.com/rsc/images/crccms/blog/crc-press-logo.png",
+      },
+    },
+    datePublished: "2020-04-29",
     inLanguage: "en",
-    // The printed edition (CRC Press, 2020).
     sameAs: "https://doi.org/10.1201/9780429446320",
   };
 }
