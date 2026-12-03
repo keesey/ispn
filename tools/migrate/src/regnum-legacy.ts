@@ -322,6 +322,7 @@ const PARTICLES = new Set([
   "ex",
   "in",
   "et",
+  "al.",
   "f.",
   "fil.",
   "d'",
@@ -342,14 +343,29 @@ export function authorityAfter(
   const match = pattern.exec(definition);
   if (!match) return undefined;
   const rest = definition.slice(match.index + match[0].length, match.index + match[0].length + 160);
-  const found =
-    rest.match(/^\s*\(([^()\d]+?),?\s+(\d{4})\)/) ?? // (Linnaeus 1758)
-    rest.match(/^\s*(?:\([^()]*\)\s*)?([^()\d;:]+?),?\s+(\d{4})\b/); // (Linnaeus) Linnaeus 1759
-  if (!found) return undefined;
-  const authors = found[1]!.replace(/\s+/g, " ").trim();
+  const dated =
+    rest.match(/^\s*\(([^()\d]+?),?\s+(\d{4}[a-z]?)\)/) ?? // (Linnaeus 1758)
+    // (Linnaeus) Linnaeus 1759, Cope 1872b, Linnaeus,1758, Cuvier in Cuvier and Valenciennes (1829)
+    rest.match(/^\s*(?:\([^()]*\)\s*)?([^()\d;:]+?)(?:,\s*|\s+)\(?(\d{4}[a-z]?)\b/);
+  const withYear = dated && authorsIn(dated[1]!);
+  if (withYear) return { authors: withYear, year: dated[2]! };
+  // Botanical citations often give no year: "Benthamiella skottsbergii Soriano, and …". The
+  // authors are then the capitalized names (and "&", "ex", "f.") before the next punctuation.
+  const undated = rest.match(
+    /^\s*(?:\([^()]*\)\s*)?((?:\p{Lu}[\p{L}'’.-]*)(?:,?\s+(?:\p{Lu}[\p{L}'’.-]*|&|ex|et|f\.|fil\.|in))*)(?=\s*(?:[,;(]|\.?$|\.\s|\s(?:and|or|but|nor|not)\b))/u,
+  );
+  const withoutYear = undated && authorsIn(undated[1]!.replace(/\s+(?:&|ex|et|in)$/, ""));
+  return withoutYear ? { authors: withoutYear, year: "" } : undefined;
+}
+
+/** An authority as the other specifiers write it ("Shear & Dodge"), if it looks like one. */
+function authorsIn(text: string): string | undefined {
+  const authors = text
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/,? and (?=\p{Lu})/gu, " & ");
   const lowercase = authors.split(/[\s,&]+/).filter((w) => /^[a-z]/.test(w) && !PARTICLES.has(w));
-  if (!authors || authors.length > 80 || lowercase.length) return undefined;
-  return { authors, year: found[2]! };
+  return authors && authors.length <= 80 && !lowercase.length ? authors : undefined;
 }
 
 /** The species named in the old `abbreviation` column, with the side of "~" each is on. */
