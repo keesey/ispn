@@ -35,18 +35,23 @@ export default function HomePage() {
         <SearchForm className={styles.search} />
         <div className={prose()}>
           <p>
-            Welcome to RegNum. RegNum is the official repository of phylogenetic clade names
-            generated according to the rules of the{" "}
+            RegNum is the official repository of phylogenetic clade names generated according to the
+            rules of the{" "}
             <a href={phylonames("/code")}>
               <cite>PhyloCode</cite>
             </a>
             .
           </p>
           <p>
-            The <a href={phylonames("/")}>International Society for Phylogenetic Nomenclature</a>{" "}
+            The <a href={phylonames("/")}>International Society for Phylogenetic Nomenclature</a> (
+            <abbr title="International Society for Phylogenetic Nomenclature">ISPN</abbr>){" "}
             encourages the development and use of phylogenetic nomenclature and oversees the
             implementation of the <cite>PhyloCode</cite>. Please consider{" "}
-            <a href={phylonames("/membership")}>joining ISPN</a>.
+            <a href={phylonames("/membership")}>
+              joining the{" "}
+              <abbr title="International Society for Phylogenetic Nomenclature">ISPN</abbr>
+            </a>
+            .
           </p>
           <p>
             If you are interested in submitting clade names for review, you may{" "}
