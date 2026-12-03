@@ -1,7 +1,7 @@
 import type { ComponentType, ReactNode } from "react";
 import { css, cx } from "../styled-system/css";
 import { container } from "../styled-system/recipes";
-import { CladeMark } from "./Logo";
+import { CladeMark, RegNumMark } from "./Logo";
 import { hrefFrom, nav, navItemForPath, sites, type NavKey, type SiteKey } from "./sites";
 import { cladeBand } from "./theme/band";
 
@@ -173,7 +173,11 @@ export function SiteHeader({
       </a>
       <div className={cx(container(), styles.inner)}>
         <Link href="/" className={styles.brand}>
-          <CladeMark className={styles.mark} />
+          {site === "phyloregnum" ? (
+            <RegNumMark className={styles.mark} />
+          ) : (
+            <CladeMark className={styles.mark} />
+          )}
           <span>
             <abbr className={styles.name} title={info.fullName}>
               {info.name}

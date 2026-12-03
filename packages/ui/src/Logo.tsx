@@ -1,4 +1,5 @@
 import { useId, type SVGProps } from "react";
+import { REGNUM_MARK } from "./regnumMark";
 
 type SvgProps = Omit<SVGProps<SVGSVGElement>, "viewBox" | "children"> & {
   /** Accessible name. Pass an empty string when the logo sits beside visible text. */
@@ -86,6 +87,20 @@ export function CladeMark({ title = "", ...props }: SvgProps) {
     <svg viewBox="70 6 254 214" {...a11y(title, `${id}-title`)} {...props}>
       {title ? <title id={`${id}-title`}>{title}</title> : null}
       <Tree gradientId={`${id}-branches`} />
+    </svg>
+  );
+}
+
+/**
+ * RegNum's mark (Linnaeus at a laptop), in one color: currentColor, so it takes the text color
+ * around it, e.g. white in the site header and navy on a light page.
+ */
+export function RegNumMark({ title = "", ...props }: SvgProps) {
+  const id = useId();
+  return (
+    <svg viewBox={REGNUM_MARK.viewBox} {...a11y(title, `${id}-title`)} {...props}>
+      {title ? <title id={`${id}-title`}>{title}</title> : null}
+      <path d={REGNUM_MARK.d} fill="currentColor" />
     </svg>
   );
 }

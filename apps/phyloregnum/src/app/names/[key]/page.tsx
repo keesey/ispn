@@ -3,7 +3,10 @@ import { container } from "@ispn/ui/recipes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
+import { JsonLd } from "@/components/JsonLd";
 import { LetterNav } from "@/components/LetterNav";
+import { pageMetadata } from "@/lib/pageMetadata";
+import { breadcrumbs } from "@/lib/structuredData";
 import { findRecord, recordPath, recordsByInitial } from "@/lib/records";
 
 /**
@@ -36,11 +39,11 @@ async function letterPage(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { letter, records } = await letterPage(params);
-  return {
+  return pageMetadata({
     title: `Names starting with ${letter}`,
     description: `The ${records.length} clade names starting with ${letter} registered in RegNum, the registration database of the PhyloCode.`,
-    alternates: { canonical: `/names/${letter}` },
-  };
+    path: `/names/${letter}`,
+  });
 }
 
 const styles = {
@@ -63,6 +66,7 @@ export default async function LetterPage({ params }: Props) {
   const { letter, records } = await letterPage(params);
   return (
     <div className={cx(container(), styles.page)}>
+      <JsonLd data={breadcrumbs([{ name: "Names", path: "/names" }, { name: letter }])} />
       <p className={styles.crumbs}>
         <Link href="/names">Names</Link>
       </p>

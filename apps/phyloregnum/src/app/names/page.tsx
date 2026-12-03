@@ -2,15 +2,18 @@ import { css, cx } from "@ispn/ui/css";
 import { container } from "@ispn/ui/recipes";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 import { SearchForm } from "@/components/SearchForm";
+import { pageMetadata } from "@/lib/pageMetadata";
+import { breadcrumbs } from "@/lib/structuredData";
 import { listRecords, recordsByInitial } from "@/lib/records";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Registered names",
   description:
     "Every clade name registered in RegNum, the registration database of the PhyloCode, by initial letter.",
-  alternates: { canonical: "/names" },
-};
+  path: "/names",
+});
 
 const styles = {
   page: css({ paddingBlock: "12" }),
@@ -47,6 +50,7 @@ export default function NamesPage() {
   const total = listRecords().length;
   return (
     <div className={cx(container(), styles.page)}>
+      <JsonLd data={breadcrumbs([{ name: "Names" }])} />
       <h1 className={styles.title}>Registered names</h1>
       <p className={styles.lede}>
         {total.toLocaleString("en")} clade names registered under the <cite>PhyloCode</cite>. Search

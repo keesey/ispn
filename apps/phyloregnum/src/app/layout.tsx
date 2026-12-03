@@ -2,18 +2,31 @@ import "./globals.css";
 
 import { SiteFooter, SiteHeader, sites } from "@ispn/ui";
 import { css } from "@ispn/ui/css";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { DESCRIPTION, siteOpenGraph, siteTwitter } from "@/lib/pageMetadata";
+import { ORGANIZATION, WEBSITE } from "@/lib/structuredData";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+/**
+ * Defaults for every page. No canonical URL or og:url here: pages inherit what the layout sets,
+ * so each page gives its own (see pageMetadata).
+ */
 export const metadata: Metadata = {
+  description: DESCRIPTION,
+  openGraph: siteOpenGraph(),
+  twitter: siteTwitter(),
   metadataBase: new URL(sites.phyloregnum.origin),
   title: {
-    default: "RegNum",
+    default: sites.phyloregnum.fullName,
     template: "%s | RegNum",
   },
-  description: "RegNum, the registration database for phylogenetic names under the PhyloCode.",
+  applicationName: "RegNum",
 };
+
+/** The header's navy, for the browser's toolbar on phones. */
+export const viewport: Viewport = { themeColor: "#04293d" };
 
 const page = css({ display: "flex", flexDirection: "column", minHeight: "100vh" });
 const main = css({ flex: "1" });
@@ -28,6 +41,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             {children}
           </main>
           <SiteFooter site="phyloregnum" />
+          <JsonLd data={[ORGANIZATION, WEBSITE]} />
         </div>
       </body>
     </html>

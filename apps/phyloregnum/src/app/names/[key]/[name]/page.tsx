@@ -7,6 +7,9 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Citation } from "@/components/Citation";
 import { Inline } from "@/components/Inline";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata } from "@/lib/pageMetadata";
+import { breadcrumbs, taxonName } from "@/lib/structuredData";
 import {
   findRecord,
   initialOf,
@@ -46,12 +49,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   ]
     .filter(Boolean)
     .join(" ");
-  return {
+  // The preview image comes from opengraph-image.tsx beside this page.
+  return pageMetadata({
     title: record.name,
     description: plainText(description).slice(0, 300),
-    alternates: { canonical: recordPath(record) },
-    openGraph: { title: record.name, url: recordPath(record), type: "article" },
-  };
+    path: recordPath(record),
+    siteImage: false,
+  });
 }
 
 const styles = {
@@ -207,6 +211,16 @@ export default async function RecordPage({ params }: Props) {
 
   return (
     <article className={cx(container(), styles.page)}>
+      <JsonLd
+        data={[
+          taxonName(record),
+          breadcrumbs([
+            { name: "Names", path: "/names" },
+            { name: initialOf(record.name), path: `/names/${initialOf(record.name)}` },
+            { name: record.name },
+          ]),
+        ]}
+      />
       <header>
         <p className={styles.crumbs}>
           <Link href="/names">Names</Link> ›{" "}

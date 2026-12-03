@@ -4,6 +4,9 @@ import { container, prose } from "@ispn/ui/recipes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CodeLink as C } from "@/components/CodeLink";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata } from "@/lib/pageMetadata";
+import { absolute, ORGANIZATION_ID } from "@/lib/structuredData";
 import { findRecord, recordPath } from "@/lib/records";
 
 /**
@@ -14,11 +17,26 @@ import { findRecord, recordPath } from "@/lib/records";
 
 const TITLE = "A Brief Guide to Establishing Phylogenetically Defined Names";
 
-export const metadata: Metadata = {
+const DESCRIPTION =
+  "A checklist of what the PhyloCode requires to establish a clade name: the publication, the protologue, the name, its phylogenetic definition, and registration in RegNum.";
+
+export const metadata: Metadata = pageMetadata({
   title: TITLE,
-  description:
-    "A checklist of what the PhyloCode requires to establish a clade name: the publication, the protologue, the name, its phylogenetic definition, and registration in RegNum.",
-  alternates: { canonical: "/guide" },
+  description: DESCRIPTION,
+  path: "/guide",
+});
+
+const AUTHORS = ["Philip D. Cantino", "Kevin de Queiroz", "Nico Cellinese"];
+
+const STRUCTURED_DATA = {
+  "@type": "Article",
+  headline: `${TITLE} under the International Code of Phylogenetic Nomenclature (PhyloCode)`,
+  description: DESCRIPTION,
+  author: AUTHORS.map((name) => ({ "@type": "Person", name })),
+  url: absolute("/guide"),
+  sameAs: "https://doi.org/10.11646/bpn.1.2.1",
+  publisher: { "@id": ORGANIZATION_ID },
+  inLanguage: "en",
 };
 
 const styles = {
@@ -51,6 +69,7 @@ function Name({ number, children }: { number: number; children: string }) {
 export default function GuidePage() {
   return (
     <article className={cx(container(), styles.page)}>
+      <JsonLd data={STRUCTURED_DATA} />
       <header>
         <h1 className={styles.title}>
           {TITLE} under the <cite>International Code of Phylogenetic Nomenclature (PhyloCode)</cite>
