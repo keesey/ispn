@@ -7,6 +7,9 @@ import { SearchForm } from "@/components/SearchForm";
 import { DESCRIPTION, pageMetadata } from "@/lib/pageMetadata";
 import { listRecords } from "@/lib/records";
 
+/** Rebuilt in the background at most hourly, so changes in the database appear. */
+export const revalidate = 3600;
+
 export const metadata: Metadata = pageMetadata({ description: DESCRIPTION, path: "/" });
 
 const styles = {
@@ -64,8 +67,8 @@ const phylonames = (path: string) => hrefFrom("phyloregnum", "phylonames", path)
 
 const ISPN = <abbr title="International Society for Phylogenetic Nomenclature">ISPN</abbr>;
 
-export default function HomePage() {
-  const count = listRecords().length;
+export default async function HomePage() {
+  const count = (await listRecords()).length;
   return (
     <section className={styles.section}>
       <div className={container()}>

@@ -9,6 +9,9 @@ import { pageMetadata } from "@/lib/pageMetadata";
 import { breadcrumbs } from "@/lib/structuredData";
 import { findRecord, recordPath, recordsByInitial } from "@/lib/records";
 
+/** Rebuilt in the background at most hourly, so changes in the database appear. */
+export const revalidate = 3600;
+
 /**
  * Two kinds of address share this level of /names:
  * - /names/A: the names starting with a letter.
@@ -17,8 +20,8 @@ import { findRecord, recordPath, recordsByInitial } from "@/lib/records";
 type Props = { params: Promise<{ key: string }> };
 
 /** Letter pages are prerendered; record numbers are redirected on request. */
-export function generateStaticParams() {
-  return recordsByInitial()
+export async function generateStaticParams() {
+  return (await recordsByInitial())
     .filter(({ records }) => records.length)
     .map(({ letter }) => ({ key: letter }));
 }
@@ -26,13 +29,13 @@ export function generateStaticParams() {
 async function letterPage(params: Props["params"]) {
   const { key } = await params;
   if (/^\d+$/.test(key)) {
-    const record = findRecord(Number(key));
+    const record = await findRecord(Number(key));
     if (!record) notFound();
     permanentRedirect(recordPath(record));
   }
   if (!/^[a-z]$/i.test(key)) notFound();
   if (key !== key.toUpperCase()) permanentRedirect(`/names/${key.toUpperCase()}`);
-  const group = recordsByInitial().find(({ letter }) => letter === key);
+  const group = (await recordsByInitial()).find(({ letter }) => letter === key);
   if (!group?.records.length) notFound();
   return group;
 }

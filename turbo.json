@@ -5,6 +5,9 @@
     "build": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      // RegNum's pages are built from its database. Passed through, not hashed: the cache can't
+      // see the database's contents anyway, and pages regenerate from it after deployment.
+      "passThroughEnv": ["DATABASE_URL"],
       "outputs": [".next/**", "!.next/cache/**", "out/**", "dist/**", "styled-system/**"]
     },
     "lint": {

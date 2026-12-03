@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { CladeBand, COLORS, gelasio, MARK_ASPECT, markDataUri } from "@/lib/brandImages";
-import { findRecord, isUnpublished } from "@/lib/records";
+import { definitionTypeLabel, findRecord, isUnpublished, NAME_TYPES } from "@/lib/records";
 
 /**
  * A record's preview image when it is shared: the name in Gelasio italic, its status and
@@ -12,18 +12,16 @@ export const contentType = "image/png";
 
 type Props = { params: Promise<{ key: string; name: string }> };
 
-const STATUS = { new: "New clade name", converted: "Converted clade name" } as const;
-
 export default async function RecordImage({ params }: Props) {
   const { key } = await params;
-  const record = /^\d+$/.test(key) ? findRecord(Number(key)) : undefined;
+  const record = /^\d+$/.test(key) ? await findRecord(Number(key)) : undefined;
   const name = record?.name ?? "RegNum";
   // As large as fits on one line (1040 pixels): Gelasio semibold italic averages about 0.62 em
   // per character, more for capitals and m's, so this leaves a little room.
   const fontSize = Math.min(150, Math.floor(1040 / (name.length * 0.62)));
-  const details = [record?.status && STATUS[record.status], record?.definitionType]
-    .filter(Boolean)
-    .join(" · ");
+  const details = record
+    ? `${NAME_TYPES[record.registration.name.type]} · ${definitionTypeLabel(record)}`
+    : "";
   const markHeight = 64;
 
   return new ImageResponse(

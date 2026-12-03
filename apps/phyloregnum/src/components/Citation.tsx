@@ -1,54 +1,64 @@
-import type { SnapshotCitation } from "@ispn/regnum-schema";
-import { peopleNames } from "@/lib/records";
+import type { Publication } from "@ispn/regnum-schema";
+import { peopleNames, yearOf } from "@/lib/records";
 import { Inline } from "./Inline";
 
 /**
  * A reference, formatted from its fields: "Schulte, J. S., K. de Queiroz & O. Torres-Carvajal
  * (2020). Acrodonta. Pp. 1169–1174 in Phylonyms … (K. de Queiroz, …, eds.). CRC Press, Boca
- * Raton, FL." Falls back to the old site's own formatting when the fields are missing.
+ * Raton, FL." A reference imported only as text (no authors, type "other") is shown as it is.
  */
-export function Citation({ citation }: { citation: SnapshotCitation }) {
-  if (!citation.title && !citation.sectionTitle) return <Inline text={citation.summary} />;
-  const pages = citation.pages?.replace(/-/g, "–");
-  const doi = citation.doi;
-  const container = citation.sectionTitle ? citation.title : (citation.journal ?? undefined);
-  const title = citation.sectionTitle ?? citation.title;
-  const place = [citation.publisher, citation.city].filter(Boolean).join(", ");
+export function Citation({ publication: p }: { publication: Publication }) {
+  const link = p.doi ? (
+    <>
+      {" "}
+      <a href={`https://doi.org/${p.doi}`}>doi:{p.doi}</a>
+    </>
+  ) : p.url ? (
+    <>
+      {" "}
+      <a href={p.url}>{p.url}</a>
+    </>
+  ) : null;
+
+  if (p.type === "other" && !p.authors.length) {
+    // The old site's preformatted text; it may already include its DOI.
+    return (
+      <>
+        <Inline text={p.title} />
+        {p.doi && !p.title.includes(p.doi) && link}
+      </>
+    );
+  }
+
+  const chapter = p.type === "chapter";
+  const pages = p.pages?.replace(/-/g, "–");
+  const container = chapter ? p.bookTitle : p.journal;
+  const year = yearOf(p);
+  const place = [p.publisher, p.place].filter(Boolean).join(", ");
 
   return (
     <>
-      {peopleNames(citation.authors)}
-      {citation.year && ` (${citation.year})`}. <Inline text={title} />
-      {!/[.?!]$/.test(title ?? "") && "."}
+      {peopleNames(p.authors)}
+      {year && ` (${year})`}. <Inline text={p.title} />
+      {!/[.?!]$/.test(p.title) && "."}
       {container && (
         <>
           {" "}
-          {citation.sectionTitle && pages ? `Pp. ${pages} in ` : citation.sectionTitle ? "In " : ""}
+          {chapter && pages ? `Pp. ${pages} in ` : chapter ? "In " : ""}
           <cite>
             <Inline text={container} />
           </cite>
-          {citation.editors?.length ? ` (${peopleNames(citation.editors)}, eds.)` : ""}
-          {!citation.sectionTitle && citation.volume && ` ${citation.volume}`}
-          {!citation.sectionTitle && citation.issue && `(${citation.issue})`}
-          {!citation.sectionTitle && pages && `: ${pages}`}.
+          {p.editors?.length ? ` (${peopleNames(p.editors)}, eds.)` : ""}
+          {!chapter && p.volume && ` ${p.volume}`}
+          {!chapter && p.issue && `(${p.issue})`}
+          {!chapter && pages && `: ${pages}`}.
         </>
       )}
-      {citation.edition && ` ${ordinal(citation.edition)} edition.`}
-      {!container && citation.volume && ` Vol. ${citation.volume}.`}
+      {p.edition && ` ${ordinal(p.edition)} edition.`}
+      {!container && p.volume && ` Vol. ${p.volume}.`}
       {!container && pages && ` Pp. ${pages}.`}
       {place && ` ${place}.`}
-      {doi && (
-        <>
-          {" "}
-          <a href={`https://doi.org/${doi}`}>doi:{doi}</a>
-        </>
-      )}
-      {!doi && citation.url && (
-        <>
-          {" "}
-          <a href={citation.url}>{citation.url}</a>
-        </>
-      )}
+      {link}
     </>
   );
 }

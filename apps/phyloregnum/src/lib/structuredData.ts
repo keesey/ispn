@@ -1,4 +1,4 @@
-import type { SnapshotCitation, SnapshotPerson } from "@ispn/regnum-schema";
+import type { PersonName, Publication } from "@ispn/regnum-schema";
 import { sites } from "@ispn/ui";
 import { personName, plainText, recordPath, type RegNumRecord } from "./records";
 
@@ -57,35 +57,37 @@ export function breadcrumbs(items: { name: string; path?: string }[]): Thing {
   };
 }
 
-const person = (p: SnapshotPerson): Thing => ({
+const person = (p: PersonName): Thing => ({
   "@type": "Person",
   name: personName(p),
   familyName: p.family,
   ...(p.given ? { givenName: p.given } : {}),
 });
 
-function creativeWork(citation: SnapshotCitation): Thing {
-  const title = citation.sectionTitle ?? citation.title;
+const WORK_TYPES: Record<Publication["type"], string> = {
+  article: "ScholarlyArticle",
+  chapter: "Chapter",
+  book: "Book",
+  thesis: "Thesis",
+  decision: "CreativeWork",
+  other: "CreativeWork",
+};
+
+function creativeWork(p: Publication): Thing {
   return {
-    "@type":
-      citation.type === "Book" ? "Book" : citation.sectionTitle ? "Chapter" : "ScholarlyArticle",
-    ...(title ? { name: plainText(title) } : {}),
-    ...(citation.authors?.length ? { author: citation.authors.map(person) } : {}),
-    ...(citation.year && /^\d{4}$/.test(citation.year) ? { datePublished: citation.year } : {}),
-    ...(citation.sectionTitle && citation.title
-      ? { isPartOf: { "@type": "Book", name: plainText(citation.title) } }
-      : {}),
-    ...(citation.doi
-      ? { sameAs: `https://doi.org/${citation.doi}` }
-      : citation.url
-        ? { url: citation.url }
-        : {}),
+    "@type": WORK_TYPES[p.type],
+    ...(p.title ? { name: plainText(p.title) } : {}),
+    ...(p.authors.length ? { author: p.authors.map(person) } : {}),
+    ...(p.date ? { datePublished: p.date } : {}),
+    ...(p.bookTitle ? { isPartOf: { "@type": "Book", name: plainText(p.bookTitle) } } : {}),
+    ...(p.doi ? { sameAs: `https://doi.org/${p.doi}` } : p.url ? { url: p.url } : {}),
   };
 }
 
 /** A registered name as a schema.org TaxonName. */
 export function taxonName(record: RegNumRecord): Thing {
   const url = absolute(recordPath(record));
+  const { registration } = record;
   return {
     "@type": "TaxonName",
     "@id": `${url}#name`,
@@ -97,13 +99,15 @@ export function taxonName(record: RegNumRecord): Thing {
         propertyID: "RegNum registration number",
         value: String(record.number),
       },
-      ...(record.uuid
-        ? [{ "@type": "PropertyValue", propertyID: "RegNum UUID", value: record.uuid }]
-        : []),
+      { "@type": "PropertyValue", propertyID: "RegNum UUID", value: registration.id },
     ],
-    ...(record.authors?.length ? { author: record.authors.map(person) } : {}),
-    ...(record.definition ? { description: plainText(record.definition) } : {}),
-    ...(record.citation ? { isBasedOn: creativeWork(record.citation) } : {}),
+    ...(registration.definitionalAuthors.length
+      ? { author: registration.definitionalAuthors.map(person) }
+      : {}),
+    ...(registration.definition.text
+      ? { description: plainText(registration.definition.text) }
+      : {}),
+    ...(registration.publication ? { isBasedOn: creativeWork(registration.publication) } : {}),
     isPartOf: { "@id": WEBSITE_ID },
   };
 }

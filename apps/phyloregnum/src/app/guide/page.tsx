@@ -9,6 +9,9 @@ import { pageMetadata } from "@/lib/pageMetadata";
 import { absolute, ORGANIZATION_ID } from "@/lib/structuredData";
 import { findRecord, recordPath } from "@/lib/records";
 
+/** Rebuilt in the background at most hourly, so changes in the database appear. */
+export const revalidate = 3600;
+
 /**
  * "A Brief Guide to Establishing Phylogenetically Defined Names under the PhyloCode", by
  * Cantino, de Queiroz and Cellinese, converted from the PDF in FLMNH's regnum-documentation
@@ -61,8 +64,8 @@ const styles = {
 const code = (path: string) => hrefFrom("phyloregnum", "phylonames", path);
 
 /** A registered name in the sample protologues, linked to its record. */
-function Name({ number, children }: { number: number; children: string }) {
-  const record = findRecord(number);
+async function Name({ number, children }: { number: number; children: string }) {
+  const record = await findRecord(number);
   return <em>{record ? <Link href={recordPath(record)}>{children}</Link> : children}</em>;
 }
 

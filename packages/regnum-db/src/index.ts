@@ -1,4 +1,11 @@
 // RegNum's database: Drizzle tables (from the model in @ispn/regnum-schema), and the connection.
 export * as tables from "./schema.ts";
 export { createDb, db, type Db } from "./client.ts";
-export { insertRegistration, loadRegistration } from "./registrations.ts";
+export {
+  insertRegistration,
+  loadPublicRegistrations,
+  loadRegistration,
+  loadRegistrations,
+  PUBLIC_STATUSES,
+  type PublicRegistration,
+} from "./registrations.ts";

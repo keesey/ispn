@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Inline } from "@/components/Inline";
 import { SearchForm } from "@/components/SearchForm";
 import { UnpublishedBadge } from "@/components/UnpublishedBadge";
-import { isUnpublished, recordPath } from "@/lib/records";
+import { definitionTypeLabel, isUnpublished, nameString, recordPath } from "@/lib/records";
 import { search, type SearchResult } from "@/lib/search";
 
 type Param = string | string[] | undefined;
@@ -59,7 +59,7 @@ function excerpt(text: string, length = 220): string {
 
 export default async function SearchPage({ searchParams }: Props) {
   const query = await queryOf(searchParams);
-  const results = query ? search(query) : [];
+  const results = query ? await search(query) : [];
 
   return (
     <div className={cx(container(), styles.page)}>
@@ -86,15 +86,15 @@ export default async function SearchPage({ searchParams }: Props) {
               </Link>
               {isUnpublished(record) && <UnpublishedBadge className={styles.unpublished} />}
               <p className={styles.nameString}>
-                <Inline text={record.nameString} />
+                <Inline text={nameString(record)} />
               </p>
-              {record.definition && (
+              {record.registration.definition.text && (
                 <p className={styles.definition}>
-                  <Inline text={excerpt(record.definition)} />
+                  <Inline text={excerpt(record.registration.definition.text)} />
                 </p>
               )}
               <p className={styles.meta}>
-                {[`No. ${record.number}`, record.definitionType, MATCHED[matched]]
+                {[`No. ${record.number}`, definitionTypeLabel(record), MATCHED[matched]]
                   .filter(Boolean)
                   .join(" · ")}
               </p>

@@ -1,14 +1,18 @@
 import type {
   Author,
   CladeName,
+  ConservationStatus,
   Definition,
+  NameRegistration,
   PreexistingName,
   Publication,
   ReferencePhylogeny,
   Registration,
+  RegistrationNumber,
   Specifier,
 } from "@ispn/regnum-schema";
-import { asc, eq } from "drizzle-orm";
+import { and, asc, eq, inArray, isNotNull, type SQL } from "drizzle-orm";
+import type { AnyPgColumn } from "drizzle-orm/pg-core";
 import type { Db } from "./client.ts";
 import * as t from "./schema.ts";
 
@@ -298,180 +302,311 @@ function toSpecifier(row: typeof t.specifiers.$inferSelect): Specifier {
   }
 }
 
+function toAuthor(row: typeof t.registrationAuthors.$inferSelect): Author {
+  return defined({
+    family: row.family,
+    given: orUndefined(row.given),
+    suffix: orUndefined(row.suffix),
+    accountId: orUndefined(row.accountId),
+    orcid: orUndefined(row.orcid),
+    email: row.email,
+    mailingAddress: orUndefined(row.mailingAddress),
+    phone: orUndefined(row.phone),
+    fax: orUndefined(row.fax),
+    homepage: orUndefined(row.homepage),
+  });
+}
+
+/** Rows grouped by registration, keeping their order. */
+function byRegistration<R extends { registrationId: string }>(rows: R[]): Map<string, R[]> {
+  const map = new Map<string, R[]>();
+  for (const row of rows) {
+    const list = map.get(row.registrationId);
+    if (list) list.push(row);
+    else map.set(row.registrationId, [row]);
+  }
+  return map;
+}
+
+const EMPTY_PUBLICATION: Publication = { type: "other", authors: [], title: "" };
+
+/**
+ * The registrations matching `where` (all of them, without it), with everything belonging to
+ * each: a fixed number of queries however many there are.
+ */
+export async function loadRegistrations(db: Db, where?: SQL): Promise<Registration[]> {
+  const regs = await db
+    .select()
+    .from(t.registrations)
+    .where(where)
+    .orderBy(asc(t.registrations.number));
+  if (!regs.length) return [];
+  const ids = regs.map((r) => r.id);
+  const of = <C extends AnyPgColumn>(column: C) => inArray(column, ids);
+
+  const [
+    nameRows,
+    definitionRows,
+    specifierRows,
+    phylogenyRows,
+    authorRows,
+    events,
+    annotationRows,
+    conservationRows,
+    relativeRows,
+  ] = await Promise.all([
+    db.select().from(t.names).where(of(t.names.registrationId)),
+    db.select().from(t.definitions).where(of(t.definitions.registrationId)),
+    db
+      .select()
+      .from(t.specifiers)
+      .where(of(t.specifiers.registrationId))
+      .orderBy(asc(t.specifiers.position)),
+    db
+      .select()
+      .from(t.referencePhylogenies)
+      .where(of(t.referencePhylogenies.registrationId))
+      .orderBy(asc(t.referencePhylogenies.position)),
+    db
+      .select()
+      .from(t.registrationAuthors)
+      .where(of(t.registrationAuthors.registrationId))
+      .orderBy(asc(t.registrationAuthors.position)),
+    db
+      .select()
+      .from(t.statusEvents)
+      .where(of(t.statusEvents.registrationId))
+      .orderBy(asc(t.statusEvents.at)),
+    db
+      .select()
+      .from(t.annotations)
+      .where(of(t.annotations.registrationId))
+      .orderBy(asc(t.annotations.createdAt)),
+    db.select().from(t.conservation).where(of(t.conservation.registrationId)),
+    db
+      .select({
+        registrationId: t.conservationRelative.registrationId,
+        id: t.conservationRelative.otherId,
+        number: t.registrations.number,
+      })
+      .from(t.conservationRelative)
+      .innerJoin(t.registrations, eq(t.registrations.id, t.conservationRelative.otherId))
+      .where(of(t.conservationRelative.registrationId)),
+  ]);
+
+  const publicationIds = new Set<string>();
+  for (const pid of [
+    ...regs.flatMap((r) => [r.publicationId, r.cpnDecisionId]),
+    ...nameRows.flatMap((n) => [n.preexistingPublicationId, n.replacedPublicationId]),
+    ...phylogenyRows.map((p) => p.publicationId),
+    ...annotationRows.map((a) => a.sourceId),
+    ...conservationRows.map((c) => c.decisionId),
+  ]) {
+    if (pid) publicationIds.add(pid);
+  }
+  const publications = new Map(
+    publicationIds.size
+      ? (
+          await db
+            .select()
+            .from(t.publications)
+            .where(inArray(t.publications.id, [...publicationIds]))
+        ).map((row) => [row.id, toPublication(row)])
+      : [],
+  );
+  const pub = (pid: string | null) => (pid ? publications.get(pid) : undefined);
+
+  const names = new Map(nameRows.map((n) => [n.registrationId, n]));
+  const definitions = new Map(definitionRows.map((d) => [d.registrationId, d]));
+  const conservations = new Map(conservationRows.map((c) => [c.registrationId, c]));
+  const specifiers = byRegistration(specifierRows);
+  const phylogenies = byRegistration(phylogenyRows);
+  const authors = byRegistration(authorRows);
+  const history = byRegistration(events);
+  const annotations = byRegistration(annotationRows);
+  const relatives = byRegistration(relativeRows);
+
+  return regs.map((reg): Registration => {
+    const { id } = reg;
+    const definition = definitions.get(id);
+    if (!definition) throw new Error(`Registration ${id} has no definition`);
+    const authorsOf = (role: "definitional" | "nominal") =>
+      (authors.get(id) ?? []).filter((a) => a.role === role).map(toAuthor);
+
+    const base = defined({
+      id,
+      number:
+        reg.number === null ? undefined : { value: reg.number, permanent: reg.numberPermanent },
+      status: reg.status,
+      history: (history.get(id) ?? []).map((e) =>
+        defined({
+          at: e.at.toISOString(),
+          from: orUndefined(e.from),
+          to: e.to,
+          by: e.by,
+          comment: orUndefined(e.comment),
+        }),
+      ),
+      definition: defined({
+        type: definition.type,
+        typeDescription: orUndefined(definition.typeDescription),
+        text: definition.text,
+        abbreviated: orUndefined(definition.abbreviated),
+        qualifyingClause: orUndefined(definition.qualifyingClause),
+        specifiers: (specifiers.get(id) ?? []).map(toSpecifier),
+        crownClade:
+          definition.crownCladeId || definition.crownCladeNumber !== null
+            ? defined({
+                id: definition.crownCladeId ?? "",
+                number: orUndefined(definition.crownCladeNumber),
+              })
+            : undefined,
+        referencePhylogenies: (phylogenies.get(id) ?? []).map((p): ReferencePhylogeny =>
+          defined({
+            publication: pub(p.publicationId),
+            figure: orUndefined(p.figure),
+            url: orUndefined(p.url),
+            accession: orUndefined(p.accession),
+            specifierNote: orUndefined(p.specifierNote),
+          }),
+        ),
+        apomorphyStatement: orUndefined(definition.apomorphyStatement),
+        extantMeaning: orUndefined(definition.extantMeaning),
+      }),
+      definitionalAuthors: authorsOf("definitional"),
+      publication: pub(reg.publicationId),
+      authorComments: orUndefined(reg.authorComments),
+      annotations: (annotations.get(id) ?? []).map((a) =>
+        defined({
+          kind: a.kind,
+          date: a.date,
+          text: a.text,
+          source: pub(a.sourceId),
+          by: a.by,
+        }),
+      ),
+      registeredOn: orUndefined(reg.registeredOn),
+      submitterId: reg.submitterId,
+      attachments: [],
+    });
+
+    if (reg.kind === "emendation") {
+      return defined({
+        ...base,
+        kind: "emendation" as const,
+        emends: { id: reg.emendsId ?? "" },
+        emendationType: reg.emendationType ?? "unrestricted",
+        cpnDecision: pub(reg.cpnDecisionId),
+        contactEvidence: orUndefined(reg.contactEvidence),
+      });
+    }
+
+    const name = names.get(id);
+    if (!name) throw new Error(`Name registration ${id} has no name`);
+    const c = conservations.get(id);
+    const conservation: ConservationStatus | undefined = c
+      ? defined({
+          status: c.status,
+          conditional: orUndefined(c.conditional),
+          relativeTo: (relatives.get(id) ?? []).map((r) =>
+            defined({ id: r.id, number: orUndefined(r.number) }),
+          ),
+          decision: pub(c.decisionId) ?? EMPTY_PUBLICATION,
+        })
+      : undefined;
+    const nameBase = defined({ spelling: name.spelling, conservation });
+
+    let cladeName: CladeName;
+    if (name.type === "converted") {
+      cladeName = {
+        type: "converted",
+        ...nameBase,
+        preexisting: defined({
+          spelling: name.preexistingSpelling ?? name.spelling,
+          authors: name.preexistingAuthors ?? [],
+          publication: pub(name.preexistingPublicationId) ?? EMPTY_PUBLICATION,
+          code: orUndefined(name.preexistingCode) as PreexistingName["code"],
+          links: name.preexistingLinks ?? [],
+        }),
+      };
+    } else if (name.type === "replacement") {
+      cladeName = {
+        type: "replacement",
+        ...nameBase,
+        replaced: defined({
+          id: name.replacedId ?? "",
+          number: orUndefined(name.replacedNumber),
+          spelling: name.replacedSpelling ?? "",
+          publication: pub(name.replacedPublicationId) ?? EMPTY_PUBLICATION,
+        }),
+        nominalAuthors: authorsOf("nominal"),
+      };
+    } else {
+      cladeName = { type: "new", ...nameBase };
+    }
+    return { ...base, kind: "name", name: cladeName };
+  });
+}
+
 /** A registration by id or registration number, with everything belonging to it. */
 export async function loadRegistration(
   db: Db,
   key: { id: string } | { number: number },
 ): Promise<Registration | undefined> {
-  const reg = await db.query.registrations.findFirst({
-    where: "id" in key ? eq(t.registrations.id, key.id) : eq(t.registrations.number, key.number),
-  });
-  if (!reg) return undefined;
-  const id = reg.id;
+  const [registration] = await loadRegistrations(
+    db,
+    "id" in key ? eq(t.registrations.id, key.id) : eq(t.registrations.number, key.number),
+  );
+  return registration;
+}
 
-  const publicationIds = new Set<string>();
-  const [name, definition, specifierRows, phylogenyRows, authorRows, events, annotationRows] =
-    await Promise.all([
-      db.query.names.findFirst({ where: eq(t.names.registrationId, id) }),
-      db.query.definitions.findFirst({ where: eq(t.definitions.registrationId, id) }),
-      db
-        .select()
-        .from(t.specifiers)
-        .where(eq(t.specifiers.registrationId, id))
-        .orderBy(asc(t.specifiers.position)),
-      db
-        .select()
-        .from(t.referencePhylogenies)
-        .where(eq(t.referencePhylogenies.registrationId, id))
-        .orderBy(asc(t.referencePhylogenies.position)),
-      db
-        .select()
-        .from(t.registrationAuthors)
-        .where(eq(t.registrationAuthors.registrationId, id))
-        .orderBy(asc(t.registrationAuthors.role), asc(t.registrationAuthors.position)),
-      db
-        .select()
-        .from(t.statusEvents)
-        .where(eq(t.statusEvents.registrationId, id))
-        .orderBy(asc(t.statusEvents.at)),
-      db
-        .select()
-        .from(t.annotations)
-        .where(eq(t.annotations.registrationId, id))
-        .orderBy(asc(t.annotations.createdAt)),
-    ]);
-  if (!definition) throw new Error(`Registration ${id} has no definition`);
+// ── Public view ────────────────────────────────────────────────────────────────────────────
 
-  for (const pid of [
-    reg.publicationId,
-    reg.cpnDecisionId,
-    name?.preexistingPublicationId,
-    name?.replacedPublicationId,
-    ...phylogenyRows.map((p) => p.publicationId),
-    ...annotationRows.map((a) => a.sourceId),
-  ]) {
-    if (pid) publicationIds.add(pid);
-  }
-  const publications = new Map<string, Publication>();
-  for (const pid of publicationIds) {
-    const row = await db.query.publications.findFirst({ where: eq(t.publications.id, pid) });
-    if (row) publications.set(pid, toPublication(row));
-  }
-  const pub = (pid: string | null) => (pid ? publications.get(pid) : undefined);
+/** Statuses shown publicly: registered names are shown as not yet published (Rec. 8B). */
+export const PUBLIC_STATUSES = ["registered", "published"] as const;
 
-  const toAuthor = (row: typeof t.registrationAuthors.$inferSelect): Author =>
+/** A registration as the public sees it: numbered, and without the fields marked PRIVATE. */
+export type PublicRegistration = NameRegistration & { number: RegistrationNumber };
+
+/** Removes what the model marks PRIVATE: contact details, accounts, who did what. */
+function publicView(r: NameRegistration & { number: RegistrationNumber }): PublicRegistration {
+  const author = (a: Author): Author =>
     defined({
-      family: row.family,
-      given: orUndefined(row.given),
-      suffix: orUndefined(row.suffix),
-      accountId: orUndefined(row.accountId),
-      orcid: orUndefined(row.orcid),
-      email: row.email,
-      mailingAddress: orUndefined(row.mailingAddress),
-      phone: orUndefined(row.phone),
-      fax: orUndefined(row.fax),
-      homepage: orUndefined(row.homepage),
+      family: a.family,
+      given: a.given,
+      suffix: a.suffix,
+      orcid: a.orcid,
+      homepage: a.homepage,
+      email: "",
     });
+  return {
+    ...r,
+    history: r.history.map((e) => ({ ...e, by: "" })),
+    definitionalAuthors: r.definitionalAuthors.map(author),
+    annotations: r.annotations.map((a) => ({ ...a, by: "" })),
+    submitterId: "",
+    attachments: r.attachments.filter((a) => a.public),
+    name:
+      r.name.type === "replacement"
+        ? { ...r.name, nominalAuthors: r.name.nominalAuthors.map(author) }
+        : r.name,
+  };
+}
 
-  const base = defined({
-    id,
-    number: reg.number === null ? undefined : { value: reg.number, permanent: reg.numberPermanent },
-    status: reg.status,
-    history: events.map((e) =>
-      defined({
-        at: e.at.toISOString(),
-        from: orUndefined(e.from),
-        to: e.to,
-        by: e.by,
-        comment: orUndefined(e.comment),
-      }),
+/** Every public name registration, by registration number. */
+export async function loadPublicRegistrations(db: Db): Promise<PublicRegistration[]> {
+  const registrations = await loadRegistrations(
+    db,
+    and(
+      eq(t.registrations.kind, "name"),
+      inArray(t.registrations.status, [...PUBLIC_STATUSES]),
+      isNotNull(t.registrations.number),
     ),
-    definition: defined({
-      type: definition.type,
-      typeDescription: orUndefined(definition.typeDescription),
-      text: definition.text,
-      abbreviated: orUndefined(definition.abbreviated),
-      qualifyingClause: orUndefined(definition.qualifyingClause),
-      specifiers: specifierRows.map(toSpecifier),
-      crownClade:
-        definition.crownCladeId || definition.crownCladeNumber !== null
-          ? defined({
-              id: definition.crownCladeId ?? "",
-              number: orUndefined(definition.crownCladeNumber),
-            })
-          : undefined,
-      referencePhylogenies: phylogenyRows.map((p): ReferencePhylogeny =>
-        defined({
-          publication: pub(p.publicationId),
-          figure: orUndefined(p.figure),
-          url: orUndefined(p.url),
-          accession: orUndefined(p.accession),
-          specifierNote: orUndefined(p.specifierNote),
-        }),
-      ),
-      apomorphyStatement: orUndefined(definition.apomorphyStatement),
-      extantMeaning: orUndefined(definition.extantMeaning),
-    }),
-    definitionalAuthors: authorRows.filter((a) => a.role === "definitional").map(toAuthor),
-    publication: pub(reg.publicationId),
-    authorComments: orUndefined(reg.authorComments),
-    annotations: annotationRows.map((a) =>
-      defined({
-        kind: a.kind,
-        date: a.date,
-        text: a.text,
-        source: pub(a.sourceId),
-        by: a.by,
-      }),
-    ),
-    registeredOn: orUndefined(reg.registeredOn),
-    submitterId: reg.submitterId,
-    attachments: [],
-  });
-
-  if (reg.kind === "emendation") {
-    return defined({
-      ...base,
-      kind: "emendation" as const,
-      emends: { id: reg.emendsId ?? "" },
-      emendationType: reg.emendationType ?? "unrestricted",
-      cpnDecision: pub(reg.cpnDecisionId),
-      contactEvidence: orUndefined(reg.contactEvidence),
-    });
-  }
-
-  if (!name) throw new Error(`Name registration ${id} has no name`);
-  let cladeName: CladeName;
-  if (name.type === "converted") {
-    cladeName = {
-      type: "converted",
-      spelling: name.spelling,
-      preexisting: defined({
-        spelling: name.preexistingSpelling ?? name.spelling,
-        authors: name.preexistingAuthors ?? [],
-        publication: pub(name.preexistingPublicationId) ?? {
-          type: "other",
-          authors: [],
-          title: "",
-        },
-        code: orUndefined(name.preexistingCode) as PreexistingName["code"],
-        links: name.preexistingLinks ?? [],
-      }),
-    };
-  } else if (name.type === "replacement") {
-    cladeName = {
-      type: "replacement",
-      spelling: name.spelling,
-      replaced: defined({
-        id: name.replacedId ?? "",
-        number: orUndefined(name.replacedNumber),
-        spelling: name.replacedSpelling ?? "",
-        publication: pub(name.replacedPublicationId) ?? { type: "other", authors: [], title: "" },
-      }),
-      nominalAuthors: authorRows.filter((a) => a.role === "nominal").map(toAuthor),
-    };
-  } else {
-    cladeName = { type: "new", spelling: name.spelling };
-  }
-  return { ...base, kind: "name", name: cladeName };
+  );
+  return registrations
+    .filter(
+      (r): r is NameRegistration & { number: RegistrationNumber } =>
+        r.kind === "name" && !!r.number,
+    )
+    .map(publicView);
 }

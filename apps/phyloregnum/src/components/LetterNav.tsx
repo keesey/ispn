@@ -25,11 +25,11 @@ const styles = {
 };
 
 /** A–Z links to the letter pages; letters with no names yet are shown but not linked. */
-export function LetterNav({ current }: { current?: string }) {
+export async function LetterNav({ current }: { current?: string }) {
   return (
     <nav aria-label="Names by initial letter">
       <ul className={styles.list}>
-        {recordsByInitial().map(({ letter, records }) => (
+        {(await recordsByInitial()).map(({ letter, records }) => (
           <li key={letter}>
             {records.length ? (
               <Link

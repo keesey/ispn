@@ -1228,6 +1228,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@ispn/phyloregnum@workspace:apps/phyloregnum"
   dependencies:
+    "@ispn/regnum-db": "workspace:*"
     "@ispn/regnum-schema": "workspace:*"
     "@ispn/ui": "workspace:*"
     "@pandacss/dev": "npm:^2.6.0"

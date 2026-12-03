@@ -1,23 +1,73 @@
-import type { SnapshotFile, SnapshotPerson, SnapshotRecord } from "@ispn/regnum-schema";
-import snapshot from "../../data/snapshot.json";
+import { db, loadPublicRegistrations, type PublicRegistration } from "@ispn/regnum-db";
+import type { DefinitionType, PersonName, Publication } from "@ispn/regnum-schema";
 
 /**
- * Published records. For now these come from the interim snapshot of the current site
- * (data/snapshot.json, made by tools/migrate); later from the database. Pages use only these
- * functions, so the source can change underneath them.
+ * The public records, from the RegNum database (packages/regnum-db). Pages use only these
+ * functions and the record helpers below.
+ *
+ * Every public registration is loaded at once (a few queries, about 150 ms for the 752 imported
+ * ones) and kept for a minute, so building or regenerating many pages reuses one load. Pages
+ * regenerate in the background (see `revalidate` on each), so changes appear within the hour.
  */
-const records = (snapshot as SnapshotFile).records;
-const byNumber = new Map(records.map((record) => [record.number, record]));
 
-export type RegNumRecord = SnapshotRecord;
-
-/** Every published record, alphabetically by name. */
-export function listRecords(): RegNumRecord[] {
-  return [...records].sort((a, b) => a.name.localeCompare(b.name, "en"));
+export interface RegNumRecord {
+  /** The registration number (Art. 8.1). */
+  number: number;
+  /** The clade name, e.g. "Acrodonta". */
+  name: string;
+  registration: PublicRegistration;
 }
 
-export function findRecord(number: number): RegNumRecord | undefined {
-  return byNumber.get(number);
+const TTL = 60_000;
+
+interface Loaded {
+  /** Alphabetically by name. */
+  records: RegNumRecord[];
+  byNumber: Map<number, RegNumRecord>;
+  byId: Map<string, RegNumRecord>;
+}
+
+let cache: { at: number; loaded: Promise<Loaded> } | undefined;
+
+async function load(): Promise<Loaded> {
+  const records = (await loadPublicRegistrations(db()))
+    .map((registration) => ({
+      number: registration.number.value,
+      name: registration.name.spelling,
+      registration,
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name, "en") || a.number - b.number);
+  return {
+    records,
+    byNumber: new Map(records.map((record) => [record.number, record])),
+    byId: new Map(records.map((record) => [record.registration.id, record])),
+  };
+}
+
+function loaded(): Promise<Loaded> {
+  if (!cache || Date.now() - cache.at > TTL) {
+    const entry = { at: Date.now(), loaded: load() };
+    // Don't keep a failed load: the next request tries again.
+    entry.loaded.catch(() => {
+      if (cache === entry) cache = undefined;
+    });
+    cache = entry;
+  }
+  return cache.loaded;
+}
+
+/** Every public record, alphabetically by name. */
+export async function listRecords(): Promise<RegNumRecord[]> {
+  return (await loaded()).records;
+}
+
+export async function findRecord(number: number): Promise<RegNumRecord | undefined> {
+  return (await loaded()).byNumber.get(number);
+}
+
+/** A record by its registration's id, for references between registrations. */
+export async function findRecordById(id: string): Promise<RegNumRecord | undefined> {
+  return id ? (await loaded()).byId.get(id) : undefined;
 }
 
 /** The initial letter a name is listed under: "A" for Acrodonta and Apo-Chiroptera. */
@@ -26,20 +76,17 @@ export function initialOf(name: string): string {
 }
 
 /** The letters A–Z, with the records listed under each, alphabetically. */
-export function recordsByInitial(): { letter: string; records: RegNumRecord[] }[] {
-  const records = listRecords();
+export async function recordsByInitial(): Promise<{ letter: string; records: RegNumRecord[] }[]> {
+  const records = await listRecords();
   return Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (letter) => ({
     letter,
     records: records.filter((record) => initialOf(record.name) === letter),
   }));
 }
 
-/**
- * Whether the name is registered but not yet published: it has a temporary number (Art. 8.1).
- * In the snapshot, the old site's "submitted" names cite their protologue as "Submitted".
- */
+/** Whether the name is registered but not yet published: its number is temporary (Art. 8.1). */
 export function isUnpublished(record: RegNumRecord): boolean {
-  return /^(submitted|in press|accepted)$/i.test(record.citation?.year?.trim() ?? "");
+  return record.registration.status === "registered";
 }
 
 /** A record's page: /names/4/Acrodonta. The number identifies it; the name is for readers. */
@@ -47,15 +94,93 @@ export function recordPath(record: Pick<RegNumRecord, "number" | "name">): strin
   return `/names/${record.number}/${encodeURIComponent(record.name)}`;
 }
 
+// ── Formatting ─────────────────────────────────────────────────────────────────────────────
+
+export const NAME_TYPES = {
+  new: "New clade name",
+  converted: "Converted clade name",
+  replacement: "Replacement name",
+} as const;
+
+/** Definition types as the Code names them (Arts. 9.5–9.10). */
+const DEFINITION_TYPES: Record<DefinitionType, string> = {
+  "minimum-clade": "Minimum-clade",
+  "maximum-clade": "Maximum-clade",
+  "apomorphy-based": "Apomorphy-based",
+  "minimum-crown-clade": "Minimum-crown-clade",
+  "maximum-crown-clade": "Maximum-crown-clade",
+  "apomorphy-modified-crown-clade": "Apomorphy-modified crown-clade",
+  "maximum-total-clade": "Maximum-total-clade",
+  "crown-based-total-clade": "Crown-based total-clade",
+  "directly-specified-ancestor": "Directly specified ancestor",
+  "ad-hoc": "Other",
+};
+
+/** "Minimum-crown-clade"; for an ad hoc definition, the kind its authors give. */
+export function definitionTypeLabel(record: RegNumRecord): string {
+  const { type, typeDescription } = record.registration.definition;
+  return type === "ad-hoc" && typeDescription ? typeDescription : DEFINITION_TYPES[type];
+}
+
+/**
+ * Given names as initials, as names are cited: "James A." and "J.A." become "J. A.", and
+ * "Jean-Claude" becomes "J.-C.". The records spell initials inconsistently.
+ */
+export function initials(given: string): string {
+  return given
+    .split(/[\s.]+/)
+    .filter(Boolean)
+    .map((part) =>
+      part
+        .split("-")
+        .map((piece) => (piece[0] ? `${piece[0].toUpperCase()}.` : ""))
+        .join("-"),
+    )
+    .join(" ");
+}
+
 /** "J. A. Schulte, II" */
-export function personName(person: SnapshotPerson): string {
-  return person.given ? `${person.given} ${person.family}` : person.family;
+export function personName(person: PersonName): string {
+  const name = person.given ? `${initials(person.given)} ${person.family}` : person.family;
+  return person.suffix ? `${name}, ${person.suffix}` : name;
 }
 
 /** "J. A. Schulte, II, K. de Queiroz & O. Torres-Carvajal" */
-export function peopleNames(people: SnapshotPerson[] = []): string {
+export function peopleNames(people: PersonName[] = []): string {
   const names = people.map(personName);
   return names.length > 1 ? `${names.slice(0, -1).join(", ")} & ${names.at(-1)}` : (names[0] ?? "");
+}
+
+/** A publication's year, with its letter if it has one: "1871a". */
+export function yearOf(publication: Publication | undefined): string | undefined {
+  const year = publication?.date?.slice(0, 4);
+  return year && `${year}${publication?.yearSuffix ?? ""}`;
+}
+
+/**
+ * The name with its authorship and status, as the Code cites names (Arts. 19, 20): a new name
+ * with its authors and the year of its protologue, "_Pan-Caniformia_ M. Wolsan, J. J. Flynn &
+ * A. R. Wyss 2020, new clade name"; a converted name with the preexisting name's authors and
+ * year, then its definitional authors in brackets, "_Acrodonta_ W. Martin 1838 [J. A. Schulte,
+ * II, K. de Queiroz & O. Torres-Carvajal], converted clade name".
+ */
+export function nameString(record: RegNumRecord): string {
+  const { name, definitionalAuthors, publication } = record.registration;
+  const words = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(" ");
+  switch (name.type) {
+    case "converted": {
+      const preexisting = words(
+        peopleNames(name.preexisting.authors),
+        yearOf(name.preexisting.publication),
+      );
+      const bracketed = definitionalAuthors.length ? `[${peopleNames(definitionalAuthors)}]` : "";
+      return `${words(`_${name.spelling}_`, preexisting, bracketed)}, converted clade name.`;
+    }
+    case "replacement":
+      return `${words(`_${name.spelling}_`, peopleNames(name.nominalAuthors), yearOf(publication))}, replacement name.`;
+    case "new":
+      return `${words(`_${name.spelling}_`, peopleNames(definitionalAuthors), yearOf(publication))}, new clade name.`;
+  }
 }
 
 /** Plain text from inline Markdown, for metadata. */

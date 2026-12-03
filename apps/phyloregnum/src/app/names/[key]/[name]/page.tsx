@@ -1,4 +1,8 @@
-import type { SnapshotPhylogeny, SnapshotSpecifier } from "@ispn/regnum-schema";
+import type {
+  ExternalLink,
+  ReferencePhylogeny,
+  Specifier as SpecifierData,
+} from "@ispn/regnum-schema";
 import { css, cx } from "@ispn/ui/css";
 import { button, container, note } from "@ispn/ui/recipes";
 import { sites } from "@ispn/ui";
@@ -15,10 +19,14 @@ import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { breadcrumbs, taxonName } from "@/lib/structuredData";
 import {
+  definitionTypeLabel,
   findRecord,
+  findRecordById,
   initialOf,
   isUnpublished,
   listRecords,
+  NAME_TYPES,
+  nameString,
   peopleNames,
   plainText,
   recordPath,
@@ -28,9 +36,12 @@ import {
 /** `key` is the registration number here (the same URL level also holds the letter pages). */
 type Props = { params: Promise<{ key: string; name: string }> };
 
-export function generateStaticParams() {
-  return listRecords().map(({ number, name }) => ({ key: String(number), name }));
+export async function generateStaticParams() {
+  return (await listRecords()).map(({ number, name }) => ({ key: String(number), name }));
 }
+
+/** Rebuilt in the background at most hourly, so changes in the database appear. */
+export const revalidate = 3600;
 
 /**
  * The record for the number in the URL. The name in the URL is only for readers, so a wrong or
@@ -38,19 +49,18 @@ export function generateStaticParams() {
  */
 async function resolve(params: Props["params"]): Promise<RegNumRecord> {
   const { key: number, name } = await params;
-  const record = /^\d+$/.test(number) ? findRecord(Number(number)) : undefined;
+  const record = /^\d+$/.test(number) ? await findRecord(Number(number)) : undefined;
   if (!record) notFound();
   if (decodeURIComponent(name) !== record.name) permanentRedirect(recordPath(record));
   return record;
 }
 
-const STATUS = { new: "New clade name", converted: "Converted clade name" } as const;
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const record = await resolve(params);
+  const { name, definition } = record.registration;
   const description = [
-    `${record.name}: ${record.status ? STATUS[record.status].toLowerCase() : "clade name"} registered in RegNum (no. ${record.number}).`,
-    record.definition,
+    `${record.name}: ${NAME_TYPES[name.type].toLowerCase()} registered in RegNum (no. ${record.number}).`,
+    definition.text,
   ]
     .filter(Boolean)
     .join(" ");
@@ -155,82 +165,129 @@ const styles = {
   previewNote: css({ marginTop: "12", fontSize: "sm" }),
 };
 
-function Specifier({ specifier }: { specifier: SnapshotSpecifier }) {
-  // Species authorities give family names only: "Linnaeus 1758".
-  const authors = (specifier.authors ?? []).map((person) => person.family);
-  const authorNames =
-    authors.length > 1 ? `${authors.slice(0, -1).join(", ")} & ${authors.at(-1)}` : authors[0];
-  const authority = [authorNames, specifier.year].filter(Boolean).join(" ");
-  const species = specifier.name && (
+/** A specifier's role (Art. 11.2) and, for crown clades, whether it is extant (Art. 9.9). */
+function Tags({ specifier }: { specifier: SpecifierData }) {
+  const tags = [
+    specifier.role,
+    specifier.extant === undefined ? undefined : specifier.extant ? "extant" : "extinct",
+  ].filter(Boolean);
+  return (
+    <span className={styles.tags}>
+      {tags.map((tag) => (
+        <span key={tag} className={styles.tag}>
+          {tag}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+const LINK_SOURCES: Record<ExternalLink["source"], string> = {
+  ncbi: "NCBI",
+  gbif: "GBIF",
+  pbdb: "PBDB",
+  otl: "Open Tree",
+  treebase: "TreeBASE",
+  ubio: "uBio",
+  other: "Web",
+};
+
+function Links({ links }: { links: ExternalLink[] }) {
+  const shown = links.filter((link) => link.source !== "other" || link.url);
+  if (!shown.length) return null;
+  return (
+    <div className={styles.muted}>
+      {shown.map((link, i) => {
+        const label =
+          link.source === "other" ? "Web" : `${LINK_SOURCES[link.source]} ${link.id ?? ""}`;
+        return (
+          <Fragment key={i}>
+            {i > 0 && " · "}
+            {/* uBio has shut down, so its identifiers are shown without links. */}
+            {link.url && link.source !== "ubio" ? <a href={link.url}>{label}</a> : label}
+          </Fragment>
+        );
+      })}
+    </div>
+  );
+}
+
+/** A species name with its authority and code: "_Agama agama_ Linnaeus 1758 (ICZN)". */
+function SpeciesName({
+  name,
+  authors,
+  year,
+  code,
+}: {
+  name: string;
+  authors: string;
+  year: string;
+  code?: string;
+}) {
+  const authority = [authors, year].filter(Boolean).join(" ");
+  return (
     <>
-      <Inline text={specifier.name} />
+      <Inline text={name} />
       {authority && ` ${authority}`}
-      {specifier.code && (
+      {code && (
         <>
           {" "}
-          (<CodeName code={specifier.code} />)
+          (<CodeName code={code} />)
         </>
       )}
     </>
   );
-  const links = (specifier.links ?? []).filter((l) => l.source !== "Web" || l.url);
+}
 
+function Specifier({ specifier }: { specifier: SpecifierData }) {
   let main: ReactNode;
-  if (specifier.crown) {
-    // A total clade's specifier is a crown clade, itself a registered name.
-    const crown = specifier.crown.number ? findRecord(specifier.crown.number) : undefined;
-    main = (
-      <>
-        Crown clade{" "}
-        <em>{crown ? <Link href={recordPath(crown)}>{crown.name}</Link> : specifier.crown.name}</em>
-      </>
-    );
-  } else if (specifier.characterName) {
-    main = (
-      <>
-        Apomorphy: <Inline text={specifier.characterName} />
-        {species && <> (in {species})</>}
-      </>
-    );
-  } else {
-    main = species ?? <Inline text={specifier.type} />;
+  let detail: string | undefined;
+  switch (specifier.kind) {
+    case "species":
+      main = <SpeciesName {...specifier} />;
+      break;
+    case "specimen":
+      main = specifier.typifies ? (
+        <>
+          {specifier.typifies.typeKind ?? "Type specimen"} of{" "}
+          <SpeciesName {...specifier.typifies} />
+        </>
+      ) : (
+        <>Specimen {[specifier.repository, specifier.collectionData].filter(Boolean).join(" ")}</>
+      );
+      detail = specifier.description;
+      break;
+    case "apomorphy":
+      main = (
+        <>
+          Apomorphy: <Inline text={specifier.name ?? specifier.description} />
+        </>
+      );
+      if (specifier.name && specifier.description !== specifier.name)
+        detail = specifier.description;
+      break;
   }
-
   return (
     <li>
       {main}
-      {specifier.kind && (
-        // "internal extant" → two badges: role (Art. 11.2) and whether extant (Art. 9.9).
-        <span className={styles.tags}>
-          {specifier.kind.split(/\s+/).map((tag) => (
-            <span key={tag} className={styles.tag}>
-              {tag}
-            </span>
-          ))}
-        </span>
-      )}
-      {specifier.characterDescription && (
+      <Tags specifier={specifier} />
+      {detail && (
         <div className={styles.muted}>
-          <Inline text={specifier.characterDescription} />
+          <Inline text={detail} />
         </div>
       )}
-      {links.length > 0 && (
-        <div className={styles.muted}>
-          {links.map((link, i) => (
-            <Fragment key={i}>
-              {i > 0 && " · "}
-              {/* uBio has shut down, so its identifiers are shown without links. */}
-              {link.url && link.source !== "uBio" ? (
-                <a href={link.url}>
-                  {link.source === "Web" ? "Web" : `${link.source} ${link.id ?? ""}`}
-                </a>
-              ) : (
-                `${link.source} ${link.id ?? ""}`
-              )}
-            </Fragment>
-          ))}
-        </div>
-      )}
+      <Links links={specifier.links} />
+    </li>
+  );
+}
+
+/** A total clade's specifier: the crown clade, itself a registered name (Arts. 9.10, 10.4). */
+async function CrownClade({ id, number }: { id: string; number?: number }) {
+  const crown = (await findRecordById(id)) ?? (number ? await findRecord(number) : undefined);
+  return (
+    <li>
+      Crown clade{" "}
+      <em>{crown ? <Link href={recordPath(crown)}>{crown.name}</Link> : `no. ${number ?? "?"}`}</em>
     </li>
   );
 }
@@ -246,23 +303,29 @@ function permanentLink(record: RegNumRecord): string {
  */
 function citationText(record: RegNumRecord): string {
   const temporary = isUnpublished(record) ? " (temporary)" : "";
-  return `${plainText(record.nameString)} RegNum ${record.number}${temporary}, ${permanentLink(record)}`;
+  return `${plainText(nameString(record))} RegNum ${record.number}${temporary}, ${permanentLink(record)}`;
 }
 
-function Phylogeny({ phylogeny }: { phylogeny: SnapshotPhylogeny }) {
+function Phylogeny({ phylogeny }: { phylogeny: ReferencePhylogeny }) {
   return (
     <li>
-      <Inline text={phylogeny.citation} />
+      {phylogeny.publication && <Citation publication={phylogeny.publication} />}
+      {/* Imported references already name the figure in their text. */}
+      {phylogeny.figure && !phylogeny.publication?.title.includes(phylogeny.figure) && (
+        <> {phylogeny.figure}.</>
+      )}
+      {!phylogeny.publication && phylogeny.url && <a href={phylogeny.url}>{phylogeny.url}</a>}
     </li>
   );
 }
 
 export default async function RecordPage({ params }: Props) {
   const record = await resolve(params);
-  const specifiers = record.specifiers ?? [];
-  const phylogenies = [record.primaryPhylogeny, ...(record.additionalPhylogenies ?? [])].filter(
-    (p): p is SnapshotPhylogeny => !!p,
-  );
+  const { name, definition, publication, definitionalAuthors, authorComments } =
+    record.registration;
+  const { specifiers, crownClade, referencePhylogenies: phylogenies } = definition;
+  const preexisting = name.type === "converted" ? name.preexisting : undefined;
+  const definitionType = definitionTypeLabel(record);
 
   return (
     <article className={cx(container(), styles.page)}>
@@ -283,63 +346,58 @@ export default async function RecordPage({ params }: Props) {
         </p>
         <h1 className={styles.title}>{record.name}</h1>
         <p className={styles.nameString}>
-          <Inline text={record.nameString} />
+          <Inline text={nameString(record)} />
         </p>
         <p className={styles.badges}>
           {isUnpublished(record) && <UnpublishedBadge />}
-          {record.status && <span className={styles.badge}>{STATUS[record.status]}</span>}
-          {record.definitionType && <span className={styles.badge}>{record.definitionType}</span>}
+          <span className={styles.badge}>{NAME_TYPES[name.type]}</span>
+          <span className={styles.badge}>{definitionType}</span>
         </p>
       </header>
 
       <div className={styles.layout}>
         <div>
-          {(record.definition || record.definitionType || specifiers.length > 0) && (
-            <section className={styles.section} aria-labelledby="definition">
-              <h2 id="definition">Definition</h2>
-              {record.definition && (
-                <blockquote className={styles.definition}>
-                  <Inline text={record.definition} />
-                </blockquote>
-              )}
-              {record.qualifyingClause && (
+          <section className={styles.section} aria-labelledby="definition">
+            <h2 id="definition">Definition</h2>
+            {definition.text && (
+              <blockquote className={styles.definition}>
+                <Inline text={definition.text} />
+              </blockquote>
+            )}
+            {definition.qualifyingClause && (
+              <>
+                <h3>Qualifying clause</h3>
+                <p>
+                  <Inline text={definition.qualifyingClause} />
+                </p>
+              </>
+            )}
+            <dl className={cx(styles.fields, styles.definitionFields)}>
+              <dt>Type</dt>
+              <dd>{definitionType}</dd>
+              {(crownClade || specifiers.length > 0) && (
                 <>
-                  <h3>Qualifying clause</h3>
-                  <p>
-                    <Inline text={record.qualifyingClause} />
-                  </p>
+                  <dt>Specifiers</dt>
+                  <dd>
+                    <ul className={styles.specifiers}>
+                      {crownClade && <CrownClade {...crownClade} />}
+                      {specifiers.map((specifier, i) => (
+                        <Specifier key={i} specifier={specifier} />
+                      ))}
+                    </ul>
+                  </dd>
                 </>
               )}
-              <dl className={cx(styles.fields, styles.definitionFields)}>
-                {record.definitionType && (
-                  <>
-                    <dt>Type</dt>
-                    <dd>{record.definitionType}</dd>
-                  </>
-                )}
-                {specifiers.length > 0 && (
-                  <>
-                    <dt>Specifiers</dt>
-                    <dd>
-                      <ul className={styles.specifiers}>
-                        {specifiers.map((specifier, i) => (
-                          <Specifier key={i} specifier={specifier} />
-                        ))}
-                      </ul>
-                    </dd>
-                  </>
-                )}
-              </dl>
-            </section>
-          )}
+            </dl>
+          </section>
 
-          {record.citation && (
+          {publication && (
             <section className={styles.section} aria-labelledby="protologue">
               <h2 id="protologue">
                 {isUnpublished(record) ? "To be published in" : "Published in"}
               </h2>
               <p>
-                <Citation citation={record.citation} />
+                <Citation publication={publication} />
               </p>
               {isUnpublished(record) && (
                 <p className={styles.muted}>
@@ -351,29 +409,29 @@ export default async function RecordPage({ params }: Props) {
             </section>
           )}
 
-          {record.preexisting && (
+          {preexisting && (
             <section className={styles.section} aria-labelledby="preexisting">
               <h2 id="preexisting">Preexisting name</h2>
               <dl className={styles.fields}>
-                {record.preexisting.authors?.length ? (
+                {preexisting.authors.length > 0 && (
                   <>
                     <dt>Author</dt>
-                    <dd>{peopleNames(record.preexisting.authors)}</dd>
+                    <dd>{peopleNames(preexisting.authors)}</dd>
                   </>
-                ) : null}
-                {record.preexisting.code && (
+                )}
+                {preexisting.code && (
                   <>
                     <dt>Code</dt>
                     <dd>
-                      <CodeName code={record.preexisting.code} />
+                      {preexisting.code === "none" ? "None" : <CodeName code={preexisting.code} />}
                     </dd>
                   </>
                 )}
-                {record.preexisting.citation && (
+                {preexisting.publication.title && (
                   <>
                     <dt>Published in</dt>
                     <dd>
-                      <Citation citation={record.preexisting.citation} />
+                      <Citation publication={preexisting.publication} />
                     </dd>
                   </>
                 )}
@@ -392,11 +450,11 @@ export default async function RecordPage({ params }: Props) {
             </section>
           )}
 
-          {record.comments && (
+          {authorComments && (
             <section className={styles.section} aria-labelledby="comments">
               <h2 id="comments">Comments</h2>
               <p>
-                <Inline text={record.comments} />
+                <Inline text={authorComments} />
               </p>
             </section>
           )}
@@ -410,20 +468,18 @@ export default async function RecordPage({ params }: Props) {
                 <dt>Registration number</dt>
                 <dd>{record.number}</dd>
               </div>
-              {record.authors?.length ? (
+              {definitionalAuthors.length > 0 && (
                 <div>
                   <dt>Authors</dt>
-                  <dd>{peopleNames(record.authors)}</dd>
-                </div>
-              ) : null}
-              {record.uuid && (
-                <div>
-                  <dt>UUID</dt>
-                  <dd>
-                    <code>{record.uuid}</code>
-                  </dd>
+                  <dd>{peopleNames(definitionalAuthors)}</dd>
                 </div>
               )}
+              <div>
+                <dt>UUID</dt>
+                <dd>
+                  <code>{record.registration.id}</code>
+                </dd>
+              </div>
               <div>
                 <dt>Permanent link</dt>
                 <dd>
@@ -437,7 +493,7 @@ export default async function RecordPage({ params }: Props) {
           <aside className={styles.aside} aria-labelledby="cite">
             <h2 id="cite">Cite this record</h2>
             <p className={styles.citation}>
-              <Inline text={record.nameString} /> RegNum {record.number}
+              <Inline text={nameString(record)} /> RegNum {record.number}
               {isUnpublished(record) ? " (temporary)" : ""}, {permanentLink(record)}
             </p>
             <CopyButton
@@ -451,9 +507,9 @@ export default async function RecordPage({ params }: Props) {
       <aside className={cx(note(), styles.previewNote)}>
         <strong>Preview</strong>
         <p>
-          This page is built from the public records of the current RegNum site. For many names that
-          site lists fewer specifiers than the definition names, and it shows definitions without
-          italics. Full records will appear when the registration database moves here.
+          This record was copied from the public pages of the current RegNum site. For many names
+          those pages list fewer specifiers than the definition names, and they show definitions
+          without italics. The full records will replace these when they are moved here.
         </p>
       </aside>
     </article>

@@ -53,14 +53,28 @@ const personName = (p: SnapshotPerson): PersonName => ({
 
 function publication(c: SnapshotCitation): Publication {
   const chapter = c.type === "Book section";
+  // "1871a": a year and a letter telling apart works of the same authors and year.
+  const date = {
+    ...(/^\d{4}[a-z]?$/.test(c.year ?? "") ? { date: c.year!.slice(0, 4) } : {}),
+    ...(/^\d{4}[a-z]$/.test(c.year ?? "") ? { yearSuffix: c.year!.slice(4) } : {}),
+  };
+  // Without a title, only the old site's formatted text is usable; it includes the authors.
+  if (!c.title && !c.sectionTitle) {
+    return {
+      type: "other",
+      authors: [],
+      ...date,
+      title: c.summary,
+      ...(c.doi ? { doi: c.doi } : {}),
+      ...(c.url ? { url: c.url } : {}),
+    };
+  }
   return {
     type:
       c.type === "Journal" ? "article" : chapter ? "chapter" : c.type === "Book" ? "book" : "other",
     authors: (c.authors ?? []).map(personName),
-    // "1871a": a year and a letter telling apart works of the same authors and year.
-    ...(/^\d{4}[a-z]?$/.test(c.year ?? "") ? { date: c.year!.slice(0, 4) } : {}),
-    ...(/^\d{4}[a-z]$/.test(c.year ?? "") ? { yearSuffix: c.year!.slice(4) } : {}),
-    title: (chapter ? c.sectionTitle : c.title) ?? c.summary,
+    ...date,
+    title: (chapter ? (c.sectionTitle ?? c.title) : (c.title ?? c.sectionTitle))!,
     ...(chapter && c.title ? { bookTitle: c.title } : {}),
     ...(c.editors?.length ? { editors: c.editors.map(personName) } : {}),
     ...(c.journal ? { journal: c.journal } : {}),
@@ -73,6 +87,12 @@ function publication(c: SnapshotCitation): Publication {
     ...(c.doi ? { doi: c.doi } : {}),
     ...(c.url ? { url: c.url } : {}),
   };
+}
+
+/** A species name's authors, by family name: "Linnaeus", "Smith & Jones", "Smith, Jones & Lee". */
+function authority(people: SnapshotPerson[]): string {
+  const names = people.map((p) => p.family);
+  return names.length > 1 ? `${names.slice(0, -1).join(", ")} & ${names.at(-1)}` : (names[0] ?? "");
 }
 
 /**
@@ -97,7 +117,7 @@ function specifiers(s: SnapshotSpecifier): Specifier[] {
         {
           kind: "species",
           name: s.name,
-          authors: (s.authors ?? []).map((a) => a.family).join(" & "),
+          authors: authority(s.authors ?? []),
           year: s.year ?? "",
           ...(CODES[s.code ?? ""] ? { code: CODES[s.code ?? ""] } : {}),
           role,

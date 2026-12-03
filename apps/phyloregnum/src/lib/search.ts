@@ -1,4 +1,13 @@
-import { listRecords, peopleNames, plainText, type RegNumRecord } from "./records";
+import type { Publication, Specifier } from "@ispn/regnum-schema";
+import {
+  definitionTypeLabel,
+  listRecords,
+  nameString,
+  peopleNames,
+  plainText,
+  yearOf,
+  type RegNumRecord,
+} from "./records";
 
 /**
  * Search over the published records. Every word of the query must appear somewhere in a record;
@@ -31,44 +40,57 @@ export function normalize(text: string): string {
     .trim();
 }
 
-let index: Indexed[] | undefined;
+/** The index of the records last loaded; rebuilt when they are reloaded. */
+let index: { from: RegNumRecord[]; entries: Indexed[] } | undefined;
 
-function getIndex(): Indexed[] {
-  index ??= listRecords().map((record) => {
-    const specifiers = (record.specifiers ?? []).flatMap((s) => [
-      s.name,
-      s.characterName,
-      s.crown?.name,
-      peopleNames(s.authors),
-    ]);
-    const citations = [record.citation, record.preexisting?.citation].flatMap((c) =>
-      c ? [c.title, c.sectionTitle, c.journal, peopleNames(c.authors), c.year, c.doi] : [],
+function citationText(p: Publication | undefined): (string | undefined)[] {
+  return p ? [p.title, p.bookTitle, p.journal, peopleNames(p.authors), yearOf(p), p.doi] : [];
+}
+
+function specifierText(s: Specifier): (string | undefined)[] {
+  switch (s.kind) {
+    case "species":
+      return [s.name, s.authors];
+    case "specimen":
+      return [s.typifies?.name, s.typifies?.authors, s.repository, s.collectionData, s.description];
+    case "apomorphy":
+      return [s.name, s.description];
+  }
+}
+
+function indexOf(record: RegNumRecord): Indexed {
+  const { name, definition, definitionalAuthors, publication } = record.registration;
+  const preexisting = name.type === "converted" ? name.preexisting : undefined;
+  const text = (parts: (string | undefined)[]) =>
+    normalize(
+      parts
+        .filter(Boolean)
+        .map((part) => plainText(part!))
+        .join(" "),
     );
-    const text = (parts: (string | undefined)[]) =>
-      normalize(
-        parts
-          .filter(Boolean)
-          .map((part) => plainText(part!))
-          .join(" "),
-      );
-    return {
-      record,
-      name: text([record.name]),
-      authors: text([
-        record.nameString,
-        peopleNames(record.authors),
-        peopleNames(record.preexisting?.authors),
-      ]),
-      definition: text([
-        record.definition,
-        record.qualifyingClause,
-        record.definitionType,
-        ...specifiers,
-      ]),
-      citations: text(citations),
-    };
-  });
-  return index;
+  return {
+    record,
+    name: text([record.name]),
+    authors: text([
+      nameString(record),
+      peopleNames(definitionalAuthors),
+      peopleNames(preexisting?.authors),
+      name.type === "replacement" ? peopleNames(name.nominalAuthors) : undefined,
+    ]),
+    definition: text([
+      definition.text,
+      definition.qualifyingClause,
+      definitionTypeLabel(record),
+      ...definition.specifiers.flatMap(specifierText),
+    ]),
+    citations: text([...citationText(publication), ...citationText(preexisting?.publication)]),
+  };
+}
+
+async function getIndex(): Promise<Indexed[]> {
+  const records = await listRecords();
+  if (index?.from !== records) index = { from: records, entries: records.map(indexOf) };
+  return index.entries;
 }
 
 /**
@@ -80,17 +102,17 @@ function hasAll(text: string, words: string[]): boolean {
   return words.every((word) => padded.includes(/^\d+$/.test(word) ? ` ${word} ` : ` ${word}`));
 }
 
-export function search(query: string): SearchResult[] {
+export async function search(query: string): Promise<SearchResult[]> {
   const q = normalize(query);
   if (!q) return [];
   if (/^\d+$/.test(q)) {
-    const record = getIndex().find((entry) => entry.record.number === Number(q))?.record;
+    const record = (await getIndex()).find((entry) => entry.record.number === Number(q))?.record;
     return record ? [{ record, matched: "number" }] : [];
   }
   const words = q.split(" ");
   const ranked: { result: SearchResult; score: number }[] = [];
 
-  for (const entry of getIndex()) {
+  for (const entry of await getIndex()) {
     const { record } = entry;
     let result: SearchResult | undefined;
     let score = 0;

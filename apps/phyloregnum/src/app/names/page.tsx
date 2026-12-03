@@ -8,6 +8,9 @@ import { pageMetadata } from "@/lib/pageMetadata";
 import { breadcrumbs } from "@/lib/structuredData";
 import { listRecords, recordsByInitial } from "@/lib/records";
 
+/** Rebuilt in the background at most hourly, so changes in the database appear. */
+export const revalidate = 3600;
+
 export const metadata: Metadata = pageMetadata({
   title: "Registered names",
   description:
@@ -46,8 +49,8 @@ const styles = {
 };
 
 /** The index of names: a page per initial letter, so it scales as RegNum grows. */
-export default function NamesPage() {
-  const total = listRecords().length;
+export default async function NamesPage() {
+  const total = (await listRecords()).length;
   return (
     <div className={cx(container(), styles.page)}>
       <JsonLd data={breadcrumbs([{ name: "Names" }])} />
@@ -58,7 +61,7 @@ export default function NamesPage() {
       </p>
       <SearchForm className={styles.search} />
       <ul className={styles.letters} aria-label="Names by initial letter">
-        {recordsByInitial().map(({ letter, records }) => (
+        {(await recordsByInitial()).map(({ letter, records }) => (
           <li key={letter}>
             {records.length ? (
               <Link href={`/names/${letter}`} className={styles.letter}>

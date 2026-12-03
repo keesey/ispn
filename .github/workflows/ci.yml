@@ -12,6 +12,20 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    # RegNum's pages are built from its database: one loaded from the snapshot, for the build.
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: regnum
+          POSTGRES_PASSWORD: regnum
+          POSTGRES_DB: regnum
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U regnum" --health-interval 5s --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://regnum:regnum@localhost:5432/regnum
     steps:
       - uses: actions/checkout@v5
       - run: corepack enable
@@ -20,5 +34,7 @@ jobs:
           node-version-file: .nvmrc
           cache: yarn
       - run: yarn install --immutable
+      - run: yarn workspace @ispn/regnum-db db:migrate
+      - run: yarn workspace @ispn/migrate regnum:import
       - run: yarn format:check
       - run: yarn verify
