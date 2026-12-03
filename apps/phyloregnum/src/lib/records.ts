@@ -20,6 +20,20 @@ export function findRecord(number: number): RegNumRecord | undefined {
   return byNumber.get(number);
 }
 
+/** The initial letter a name is listed under: "A" for Acrodonta and Apo-Chiroptera. */
+export function initialOf(name: string): string {
+  return name[0]!.toUpperCase();
+}
+
+/** The letters A–Z, with the records listed under each, alphabetically. */
+export function recordsByInitial(): { letter: string; records: RegNumRecord[] }[] {
+  const records = listRecords();
+  return Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (letter) => ({
+    letter,
+    records: records.filter((record) => initialOf(record.name) === letter),
+  }));
+}
+
 /** A record's page: /names/4/Acrodonta. The number identifies it; the name is for readers. */
 export function recordPath(record: Pick<RegNumRecord, "number" | "name">): string {
   return `/names/${record.number}/${encodeURIComponent(record.name)}`;

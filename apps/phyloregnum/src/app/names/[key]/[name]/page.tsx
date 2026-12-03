@@ -9,6 +9,7 @@ import { Citation } from "@/components/Citation";
 import { Inline } from "@/components/Inline";
 import {
   findRecord,
+  initialOf,
   listRecords,
   peopleNames,
   plainText,
@@ -16,10 +17,11 @@ import {
   type RegNumRecord,
 } from "@/lib/records";
 
-type Props = { params: Promise<{ number: string; name: string }> };
+/** `key` is the registration number here (the same URL level also holds the letter pages). */
+type Props = { params: Promise<{ key: string; name: string }> };
 
 export function generateStaticParams() {
-  return listRecords().map(({ number, name }) => ({ number: String(number), name }));
+  return listRecords().map(({ number, name }) => ({ key: String(number), name }));
 }
 
 /**
@@ -27,7 +29,7 @@ export function generateStaticParams() {
  * outdated one (e.g. before a spelling correction) redirects to the right address.
  */
 async function resolve(params: Props["params"]): Promise<RegNumRecord> {
-  const { number, name } = await params;
+  const { key: number, name } = await params;
   const record = /^\d+$/.test(number) ? findRecord(Number(number)) : undefined;
   if (!record) notFound();
   if (decodeURIComponent(name) !== record.name) permanentRedirect(recordPath(record));
@@ -207,7 +209,8 @@ export default async function RecordPage({ params }: Props) {
     <article className={cx(container(), styles.page)}>
       <header>
         <p className={styles.crumbs}>
-          <Link href="/names">Names</Link>
+          <Link href="/names">Names</Link> ›{" "}
+          <Link href={`/names/${initialOf(record.name)}`}>{initialOf(record.name)}</Link>
         </p>
         <h1 className={styles.title}>{record.name}</h1>
         <p className={styles.nameString}>

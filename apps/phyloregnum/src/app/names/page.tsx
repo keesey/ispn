@@ -3,12 +3,12 @@ import { container } from "@ispn/ui/recipes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SearchForm } from "@/components/SearchForm";
-import { listRecords, recordPath, type RegNumRecord } from "@/lib/records";
+import { listRecords, recordsByInitial } from "@/lib/records";
 
 export const metadata: Metadata = {
   title: "Registered names",
   description:
-    "Every clade name registered in RegNum, the registration database of the PhyloCode, from A to Z.",
+    "Every clade name registered in RegNum, the registration database of the PhyloCode, by initial letter.",
   alternates: { canonical: "/names" },
 };
 
@@ -18,84 +18,58 @@ const styles = {
   lede: css({ marginTop: "3", maxWidth: "measure", color: "text.muted" }),
   search: css({ marginTop: "6" }),
   letters: css({
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fill, minmax(7rem, 1fr))",
+    gap: "3",
+    marginTop: "10",
+    padding: "0",
+    listStyle: "none",
+  }),
+  letter: css({
     display: "flex",
-    flexWrap: "wrap",
-    gap: "1",
-    marginBlock: "8",
-    padding: "0",
-    listStyle: "none",
-    "& a": {
-      display: "block",
-      minWidth: "8",
-      paddingBlock: "1",
-      borderRadius: "control",
-      textAlign: "center",
-      fontWeight: "600",
-      textDecoration: "none",
-      _hover: { background: "surface.tint" },
-    },
+    alignItems: "baseline",
+    justifyContent: "space-between",
+    gap: "2",
+    paddingInline: "4",
+    paddingBlock: "3",
+    border: "1px solid {colors.border}",
+    borderRadius: "card",
+    textDecoration: "none",
+    _hover: { borderColor: "brand", background: "surface.raised" },
   }),
-  group: css({
-    paddingTop: "6",
-    borderTop: "1px solid {colors.border}",
-    scrollMarginTop: "4",
-    "& + &": { marginTop: "8" },
-    "& h2": { color: "heading", fontFamily: "serif", fontSize: "2xl" },
-  }),
-  names: css({
-    columns: { base: "1", sm: "2", lg: "3" },
-    columnGap: "8",
-    marginTop: "3",
-    padding: "0",
-    listStyle: "none",
-    "& li": { breakInside: "avoid", paddingBlock: "1" },
-    "& a": { fontStyle: "italic" },
-  }),
-  number: css({ marginInlineStart: "2", color: "text.muted", fontSize: "sm" }),
+  empty: css({ color: "border.strong", borderStyle: "dashed", _hover: { borderColor: "border" } }),
+  initial: css({ fontFamily: "serif", fontSize: "2xl", fontWeight: "600" }),
+  count: css({ color: "text.muted", fontSize: "sm" }),
 };
 
-function byInitial(records: RegNumRecord[]) {
-  const groups = new Map<string, RegNumRecord[]>();
-  for (const record of records) {
-    const initial = record.name[0]!.toUpperCase();
-    groups.set(initial, [...(groups.get(initial) ?? []), record]);
-  }
-  return [...groups];
-}
-
+/** The index of names: a page per initial letter, so it scales as RegNum grows. */
 export default function NamesPage() {
-  const records = listRecords();
-  const groups = byInitial(records);
+  const total = listRecords().length;
   return (
     <div className={cx(container(), styles.page)}>
       <h1 className={styles.title}>Registered names</h1>
       <p className={styles.lede}>
-        {records.length} clade names registered under the <cite>PhyloCode</cite>, with their
-        registration numbers.
+        {total.toLocaleString("en")} clade names registered under the <cite>PhyloCode</cite>. Search
+        for a name, or browse them by initial letter.
       </p>
       <SearchForm className={styles.search} />
-      <nav aria-label="Initial letter">
-        <ul className={styles.letters}>
-          {groups.map(([initial]) => (
-            <li key={initial}>
-              <a href={`#${initial}`}>{initial}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      {groups.map(([initial, group]) => (
-        <section key={initial} id={initial} className={styles.group}>
-          <h2>{initial}</h2>
-          <ul className={styles.names}>
-            {group.map((record) => (
-              <li key={record.number}>
-                <Link href={recordPath(record)}>{record.name}</Link>
-                <span className={styles.number}>{record.number}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      <ul className={styles.letters} aria-label="Names by initial letter">
+        {recordsByInitial().map(({ letter, records }) => (
+          <li key={letter}>
+            {records.length ? (
+              <Link href={`/names/${letter}`} className={styles.letter}>
+                <span className={styles.initial}>{letter}</span>
+                <span className={styles.count}>{records.length.toLocaleString("en")}</span>
+              </Link>
+            ) : (
+              <span className={cx(styles.letter, styles.empty)}>
+                <span className={styles.initial}>{letter}</span>
+                <span className={styles.count}>0</span>
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

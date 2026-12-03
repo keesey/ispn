@@ -1,0 +1,83 @@
+import { css, cx } from "@ispn/ui/css";
+import { container } from "@ispn/ui/recipes";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound, permanentRedirect } from "next/navigation";
+import { LetterNav } from "@/components/LetterNav";
+import { findRecord, recordPath, recordsByInitial } from "@/lib/records";
+
+/**
+ * Two kinds of address share this level of /names:
+ * - /names/A: the names starting with a letter.
+ * - /names/4: the short, permanent link to a record, redirecting to /names/4/Acrodonta.
+ */
+type Props = { params: Promise<{ key: string }> };
+
+/** Letter pages are prerendered; record numbers are redirected on request. */
+export function generateStaticParams() {
+  return recordsByInitial()
+    .filter(({ records }) => records.length)
+    .map(({ letter }) => ({ key: letter }));
+}
+
+async function letterPage(params: Props["params"]) {
+  const { key } = await params;
+  if (/^\d+$/.test(key)) {
+    const record = findRecord(Number(key));
+    if (!record) notFound();
+    permanentRedirect(recordPath(record));
+  }
+  if (!/^[a-z]$/i.test(key)) notFound();
+  if (key !== key.toUpperCase()) permanentRedirect(`/names/${key.toUpperCase()}`);
+  const group = recordsByInitial().find(({ letter }) => letter === key);
+  if (!group?.records.length) notFound();
+  return group;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { letter, records } = await letterPage(params);
+  return {
+    title: `Names starting with ${letter}`,
+    description: `The ${records.length} clade names starting with ${letter} registered in RegNum, the registration database of the PhyloCode.`,
+    alternates: { canonical: `/names/${letter}` },
+  };
+}
+
+const styles = {
+  page: css({ paddingBlock: "12" }),
+  crumbs: css({ color: "text.muted", fontSize: "sm" }),
+  title: css({ marginTop: "2", textStyle: "title", color: "heading" }),
+  nav: css({ marginBlock: "8" }),
+  names: css({
+    columns: { base: "1", sm: "2", lg: "3" },
+    columnGap: "8",
+    padding: "0",
+    listStyle: "none",
+    "& li": { breakInside: "avoid", paddingBlock: "1" },
+    "& a": { fontStyle: "italic" },
+  }),
+  number: css({ marginInlineStart: "2", color: "text.muted", fontSize: "sm" }),
+};
+
+export default async function LetterPage({ params }: Props) {
+  const { letter, records } = await letterPage(params);
+  return (
+    <div className={cx(container(), styles.page)}>
+      <p className={styles.crumbs}>
+        <Link href="/names">Names</Link>
+      </p>
+      <h1 className={styles.title}>Names starting with {letter}</h1>
+      <div className={styles.nav}>
+        <LetterNav current={letter} />
+      </div>
+      <ul className={styles.names}>
+        {records.map((record) => (
+          <li key={record.number}>
+            <Link href={recordPath(record)}>{record.name}</Link>
+            <span className={styles.number}>{record.number}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
