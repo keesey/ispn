@@ -8,6 +8,8 @@
   },
   "scripts": {
     "code": "node src/code.ts",
+    "regnum:fetch": "node src/regnum-fetch.ts",
+    "regnum:parse": "node src/regnum-parse.ts",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },

@@ -34,3 +34,6 @@ next-env.d.ts
 *.log
 .DS_Store
 coverage/
+
+# Local caches of fetched legacy data (tools/migrate)
+.cache/

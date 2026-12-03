@@ -1,12 +1,13 @@
 import "./globals.css";
 
-import { SiteFooter, SiteHeader } from "@ispn/ui";
+import { SiteFooter, SiteHeader, sites } from "@ispn/ui";
 import { css } from "@ispn/ui/css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(sites.phyloregnum.origin),
   title: {
     default: "RegNum",
     template: "%s | RegNum",

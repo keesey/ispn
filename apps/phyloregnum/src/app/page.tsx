@@ -1,5 +1,7 @@
 import { css } from "@ispn/ui/css";
 import { container, note, prose } from "@ispn/ui/recipes";
+import Link from "next/link";
+import { listRecords } from "@/lib/records";
 
 const styles = {
   section: css({ paddingBlock: "12" }),
@@ -29,8 +31,9 @@ export default function HomePage() {
           <aside className={note()}>
             <strong>Under construction</strong>
             <p>
-              This is the new version of RegNum. Search, record pages and the public API will appear
-              here.
+              This is the new version of RegNum. Browse the{" "}
+              <Link href="/names">{listRecords().length} registered names</Link>; search and the
+              public API will follow.
             </p>
           </aside>
         </div>
