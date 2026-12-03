@@ -56,7 +56,13 @@ export function Citation({ publication: p }: { publication: Publication }) {
             <Inline text={container} />
           </cite>
           {p.editors?.length ? ` (${peopleNames(p.editors)}, eds.)` : ""}
-          {!chapter && p.volume && ` ${p.volume}`}
+          {/* A journal's volume in bold: "Biology Letters 6: 216–218". */}
+          {!chapter && p.volume && (
+            <>
+              {" "}
+              <b>{p.volume}</b>
+            </>
+          )}
           {!chapter && p.issue && `(${p.issue})`}
           {!chapter && pages && `: ${pages}`}.
         </>
