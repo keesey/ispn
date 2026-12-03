@@ -62,9 +62,6 @@ const styles = {
 
 const phylonames = (path: string) => hrefFrom("phyloregnum", "phylonames", path);
 
-/** Until accounts move here, sign-up stays on the current RegNum application. */
-const SIGN_UP = "https://www.phyloregnum.org/signup";
-
 const ISPN = <abbr title="International Society for Phylogenetic Nomenclature">ISPN</abbr>;
 
 export default function HomePage() {
@@ -129,7 +126,7 @@ export default function HomePage() {
             </h2>
             <p>
               Review the <Link href="/guide">requirements for phylogenetically defined names</Link>,
-              then <a href={SIGN_UP}>create an account</a> to submit clade names for review.
+              then <Link href="/account">create an account</Link> to submit clade names for review.
             </p>
           </article>
         </div>

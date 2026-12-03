@@ -15,7 +15,7 @@ export type NavKey =
   | "search"
   | "guide"
   | "ispn"
-  | "signIn";
+  | "account";
 
 export interface Site {
   /** Short name shown in the header. */
@@ -49,8 +49,6 @@ export interface NavItem {
   site: SiteKey;
   /** Path on that site. */
   path: string;
-  /** A full URL instead, for a page outside both sites. */
-  href?: string;
 }
 
 /** Each site's main navigation, in display order. */
@@ -71,14 +69,8 @@ export const navs: Record<SiteKey, readonly NavItem[]> = {
     { key: "guide", label: "Guide", site: "phyloregnum", path: "/guide" },
     { key: "code", label: "PhyloCode", site: "phylonames", path: "/code" },
     { key: "ispn", label: "ISPN", site: "phylonames", path: "/" },
-    // Accounts are still on the current RegNum application until they move here.
-    {
-      key: "signIn",
-      label: "Sign In",
-      site: "phyloregnum",
-      path: "/login",
-      href: "https://www.phyloregnum.org/login",
-    },
+    // Sign-in, or the signed-in person's account.
+    { key: "account", label: "Account", site: "phyloregnum", path: "/account" },
   ],
 };
 
@@ -92,7 +84,7 @@ export function navItemForPath(
 ): { key: NavKey; exact: boolean } | undefined {
   const path = pathname.replace(/\/+$/, "") || "/";
   for (const item of navs[site]) {
-    if (item.site !== site || item.href) continue;
+    if (item.site !== site) continue;
     if (path === item.path) return { key: item.key, exact: true };
     // An item at the site's root (RegNum on phyloregnum.org) covers the whole site.
     if (item.path === "/" || path.startsWith(`${item.path}/`))

@@ -3,7 +3,6 @@ import "./globals.css";
 import { SiteFooter, sites } from "@ispn/ui";
 import { css } from "@ispn/ui/css";
 import type { Metadata, Viewport } from "next";
-import { signInAvailable } from "@/auth";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { DESCRIPTION, siteOpenGraph, siteTwitter } from "@/lib/pageMetadata";
@@ -37,7 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en">
       <body>
         <div className={page}>
-          <Header signInAvailable={signInAvailable} />
+          <Header />
           <main id="main" className={main}>
             {children}
           </main>
