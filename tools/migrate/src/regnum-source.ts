@@ -11,7 +11,12 @@ import path from "node:path";
 import type { Registration } from "../../../packages/regnum-schema/src/model.ts";
 import type { SnapshotFile } from "../../../packages/regnum-schema/src/snapshot.ts";
 import { readDump, type Row } from "./regnum-dump.ts";
-import { toRegistration as fromLegacy, type Backfill } from "./regnum-legacy.ts";
+import {
+  toRegistration as fromLegacy,
+  italicizeClades,
+  italicizeSpecies,
+  type Backfill,
+} from "./regnum-legacy.ts";
 import { toRegistration as fromSnapshot } from "./regnum-model.ts";
 
 export const ROOT = path.join(import.meta.dirname, "../../..");
@@ -40,9 +45,43 @@ export function loadSource(dump = process.argv[2] ?? process.env.REGNUM_DUMP): S
       const id = change.submission_id ?? "";
       changes.set(id, [...(changes.get(id) ?? []), change]);
     }
+    const records = tables.submissions.map((row) =>
+      fromLegacy(row, changes.get(row.id ?? "") ?? []),
+    );
+    // Clade names are italic too: every name submitted to the old database.
+    const clades = new Set(
+      records.flatMap(({ registration: r }) =>
+        r.kind === "name" && /^[A-Z][a-z]+(-[A-Z][a-z]+)*$/.test(r.name.spelling)
+          ? [r.name.spelling]
+          : [],
+      ),
+    );
+    // Species too, wherever any record names them, not only among a record's own specifiers.
+    const species = [
+      ...new Set(
+        records.flatMap(({ registration: r }) =>
+          r.definition.specifiers.flatMap((s) => (s.kind === "species" ? [s.name] : [])),
+        ),
+      ),
+    ];
+    const italicize = (text: string) =>
+      italicizeClades(
+        italicizeSpecies(
+          text,
+          species.filter((name) => text.includes(name.replace(/_/g, "").split(" ")[0]!)),
+        ),
+        clades,
+      );
+    for (const { registration } of records) {
+      const { definition } = registration;
+      definition.text = italicize(definition.text);
+      if (definition.qualifyingClause) {
+        definition.qualifyingClause = italicize(definition.qualifyingClause);
+      }
+    }
     return {
       description: `the old database's dump (${tables.submissions.length} submissions)`,
-      records: tables.submissions.map((row) => fromLegacy(row, changes.get(row.id ?? "") ?? [])),
+      records,
     };
   }
   const snapshot: SnapshotFile = JSON.parse(

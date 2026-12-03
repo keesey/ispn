@@ -378,6 +378,80 @@ function roleIn(definition: string, name: string): "internal" | "external" | und
   return at > not ? "external" : "internal";
 }
 
+/** Replaces only outside the parts already in italics (`_…_`). */
+function outsideItalics(text: string, replace: (plain: string) => string): string {
+  return text
+    .split(/(_[^_]+_)/)
+    .map((part, i) => (i % 2 ? part : replace(part)))
+    .join("");
+}
+
+/**
+ * Italicizes the species named in a definition, which the old database stored as plain text:
+ * "_Leiolepis guttata_ Cuvier 1829". Where "(originally …)" or a subgenus comes between genus
+ * and epithet, each Latin name is italicized on its own: "_Agama_ (originally _Lacerta_) _agama_".
+ */
+export function italicizeSpecies(text: string, species: string[]): string {
+  // The genus and the lowercase epithets after it: some old names trail their authors.
+  const names = [
+    ...new Set(
+      species.map((name) => {
+        const [genus, ...rest] = binomial(name.replace(/_/g, "")).split(" ");
+        const end = rest.findIndex((w) => !/^[\p{Ll}-]+$/u.test(w));
+        const epithets = end < 0 ? rest : rest.slice(0, end);
+        return [genus, ...epithets].join(" ");
+      }),
+    ),
+  ]
+    .filter((name) => name.includes(" "))
+    // Longest first, so "Homo sapiens neanderthalensis" isn't cut short by "Homo sapiens".
+    .sort((a, b) => b.length - a.length);
+  let result = text;
+  for (const name of names) {
+    const [genus, ...epithets] = name.split(" ").map(escape);
+    // A parenthesis is allowed only after the genus: "(originally Lacerta)", a subgenus.
+    const pattern = new RegExp(
+      `(?<![\\p{L}_-])${genus}(\\s+\\([^)]*\\))?\\s+${epithets.join("\\s+")}(?![\\p{L}_-])`,
+      "gu",
+    );
+    result = outsideItalics(result, (plain) =>
+      plain.replace(pattern, (match) =>
+        /\(/.test(match)
+          ? match
+              // Each Latin word outside the parentheses, and the genus names inside them.
+              .replace(
+                /\(([^)]*)\)/g,
+                (_, inner: string) =>
+                  `(${inner.replace(/\b(?!originally\b)([A-Z][a-z]+)\b/g, "_$1_")})`,
+              )
+              .replace(/(^|\s)([\p{L}-]+)(?=\s|$)/gu, "$1_$2_")
+          : `_${match}_`,
+      ),
+    );
+  }
+  return result;
+}
+
+/**
+ * The standard endings of rank-based names above the genus (zoological family group; botanical
+ * divisions to subtribes; -iformes for orders of birds and fishes), which personal names don't
+ * have: "Felidae", "Cornales", "Cycadophyta", "Passeriformes".
+ */
+const RANK_ENDINGS =
+  /(?:oidea|idae|inae|ini|iformes|aceae|oideae|ineae|ales|phyta|phytina|mycota|mycotina|opsida|mycetes|phyceae)$/;
+
+/**
+ * Italicizes taxon names outside the existing italics: the clade names it is given (those
+ * registered), and rank-based names recognized by their endings.
+ */
+export function italicizeClades(text: string, clades: Set<string>): string {
+  return outsideItalics(text, (plain) =>
+    plain.replace(/(?<![\p{L}_-])\p{Lu}[\p{Ll}]+(?:-\p{Lu}[\p{Ll}]+)*(?![\p{L}_-])/gu, (word) =>
+      clades.has(word) || RANK_ENDINGS.test(word) ? `_${word}_` : word,
+    ),
+  );
+}
+
 export interface Backfill {
   /** Species added, with where their authority came from. */
   added: SpeciesSpecifier[];
@@ -488,6 +562,11 @@ export function toRegistration(row: Row, changes: Row[]): Converted {
     .find(Boolean);
   const recorded = legacySpecifiers.filter((s) => s.specifier_type !== "crown").flatMap(specifiers);
   const backfill = backfillSpecifiers(definitionText, row.abbreviation, type, recorded);
+  // Every species the definition names: its specifiers, and any the abbreviation lists.
+  const species = [
+    ...[...recorded, ...backfill.added].flatMap((s) => (s.kind === "species" ? [s.name] : [])),
+    ...abbreviated(row.abbreviation ?? "").map((entry) => entry.name),
+  ];
 
   const phylogenies: ReferencePhylogeny[] = [
     citations.primary_phylogeny,
@@ -550,8 +629,10 @@ export function toRegistration(row: Row, changes: Row[]): Converted {
           : { type: "new", spelling: text(row.name) ?? "" },
       definition: {
         type,
-        text: definitionText,
-        ...(text(row.qualifying_clause) ? { qualifyingClause: text(row.qualifying_clause) } : {}),
+        text: italicizeSpecies(definitionText, species),
+        ...(text(row.qualifying_clause)
+          ? { qualifyingClause: italicizeSpecies(text(row.qualifying_clause)!, species) }
+          : {}),
         // Species names are always italic; the old database stored them as plain text.
         specifiers: [...recorded, ...backfill.added].map(italicSpecies),
         ...(crownNumber ? { crownClade: { id: "", number: Number(crownNumber) } } : {}),
