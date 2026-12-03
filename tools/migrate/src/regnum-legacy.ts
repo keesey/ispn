@@ -1,0 +1,573 @@
+/**
+ * Converts the old RegNum database's submissions (read from its dump by regnum-dump.ts) into the
+ * data model (packages/regnum-schema).
+ *
+ * Authors, citations and specifiers are Ruby-serialized YAML in text columns, some wrapped in
+ * Rails objects (ActionController::Parameters). Values are tidied mechanically on the way in
+ * (spaces, suffixes, the botanical code's current name); anything needing judgement is left to
+ * a corrections file, so that every rule here can be rerun against a fresh dump.
+ *
+ * The old database recorded only some of each definition's specifiers (often just the first),
+ * but its `abbreviation` column lists every species, and the definition text gives their
+ * authors and years: `backfillSpecifiers` restores the missing ones from those.
+ */
+import type {
+  DefinitionType,
+  ExternalLink,
+  PersonName,
+  Publication,
+  RankBasedCode,
+  ReferencePhylogeny,
+  Registration,
+  RegistrationStatus,
+  SpeciesSpecifier,
+  Specifier,
+  StatusEvent,
+} from "../../../packages/regnum-schema/src/model.ts";
+import { CLADE_CATEGORY } from "../../../packages/regnum-schema/src/model.ts";
+import { parse as parseYaml, type CollectionTag } from "yaml";
+import type { Row } from "./regnum-dump.ts";
+
+// ── YAML ───────────────────────────────────────────────────────────────────────────────────
+
+/** Ruby's tags for Rails hashes: read as plain maps. */
+const RUBY_TAGS: CollectionTag[] = [
+  "!ruby/hash:ActiveSupport::HashWithIndifferentAccess",
+  "!ruby/hash-with-ivars:ActionController::Parameters",
+  "!ruby/object:ActionController::Parameters",
+].map((tag) => ({ tag, collection: "map", resolve: (map) => map }));
+
+/** Rails' ActionController::Parameters wrap their values in `parameters` or `elements`. */
+function unwrap(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(unwrap);
+  if (value && typeof value === "object") {
+    const object = value as Record<string, unknown>;
+    if ("parameters" in object && "permitted" in object) return unwrap(object.parameters);
+    if ("elements" in object && "ivars" in object) return unwrap(object.elements);
+    return Object.fromEntries(Object.entries(object).map(([k, v]) => [k, unwrap(v)]));
+  }
+  return value;
+}
+
+function yaml<T>(text: string | null | undefined): T | undefined {
+  return text ? (unwrap(parseYaml(text, { customTags: RUBY_TAGS })) as T) : undefined;
+}
+
+// ── Legacy shapes ──────────────────────────────────────────────────────────────────────────
+
+interface LegacyPerson {
+  first_name?: string | null;
+  middle_name?: string | null;
+  last_name?: string | null;
+}
+
+interface LegacyCitation {
+  citation_type?: "journal" | "book" | "book_section";
+  authors?: LegacyPerson[];
+  editors?: LegacyPerson[];
+  series_editors?: LegacyPerson[];
+  title?: string;
+  section_title?: string;
+  publisher?: string;
+  figure?: string;
+  year?: string;
+  edition?: string;
+  number?: string;
+  journal?: string;
+  city?: string;
+  volume?: string;
+  pages?: string;
+  doi?: string;
+  url?: string;
+}
+
+interface LegacyCitations {
+  /** The protologue. */
+  definitional?: LegacyCitation;
+  preexisting?: LegacyCitation;
+  primary_phylogeny?: LegacyCitation;
+  /** Further reference phylogenies. */
+  phylogeny?: LegacyCitation[] | null;
+}
+
+interface LegacySpecifier {
+  specifier_type?: "species" | "crown" | "apomorphy" | "specimen";
+  /** "internal extant", "external extinct", … */
+  specifier_kind?: string;
+  specifier_name?: string;
+  authors?: LegacyPerson[];
+  specifier_year?: string;
+  specifier_code?: string;
+  specifier_character_name?: string;
+  specifier_character_description?: string;
+  /** "regnum_id=220" */
+  specifier_crown_link?: string;
+  specifier_url?: string;
+  specimen_description?: string;
+  collection_number?: string;
+  ncbi_id?: string;
+  ubio_id?: string;
+  treebase_id?: string;
+}
+
+// ── Tidying ────────────────────────────────────────────────────────────────────────────────
+
+/** Trims and collapses spaces; empty becomes undefined. */
+function text(value: unknown): string | undefined {
+  if (typeof value !== "string" && typeof value !== "number") return undefined;
+  const result = String(value).replace(/\s+/g, " ").trim();
+  return result || undefined;
+}
+
+/** Name suffixes the old forms put after the surname: "Schulte, II". */
+const SUFFIX = /,\s*(Jr\.?|Sr\.?|II|III|IV)$/;
+
+function person(p: LegacyPerson): PersonName | undefined {
+  let family = text(p.last_name);
+  if (!family) return undefined;
+  const given = [text(p.first_name), text(p.middle_name)].filter(Boolean).join(" ");
+  const suffix = family.match(SUFFIX)?.[1];
+  if (suffix) family = family.replace(SUFFIX, "");
+  return { family, ...(given ? { given } : {}), ...(suffix ? { suffix } : {}) };
+}
+
+function people(list: LegacyPerson[] | undefined): PersonName[] {
+  return (list ?? []).map(person).filter((p) => p !== undefined);
+}
+
+/** A species name's authors, by family name: "Linnaeus", "Smith & Jones", "Smith, Jones & Lee". */
+function authority(list: PersonName[]): string {
+  const names = list.map((p) => (p.suffix ? `${p.family}, ${p.suffix}` : p.family));
+  return names.length > 1 ? `${names.slice(0, -1).join(", ")} & ${names.at(-1)}` : (names[0] ?? "");
+}
+
+/** The botanical code was the ICBN until 2011; its names now fall under the ICNafp. */
+function code(value: string | null | undefined): RankBasedCode | undefined {
+  const codes: Record<string, RankBasedCode> = {
+    ICZN: "ICZN",
+    ICBN: "ICNafp",
+    ICNAFP: "ICNafp",
+    ICNP: "ICNP",
+    ICVCN: "ICVCN",
+    ICNCP: "ICNCP",
+  };
+  return codes[text(value)?.toUpperCase() ?? ""];
+}
+
+/** "1871a": a year and a letter telling apart works of the same authors and year. */
+function dateOf(year: string | undefined): Pick<Publication, "date" | "yearSuffix"> {
+  const match = text(year)?.match(/^(\d{4})([a-z])?$/);
+  return match ? { date: match[1], ...(match[2] ? { yearSuffix: match[2] } : {}) } : {};
+}
+
+/** Whether a citation has anything in it: the old forms saved empty ones. */
+function filled(c: LegacyCitation | undefined | null): c is LegacyCitation {
+  return (
+    !!c &&
+    !!(
+      text(c.title) ||
+      text(c.section_title) ||
+      text(c.journal) ||
+      text(c.doi) ||
+      people(c.authors).length
+    )
+  );
+}
+
+function publication(c: LegacyCitation): Publication {
+  const chapter = c.citation_type === "book_section";
+  // A chapter without its own title is cited by the book's title alone.
+  const title = chapter ? text(c.section_title) : text(c.title);
+  const optional = {
+    bookTitle: chapter ? text(c.title) : undefined,
+    journal: text(c.journal),
+    volume: text(c.volume),
+    issue: text(c.number),
+    edition: text(c.edition),
+    publisher: text(c.publisher),
+    place: text(c.city),
+    pages: text(c.pages),
+    doi: text(c.doi)
+      ?.replace(/^(doi:\s*)?(https?:\/\/)?(dx\.)?doi\.org\//i, "")
+      .replace(/\.$/, ""),
+    url: text(c.url),
+  };
+  const editors = people(c.editors);
+  return {
+    type: c.citation_type === "journal" ? "article" : chapter ? "chapter" : "book",
+    authors: people(c.authors),
+    ...dateOf(c.year),
+    title: title ?? "",
+    ...(editors.length ? { editors } : {}),
+    ...Object.fromEntries(Object.entries(optional).filter(([, v]) => v !== undefined)),
+  };
+}
+
+/** Whether the protologue's "year" says it isn't out yet: "Submitted", "in review", "in prep". */
+function unpublished(c: LegacyCitation | undefined): boolean {
+  return /^(submitted|in review|in prep|in press|accepted)/i.test(text(c?.year) ?? "");
+}
+
+// ── Definitions and specifiers ─────────────────────────────────────────────────────────────
+
+const DEFINITION_TYPES: Record<string, DefinitionType> = {
+  "minimum-clade_standard": "minimum-clade",
+  "maximum-clade_standard": "maximum-clade",
+  "apomorphy-based_standard": "apomorphy-based",
+  "minimum-crown-clade": "minimum-crown-clade",
+  "maximum-crown-clade": "maximum-crown-clade",
+  "apomorphy-modified_crown_clade": "apomorphy-modified-crown-clade",
+  "maximum-total-clade": "maximum-total-clade",
+  "crown-based_total_clade": "crown-based-total-clade",
+  "minimum-clade_directly_specified_ancestor": "directly-specified-ancestor",
+};
+
+function links(s: LegacySpecifier): ExternalLink[] {
+  const ncbi = text(s.ncbi_id);
+  const ubio = text(s.ubio_id);
+  const treebase = text(s.treebase_id);
+  const url = text(s.specifier_url);
+  return [
+    ...(ncbi
+      ? [
+          {
+            source: "ncbi" as const,
+            id: ncbi,
+            url: `https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=${ncbi}`,
+          },
+        ]
+      : []),
+    ...(ubio ? [{ source: "ubio" as const, id: ubio }] : []),
+    ...(treebase ? [{ source: "treebase" as const, id: treebase }] : []),
+    ...(url ? [{ source: "other" as const, url }] : []),
+  ];
+}
+
+/**
+ * The old site's specifier rows. An apomorphy row names both the character and the species that
+ * has it ("Seeds" in Magnolia tripetala); under Art. 11.1 those are two specifiers.
+ */
+function specifiers(s: LegacySpecifier): Specifier[] {
+  const kind = text(s.specifier_kind) ?? "";
+  const role = kind.startsWith("external") ? "external" : "internal";
+  const extant = /extant/.test(kind) ? true : /extinct/.test(kind) ? false : undefined;
+  const base = { role, ...(extant === undefined ? {} : { extant }) } as const;
+  const name = text(s.specifier_name);
+  const speciesCode = code(s.specifier_code);
+  const species: SpeciesSpecifier[] = name
+    ? [
+        {
+          kind: "species",
+          name,
+          authors: authority(people(s.authors)),
+          year: text(s.specifier_year) ?? "",
+          ...(speciesCode ? { code: speciesCode } : {}),
+          ...base,
+          links: links(s),
+        },
+      ]
+    : [];
+  switch (s.specifier_type) {
+    case "apomorphy": {
+      const character = text(s.specifier_character_name);
+      return [
+        {
+          kind: "apomorphy",
+          ...(character ? { name: character } : {}),
+          description: text(s.specifier_character_description) ?? character ?? "",
+          role: "internal",
+          links: [],
+        },
+        ...species.map((sp) => ({ ...sp, role: "internal" as const })),
+      ];
+    }
+    case "specimen":
+      return [
+        {
+          kind: "specimen",
+          ...base,
+          ...(text(s.specimen_description) ? { description: text(s.specimen_description) } : {}),
+          ...(text(s.collection_number) ? { collectionData: text(s.collection_number) } : {}),
+          links: links(s),
+        },
+      ];
+    default:
+      return species;
+  }
+}
+
+/** "Chamaeleo (originally Lacerta) chamaeleon" → "Chamaeleo chamaeleon". */
+function binomial(name: string): string {
+  return name
+    .replace(/\(originally [^)]*\)/gi, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** Lowercase words allowed in an authority: name particles, "ex", "in", "et", "f.". */
+const PARTICLES = new Set([
+  "de",
+  "da",
+  "del",
+  "der",
+  "den",
+  "di",
+  "du",
+  "van",
+  "von",
+  "le",
+  "la",
+  "ex",
+  "in",
+  "et",
+  "f.",
+  "fil.",
+  "d'",
+]);
+
+/**
+ * A species' authors and year from the definition text right after its name: "Linnaeus 1758",
+ * "(Linnaeus 1758)", "(Schaeff.) Redhead, Vilgalys & Moncalvo 2001". As in the existing
+ * specifiers, a parenthetical original author is left out.
+ */
+export function authorityAfter(
+  definition: string,
+  name: string,
+): { authors: string; year: string } | undefined {
+  // Genus and epithets, allowing "(originally …)" or a subgenus between them.
+  const words = binomial(name).split(" ").map(escape);
+  const pattern = new RegExp(`\\b${words.join("\\s+(?:\\([^)]*\\)\\s+)?")}\\b`, "i");
+  const match = pattern.exec(definition);
+  if (!match) return undefined;
+  const rest = definition.slice(match.index + match[0].length, match.index + match[0].length + 160);
+  const found =
+    rest.match(/^\s*\(([^()\d]+?),?\s+(\d{4})\)/) ?? // (Linnaeus 1758)
+    rest.match(/^\s*(?:\([^()]*\)\s*)?([^()\d;:]+?),?\s+(\d{4})\b/); // (Linnaeus) Linnaeus 1759
+  if (!found) return undefined;
+  const authors = found[1]!.replace(/\s+/g, " ").trim();
+  const lowercase = authors.split(/[\s,&]+/).filter((w) => /^[a-z]/.test(w) && !PARTICLES.has(w));
+  if (!authors || authors.length > 80 || lowercase.length) return undefined;
+  return { authors, year: found[2]! };
+}
+
+/** The species named in the old `abbreviation` column, with the side of "~" each is on. */
+function abbreviated(abbreviation: string): { name: string; role: "internal" | "external" }[] {
+  const [internal = "", external = ""] = abbreviation.split("~");
+  const names = (part: string) =>
+    part
+      .replace(/^\s*>\s*/, "")
+      .split(/\s*(?:&|\bV\b)\s*/)
+      .map((entry) => entry.match(/\(([^)]*)\)\s*$/)?.[1] ?? entry) // Seeds(Magnolia tripetala)
+      .map(binomial)
+      .filter((entry) => /^[A-Z][a-z]+ [a-z-]+/.test(entry));
+  return [
+    ...names(internal).map((name) => ({ name, role: "internal" as const })),
+    ...names(external).map((name) => ({ name, role: "external" as const })),
+  ];
+}
+
+/** What the definition says about a species' role: after "but not", it is external. */
+function roleIn(definition: string, name: string): "internal" | "external" | undefined {
+  const words = binomial(name).split(" ").map(escape);
+  const at = definition.search(new RegExp(words.join("\\s+(?:\\([^)]*\\)\\s+)?"), "i"));
+  if (at < 0) return undefined;
+  const not = definition.search(/\b(but|and|or) not\b|\bexcluding\b|\bexclusive of\b/i);
+  if (not < 0) return "internal";
+  return at > not ? "external" : "internal";
+}
+
+export interface Backfill {
+  /** Species added, with where their authority came from. */
+  added: SpeciesSpecifier[];
+  /** Species in the abbreviation whose authors and year the definition didn't give. */
+  unresolved: string[];
+}
+
+/**
+ * Restores the species the old database left out: those its `abbreviation` lists but no
+ * specifier records, with authors and year from the definition text, the role from the
+ * definition's wording (or else the abbreviation), the code of the record's other species, and
+ * extant for the internal specifiers of crown-clade definitions (Art. 9.9).
+ */
+export function backfillSpecifiers(
+  definition: string,
+  abbreviation: string | null | undefined,
+  type: DefinitionType,
+  existing: Specifier[],
+): Backfill {
+  const recorded = new Set(
+    existing.flatMap((s) => (s.kind === "species" ? [binomial(s.name).toLowerCase()] : [])),
+  );
+  const codes = new Set(existing.flatMap((s) => (s.kind === "species" && s.code ? [s.code] : [])));
+  const sharedCode = codes.size === 1 ? [...codes][0] : undefined;
+  const crown = CLADE_CATEGORY[type] === "crown";
+
+  const added: SpeciesSpecifier[] = [];
+  const unresolved: string[] = [];
+  for (const entry of abbreviated(abbreviation ?? "")) {
+    const key = entry.name.toLowerCase();
+    if (recorded.has(key)) continue;
+    recorded.add(key);
+    const found = authorityAfter(definition, entry.name);
+    if (!found) {
+      unresolved.push(entry.name);
+      continue;
+    }
+    const role = roleIn(definition, entry.name) ?? entry.role;
+    added.push({
+      kind: "species",
+      name: entry.name,
+      authors: found.authors,
+      year: found.year,
+      ...(sharedCode ? { code: sharedCode } : {}),
+      role,
+      ...(crown && role === "internal" ? { extant: true } : {}),
+      links: [],
+    });
+  }
+  return { added, unresolved };
+}
+
+/** A species specifier's name in italics: "_Agama agama_". */
+function italicSpecies(s: Specifier): Specifier {
+  return s.kind === "species" && !s.name.includes("_") ? { ...s, name: `_${s.name}_` } : s;
+}
+
+// ── Registrations ──────────────────────────────────────────────────────────────────────────
+
+/** The old statuses (table `status`). An approved name is registered, or published once its
+ * protologue is out. */
+function statusOf(statusId: string | null | undefined, protologueOut: boolean): RegistrationStatus {
+  switch (statusId) {
+    case "1":
+      return "draft";
+    case "2":
+      return "submitted";
+    case "3":
+      return "returned";
+    case "4":
+      return protologueOut ? "published" : "registered";
+    case "5":
+      return "rejected";
+    default:
+      throw new Error(`Unknown status ${statusId}`);
+  }
+}
+
+/** Who made a change, for records from the old database: its users aren't accounts here yet. */
+export const legacyUser = (id: string | null | undefined) =>
+  id ? `legacy-user:${id}` : "legacy-user:unknown";
+
+export interface Converted {
+  registration: Registration;
+  backfill: Backfill;
+}
+
+/**
+ * One old submission as a registration. Every submission keeps its old id as its registration
+ * number: the old site's numbers are its ids, and numbers are never reused, so a submission still
+ * awaiting review keeps the number it would have had. The number is permanent once published.
+ */
+export function toRegistration(row: Row, changes: Row[]): Converted {
+  const citations = yaml<LegacyCitations>(row.citations) ?? {};
+  const protologue = filled(citations.definitional) ? citations.definitional : undefined;
+  const out = !!protologue && !unpublished(citations.definitional);
+  const status = statusOf(row.status_id, out);
+
+  const type = DEFINITION_TYPES[text(row.clade_type) ?? ""] ?? "ad-hoc";
+  const definitionText = text(row.definition) ?? "";
+  const legacySpecifiers = (yaml<LegacySpecifier[]>(row.specifiers) ?? []).filter(Boolean);
+  // A total clade's crown clade, by number: "regnum_id=11" or "/submissions/11", in one field
+  // or another.
+  const crownNumber = legacySpecifiers
+    .filter((s) => s.specifier_type === "crown")
+    .map((s) => JSON.stringify(s).match(/regnum_id=(\d+)|\/submissions\/(\d+)/))
+    .map((m) => m?.[1] ?? m?.[2])
+    .find(Boolean);
+  const recorded = legacySpecifiers.filter((s) => s.specifier_type !== "crown").flatMap(specifiers);
+  const backfill = backfillSpecifiers(definitionText, row.abbreviation, type, recorded);
+
+  const phylogenies: ReferencePhylogeny[] = [
+    citations.primary_phylogeny,
+    ...(citations.phylogeny ?? []),
+  ]
+    .filter(filled)
+    .map((c) => ({
+      publication: publication(c),
+      ...(text(c.figure) ? { figure: text(c.figure) } : {}),
+    }));
+
+  // Status changes, oldest first; an approval is the registration.
+  const history: StatusEvent[] = [];
+  for (const change of [...changes].sort((a, b) =>
+    (a.changed_at ?? "").localeCompare(b.changed_at ?? ""),
+  )) {
+    if (!change.changed_at) continue;
+    const to = change.status_id === "4" ? status : statusOf(change.status_id, out);
+    history.push({
+      at: new Date(`${change.changed_at.replace(" ", "T")}Z`).toISOString(),
+      ...(history.length ? { from: history.at(-1)!.to } : {}),
+      to,
+      by: legacyUser(null),
+      ...(text(change.comments) ? { comment: text(change.comments) } : {}),
+    });
+  }
+  const approved = changes
+    .filter((c) => c.status_id === "4" && c.changed_at)
+    .map((c) => c.changed_at!.slice(0, 10))
+    .sort()[0];
+
+  const preexisting = citations.preexisting;
+  const preexistingCode =
+    text(row.preexisting_code) === "None" ? ("none" as const) : code(row.preexisting_code);
+  const comments = text(row.comments);
+
+  return {
+    backfill,
+    registration: {
+      kind: "name",
+      id: text(row.guid) ?? "",
+      number: { value: Number(row.id), permanent: status === "published" },
+      status,
+      history,
+      name:
+        row.preexisting === "1"
+          ? {
+              type: "converted",
+              spelling: text(row.name) ?? "",
+              preexisting: {
+                spelling: text(row.name) ?? "",
+                authors: people(preexisting?.authors),
+                publication: filled(preexisting)
+                  ? publication(preexisting)
+                  : { type: "other", authors: [], title: "" },
+                ...(preexistingCode ? { code: preexistingCode } : {}),
+                links: [],
+              },
+            }
+          : { type: "new", spelling: text(row.name) ?? "" },
+      definition: {
+        type,
+        text: definitionText,
+        ...(text(row.qualifying_clause) ? { qualifyingClause: text(row.qualifying_clause) } : {}),
+        // Species names are always italic; the old database stored them as plain text.
+        specifiers: [...recorded, ...backfill.added].map(italicSpecies),
+        ...(crownNumber ? { crownClade: { id: "", number: Number(crownNumber) } } : {}),
+        referencePhylogenies: phylogenies,
+      },
+      // The old database has no contact details for authors, only names.
+      definitionalAuthors: people(yaml<LegacyPerson[]>(row.authors)).map((p) => ({
+        ...p,
+        email: "",
+      })),
+      ...(protologue ? { publication: publication(protologue) } : {}),
+      ...(comments && comments !== "_No comments_" ? { authorComments: comments } : {}),
+      annotations: [],
+      ...(approved ? { registeredOn: approved } : {}),
+      submitterId: legacyUser(row.submitted_by),
+      attachments: [],
+    },
+  };
+}

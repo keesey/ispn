@@ -1,50 +1,35 @@
 /**
- * Loads the RegNum snapshot (apps/phyloregnum/data/snapshot.json) into the database, through the
- * data model, as a rehearsal of importing FLMNH's export:
+ * Loads RegNum's records into the database, through the data model: from the old database's
+ * dump, or else the public snapshot (see regnum-source.ts).
  *
  *   yarn workspace @ispn/regnum-db db:migrate        # once, and after schema changes
- *   yarn workspace @ispn/migrate regnum:import
+ *   yarn workspace @ispn/migrate regnum:import [path/to/dump.sql.gz]
  *
  * Replaces everything in the RegNum tables, so it can be rerun. Records are imported as they are,
- * whatever the validator finds (regnum:check lists that). DATABASE_URL comes from the environment
- * or apps/phyloregnum/.env.local.
+ * whatever the validator finds (regnum:check lists that).
  */
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import { createDb, insertRegistration } from "@ispn/regnum-db";
 import { sql } from "drizzle-orm";
-import type { SnapshotFile } from "../../../packages/regnum-schema/src/snapshot.ts";
-import { toRegistration } from "./regnum-model.ts";
-
-const ROOT = path.join(import.meta.dirname, "../../..");
-
-if (!process.env.DATABASE_URL) {
-  try {
-    process.loadEnvFile(path.join(ROOT, "apps/phyloregnum/.env.local"));
-  } catch {
-    // Reported by createDb below.
-  }
-}
-
-/** Who imported the records, in place of a submitter's account. */
-const IMPORTER = "import:phyloregnum.org";
+import { loadSource } from "./regnum-source.ts";
 
 async function main() {
+  const source = loadSource();
+  console.log(`Importing ${source.description}.`);
   const db = createDb();
-  const snapshot: SnapshotFile = JSON.parse(
-    readFileSync(path.join(ROOT, "apps/phyloregnum/data/snapshot.json"), "utf8"),
-  );
 
   // Everything else refers to these two, so CASCADE empties every RegNum table.
   await db.execute(sql`TRUNCATE registrations, publications RESTART IDENTITY CASCADE`);
 
+  const statuses = new Map<string, number>();
   let done = 0;
-  for (const record of snapshot.records) {
-    await insertRegistration(db, { ...toRegistration(record), submitterId: IMPORTER });
+  for (const { registration } of source.records) {
+    await insertRegistration(db, registration);
+    statuses.set(registration.status, (statuses.get(registration.status) ?? 0) + 1);
     done++;
-    if (done % 50 === 0) process.stdout.write(`\rImported ${done} of ${snapshot.records.length}`);
+    if (done % 50 === 0) process.stdout.write(`\rImported ${done} of ${source.records.length}`);
   }
-  console.log(`\rImported ${done} of ${snapshot.records.length} records.`);
+  console.log(`\rImported ${done} of ${source.records.length} records:`);
+  for (const [status, count] of statuses) console.log(`  ${count} ${status}`);
 
   // Total clades refer to their crown clade by number; link the rows now that all are in.
   const linked = await db.execute(

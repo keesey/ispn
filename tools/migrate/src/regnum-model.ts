@@ -8,8 +8,6 @@
  * records and what they lack. The snapshot is only what the old site shows publicly, so missing
  * author emails and incomplete specifiers are expected here.
  */
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import type {
   Definition,
   DefinitionType,
@@ -22,14 +20,10 @@ import type {
 } from "../../../packages/regnum-schema/src/model.ts";
 import type {
   SnapshotCitation,
-  SnapshotFile,
   SnapshotPerson,
   SnapshotRecord,
   SnapshotSpecifier,
 } from "../../../packages/regnum-schema/src/snapshot.ts";
-import { checkRegistration, type Issue } from "../../../packages/regnum-schema/src/validate.ts";
-
-const ROOT = path.join(import.meta.dirname, "../../..");
 
 const DEFINITION_TYPES: Record<string, DefinitionType> = {
   "Minimum Clade - Standard": "minimum-clade",
@@ -213,31 +207,3 @@ export function toRegistration(r: SnapshotRecord): NameRegistration {
     attachments: [],
   };
 }
-
-function main() {
-  const snapshot: SnapshotFile = JSON.parse(
-    readFileSync(path.join(ROOT, "apps/phyloregnum/data/snapshot.json"), "utf8"),
-  );
-  const byKind = new Map<string, { issue: Issue; records: number[] }>();
-  let clean = 0;
-  for (const record of snapshot.records) {
-    // Through the schema as well as the rules, as data from outside would be.
-    const { issues } = checkRegistration(toRegistration(record));
-    if (!issues.length) clean++;
-    for (const issue of issues) {
-      const key = `${issue.severity} | ${issue.provision} | ${issue.message}`;
-      const entry = byKind.get(key) ?? { issue, records: [] };
-      if (!entry.records.includes(record.number)) entry.records.push(record.number);
-      byKind.set(key, entry);
-    }
-  }
-  console.log(`${snapshot.records.length} records; ${clean} with no issues.\n`);
-  for (const [key, { records }] of [...byKind].sort(
-    (a, b) => b[1].records.length - a[1].records.length,
-  )) {
-    console.log(`${String(records.length).padStart(4)}  ${key}`);
-    console.log(`      e.g. ${records.slice(0, 8).join(", ")}`);
-  }
-}
-
-if (import.meta.url === `file://${process.argv[1]}`) main();

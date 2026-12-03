@@ -10,7 +10,7 @@
     "code": "node src/code.ts",
     "regnum:fetch": "node src/regnum-fetch.ts",
     "regnum:parse": "node src/regnum-parse.ts",
-    "regnum:check": "node src/regnum-model.ts",
+    "regnum:check": "node src/regnum-check.ts",
     "regnum:import": "node src/regnum-import.ts",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
@@ -22,6 +22,7 @@
   },
   "dependencies": {
     "@ispn/regnum-db": "workspace:*",
-    "drizzle-orm": "^0.45.4"
+    "drizzle-orm": "^0.45.4",
+    "yaml": "^2.9.1"
   }
 }

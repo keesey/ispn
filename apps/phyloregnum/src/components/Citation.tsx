@@ -34,16 +34,23 @@ export function Citation({ publication: p }: { publication: Publication }) {
   const pages = p.pages?.replace(/-/g, "–");
   const container = chapter ? p.bookTitle : p.journal;
   const year = yearOf(p);
+  // "Schulte, J. S. … (2020)", whatever of it is known.
+  const lead = [peopleNames(p.authors), year && `(${year})`].filter(Boolean).join(" ");
   const place = [p.publisher, p.place].filter(Boolean).join(", ");
 
   return (
     <>
-      {peopleNames(p.authors)}
-      {year && ` (${year})`}. <Inline text={p.title} />
-      {!/[.?!]$/.test(p.title) && "."}
+      {lead && `${lead}.`}
+      {p.title && (
+        <>
+          {lead && " "}
+          <Inline text={p.title} />
+          {!/[.?!]$/.test(p.title) && "."}
+        </>
+      )}
       {container && (
         <>
-          {" "}
+          {(lead || p.title) && " "}
           {chapter && pages ? `Pp. ${pages} in ` : chapter ? "In " : ""}
           <cite>
             <Inline text={container} />

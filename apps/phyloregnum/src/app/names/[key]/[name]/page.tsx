@@ -310,9 +310,9 @@ function Phylogeny({ phylogeny }: { phylogeny: ReferencePhylogeny }) {
   return (
     <li>
       {phylogeny.publication && <Citation publication={phylogeny.publication} />}
-      {/* Imported references already name the figure in their text. */}
+      {/* References imported as text from the old pages already name the figure. */}
       {phylogeny.figure && !phylogeny.publication?.title.includes(phylogeny.figure) && (
-        <> {phylogeny.figure}.</>
+        <> {/^fig/i.test(phylogeny.figure) ? phylogeny.figure : `Fig. ${phylogeny.figure}`}.</>
       )}
       {!phylogeny.publication && phylogeny.url && <a href={phylogeny.url}>{phylogeny.url}</a>}
     </li>
@@ -431,7 +431,7 @@ export default async function RecordPage({ params }: Props) {
                     </dd>
                   </>
                 )}
-                {preexisting.publication.title && (
+                {(preexisting.publication.title || preexisting.publication.authors.length > 0) && (
                   <>
                     <dt>Published in</dt>
                     <dd>
@@ -511,9 +511,9 @@ export default async function RecordPage({ params }: Props) {
       <aside className={cx(note(), styles.previewNote)}>
         <strong>Preview</strong>
         <p>
-          This record was copied from the public pages of the current RegNum site. For many names
-          those pages list fewer specifiers than the definition names, and they show definitions
-          without italics. The full records will replace these when they are moved here.
+          This record was imported from the current RegNum database, which for many names lists
+          fewer specifiers than the definition names and stores definitions without italics. The
+          records are being reviewed and completed before RegNum moves here.
         </p>
       </aside>
     </article>
