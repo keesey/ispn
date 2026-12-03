@@ -2,6 +2,7 @@ import { defineGlobalStyles } from "@pandacss/dev";
 
 export const globalCss = defineGlobalStyles({
   html: {
+    background: "brand.dark",
     textSizeAdjust: "100%",
     scrollPaddingTop: "8",
   },

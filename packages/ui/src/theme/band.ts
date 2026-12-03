@@ -4,4 +4,4 @@
  * it is safe to bundle).
  */
 export const cladeBand =
-  "linear-gradient(90deg, {colors.logo.lilac} 0 33.33%, {colors.logo.orchid} 33.33% 66.67%, {colors.logo.cyan} 66.67% 100%)";
+  "linear-gradient(90deg, {colors.logo.lilac} 0 27.5%, {colors.logo.orchid} 32.5% 67.5%, {colors.logo.cyan} 72.5% 100%)";
