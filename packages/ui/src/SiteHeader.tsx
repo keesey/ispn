@@ -2,7 +2,15 @@ import type { ComponentType, ReactNode } from "react";
 import { css, cx } from "../styled-system/css";
 import { container } from "../styled-system/recipes";
 import { CladeMark, RegNumMark } from "./Logo";
-import { hrefFrom, navItemForPath, navs, sites, type NavKey, type SiteKey } from "./sites";
+import {
+  hrefFrom,
+  navItemForPath,
+  navs,
+  sites,
+  type NavItem,
+  type NavKey,
+  type SiteKey,
+} from "./sites";
 import { cladeBand } from "./theme/band";
 
 export interface LinkProps {
@@ -25,6 +33,8 @@ export interface SiteHeaderProps {
    */
   pathname?: string;
   linkComponent?: LinkComponent;
+  /** The navigation, if not the site's usual one (`navs`), e.g. with a link pointed elsewhere. */
+  items?: readonly NavItem[];
 }
 
 const styles = {
@@ -149,6 +159,7 @@ export function SiteHeader({
   current,
   pathname,
   linkComponent: Link = "a",
+  items: navItems = navs[site],
 }: SiteHeaderProps) {
   const info = sites[site];
   const found = pathname === undefined ? undefined : navItemForPath(site, pathname);
@@ -156,7 +167,7 @@ export function SiteHeader({
   // "page" on the section's own page; "true" on a page within it (e.g. an article of the Code).
   const currentValue = found?.key === currentKey && found?.exact === false ? "true" : "page";
 
-  const items = navs[site].map((item) => {
+  const items = navItems.map((item) => {
     const props: LinkProps = {
       href: item.href ?? hrefFrom(site, item.site, item.path),
       className: styles.link,
