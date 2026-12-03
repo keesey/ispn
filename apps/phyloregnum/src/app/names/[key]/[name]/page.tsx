@@ -6,6 +6,7 @@ import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Citation } from "@/components/Citation";
+import { CodeName } from "@/components/CodeName";
 import { Inline } from "@/components/Inline";
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/pageMetadata";
@@ -157,7 +158,12 @@ function Specifier({ specifier }: { specifier: SnapshotSpecifier }) {
     <>
       <Inline text={specifier.name} />
       {authority && ` ${authority}`}
-      {specifier.code && ` (${specifier.code})`}
+      {specifier.code && (
+        <>
+          {" "}
+          (<CodeName code={specifier.code} />)
+        </>
+      )}
     </>
   );
   const links = (specifier.links ?? []).filter((l) => l.source !== "Web" || l.url);
@@ -339,7 +345,9 @@ export default async function RecordPage({ params }: Props) {
                 {record.preexisting.code && (
                   <>
                     <dt>Code</dt>
-                    <dd>{record.preexisting.code}</dd>
+                    <dd>
+                      <CodeName code={record.preexisting.code} />
+                    </dd>
                   </>
                 )}
                 {record.preexisting.citation && (
