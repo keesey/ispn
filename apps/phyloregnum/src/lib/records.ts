@@ -1,5 +1,5 @@
 import { db, loadPublicRegistrations, type PublicRegistration } from "@ispn/regnum-db";
-import type { DefinitionType, PersonName, Publication } from "@ispn/regnum-schema";
+import type { Definition, DefinitionType, PersonName, Publication } from "@ispn/regnum-schema";
 
 /**
  * The public records, from the RegNum database (packages/regnum-db). Pages use only these
@@ -54,6 +54,11 @@ function loaded(): Promise<Loaded> {
     cache = entry;
   }
   return cache.loaded;
+}
+
+/** Forgets the records loaded, so the next request reads the database: after a review action. */
+export function forgetRecords(): void {
+  cache = undefined;
 }
 
 /** Every public record, alphabetically by name. */
@@ -117,9 +122,14 @@ const DEFINITION_TYPES: Record<DefinitionType, string> = {
 };
 
 /** "Minimum-crown-clade"; for an ad hoc definition, the kind its authors give. */
-export function definitionTypeLabel(record: RegNumRecord): string {
-  const { type, typeDescription } = record.registration.definition;
+export function definitionTypeName(definition: Definition): string {
+  const { type, typeDescription } = definition;
   return type === "ad-hoc" && typeDescription ? typeDescription : DEFINITION_TYPES[type];
+}
+
+/** The record's definition type, as definitionTypeName gives it. */
+export function definitionTypeLabel(record: RegNumRecord): string {
+  return definitionTypeName(record.registration.definition);
 }
 
 /**

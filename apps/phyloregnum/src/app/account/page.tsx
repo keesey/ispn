@@ -1,8 +1,10 @@
 import { css, cx } from "@ispn/ui/css";
 import { button, container, note } from "@ispn/ui/recipes";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth, orcidUrl, signIn, signInAvailable, signOut, type Role } from "@/auth";
+import { canReview } from "@/lib/reviewer";
 
 export const metadata: Metadata = {
   title: "Account",
@@ -92,7 +94,15 @@ export default async function AccountPage({ searchParams }: Props) {
           <a href={orcidUrl(orcid)}>{orcidUrl(orcid)}</a>
         </dd>
         <dt>Role</dt>
-        <dd>{ROLES[role]}</dd>
+        <dd>
+          {ROLES[role]}
+          {canReview(role) && (
+            <>
+              {" · "}
+              <Link href="/review">Review queue</Link>
+            </>
+          )}
+        </dd>
       </dl>
       <form
         className={styles.form}

@@ -17,6 +17,7 @@ import { CopyButton } from "@/components/CopyButton";
 import { Inline } from "@/components/Inline";
 import { UnpublishedBadge } from "@/components/UnpublishedBadge";
 import { JsonLd } from "@/components/JsonLd";
+import { formatDate } from "@/lib/dates";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { breadcrumbs, taxonName } from "@/lib/structuredData";
 import {
@@ -314,18 +315,6 @@ function latestStatus(record: RegNumRecord): { status: RegistrationStatus; date?
   const { history, status, registeredOn } = record.registration;
   const last = history.at(-1);
   return last ? { status: last.to, date: last.at.slice(0, 10) } : { status, date: registeredOn };
-}
-
-/** "7 June 2020"; "June 2020" or "2020" for a partial date. */
-function formatDate(date: string): string {
-  const [year, month, day] = date.split("-").map(Number);
-  if (!month) return String(year);
-  return new Intl.DateTimeFormat("en-GB", {
-    ...(day ? { day: "numeric" } : {}),
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(Date.UTC(year!, month - 1, day ?? 1)));
 }
 
 /** The record's permanent address, e.g. https://www.phyloregnum.org/names/4. */

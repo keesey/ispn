@@ -9,3 +9,10 @@ export {
   PUBLIC_STATUSES,
   type PublicRegistration,
 } from "./registrations.ts";
+export {
+  changeStatus,
+  countByStatus,
+  loadForReview,
+  REVIEW_TRANSITIONS,
+  TransitionError,
+} from "./review.ts";
