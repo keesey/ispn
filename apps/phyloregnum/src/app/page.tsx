@@ -55,7 +55,7 @@ export default function HomePage() {
           </p>
           <p>
             If you are interested in submitting clade names for review, you may{" "}
-            <a href={SIGN_UP}>register for an account</a>. You can also review a{" "}
+            <a href={SIGN_UP}>register for an account</a>. You may also review a{" "}
             <Link href="/guide">guide to the requirements for phylogenetically defined names</Link>.
           </p>
           <aside className={cx(note(), styles.preview)}>
