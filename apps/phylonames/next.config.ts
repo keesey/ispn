@@ -65,6 +65,8 @@ const legacy: [source: string, destination: string][] = [
   ["/principles.html", "/code/divisions/1"],
   ["/table1.html", "/code/appendices/c"],
   ["/toc.html", "/code#toc"],
+  ["/index.html", "/"],
+  ["/:path*/index.html", "/:path*"],
 ];
 
 const redirects = legacy.map(([source, destination]) => ({
