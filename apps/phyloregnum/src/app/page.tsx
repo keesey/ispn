@@ -2,6 +2,7 @@ import { hrefFrom } from "@ispn/ui";
 import { css, cx } from "@ispn/ui/css";
 import { container, note, prose } from "@ispn/ui/recipes";
 import Link from "next/link";
+import { SearchForm } from "@/components/SearchForm";
 import { listRecords } from "@/lib/records";
 
 const styles = {
@@ -14,6 +15,7 @@ const styles = {
   }),
   eyebrow: css({ textStyle: "eyebrow", color: "brand" }),
   title: css({ textStyle: "title", color: "heading" }),
+  search: css({ marginBottom: "8" }),
   preview: css({ marginTop: "8" }),
 };
 
@@ -30,6 +32,7 @@ export default function HomePage() {
           <p className={styles.eyebrow}>Registration database</p>
           <h1 className={styles.title}>RegNum</h1>
         </header>
+        <SearchForm className={styles.search} />
         <div className={prose()}>
           <p>
             Welcome to RegNum. RegNum is the official repository of phylogenetic clade names
@@ -54,8 +57,8 @@ export default function HomePage() {
             <strong>Under construction</strong>
             <p>
               This is the new version of RegNum. Browse the{" "}
-              <Link href="/names">{listRecords().length} registered names</Link>; search and the
-              public API will follow.
+              <Link href="/names">{listRecords().length} registered names</Link> or search them
+              above; the public API will follow.
             </p>
           </aside>
         </div>

@@ -2,6 +2,7 @@ import { css, cx } from "@ispn/ui/css";
 import { container } from "@ispn/ui/recipes";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SearchForm } from "@/components/SearchForm";
 import { listRecords, recordPath, type RegNumRecord } from "@/lib/records";
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ const styles = {
   page: css({ paddingBlock: "12" }),
   title: css({ textStyle: "title", color: "heading" }),
   lede: css({ marginTop: "3", maxWidth: "measure", color: "text.muted" }),
+  search: css({ marginTop: "6" }),
   letters: css({
     display: "flex",
     flexWrap: "wrap",
@@ -71,6 +73,7 @@ export default function NamesPage() {
         {records.length} clade names registered under the <cite>PhyloCode</cite>, with their
         registration numbers.
       </p>
+      <SearchForm className={styles.search} />
       <nav aria-label="Initial letter">
         <ul className={styles.letters}>
           {groups.map(([initial]) => (
