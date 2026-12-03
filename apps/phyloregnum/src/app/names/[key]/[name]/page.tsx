@@ -312,15 +312,26 @@ function citationText(record: RegNumRecord): string {
   return `${plainText(nameString(record))} RegNum ${record.number}${temporary}, ${permanentLink(record)}`;
 }
 
+/** "Fig. 1 _in_ M. D. Ezcurra, … (2014). …": the figure or tree first, then where it is. */
 function Phylogeny({ phylogeny }: { phylogeny: ReferencePhylogeny }) {
+  const { figure, publication, url } = phylogeny;
+  // References imported as text from the old pages already name the figure.
+  const shownFigure = figure && !publication?.title.includes(figure) ? figure : undefined;
   return (
     <li>
-      {phylogeny.publication && <Citation publication={phylogeny.publication} />}
-      {/* References imported as text from the old pages already name the figure. */}
-      {phylogeny.figure && !phylogeny.publication?.title.includes(phylogeny.figure) && (
-        <> {/^fig/i.test(phylogeny.figure) ? phylogeny.figure : `Fig. ${phylogeny.figure}`}.</>
+      {shownFigure && (
+        <>
+          {/^fig/i.test(shownFigure) ? shownFigure : `Fig. ${shownFigure}`}
+          {(publication || url) && (
+            <>
+              {" "}
+              <em>in</em>{" "}
+            </>
+          )}
+        </>
       )}
-      {!phylogeny.publication && phylogeny.url && <a href={phylogeny.url}>{phylogeny.url}</a>}
+      {publication && <Citation publication={publication} />}
+      {!publication && url && <a href={url}>{url}</a>}
     </li>
   );
 }
