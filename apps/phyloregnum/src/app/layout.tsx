@@ -1,12 +1,12 @@
 import "./globals.css";
 
-import { SiteFooter, SiteHeader, sites } from "@ispn/ui";
+import { SiteFooter, sites } from "@ispn/ui";
 import { css } from "@ispn/ui/css";
 import type { Metadata, Viewport } from "next";
+import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { DESCRIPTION, siteOpenGraph, siteTwitter } from "@/lib/pageMetadata";
 import { ORGANIZATION, WEBSITE } from "@/lib/structuredData";
-import Link from "next/link";
 import type { ReactNode } from "react";
 
 /**
@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en">
       <body>
         <div className={page}>
-          <SiteHeader site="phyloregnum" current="regnum" linkComponent={Link} />
+          <Header />
           <main id="main" className={main}>
             {children}
           </main>

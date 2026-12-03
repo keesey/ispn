@@ -7,8 +7,8 @@ export { SiteFooter, type SiteFooterProps } from "./SiteFooter";
 export { SiteHeader, type LinkComponent, type LinkProps, type SiteHeaderProps } from "./SiteHeader";
 export {
   hrefFrom,
-  nav,
   navItemForPath,
+  navs,
   sites,
   type NavItem,
   type NavKey,

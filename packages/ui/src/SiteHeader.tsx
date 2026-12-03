@@ -2,7 +2,7 @@ import type { ComponentType, ReactNode } from "react";
 import { css, cx } from "../styled-system/css";
 import { container } from "../styled-system/recipes";
 import { CladeMark, RegNumMark } from "./Logo";
-import { hrefFrom, nav, navItemForPath, sites, type NavKey, type SiteKey } from "./sites";
+import { hrefFrom, navItemForPath, navs, sites, type NavKey, type SiteKey } from "./sites";
 import { cladeBand } from "./theme/band";
 
 export interface LinkProps {
@@ -156,14 +156,18 @@ export function SiteHeader({
   // "page" on the section's own page; "true" on a page within it (e.g. an article of the Code).
   const currentValue = found?.key === currentKey && found?.exact === false ? "true" : "page";
 
-  const items = nav.map((item) => {
+  const items = navs[site].map((item) => {
     const props: LinkProps = {
-      href: hrefFrom(site, item.site, item.path),
+      href: item.href ?? hrefFrom(site, item.site, item.path),
       className: styles.link,
       children: item.label,
       ...(item.key === currentKey ? { "aria-current": currentValue } : {}),
     };
-    return <li key={item.key}>{item.site === site ? <Link {...props} /> : <a {...props} />}</li>;
+    return (
+      <li key={item.key}>
+        {item.site === site && !item.href ? <Link {...props} /> : <a {...props} />}
+      </li>
+    );
   });
 
   return (
