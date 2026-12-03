@@ -710,6 +710,16 @@ export function backfillSpecifiers(
   return { added, unresolved };
 }
 
+/**
+ * A definition of an "extinct clade" ("The largest extinct clade containing …") makes its
+ * internal specifiers extinct, whatever the old record says.
+ */
+function extinctIn(definition: string): (s: Specifier) => Specifier {
+  const extinct = /\bextinct clade\b/i.test(definition);
+  return (s) =>
+    extinct && s.role === "internal" && s.kind !== "apomorphy" ? { ...s, extant: false } : s;
+}
+
 /** A species specifier's name in italics: "_Agama agama_", "_Gallus_ (originally _Phasianus_)
  * _gallus_". */
 function italicSpecies(s: Specifier): Specifier {
@@ -868,7 +878,9 @@ export function toRegistration(row: Row, changes: Row[]): Converted {
             }
           : {}),
         // Species names are always italic; the old database stored them as plain text.
-        specifiers: [...recorded, ...backfill.added].map(italicSpecies),
+        specifiers: [...recorded, ...backfill.added]
+          .map(italicSpecies)
+          .map(extinctIn(definitionText)),
         ...(crownNumber ? { crownClade: { id: "", number: Number(crownNumber) } } : {}),
         referencePhylogenies: phylogenies,
       },
