@@ -27,7 +27,7 @@ const CODES: Record<string, { abbreviation: string; name: string; url?: string }
   ICNCP: {
     abbreviation: "ICNCP",
     name: "International Code of Nomenclature for Cultivated Plants",
-    url: "https://ishs.org/tag/icncp/",
+    url: "https://ishs.org/tag/icncp",
   },
 };
 CODES.ICBN = CODES.ICNafp!;
