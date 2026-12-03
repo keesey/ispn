@@ -121,11 +121,11 @@ function specifiers(s: SnapshotSpecifier): Specifier[] {
   return species;
 }
 
+/** The old site's primary phylogeny first, then its additional ones: the first is primary. */
 function referencePhylogenies(r: SnapshotRecord): ReferencePhylogeny[] {
   return [r.primaryPhylogeny, ...(r.additionalPhylogenies ?? [])]
     .filter((p) => p !== undefined)
-    .map((p, i) => ({
-      primary: i === 0 && r.primaryPhylogeny !== undefined,
+    .map((p) => ({
       publication: {
         type: "other",
         authors: [],

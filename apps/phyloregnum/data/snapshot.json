@@ -66,7 +66,7 @@
           "year": "1835"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -184,7 +184,7 @@
           "pages": "113-131"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -404,7 +404,7 @@
           "pages": "153-157"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -515,7 +515,7 @@
           "year": "1866"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -653,7 +653,7 @@
           "doi": "10.1111/j.1550-7408.2012.00644.x"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -864,7 +864,7 @@
           "year": "1758"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Total Clade",
       "specifiers": [
         {
@@ -962,7 +962,7 @@
           "year": "1844"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -1069,7 +1069,7 @@
           "pages": "xxxvi"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -1224,7 +1224,7 @@
           "pages": "125-172"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -1321,7 +1321,7 @@
           "pages": "1-20"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -1481,7 +1481,7 @@
           "pages": "822-846 and E1-E44"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Based - Standard",
       "specifiers": [
         {
@@ -1644,7 +1644,7 @@
           "pages": "822-846 and E-E44"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Based - Standard",
       "specifiers": [
         {
@@ -1740,7 +1740,7 @@
           "doi": "10.1111/j.1550-7408.2005.00053.x"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Modified Crown Clade",
       "specifiers": [
         {
@@ -1846,7 +1846,7 @@
           "pages": "180, 616"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -1982,7 +1982,7 @@
           "pages": "405"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -2099,7 +2099,7 @@
           "year": "1957"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -2208,7 +2208,7 @@
           "year": "1789"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -2334,7 +2334,7 @@
           "year": "1835"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -2468,7 +2468,7 @@
           "year": "1789"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -2585,7 +2585,7 @@
           "pages": "180-195"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -2689,7 +2689,7 @@
           "year": "1826"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -2798,7 +2798,7 @@
           "pages": "169-340"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -2923,7 +2923,7 @@
           "pages": "1-765"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -3059,7 +3059,7 @@
           "pages": "62"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -3148,7 +3148,7 @@
           "year": "1874"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -3275,7 +3275,7 @@
           "year": "1901"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -3398,7 +3398,7 @@
           "year": "1967"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -3529,7 +3529,7 @@
           "year": "1789"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -3651,7 +3651,7 @@
           "year": "1789"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -3796,7 +3796,7 @@
           "pages": "1-17"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -3917,7 +3917,7 @@
           "pages": "491-511"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -4094,7 +4094,7 @@
           "pages": "59-547"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -4217,7 +4217,7 @@
           "pages": "203-266"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -4362,7 +4362,7 @@
           "pages": "3859-3864"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -4473,7 +4473,7 @@
           "year": "1870"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -4581,7 +4581,7 @@
           "year": "1789"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -4717,7 +4717,7 @@
           "year": "1820"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -4839,7 +4839,7 @@
           "pages": "332-342"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Modified Crown Clade",
       "specifiers": [
         {
@@ -4952,7 +4952,7 @@
           "year": "2006"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -5092,7 +5092,7 @@
           "pages": "59-83"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -5229,7 +5229,7 @@
           "year": "1990"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -5378,7 +5378,7 @@
           "year": "1833"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -5538,7 +5538,7 @@
           "pages": "275-373"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -5668,7 +5668,7 @@
           "pages": "822-846 and E1-E44"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -5800,7 +5800,7 @@
           "pages": "81-122"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -5932,7 +5932,7 @@
           "year": "1789"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -6045,7 +6045,7 @@
           "pages": "224-231"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -6150,7 +6150,7 @@
           "pages": "204-207"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -6246,7 +6246,7 @@
           "pages": "253-260"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Modified Crown Clade",
       "specifiers": [
         {
@@ -6338,7 +6338,7 @@
           "pages": "68-148"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -6436,7 +6436,7 @@
           "pages": "180"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -6524,7 +6524,7 @@
           "pages": "153-166"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -6635,7 +6635,7 @@
           "pages": "210-214"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -6746,7 +6746,7 @@
           "year": "1967"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -6872,7 +6872,7 @@
           "year": "1987"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -7018,7 +7018,7 @@
           "year": "1789"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -7147,7 +7147,7 @@
           "year": "1866"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -7394,7 +7394,7 @@
           "year": "1866"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -7523,7 +7523,7 @@
           "year": "1967"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -7716,7 +7716,7 @@
           "pages": "822-846 and E1-E44"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -7818,7 +7818,7 @@
           "pages": "332-333"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -8004,7 +8004,7 @@
           "pages": "822-646 and E1-E44"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -8146,7 +8146,7 @@
           "year": "1817"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -8316,7 +8316,7 @@
           "year": "1789"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -8420,7 +8420,7 @@
           "year": "1820"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -8549,7 +8549,7 @@
           "pages": "279-285"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -8662,7 +8662,7 @@
           "pages": "339-353"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -8782,7 +8782,7 @@
           "pages": "292"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -8909,7 +8909,7 @@
           "pages": "384-409"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Total Clade",
       "specifiers": [
         {
@@ -9079,7 +9079,7 @@
           "pages": "822-846 and E1-E44"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -9179,7 +9179,7 @@
         "year": "2020",
         "pages": "999-1000"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -9349,7 +9349,7 @@
           "pages": "822-846 and E1-E44"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -9495,7 +9495,7 @@
           "pages": "822-646 and E1-E44"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -9572,7 +9572,7 @@
         "year": "2020",
         "pages": "989-991"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -9736,7 +9736,7 @@
           "pages": "822-846 and E1-E44"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -9897,7 +9897,7 @@
           "pages": "822–846 and E1–E44"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -10005,7 +10005,7 @@
           "pages": "822"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -10164,7 +10164,7 @@
           "pages": "822-646 and E1-E44"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -10327,7 +10327,7 @@
           "pages": "822-646 and E1-E44"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -10413,7 +10413,7 @@
         "year": "2020",
         "pages": "307-310"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -10526,7 +10526,7 @@
           "pages": "645-656"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -10630,7 +10630,7 @@
           "pages": "339-454"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -10732,7 +10732,7 @@
           "year": "1758"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -10843,7 +10843,7 @@
           "pages": "1-15"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -10951,7 +10951,7 @@
           "pages": "297-354"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -11068,7 +11068,7 @@
           "year": "1789"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -11208,7 +11208,7 @@
           "pages": "429-493"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -11305,7 +11305,7 @@
           "pages": "1494-1507"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -11395,7 +11395,7 @@
           "pages": "113-125"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Modified Crown Clade",
       "specifiers": [
         {
@@ -11501,7 +11501,7 @@
           "edition": "10"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -11615,7 +11615,7 @@
           "pages": "17-186"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -11703,7 +11703,7 @@
           "year": "1789"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -11817,7 +11817,7 @@
           "year": "1829"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -11951,7 +11951,7 @@
           "volume": "1 C"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -12068,7 +12068,7 @@
           "year": "1811"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -12176,7 +12176,7 @@
           "pages": "208-221"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -12288,7 +12288,7 @@
           "edition": "4"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Modified Crown Clade",
       "specifiers": [
         {
@@ -12450,7 +12450,7 @@
           "pages": "704-730"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -12586,7 +12586,7 @@
           "pages": "704-730"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -12698,7 +12698,7 @@
           "year": "1896"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -12797,7 +12797,7 @@
           "edition": "3"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -12964,7 +12964,7 @@
           "pages": "822-646 and E1-E44"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Based - Standard",
       "specifiers": [
         {
@@ -13066,7 +13066,7 @@
           "pages": "80-130"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Based - Standard",
       "specifiers": [
         {
@@ -13228,7 +13228,7 @@
           "pages": "461-481"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -13431,7 +13431,7 @@
           "year": "1758"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -13528,7 +13528,7 @@
           "year": "1802"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -13623,7 +13623,7 @@
       "preexisting": {
         "code": "ICZN"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -13708,7 +13708,7 @@
           "pages": "461-481"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Modified Crown Clade",
       "specifiers": [
         {
@@ -13882,7 +13882,7 @@
           "pages": "822-846 and E1-E44"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -13999,7 +13999,7 @@
         "year": "2020",
         "pages": "1075-1078"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -14097,7 +14097,7 @@
           "pages": "1-178"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -14195,7 +14195,7 @@
           "edition": "17"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Based - Standard",
       "specifiers": [
         {
@@ -14300,7 +14300,7 @@
         "year": "2020",
         "pages": "1131-1134"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -14362,7 +14362,7 @@
         "year": "2020",
         "pages": "1087-1092"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -14468,7 +14468,7 @@
           "year": "1901"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -14605,7 +14605,7 @@
           "pages": "1-8"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -14702,7 +14702,7 @@
           "pages": "1494-1507"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -14805,7 +14805,7 @@
           "pages": "203-266"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -14903,7 +14903,7 @@
           "pages": "67-74"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -15008,7 +15008,7 @@
           "pages": "1494-1507"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -15103,7 +15103,7 @@
           "year": "1847"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -15193,7 +15193,7 @@
           "pages": "425-482"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -15303,7 +15303,7 @@
           "doi": "10.3732/ajb.91.10.1494"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -15426,7 +15426,7 @@
           "pages": "1118-1130"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -15524,7 +15524,7 @@
           "doi": "10.1080/00071618200650331"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -15621,7 +15621,7 @@
           "pages": "65-70"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -15728,7 +15728,7 @@
           "doi": "10.3732/ajb.91.10.1494"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -15839,7 +15839,7 @@
           "year": "1889"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -15929,7 +15929,7 @@
           "year": "1802"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -16035,7 +16035,7 @@
           "pages": "393-420"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Modified Crown Clade",
       "specifiers": [
         {
@@ -16125,7 +16125,7 @@
           "edition": "Tenth"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -16223,7 +16223,7 @@
           "pages": "63-81"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -16321,7 +16321,7 @@
           "pages": "137-141"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -16420,7 +16420,7 @@
           "edition": "2"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -16525,7 +16525,7 @@
           "pages": "xxiv+344, 171 in particular"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -16599,7 +16599,7 @@
         "year": "2020",
         "pages": "543-548"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -16708,7 +16708,7 @@
         "year": "2020",
         "pages": "521-526"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -16777,7 +16777,7 @@
         "year": "2020",
         "pages": "535-542"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -16890,7 +16890,7 @@
           "pages": "289-481"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -16993,7 +16993,7 @@
           "year": "1986"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -17122,7 +17122,7 @@
           "year": "2006"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -17228,7 +17228,7 @@
           "volume": "1"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -17329,7 +17329,7 @@
           "pages": "403-416"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -17434,7 +17434,7 @@
           "pages": "403-416"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -17561,7 +17561,7 @@
           "year": "1995"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -17702,7 +17702,7 @@
           "pages": "482-492"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -17806,7 +17806,7 @@
           "pages": "60-204"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Based - Standard",
       "specifiers": [
         {
@@ -17906,7 +17906,7 @@
           "pages": "65-90"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Based - Standard",
       "specifiers": [
         {
@@ -18020,7 +18020,7 @@
           "pages": "822-646 and E1-E44"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -18152,7 +18152,7 @@
           "pages": "129-168"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -18352,7 +18352,7 @@
           "pages": "822-846 and E1-E44"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -18465,7 +18465,7 @@
           "pages": "1-942"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -18540,7 +18540,7 @@
         "year": "2020",
         "pages": "609-611"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -18637,7 +18637,7 @@
           "year": "1834"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -18741,7 +18741,7 @@
           "pages": "145-152"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -18831,7 +18831,7 @@
           "pages": "35-61"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -18920,7 +18920,7 @@
           "year": "1866"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -19016,7 +19016,7 @@
           "year": "1843"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -19113,7 +19113,7 @@
           "pages": "5-22"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -19202,7 +19202,7 @@
           "pages": "1-190"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -19318,7 +19318,7 @@
           "pages": "105-139"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -19415,7 +19415,7 @@
           "year": "1866"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -19531,7 +19531,7 @@
           "pages": "1-235"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -19641,7 +19641,7 @@
       "preexisting": {
         "code": "ICZN"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -19710,7 +19710,7 @@
       "preexisting": {
         "code": "ICZN"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -19769,7 +19769,7 @@
         "year": "2020",
         "pages": "1175-1177"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Total Clade",
       "specifiers": [
         {
@@ -19863,7 +19863,7 @@
           "edition": "10"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -19960,7 +19960,7 @@
           "pages": "86-122"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Modified Crown Clade",
       "specifiers": [
         {
@@ -20038,7 +20038,7 @@
         "year": "2020",
         "pages": "1165-1168"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -20099,7 +20099,7 @@
         "year": "2020",
         "pages": "1145-1147"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -20159,7 +20159,7 @@
         "year": "2020",
         "pages": "1155-1157"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -20249,7 +20249,7 @@
           "year": "1758"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Modified Crown Clade",
       "specifiers": [
         {
@@ -20345,7 +20345,7 @@
           "pages": "181-201"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -20441,7 +20441,7 @@
           "pages": "306-314"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -20537,7 +20537,7 @@
           "pages": "306-314"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -20641,7 +20641,7 @@
           "pages": "30-314"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Modified Crown Clade",
       "specifiers": [
         {
@@ -20726,7 +20726,7 @@
           "pages": "187-250"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Modified Crown Clade",
       "specifiers": [
         {
@@ -20839,7 +20839,7 @@
           "pages": "1-114"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -21030,7 +21030,7 @@
           "pages": "489-493"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -21224,7 +21224,7 @@
           "pages": "1641–1643"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -21344,7 +21344,7 @@
           "pages": "142–165 & 223–247"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -21489,7 +21489,7 @@
           "pages": "491-511"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -21645,7 +21645,7 @@
           "pages": "60-204"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -21767,7 +21767,7 @@
           "pages": "165-171"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -21856,7 +21856,7 @@
           "pages": "1-119"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -21945,7 +21945,7 @@
           "pages": "240-260"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -22011,7 +22011,7 @@
         "year": "2020",
         "pages": "733-734"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -22094,7 +22094,7 @@
           "year": "1929"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -22190,7 +22190,7 @@
           "pages": "470-474"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -22318,7 +22318,7 @@
           "pages": "107-118"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -22430,7 +22430,7 @@
           "edition": "16"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -22535,7 +22535,7 @@
           "year": "1978"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -22647,7 +22647,7 @@
           "pages": "1-546"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -22763,7 +22763,7 @@
           "year": "1870"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -22869,7 +22869,7 @@
           "volume": "2"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -23004,7 +23004,7 @@
           "pages": "384-409"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -23121,7 +23121,7 @@
           "pages": "579-593"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -23217,7 +23217,7 @@
         "year": "2020",
         "pages": "701-703"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -23327,7 +23327,7 @@
           "pages": "445-461"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -23432,7 +23432,7 @@
         "year": "2020",
         "pages": "709-710"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -23532,7 +23532,7 @@
           "pages": "201-204"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -23631,7 +23631,7 @@
         "year": "2020",
         "pages": "715-717"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -23734,7 +23734,7 @@
           "pages": "649-662"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -23879,7 +23879,7 @@
           "pages": "384-409"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -24004,7 +24004,7 @@
           "edition": "3"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -24178,7 +24178,7 @@
           "pages": "822-846 and E1-E44"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -24313,7 +24313,7 @@
           "year": "1802"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -24397,7 +24397,7 @@
           "edition": "2"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Based - Standard",
       "specifiers": [
         {
@@ -24486,7 +24486,7 @@
           "year": "1758"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -24575,7 +24575,7 @@
           "pages": "241-264"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -24673,7 +24673,7 @@
           "pages": "241-264"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -24785,7 +24785,7 @@
           "year": "1823"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -24886,7 +24886,7 @@
           "pages": "384-409"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -24970,7 +24970,7 @@
         "year": "2020",
         "pages": "867-873"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -25064,7 +25064,7 @@
           "pages": "266-269"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -25151,7 +25151,7 @@
           "pages": "369-433"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -25217,7 +25217,7 @@
         "year": "2020",
         "pages": "641-643"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -25301,7 +25301,7 @@
           "pages": "476"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -25391,7 +25391,7 @@
           "pages": "476"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -25486,7 +25486,7 @@
           "pages": "358-365"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -25552,7 +25552,7 @@
         "year": "2020",
         "pages": "657-658"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -25645,7 +25645,7 @@
           "pages": "969-985"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -25733,7 +25733,7 @@
           "pages": ". i-x + 1-506 + i-xxxvi"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -25822,7 +25822,7 @@
           "pages": "102-104"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -25894,7 +25894,7 @@
         "year": "2020",
         "pages": "1109-1111"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -25971,7 +25971,7 @@
         "year": "2020",
         "pages": "915-922"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Based - Standard",
       "specifiers": [
         {
@@ -26077,7 +26077,7 @@
           "pages": "1-13"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -26183,7 +26183,7 @@
           "pages": "25-27"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -26320,7 +26320,7 @@
           "pages": "6241-6246"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -26409,7 +26409,7 @@
           "pages": "595-736"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -26468,7 +26468,7 @@
         "year": "2020",
         "pages": "577-578"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -26551,7 +26551,7 @@
           "year": "1754"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -26649,7 +26649,7 @@
           "pages": "672"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -26742,7 +26742,7 @@
           "pages": "476"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -26895,7 +26895,7 @@
           "pages": "822–846 and E1–E44"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -27077,7 +27077,7 @@
           "pages": "822-646 and E1-E44"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -27241,7 +27241,7 @@
           "pages": "822-846 and E1-E44"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -27422,7 +27422,7 @@
           "pages": "822–846 and E1–E44"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -27559,7 +27559,7 @@
           "year": "1967"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -27632,7 +27632,7 @@
         "year": "2020",
         "pages": "669-670"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -27693,7 +27693,7 @@
         "year": "2020",
         "pages": "671-673"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Based - Standard",
       "specifiers": [
         {
@@ -27785,7 +27785,7 @@
           "pages": "655"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Modified Crown Clade",
       "specifiers": [
         {
@@ -27852,7 +27852,7 @@
         "year": "2020",
         "pages": "891-893"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -27936,7 +27936,7 @@
           "pages": "657-664"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -28009,7 +28009,7 @@
         "year": "2020",
         "pages": "903-906"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Total Clade",
       "specifiers": [
         {
@@ -28101,7 +28101,7 @@
           "year": "1758"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -28181,7 +28181,7 @@
         "year": "2020",
         "pages": "955-958"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -28271,7 +28271,7 @@
           "pages": "viii + 296"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -28345,7 +28345,7 @@
         "year": "2020",
         "pages": "963-964"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -28437,7 +28437,7 @@
           "pages": "301-336"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Based - Standard",
       "specifiers": [
         {
@@ -28537,7 +28537,7 @@
           "pages": "26-310"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -28623,7 +28623,7 @@
           "pages": "1098"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -28721,7 +28721,7 @@
           "pages": "1-757"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -28803,7 +28803,7 @@
         "year": "2020",
         "pages": "979-982"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -28903,7 +28903,7 @@
           "pages": "115+[31]"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -28994,7 +28994,7 @@
         "year": "2020",
         "pages": "1007-1008"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -29087,7 +29087,7 @@
         "year": "2020",
         "pages": "1015-1018"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -29195,7 +29195,7 @@
           "year": "1811"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -29372,7 +29372,7 @@
           "pages": "989-1013"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -29528,7 +29528,7 @@
           "year": "1760"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Based - Standard",
       "specifiers": [
         {
@@ -29692,7 +29692,7 @@
           "year": "1788"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -29871,7 +29871,7 @@
           "doi": "10.1666/0022-3360"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -30028,7 +30028,7 @@
           "pages": "185-198"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -30206,7 +30206,7 @@
           "doi": "10.1666/0022-3360"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -30362,7 +30362,7 @@
           "pages": "242-300"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -30467,7 +30467,7 @@
           "pages": "409-423"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -30571,7 +30571,7 @@
           "edition": "17"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -30659,7 +30659,7 @@
           "pages": "612-615"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -30764,7 +30764,7 @@
           "pages": "111-123"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -30854,7 +30854,7 @@
           "volume": "2"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -30958,7 +30958,7 @@
           "volume": "1"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -31047,7 +31047,7 @@
           "edition": "17"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -31145,7 +31145,7 @@
           "volume": "2"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -31244,7 +31244,7 @@
           "pages": "1-6"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -31334,7 +31334,7 @@
           "volume": "4"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -31431,7 +31431,7 @@
           "year": "1801"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -31536,7 +31536,7 @@
           "pages": "265–270"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -31625,7 +31625,7 @@
           "year": "1855"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -31713,7 +31713,7 @@
           "year": "1766"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -31863,7 +31863,7 @@
           "pages": "201-234"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -31995,7 +31995,7 @@
           "pages": "4-37"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -32132,7 +32132,7 @@
           "edition": "1"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -32220,7 +32220,7 @@
       "preexisting": {
         "code": "ICZN"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Modified Crown Clade",
       "specifiers": [
         {
@@ -32394,7 +32394,7 @@
           "url": "https://hal.sorbonne-universite.fr/hal-02187647"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -32576,7 +32576,7 @@
           "url": "https://hal.sorbonne-universite.fr/hal-02187647"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -32654,7 +32654,7 @@
           "edition": "16"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -32768,7 +32768,7 @@
           "url": "https://peerj.com/articles/5708/"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -32936,7 +32936,7 @@
         "volume": "140(5)",
         "doi": "10.1186/s13358-020-00211-x"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -33017,7 +33017,7 @@
           "pages": "1843-1900"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -33103,7 +33103,7 @@
           "pages": "1-785"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -33197,7 +33197,7 @@
           "pages": "1843–1900"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -33290,7 +33290,7 @@
           "pages": "99-123"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -33391,7 +33391,7 @@
           "pages": "xxi–xliii"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Total Clade",
       "specifiers": [
         {
@@ -33489,7 +33489,7 @@
           "pages": "308–352"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -33589,7 +33589,7 @@
           "url": "https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1439-0469.2009.00552.x"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -33673,7 +33673,7 @@
           "pages": "415–472"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Total Clade",
       "specifiers": [
         {
@@ -33745,7 +33745,7 @@
           "pages": "163–208"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -33837,7 +33837,7 @@
           "pages": "833–857"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Total Clade",
       "specifiers": [
         {
@@ -33937,7 +33937,7 @@
           "url": "https://academic.oup.com/transactionslinnean/article-abstract/os-14/3/395/2374560"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -34068,7 +34068,7 @@
           "url": "https://www.mdpi.com/1424-2818/11/9/143"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -34168,7 +34168,7 @@
           "url": "https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1439-0469.2009.00552.x"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Total Clade",
       "specifiers": [
         {
@@ -34277,7 +34277,7 @@
           "volume": "1"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Directly Specified Ancestor",
       "specifiers": [
         {
@@ -34489,7 +34489,7 @@
           "url": "https://www.mdpi.com/2079-7737/2/1/419"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Total Clade",
       "specifiers": [
         {
@@ -34587,7 +34587,7 @@
           "year": "1891"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -34669,7 +34669,7 @@
           "volume": "7"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Total Clade",
       "specifiers": [
         {
@@ -34783,7 +34783,7 @@
           ]
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -34901,7 +34901,7 @@
           "url": "https://www.tandfonline.com/doi/abs/10.1017/S1477201906001957"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Total Clade",
       "specifiers": [
         {
@@ -35007,7 +35007,7 @@
           "pages": "170–331"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -35129,7 +35129,7 @@
           "url": "https://royalsocietypublishing.org/doi/full/10.1098/rspb.2013.0580"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Total Clade",
       "specifiers": [
         {
@@ -35228,7 +35228,7 @@
           "volume": "4"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -35326,7 +35326,7 @@
           "year": "1829"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -35427,7 +35427,7 @@
           "volume": "22"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -35862,7 +35862,7 @@
           "edition": "8"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -36276,7 +36276,7 @@
           "edition": "84"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -36493,7 +36493,7 @@
           "year": "1992"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -36581,7 +36581,7 @@
           "edition": "105"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -36669,7 +36669,7 @@
           "edition": "25"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -36769,7 +36769,7 @@
           "edition": "6"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -36874,7 +36874,7 @@
           "edition": "6"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -37006,7 +37006,7 @@
         "volume": "71",
         "pages": "49-53"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -37134,7 +37134,7 @@
           "edition": "8"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -37231,7 +37231,7 @@
         "year": "2021",
         "doi": "10.1080/14772019.2021.1888815"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -37328,7 +37328,7 @@
         "year": "2021",
         "doi": "10.1080/14772019.2021.1888815"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -37449,7 +37449,7 @@
           "pages": "124"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -37509,7 +37509,7 @@
         "doi": "10.26049/VZ70-4-2020-03",
         "url": "https://www.senckenberg.de/de/wissenschaft/publikationen/wissenschaftliche-zeitschriften/vertebrate-zoology/archiv/vz-70-4-03/"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -37584,7 +37584,7 @@
         "doi": "10.26049/VZ70-4-2020-03",
         "url": "https://www.senckenberg.de/de/wissenschaft/publikationen/wissenschaftliche-zeitschriften/vertebrate-zoology/archiv/vz-70-4-03/"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -38274,7 +38274,7 @@
           "edition": "7"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -38403,7 +38403,7 @@
           "edition": "56"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -38528,7 +38528,7 @@
           "edition": "30"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -38653,7 +38653,7 @@
           "edition": "18"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -38786,7 +38786,7 @@
           "edition": "34"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -39039,7 +39039,7 @@
           "pages": "250–257"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -39201,7 +39201,7 @@
         "volume": "140(5)",
         "doi": "10.1186/s13358-020-00211-x"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -39420,7 +39420,7 @@
           "pages": "104–107"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -39599,7 +39599,7 @@
           "pages": "65–113"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -39784,7 +39784,7 @@
           "pages": "65–113"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -39969,7 +39969,7 @@
           "pages": "7–8"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -40166,7 +40166,7 @@
           "pages": "835-852"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -40351,7 +40351,7 @@
           "pages": "554–555"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -40568,7 +40568,7 @@
           "pages": "675–695"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -40757,7 +40757,7 @@
           "pages": "387-436"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -40958,7 +40958,7 @@
           "pages": "351–369"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -41143,7 +41143,7 @@
           "pages": "511–561"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -41328,7 +41328,7 @@
           "pages": "242–300"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -41513,7 +41513,7 @@
           "pages": "545–649"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -41710,7 +41710,7 @@
           "pages": "354–438"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -41895,7 +41895,7 @@
           "pages": "1–112"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -42080,7 +42080,7 @@
           "pages": "185–204"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -42281,7 +42281,7 @@
           "pages": "31–369"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -42490,7 +42490,7 @@
           "pages": "187–212"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -42675,7 +42675,7 @@
           "pages": "545–649"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -42860,7 +42860,7 @@
           "pages": "1-190"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -43053,7 +43053,7 @@
           "pages": "729–735"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -43258,7 +43258,7 @@
           "pages": "989-1013"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -43437,7 +43437,7 @@
           "pages": "275–295"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -43599,7 +43599,7 @@
         "volume": "140(5)",
         "doi": "10.1186/s13358-020-00211-x"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -43755,7 +43755,7 @@
         "volume": "140(5)",
         "doi": "10.1186/s13358-020-00211-x"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -43917,7 +43917,7 @@
         "volume": "140(5)",
         "doi": "10.1186/s13358-020-00211-x"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -44096,7 +44096,7 @@
           "pages": "7-8"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -44313,7 +44313,7 @@
           "pages": "213-246"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -44475,7 +44475,7 @@
         "volume": "140(5)",
         "doi": "10.1186/s13358-020-00211-x"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -44631,7 +44631,7 @@
         "volume": "140(5)",
         "doi": "10.1186/s13358-020-00211-x"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -44793,7 +44793,7 @@
         "volume": "140(5)",
         "doi": "10.1186/s13358-020-00211-x"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -45004,7 +45004,7 @@
           "pages": "213-246"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -45166,7 +45166,7 @@
         "volume": "140(5)",
         "doi": "10.1186/s13358-020-00211-x"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -45322,7 +45322,7 @@
         "volume": "140(5)",
         "doi": "10.1186/s13358-020-00211-x"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -45507,7 +45507,7 @@
           "pages": "1-28"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -45708,7 +45708,7 @@
           "pages": "989–1013"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -45871,7 +45871,7 @@
           "type": "Journal"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -46072,7 +46072,7 @@
           "pages": "989–1013"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -46235,7 +46235,7 @@
           "type": "Journal"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -46436,7 +46436,7 @@
           "pages": "989–1013"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -46599,7 +46599,7 @@
           "type": "Journal"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -46768,7 +46768,7 @@
           "type": "Journal"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -46937,7 +46937,7 @@
           "type": "Journal"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -47106,7 +47106,7 @@
           "type": "Journal"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -47275,7 +47275,7 @@
           "type": "Journal"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -47444,7 +47444,7 @@
           "type": "Journal"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -47613,7 +47613,7 @@
           "type": "Journal"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -47782,7 +47782,7 @@
           "type": "Journal"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -47951,7 +47951,7 @@
           "type": "Journal"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -48152,7 +48152,7 @@
           "pages": "989–1013"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -48339,7 +48339,7 @@
           "pages": "573–580"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -48524,7 +48524,7 @@
           "pages": "745-748"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -48710,7 +48710,7 @@
           "pages": "547–553"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -48895,7 +48895,7 @@
           "pages": "191-200"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -49080,7 +49080,7 @@
           "pages": "631-639"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -49265,7 +49265,7 @@
           "pages": "509-511"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -49466,7 +49466,7 @@
           "pages": "989–1013"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -49645,7 +49645,7 @@
           "pages": "513-516"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -49830,7 +49830,7 @@
           "pages": "1-868"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -50023,7 +50023,7 @@
           "pages": "115–208"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -50202,7 +50202,7 @@
           "year": "1889"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -50395,7 +50395,7 @@
           "pages": "115–208"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -50574,7 +50574,7 @@
           "year": "1889"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -50782,7 +50782,7 @@
           "volume": "16/236"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -50969,7 +50969,7 @@
           "pages": "573-580"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -51170,7 +51170,7 @@
           "pages": "989–1013"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -51349,7 +51349,7 @@
           "year": "1826"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -51550,7 +51550,7 @@
           "pages": "989–1013"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -51745,7 +51745,7 @@
           "pages": "989–1013"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -51946,7 +51946,7 @@
           "pages": "989–1013"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -52125,7 +52125,7 @@
           "pages": "193-217"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -52287,7 +52287,7 @@
         "volume": "140(5)",
         "doi": "10.1186/s13358-020-00211-x"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -52466,7 +52466,7 @@
           "pages": "427–618"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -52699,7 +52699,7 @@
           "pages": "50-64"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -52926,7 +52926,7 @@
           "pages": "50-64"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -53088,7 +53088,7 @@
         "volume": "140(5)",
         "doi": "10.1186/s13358-020-00211-x"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -53275,7 +53275,7 @@
           "pages": "652-683"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -53464,7 +53464,7 @@
           "pages": "3-94"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -53643,7 +53643,7 @@
           "pages": "8-88"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -53805,7 +53805,7 @@
         "volume": "140(5)",
         "doi": "10.1186/s13358-020-00211-x"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -54048,7 +54048,7 @@
           "pages": "250-257"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -54249,7 +54249,7 @@
           "pages": "989–1013"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -54428,7 +54428,7 @@
           "pages": "193-217"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -54613,7 +54613,7 @@
           "pages": "3-94"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -54792,7 +54792,7 @@
           "pages": "1-248"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -54977,7 +54977,7 @@
           "pages": "3-94"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -55172,7 +55172,7 @@
           "pages": "157-219"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -55357,7 +55357,7 @@
           "pages": "165–225"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -55565,7 +55565,7 @@
           "volume": "16/236"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -55776,7 +55776,7 @@
           "pages": "612-634"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -55977,7 +55977,7 @@
           "pages": "989–1013"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -56172,7 +56172,7 @@
           "pages": "107–128"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -56357,7 +56357,7 @@
           "pages": "672–675"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -56558,7 +56558,7 @@
           "pages": "989–1013"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -56737,7 +56737,7 @@
           "pages": "39-42"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -56899,7 +56899,7 @@
         "volume": "140(5)",
         "doi": "10.1186/s13358-020-00211-x"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -57086,7 +57086,7 @@
           "pages": "345-382"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -57271,7 +57271,7 @@
           "year": "1889"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -57464,7 +57464,7 @@
           "pages": "57–95"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -57643,7 +57643,7 @@
           "pages": "672–675"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -57844,7 +57844,7 @@
           "pages": "989–1013"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -58031,7 +58031,7 @@
           "pages": "1-452"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -58232,7 +58232,7 @@
           "pages": "989–1013"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -58419,7 +58419,7 @@
           "pages": "165-195"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -58604,7 +58604,7 @@
           "pages": "417-424"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -58805,7 +58805,7 @@
           "pages": "989–1013"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -58984,7 +58984,7 @@
           "pages": "412-602"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -59177,7 +59177,7 @@
           "pages": "57–95"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -59356,7 +59356,7 @@
           "pages": "527-599"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -59549,7 +59549,7 @@
           "pages": "57–95"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -59728,7 +59728,7 @@
           "pages": "275-295"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -59881,7 +59881,7 @@
           "edition": "91"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -59995,7 +59995,7 @@
           "pages": "1–55"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -60119,7 +60119,7 @@
           "pages": "41–83"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -60243,7 +60243,7 @@
           "year": "1866"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -60369,7 +60369,7 @@
           "url": "https://www.tandfonline.com/doi/abs/10.1080/00222937308696804"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -60481,7 +60481,7 @@
         "year": "2021",
         "doi": "10.1080/14772019.2021.1888815"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -60630,7 +60630,7 @@
           "year": "1838"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -60714,7 +60714,7 @@
           "Keywords": "Canarium, Conundrum, Elegantum, ICZN, Maculastrombus, Neostrombus, PhyloCode, Stereostrombus, Taxonomy"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -60775,7 +60775,7 @@
           "Keywords": "Canarium, Conundrum, Elegantum, ICZN, Maculastrombus, Neostrombus, PhyloCode, Stereostrombus, Taxonomy"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -60835,7 +60835,7 @@
           "Keywords": "Canarium, Conundrum, Elegantum, ICZN, Maculastrombus, Neostrombus, PhyloCode, Stereostrombus, Taxonomy"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -60930,7 +60930,7 @@
           "pages": "49-54"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -61025,7 +61025,7 @@
           "pages": "49-54"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -61109,7 +61109,7 @@
           "pages": "1-7"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -61188,7 +61188,7 @@
           "year": "1815"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -61240,7 +61240,7 @@
           "Keywords": "ICZN, Neoaligerinae, Neostrombinae, PhyloCode, Sub-family, Stromboidea, Taxonomy, Crown Clade"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -61296,7 +61296,7 @@
           "Keywords": "ICZN, Neoaligerinae, Neostrombinae, PhyloCode, Sub-family, Stromboidea, Taxonomy, Crown Clade"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "definition": "Contains all recent taxa of the most common ancestors of Aligerini Maxwell, Dekkers, Rymer and Congdon, 2020 and Persististrombini Maxwell, Dekkers, Rymer and Congdon, 2020 and does not include those ancestors more closely related to members of Neostrombinae n. subfam"
     },
@@ -61435,7 +61435,7 @@
           "year": "1850"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -61538,7 +61538,7 @@
           "pages": "7-95"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -61709,7 +61709,7 @@
           }
         ]
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -62238,7 +62238,7 @@
           "pages": "234–256"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -62542,7 +62542,7 @@
           "pages": "1–10"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -62679,7 +62679,7 @@
           "pages": "187–201"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -62809,7 +62809,7 @@
           "pages": "324–328"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -63035,7 +63035,7 @@
           "pages": "385–444"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -63196,7 +63196,7 @@
           "pages": "e69835"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -63342,7 +63342,7 @@
           "pages": "798–811"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -63473,7 +63473,7 @@
           "pages": "169"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -63605,7 +63605,7 @@
           "pages": "1–49"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -63747,7 +63747,7 @@
           "pages": "234–256"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -63884,7 +63884,7 @@
           "pages": "418–426"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -64020,7 +64020,7 @@
           "pages": "477–478"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -64235,7 +64235,7 @@
           "pages": "1–868"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -64383,7 +64383,7 @@
           "pages": "681–691"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -64523,7 +64523,7 @@
           "pages": "1–49"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -64673,7 +64673,7 @@
           "pages": "10–43"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -64800,7 +64800,7 @@
           "pages": "234–256"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -64941,7 +64941,7 @@
           "pages": "234–256"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -65097,7 +65097,7 @@
           "year": "1984"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -65233,7 +65233,7 @@
           "city": "Jefferson"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -65396,7 +65396,7 @@
           "pages": "471–483"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -65518,7 +65518,7 @@
         "doi": "10.7717/peerj.12362",
         "url": "https://doi.org/10.7717/peerj.12362"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -65671,7 +65671,7 @@
           "pages": "361–385"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -65821,7 +65821,7 @@
           "pages": "445–457"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -65936,7 +65936,7 @@
           "pages": "234–256"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -66051,7 +66051,7 @@
           "pages": "234–256"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -66178,7 +66178,7 @@
           "pages": "234–256"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -66320,7 +66320,7 @@
           "pages": "1–104"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -66467,7 +66467,7 @@
           "pages": "435–489"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -66609,7 +66609,7 @@
           "pages": "135–139"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -66746,7 +66746,7 @@
           "year": "1952"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -66900,7 +66900,7 @@
           "pages": "10–43"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -67109,7 +67109,7 @@
           "city": "Krailling"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -67261,7 +67261,7 @@
           "pages": "83–87"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -67396,7 +67396,7 @@
           "pages": "281–317"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -67511,7 +67511,7 @@
           "pages": "1–18"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -67626,7 +67626,7 @@
           "pages": "434–454"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -67762,7 +67762,7 @@
           "city": "Leyden"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -67924,7 +67924,7 @@
           "pages": "1370–1395"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -68059,7 +68059,7 @@
           "city": "Jefferson"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -68206,7 +68206,7 @@
           "pages": "1–57"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -68392,7 +68392,7 @@
           "pages": "405–417"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -68539,7 +68539,7 @@
           "pages": "1–210"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -68670,7 +68670,7 @@
           "pages": "234–256"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -68812,7 +68812,7 @@
           "pages": "234–256"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -68955,7 +68955,7 @@
           "pages": "10–43"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -69087,7 +69087,7 @@
           "pages": "281–317"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -69224,7 +69224,7 @@
           "pages": "418–426"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -69361,7 +69361,7 @@
           "year": "1919"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -69498,7 +69498,7 @@
           "pages": "165–171"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -69635,7 +69635,7 @@
           "pages": "417–423"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -69796,7 +69796,7 @@
           "pages": "495–520"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -69935,7 +69935,7 @@
           "pages": "45–102"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -70067,7 +70067,7 @@
           "pages": "534–538"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -70176,7 +70176,7 @@
         "doi": "10.7717/peerj.12362",
         "url": "https://doi.org/10.7717/peerj.12362"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -70308,7 +70308,7 @@
           "year": "1997"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -70471,7 +70471,7 @@
           "pages": "785–962"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -70621,7 +70621,7 @@
           "pages": "1–9"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -70780,7 +70780,7 @@
           "pages": "65–123"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -70959,7 +70959,7 @@
           "pages": "e0156251"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -71091,7 +71091,7 @@
           "pages": "559–565"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -71237,7 +71237,7 @@
           "city": "Jefferson"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -71415,7 +71415,7 @@
           "pages": "110–118"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -71559,7 +71559,7 @@
           "pages": "513–514"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -71691,7 +71691,7 @@
           "pages": "253–259"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -71795,7 +71795,7 @@
         "doi": "10.7717/peerj.12362",
         "url": "https://doi.org/10.7717/peerj.12362"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -71927,7 +71927,7 @@
           "pages": "234–256"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -72064,7 +72064,7 @@
           "pages": "375"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -72191,7 +72191,7 @@
           "pages": "481–494"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -72318,7 +72318,7 @@
           "pages": "1–24"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -72484,7 +72484,7 @@
           "pages": "e69835"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -74016,7 +74016,7 @@
           "year": "1865"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -74652,7 +74652,7 @@
           "pages": "1–14"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -74821,7 +74821,7 @@
           "pages": "272–288"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -74990,7 +74990,7 @@
           "pages": "1–14"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -75146,7 +75146,7 @@
           "pages": "561–573"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -75296,7 +75296,7 @@
           "pages": "561–573"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -75438,7 +75438,7 @@
           "pages": "264–276"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -75549,7 +75549,7 @@
         "year": "2021",
         "doi": "10.1002/spp2.1375"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -75629,7 +75629,7 @@
           }
         ]
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -75758,7 +75758,7 @@
           "pages": "xxi–xliii"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -75988,7 +75988,7 @@
           "doi": "10.3390/biology2010419"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -76260,7 +76260,7 @@
         "doi": "10.7717/peerj.12362",
         "url": "https://doi.org/10.7717/peerj.12362"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -76384,7 +76384,7 @@
         "doi": "10.7717/peerj.12362",
         "url": "https://doi.org/10.7717/peerj.12362"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -76520,7 +76520,7 @@
           "pages": "435–489"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -76657,7 +76657,7 @@
           "pages": "181–207"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -76747,7 +76747,7 @@
         ],
         "year": "2021"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Based - Standard",
       "specifiers": [
         {
@@ -76833,7 +76833,7 @@
           "url": "https://www.tandfonline.com/doi/abs/10.1080/02724634.1999.10011160"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -76928,7 +76928,7 @@
           "pages": "17–20"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -77019,7 +77019,7 @@
           "url": "https://www.palaeovertebrata.com/issues/view/95"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -77141,7 +77141,7 @@
           }
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -77250,7 +77250,7 @@
           "pages": "65–79"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Modified Crown Clade",
       "specifiers": [
         {
@@ -77328,7 +77328,7 @@
           "Keywords": "Enyalioides, Hoplocercus, Morunasaurus, Neotropics, PhyloCode, species tree, Squamata"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -77547,7 +77547,7 @@
           "pages": "106+vi"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Modified Crown Clade",
       "specifiers": [
         {
@@ -77651,7 +77651,7 @@
           "pages": "193-217"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -77788,7 +77788,7 @@
           "pages": "511-524"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -77884,7 +77884,7 @@
           "year": "2003"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -77978,7 +77978,7 @@
           "year": "1993"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Crown Based - Total Clade",
       "specifiers": [
         {
@@ -78016,7 +78016,7 @@
           "family": "Laurin"
         }
       ],
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -78144,7 +78144,7 @@
           "year": "2019"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -78292,7 +78292,7 @@
           "year": "2003"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -78397,7 +78397,7 @@
         "year": "2023",
         "doi": "10.7717/peerj.14829"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "definition": "The most inclusive clade containing Caupedactylus ybaka Kellner, 2013 but not Tapejara wellnhoferi Kellner, 1989."
     },
@@ -78458,7 +78458,7 @@
         "year": "2023",
         "doi": "10.7717/peerj.14829"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "definition": "The most inclusive clade containing Tapejara wellnhoferi Kellner, 1989 but not Caupedactylus ybaka Kellner, 2013."
     },
@@ -78524,7 +78524,7 @@
           "pages": "632–638"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -78640,7 +78640,7 @@
           "pages": "767"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -78822,7 +78822,7 @@
         ],
         "year": "2023"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -79335,7 +79335,7 @@
         ],
         "year": "2023"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -79716,7 +79716,7 @@
         ],
         "year": "2023"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -79834,7 +79834,7 @@
         ],
         "year": "2023"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -80122,7 +80122,7 @@
           "pages": "122"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -80315,7 +80315,7 @@
         ],
         "year": "2023"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -80612,7 +80612,7 @@
         ],
         "year": "2024"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -80769,7 +80769,7 @@
           "pages": "210"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -81418,7 +81418,7 @@
           "pages": "409–418"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -81565,7 +81565,7 @@
         "pages": "1-71",
         "doi": "10.1093/zoolinnean/zlad165"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -81736,7 +81736,7 @@
           "volume": "1"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -81883,7 +81883,7 @@
         "pages": "1-71",
         "doi": "10.1093/zoolinnean/zlad165"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -82053,7 +82053,7 @@
           "year": "1843"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -82223,7 +82223,7 @@
           "year": "1888"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -82409,7 +82409,7 @@
           "pages": "913–916"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -82579,7 +82579,7 @@
           "year": "1845"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -82757,7 +82757,7 @@
           "pages": "550–565"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -82975,7 +82975,7 @@
           "pages": "1123–1143"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -83177,7 +83177,7 @@
           "pages": "165–174"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -84018,7 +84018,7 @@
           "url": "https://academic.oup.com/zoolinnean/article/196/4/1273/6680019?login=false"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -84545,7 +84545,7 @@
           "url": "https://academic.oup.com/zoolinnean/article/196/4/1273/6680019?login=false"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -84669,7 +84669,7 @@
         "volume": "22",
         "doi": "10.1080/14772019.2024.2346577"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -84824,7 +84824,7 @@
           "url": "https://palaeo-electronica.org/content/2022/3707-iguanodontian-phylogeny"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -84977,7 +84977,7 @@
           "pages": "163-168"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -85149,7 +85149,7 @@
           "pages": "55-110"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -85278,7 +85278,7 @@
         "volume": "22",
         "doi": "10.1080/14772019.2024.2346577"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -85366,7 +85366,7 @@
         ],
         "year": "2024"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Based - Standard",
       "specifiers": [
         {
@@ -85451,7 +85451,7 @@
           "year": "1986"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -85563,7 +85563,7 @@
         ],
         "year": "2025"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -85674,7 +85674,7 @@
         ],
         "year": "2025"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Based - Standard",
       "specifiers": [
         {
@@ -85734,7 +85734,7 @@
         ],
         "year": "2025"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -85821,7 +85821,7 @@
         ],
         "year": "2025"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -85970,7 +85970,7 @@
           "pages": "1-72"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -86051,7 +86051,7 @@
         ],
         "year": "2025"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Based - Standard",
       "specifiers": [
         {
@@ -86132,7 +86132,7 @@
           "year": "2019"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -86282,7 +86282,7 @@
           "year": "2019"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -86450,7 +86450,7 @@
           "year": "2019"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -86610,7 +86610,7 @@
           "year": "2013"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -86741,7 +86741,7 @@
           "year": "2019"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -87044,7 +87044,7 @@
           "year": "2020"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -87173,7 +87173,7 @@
           "year": "2019"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -87304,7 +87304,7 @@
           "year": "2019"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -87397,7 +87397,7 @@
           "year": "1896"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -87563,7 +87563,7 @@
           "pages": "373–375"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Apomorphy Based - Standard",
       "specifiers": [
         {
@@ -87651,7 +87651,7 @@
         "year": "2024",
         "doi": "10.1080/02724634.2024.2403579"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -87801,7 +87801,7 @@
           "Keywords": "Reptilia, Sauria, Amniota, Paleozoic, Phylogeny, Permian"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -88036,7 +88036,7 @@
           "doi": "10.1098/rspb.2011.0439"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -88238,7 +88238,7 @@
           "pages": "341–358"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -88337,7 +88337,7 @@
           "pages": "141-149"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -88436,7 +88436,7 @@
           "pages": "1-101."
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -89142,7 +89142,7 @@
           "url": "https://doi.org/10.1663/0006-8101(2007)73[67:AUCOTC]2.0.CO;2"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -89313,7 +89313,7 @@
           "pages": "4-38"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -89480,7 +89480,7 @@
           "pages": "55-64"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -89981,7 +89981,7 @@
           "year": "1847"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -90115,7 +90115,7 @@
         "pages": "18",
         "url": "https://doi.org/10.1002/tax.70129"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -90295,7 +90295,7 @@
           "pages": "7-50"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -90575,7 +90575,7 @@
           "pages": "57-64"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -90718,7 +90718,7 @@
           "year": "1838"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -90861,7 +90861,7 @@
           "year": "1835"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -91009,7 +91009,7 @@
           "year": "1829"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -91443,7 +91443,7 @@
           "pages": "664"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -91611,7 +91611,7 @@
           "pages": "796"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -91972,7 +91972,7 @@
           "pages": "166"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -92156,7 +92156,7 @@
           "pages": "24"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -92564,7 +92564,7 @@
           "pages": "38"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -92729,7 +92729,7 @@
           "pages": "184"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -93102,7 +93102,7 @@
           "url": "https://www.biodiversitylibrary.org/page/159475"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -93221,7 +93221,7 @@
         "pages": "21-22",
         "url": "https://doi.org/10.1002/tax.70129"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -93642,7 +93642,7 @@
           "edition": "8"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -93791,7 +93791,7 @@
           "year": "1827"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -93940,7 +93940,7 @@
           "year": "1794"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -94082,7 +94082,7 @@
           "year": "1827"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -94232,7 +94232,7 @@
           "year": "1962"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -94428,7 +94428,7 @@
           "url": "https://www.biodiversitylibrary.org/page/40166"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Crown Clade",
       "specifiers": [
         {
@@ -94770,7 +94770,7 @@
           "pages": "261-336"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -94909,7 +94909,7 @@
           "url": "[https://doi.org/10.1002/fedr.19830940104](https://doi.org/10.1002/fedr.19830940104 )"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -95053,7 +95053,7 @@
           "url": "https://www.biodiversitylibrary.org/page/159475"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -95236,7 +95236,7 @@
           "edition": "8"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -95363,7 +95363,7 @@
         "pages": "24",
         "url": "https://doi.org/10.1002/tax.70129"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Crown Clade",
       "specifiers": [
         {
@@ -95519,7 +95519,7 @@
           "doi": "10.1038/369055a0"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -95646,7 +95646,7 @@
           "year": "1908"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -95795,7 +95795,7 @@
           "edition": "1914"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -95915,7 +95915,7 @@
           "edition": "57"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -96060,7 +96060,7 @@
           "doi": "10.26879/820"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -96181,7 +96181,7 @@
           "edition": "3"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -96305,7 +96305,7 @@
           ]
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -96485,7 +96485,7 @@
           "doi": "10.1007/s00114-009-0614-x"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -96617,7 +96617,7 @@
           "pages": "281-296"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -96758,7 +96758,7 @@
           "doi": "10.1016/j.palaeo.2018.09.003"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -96831,7 +96831,7 @@
         "doi": "10.1080/14772019.2025.2569368",
         "url": "https://www.tandfonline.com/doi/full/10.1080/14772019.2025.2569368"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -96938,7 +96938,7 @@
         "doi": "10.1080/14772019.2025.2569368",
         "url": "https://www.tandfonline.com/doi/full/10.1080/14772019.2025.2569368"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -97028,7 +97028,7 @@
         "doi": "10.1080/14772019.2025.2569368",
         "url": "https://www.tandfonline.com/doi/full/10.1080/14772019.2025.2569368"
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -97125,7 +97125,7 @@
           "pages": "84-107"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -97277,7 +97277,7 @@
           "pages": "69-72"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -97375,7 +97375,7 @@
           "doi": "10.1080/02724634.2020.1801703"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -97474,7 +97474,7 @@
           "pages": "255"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -97588,7 +97588,7 @@
           "pages": "198"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -97688,7 +97688,7 @@
           "year": "1789"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -97847,7 +97847,7 @@
           "edition": "284"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -97959,7 +97959,7 @@
           "year": "2014"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -98052,7 +98052,7 @@
           "year": "2009"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -98151,7 +98151,7 @@
           "year": "1989"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Minimum Clade - Standard",
       "specifiers": [
         {
@@ -98283,7 +98283,7 @@
           "year": "2016"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {
@@ -98385,7 +98385,7 @@
           "year": "2007"
         }
       },
-      "comments": "_No comments_",
+      "comments": null,
       "definitionType": "Maximum Clade - Standard",
       "specifiers": [
         {

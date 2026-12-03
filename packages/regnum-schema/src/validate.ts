@@ -265,15 +265,6 @@ function checkDefinition(d: Definition): Issue[] {
       "Art. 9.13, App. A",
     );
   }
-  const primaries = d.referencePhylogenies.filter((p) => p.primary).length;
-  if (d.referencePhylogenies.length > 1 && primaries !== 1) {
-    issues.push({
-      severity: "warning",
-      path: "definition.referencePhylogenies",
-      message: "When several reference phylogenies are cited, designate one as primary.",
-      provision: "Rec. 9.13B",
-    });
-  }
   return issues;
 }
 

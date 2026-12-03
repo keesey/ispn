@@ -238,7 +238,6 @@ export const CLADE_CATEGORY: Record<DefinitionType, "crown" | "total" | "unspeci
 };
 
 export const ReferencePhylogeny = z.object({
-  primary: z.boolean().describe("One is designated primary when several are cited (Rec. 9.13B)."),
   publication: Publication.optional().describe(
     "App. A: a bibliographic reference, URL, or accession number in a public repository.",
   ),
@@ -273,7 +272,11 @@ export const Definition = z.object({
   crownClade: RegistrationRef.optional().describe(
     "For a crown-based total-clade definition: the crown clade's registered name (Arts. 10.4, 10.5).",
   ),
-  referencePhylogenies: z.array(ReferencePhylogeny),
+  referencePhylogenies: z
+    .array(ReferencePhylogeny)
+    .describe(
+      "In order: the first is the primary reference phylogeny, which Rec. 9.13B asks for when several are cited.",
+    ),
   apomorphyStatement: z
     .string()
     .optional()

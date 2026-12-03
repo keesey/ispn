@@ -143,6 +143,11 @@ function phylogeny(item: RawAccordion): SnapshotPhylogeny {
   });
 }
 
+/** The old site shows "_No comments_" when there are none: null, so pages leave the section out. */
+function comments(text: string | undefined): string | null {
+  return !text || /^_?no comments\.?_?$/i.test(text) ? null : text;
+}
+
 /** Leaves out undefined values and empty lists. */
 function prune<T extends object>(value: T): T {
   return Object.fromEntries(
@@ -183,7 +188,7 @@ function record(html: string, file: string): SnapshotRecord {
             citation: preCitation && citation(preCitation),
           })
         : undefined,
-    comments: str(take("Comments")),
+    comments: comments(str(take("Comments"))),
     definitionType: str(take("Definition Type")),
     specifiers: accordions(take("Specifiers")).map(specifier),
     definition: str(definition.take("Verbatim Definition")),

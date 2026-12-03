@@ -36,8 +36,8 @@ export interface SnapshotRecord {
     authors?: SnapshotPerson[];
     citation?: SnapshotCitation;
   };
-  /** Administrators' and authors' notes, e.g. a correction to the nominal author. */
-  comments?: string;
+  /** Administrators' and authors' notes, e.g. a correction to the nominal author; null if none. */
+  comments?: string | null;
   /** As the old site names it, e.g. "Minimum Crown Clade", "Apomorphy Based - Standard". */
   definitionType?: string;
   /** The old site shows only one specifier per record, so this list is often incomplete. */

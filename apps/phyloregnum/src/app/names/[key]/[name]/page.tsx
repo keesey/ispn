@@ -111,6 +111,8 @@ const styles = {
     fontSize: "xl",
     lineHeight: "1.5",
   }),
+  // Type and specifiers, under the definition text.
+  definitionFields: css({ marginTop: "6" }),
   fields: css({
     display: "grid",
     gridTemplateColumns: "max-content minmax(0, 1fr)",
@@ -132,6 +134,16 @@ const styles = {
   }),
   list: css({ margin: "0", paddingInlineStart: "5", "& li + li": { marginTop: "3" } }),
   muted: css({ color: "text.muted", fontSize: "sm" }),
+  // Subtle badges for a specifier's role and whether it is extant.
+  tags: css({ display: "inline-flex", gap: "1", marginInlineStart: "2", verticalAlign: "0.1em" }),
+  tag: css({
+    paddingInline: "1.5",
+    borderRadius: "control",
+    boxShadow: "inset 0 0 0 1px {colors.border}",
+    color: "text.muted",
+    fontSize: "xs",
+    lineHeight: "1.6",
+  }),
   previewNote: css({ marginTop: "12", fontSize: "sm" }),
 };
 
@@ -174,7 +186,16 @@ function Specifier({ specifier }: { specifier: SnapshotSpecifier }) {
   return (
     <li>
       {main}
-      {specifier.kind && <div className={styles.muted}>{specifier.kind}</div>}
+      {specifier.kind && (
+        // "internal extant" → two badges: role (Art. 11.2) and whether extant (Art. 9.9).
+        <span className={styles.tags}>
+          {specifier.kind.split(/\s+/).map((tag) => (
+            <span key={tag} className={styles.tag}>
+              {tag}
+            </span>
+          ))}
+        </span>
+      )}
       {specifier.characterDescription && (
         <div className={styles.muted}>
           <Inline text={specifier.characterDescription} />
@@ -248,12 +269,14 @@ export default async function RecordPage({ params }: Props) {
 
       <div className={styles.layout}>
         <div>
-          {record.definition && (
+          {(record.definition || record.definitionType || specifiers.length > 0) && (
             <section className={styles.section} aria-labelledby="definition">
               <h2 id="definition">Definition</h2>
-              <blockquote className={styles.definition}>
-                <Inline text={record.definition} />
-              </blockquote>
+              {record.definition && (
+                <blockquote className={styles.definition}>
+                  <Inline text={record.definition} />
+                </blockquote>
+              )}
               {record.qualifyingClause && (
                 <>
                   <h3>Qualifying clause</h3>
@@ -262,44 +285,26 @@ export default async function RecordPage({ params }: Props) {
                   </p>
                 </>
               )}
-            </section>
-          )}
-
-          <section className={styles.section} aria-labelledby="specifiers">
-            <h2 id="specifiers">Definition type and specifiers</h2>
-            <dl className={styles.fields}>
-              {record.definitionType && (
-                <>
-                  <dt>Type</dt>
-                  <dd>{record.definitionType}</dd>
-                </>
-              )}
-              {specifiers.length > 0 && (
-                <>
-                  <dt>Specifiers</dt>
-                  <dd>
-                    <ul className={styles.list}>
-                      {specifiers.map((specifier, i) => (
-                        <Specifier key={i} specifier={specifier} />
-                      ))}
-                    </ul>
-                  </dd>
-                </>
-              )}
-            </dl>
-          </section>
-
-          {phylogenies.length > 0 && (
-            <section className={styles.section} aria-labelledby="phylogenies">
-              <h2 id="phylogenies">Reference phylogenies</h2>
-              <ol className={styles.list}>
-                {phylogenies.map((phylogeny, i) => (
-                  <Phylogeny key={i} phylogeny={phylogeny} />
-                ))}
-              </ol>
-              {record.primaryPhylogeny && phylogenies.length > 1 && (
-                <p className={styles.muted}>The first is the primary reference phylogeny.</p>
-              )}
+              <dl className={cx(styles.fields, styles.definitionFields)}>
+                {record.definitionType && (
+                  <>
+                    <dt>Type</dt>
+                    <dd>{record.definitionType}</dd>
+                  </>
+                )}
+                {specifiers.length > 0 && (
+                  <>
+                    <dt>Specifiers</dt>
+                    <dd>
+                      <ul className={styles.list}>
+                        {specifiers.map((specifier, i) => (
+                          <Specifier key={i} specifier={specifier} />
+                        ))}
+                      </ul>
+                    </dd>
+                  </>
+                )}
+              </dl>
             </section>
           )}
 
@@ -346,6 +351,17 @@ export default async function RecordPage({ params }: Props) {
                   </>
                 )}
               </dl>
+            </section>
+          )}
+
+          {phylogenies.length > 0 && (
+            <section className={styles.section} aria-labelledby="phylogenies">
+              <h2 id="phylogenies">Reference phylogenies</h2>
+              <ol className={styles.list}>
+                {phylogenies.map((phylogeny, i) => (
+                  <Phylogeny key={i} phylogeny={phylogeny} />
+                ))}
+              </ol>
             </section>
           )}
 

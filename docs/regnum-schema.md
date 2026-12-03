@@ -74,7 +74,7 @@ A definition has:
 - the optional standard abbreviated form (Rec. 9.4A);
 - a qualifying clause if part of the definition (Art. 11.12);
 - its specifiers;
-- reference phylogenies, one marked primary, or a statement about the distribution of
+- reference phylogenies in order, the first being the primary one, or a statement about the distribution of
   apomorphies (Art. 9.13; Rec. 9.13B).
 
 **Specifiers** are species, specimens or apomorphies (Art. 11.1), each with the fields Appendix A
@@ -136,8 +136,7 @@ warnings for Recommendations and for things a reviewer should look at. It checks
 - the fields required for each kind of name, specifier, emendation and author;
 - that the specifiers suit the definition type (Arts. 9.5–9.7, 10.4, 11.1, 11.2);
 - non-extant internal specifiers of crown-clade definitions (Art. 9.11);
-- a reference phylogeny or apomorphy statement (Art. 9.13), and a primary phylogeny when there
-  are several (Rec. 9.13B);
+- a reference phylogeny or apomorphy statement (Art. 9.13);
 - a full publication reference and permanent number once published (Art. 8.1).
 
 Checks that need the whole database belong in the application: a warning when a spelling or
