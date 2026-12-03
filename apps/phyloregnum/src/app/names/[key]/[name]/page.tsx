@@ -131,6 +131,13 @@ const styles = {
     "& dd": { margin: "0", overflowWrap: "anywhere" },
   }),
   list: css({ margin: "0", paddingInlineStart: "5", "& li + li": { marginTop: "3" } }),
+  // In the definition's field list: flush with the other values, so no indent or bullets.
+  specifiers: css({
+    margin: "0",
+    padding: "0",
+    listStyle: "none",
+    "& li + li": { marginTop: "3" },
+  }),
   muted: css({ color: "text.muted", fontSize: "sm" }),
   // Subtle badges for a specifier's role and whether it is extant.
   tags: css({ display: "inline-flex", gap: "1", marginInlineStart: "2", verticalAlign: "0.1em" }),
@@ -314,7 +321,7 @@ export default async function RecordPage({ params }: Props) {
                   <>
                     <dt>Specifiers</dt>
                     <dd>
-                      <ul className={styles.list}>
+                      <ul className={styles.specifiers}>
                         {specifiers.map((specifier, i) => (
                           <Specifier key={i} specifier={specifier} />
                         ))}
