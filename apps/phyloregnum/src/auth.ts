@@ -101,7 +101,7 @@ export function roleOf(orcidId: string): Role {
 export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [orcid],
   session: { strategy: "jwt" },
-  pages: { signIn: "/sign-in" },
+  pages: { signIn: "/account" },
   callbacks: {
     // After signing in or out, stay on the site's own address (AUTH_URL, when set): locally the
     // callback believes it is on localhost, where the 127.0.0.1 session cookie isn't sent. Only

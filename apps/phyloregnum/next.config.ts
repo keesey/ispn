@@ -6,6 +6,13 @@ const nextConfig: NextConfig = {
   // let the dev server's live reload work from there too.
   allowedDevOrigins: ["127.0.0.1"],
   transpilePackages: ["@ispn/regnum-schema", "@ispn/ui"],
+  // The account page replaces the old site's sign-up and log-in pages.
+  redirects: async () =>
+    ["/login", "/signup"].map((source) => ({
+      source,
+      destination: "/account",
+      permanent: true,
+    })),
 };
 
 export default nextConfig;
