@@ -125,7 +125,7 @@ export default function HomePage() {
               <Link href="/guide">Register a Name</Link>
             </h2>
             <p>
-              Review the <Link href="/guide">requirements for phylogenetically defined names</Link>,
+              Read the <Link href="/guide">requirements for phylogenetically defined names</Link>,
               then <Link href="/account">create an account</Link> to submit clade names for review.
             </p>
           </article>

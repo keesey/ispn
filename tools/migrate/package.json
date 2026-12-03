@@ -11,6 +11,7 @@
     "regnum:fetch": "node src/regnum-fetch.ts",
     "regnum:parse": "node src/regnum-parse.ts",
     "regnum:check": "node src/regnum-model.ts",
+    "regnum:import": "node src/regnum-import.ts",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
@@ -18,5 +19,9 @@
     "@types/node": "^26.6.11",
     "eslint": "^10.16.0",
     "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "@ispn/regnum-db": "workspace:*",
+    "drizzle-orm": "^0.45.4"
   }
 }

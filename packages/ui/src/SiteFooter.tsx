@@ -57,7 +57,7 @@ export function SiteFooter({ site, children }: SiteFooterProps) {
           <div>
             <p className={styles.name}>{sites.phylonames.fullName}</p>
             <p>
-              © {year} ISPN
+              © {year} <abbr title="International Society for Phylogenetic Nomenclature">ISPN</abbr>
               {children ? <> • {children}</> : null}
             </p>
           </div>

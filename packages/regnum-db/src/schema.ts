@@ -1,0 +1,310 @@
+import {
+  Annotation,
+  Attachment,
+  DefinitionType,
+  ExternalLink,
+  PersonName,
+  Publication,
+  RankBasedCode,
+  RegistrationStatus,
+} from "@ispn/regnum-schema";
+import { sql } from "drizzle-orm";
+import {
+  boolean,
+  index,
+  integer,
+  jsonb,
+  pgEnum,
+  pgTable,
+  primaryKey,
+  text,
+  timestamp,
+  uniqueIndex,
+  uuid,
+} from "drizzle-orm/pg-core";
+import type { z } from "zod";
+
+/**
+ * RegNum's tables, from the data model in @ispn/regnum-schema (see docs/regnum-schema.md).
+ * Enums take their values from the model's Zod enums, so the two cannot drift apart.
+ *
+ * Lists of names as printed (a publication's authors and editors) are JSON on the row that has
+ * them; they are not people the registry tracks. A registration's own authors, with their private
+ * contact details, have a table.
+ */
+
+/** A Zod enum's values, as the non-empty tuple pgEnum wants. */
+const values = <T extends string>(e: { options: T[] }) => e.options as [T, ...T[]];
+
+export const registrationKind = pgEnum("registration_kind", ["name", "emendation"]);
+export const registrationStatus = pgEnum("registration_status", values(RegistrationStatus));
+export const emendationType = pgEnum("emendation_type", ["restricted", "unrestricted"]);
+export const nameType = pgEnum("name_type", ["new", "converted", "replacement"]);
+export const rankBasedCode = pgEnum("rank_based_code", values(RankBasedCode));
+export const definitionType = pgEnum("definition_type", values(DefinitionType));
+export const specifierKind = pgEnum("specifier_kind", ["species", "specimen", "apomorphy"]);
+export const specifierRole = pgEnum("specifier_role", ["internal", "external"]);
+export const publicationType = pgEnum("publication_type", values(Publication.shape.type));
+export const annotationKind = pgEnum("annotation_kind", values(Annotation.shape.kind));
+export const attachmentPurpose = pgEnum("attachment_purpose", values(Attachment.shape.purpose));
+export const conservationStatus = pgEnum("conservation_status", ["conserved", "suppressed"]);
+export const authorRole = pgEnum("author_role", ["definitional", "nominal"]);
+
+const created = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
+const updated = () => timestamp("updated_at", { withTimezone: true }).notNull().defaultNow();
+
+/** A bibliographic reference (Art. 9.16). */
+export const publications = pgTable("publications", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  type: publicationType("type").notNull(),
+  authors: jsonb("authors").$type<z.infer<typeof PersonName>[]>().notNull().default([]),
+  /** "2020-04-29", "2020-04" or "2020" (Art. 5). */
+  date: text("date"),
+  yearSuffix: text("year_suffix"),
+  title: text("title").notNull(),
+  journal: text("journal"),
+  volume: text("volume"),
+  issue: text("issue"),
+  bookTitle: text("book_title"),
+  editors: jsonb("editors").$type<z.infer<typeof PersonName>[]>(),
+  edition: text("edition"),
+  publisher: text("publisher"),
+  place: text("place"),
+  pages: text("pages"),
+  figure: text("figure"),
+  doi: text("doi"),
+  url: text("url"),
+});
+
+/** What a registration number identifies: a name, or an emendation of one (Art. 15.9). */
+export const registrations = pgTable(
+  "registrations",
+  {
+    /** Stable from the first draft; the old site's "RegNum UUID". */
+    id: uuid("id").primaryKey().defaultRandom(),
+    kind: registrationKind("kind").notNull(),
+    /** Temporary until publication, then permanent (Art. 8.1). Never reused. */
+    number: integer("number"),
+    numberPermanent: boolean("number_permanent").notNull().default(false),
+    status: registrationStatus("status").notNull().default("draft"),
+    /** The protologue (Art. 8.1). */
+    publicationId: uuid("publication_id").references(() => publications.id),
+    authorComments: text("author_comments"),
+    registeredOn: text("registered_on"),
+    /** The account that created it. PRIVATE. */
+    submitterId: text("submitter_id").notNull(),
+    // Emendations (Arts. 15.8–15.14)
+    emendsId: uuid("emends_id"),
+    emendationType: emendationType("emendation_type"),
+    cpnDecisionId: uuid("cpn_decision_id").references(() => publications.id),
+    /** PRIVATE (Note 15.14.1). */
+    contactEvidence: text("contact_evidence"),
+    createdAt: created(),
+    updatedAt: updated(),
+  },
+  (t) => [
+    uniqueIndex("registrations_number").on(t.number),
+    index("registrations_status").on(t.status),
+  ],
+);
+
+/** The name a name registration establishes (Arts. 9.1, 9.2, 13.6). */
+export const names = pgTable(
+  "names",
+  {
+    registrationId: uuid("registration_id")
+      .primaryKey()
+      .references(() => registrations.id, { onDelete: "cascade" }),
+    spelling: text("spelling").notNull(),
+    type: nameType("type").notNull(),
+    // Converted names (Art. 9.15)
+    preexistingSpelling: text("preexisting_spelling"),
+    preexistingAuthors: jsonb("preexisting_authors").$type<z.infer<typeof PersonName>[]>(),
+    preexistingPublicationId: uuid("preexisting_publication_id").references(() => publications.id),
+    /** A rank-based code, or "none" for names no code governs. */
+    preexistingCode: text("preexisting_code"),
+    preexistingLinks: jsonb("preexisting_links").$type<z.infer<typeof ExternalLink>[]>(),
+    // Replacement names (Art. 13.7)
+    replacedId: uuid("replaced_id"),
+    replacedNumber: integer("replaced_number"),
+    replacedSpelling: text("replaced_spelling"),
+    replacedPublicationId: uuid("replaced_publication_id").references(() => publications.id),
+  },
+  (t) => [index("names_spelling").on(sql`lower(${t.spelling})`)],
+);
+
+/** Conservation or suppression by the CPN (Arts. 15.2–15.7, 22.7). */
+export const conservation = pgTable("conservation", {
+  registrationId: uuid("registration_id")
+    .primaryKey()
+    .references(() => registrations.id, { onDelete: "cascade" }),
+  status: conservationStatus("status").notNull(),
+  conditional: boolean("conditional"),
+  decisionId: uuid("decision_id")
+    .notNull()
+    .references(() => publications.id),
+});
+
+/** The names a name is conserved against or suppressed in favour of (Art. 15.3). */
+export const conservationRelative = pgTable(
+  "conservation_relative",
+  {
+    registrationId: uuid("registration_id")
+      .notNull()
+      .references(() => registrations.id, { onDelete: "cascade" }),
+    otherId: uuid("other_id")
+      .notNull()
+      .references(() => registrations.id),
+  },
+  (t) => [primaryKey({ columns: [t.registrationId, t.otherId] })],
+);
+
+/** A registration's definition (Arts. 9.3–9.13). */
+export const definitions = pgTable("definitions", {
+  registrationId: uuid("registration_id")
+    .primaryKey()
+    .references(() => registrations.id, { onDelete: "cascade" }),
+  type: definitionType("type").notNull(),
+  typeDescription: text("type_description"),
+  text: text("text").notNull(),
+  abbreviated: text("abbreviated"),
+  qualifyingClause: text("qualifying_clause"),
+  /** For a crown-based total-clade definition (Arts. 10.4, 10.5). */
+  crownCladeId: uuid("crown_clade_id"),
+  crownCladeNumber: integer("crown_clade_number"),
+  apomorphyStatement: text("apomorphy_statement"),
+  extantMeaning: text("extant_meaning"),
+});
+
+/** Species, specimens and apomorphies (Art. 11), in order; columns by kind. */
+export const specifiers = pgTable(
+  "specifiers",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    registrationId: uuid("registration_id")
+      .notNull()
+      .references(() => registrations.id, { onDelete: "cascade" }),
+    position: integer("position").notNull(),
+    kind: specifierKind("kind").notNull(),
+    role: specifierRole("role").notNull(),
+    extant: boolean("extant"),
+    links: jsonb("links").$type<z.infer<typeof ExternalLink>[]>().notNull().default([]),
+    // Species (Art. 11.3)
+    speciesName: text("species_name"),
+    speciesAuthors: text("species_authors"),
+    speciesYear: text("species_year"),
+    speciesCode: rankBasedCode("species_code"),
+    // Type specimens (Art. 11.5)
+    typifiedName: text("typified_name"),
+    typifiedAuthors: text("typified_authors"),
+    typifiedYear: text("typified_year"),
+    typifiedCode: rankBasedCode("typified_code"),
+    typeKind: text("type_kind"),
+    // Other specimens (Arts. 11.7–11.9)
+    repository: text("repository"),
+    collectionData: text("collection_data"),
+    publishedImageId: uuid("published_image_id").references(() => publications.id),
+    justification: text("justification"),
+    // Specimens and apomorphies
+    description: text("description"),
+    imageAttachmentId: uuid("image_attachment_id"),
+    // Apomorphies (Arts. 9.7, 11.1)
+    apomorphyName: text("apomorphy_name"),
+    requiredAspects: text("required_aspects"),
+  },
+  (t) => [uniqueIndex("specifiers_position").on(t.registrationId, t.position)],
+);
+
+/** Reference phylogenies, in order: the first is the primary one (Art. 9.13, Rec. 9.13B). */
+export const referencePhylogenies = pgTable(
+  "reference_phylogenies",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    registrationId: uuid("registration_id")
+      .notNull()
+      .references(() => registrations.id, { onDelete: "cascade" }),
+    position: integer("position").notNull(),
+    publicationId: uuid("publication_id").references(() => publications.id),
+    figure: text("figure"),
+    url: text("url"),
+    accession: jsonb("accession").$type<z.infer<typeof ExternalLink>>(),
+    specifierNote: text("specifier_note"),
+  },
+  (t) => [uniqueIndex("reference_phylogenies_position").on(t.registrationId, t.position)],
+);
+
+/**
+ * A registration's authors, in order, with contact details (App. A): definitional authors, and a
+ * replacement name's own nominal authors (Art. 19.3). Contact details are PRIVATE.
+ */
+export const registrationAuthors = pgTable(
+  "registration_authors",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    registrationId: uuid("registration_id")
+      .notNull()
+      .references(() => registrations.id, { onDelete: "cascade" }),
+    role: authorRole("role").notNull().default("definitional"),
+    position: integer("position").notNull(),
+    family: text("family").notNull(),
+    given: text("given"),
+    suffix: text("suffix"),
+    accountId: text("account_id"),
+    orcid: text("orcid"),
+    email: text("email").notNull().default(""),
+    mailingAddress: text("mailing_address"),
+    phone: text("phone"),
+    fax: text("fax"),
+    homepage: text("homepage"),
+  },
+  (t) => [uniqueIndex("registration_authors_position").on(t.registrationId, t.role, t.position)],
+);
+
+/** Every change of status, with the reviewer's comment (the review workflow). */
+export const statusEvents = pgTable(
+  "status_events",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    registrationId: uuid("registration_id")
+      .notNull()
+      .references(() => registrations.id, { onDelete: "cascade" }),
+    at: timestamp("at", { withTimezone: true }).notNull(),
+    from: registrationStatus("from"),
+    to: registrationStatus("to").notNull(),
+    /** PRIVATE. */
+    by: text("by").notNull(),
+    comment: text("comment"),
+  },
+  (t) => [index("status_events_registration").on(t.registrationId, t.at)],
+);
+
+/** Administrators' notes (App. A; Notes 8.3.1–8.5.1, 18.5.1; Arts. 15.3, 22.7). */
+export const annotations = pgTable("annotations", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  registrationId: uuid("registration_id")
+    .notNull()
+    .references(() => registrations.id, { onDelete: "cascade" }),
+  kind: annotationKind("kind").notNull(),
+  date: text("date").notNull(),
+  text: text("text").notNull(),
+  sourceId: uuid("source_id").references(() => publications.id),
+  /** PRIVATE. */
+  by: text("by").notNull(),
+  createdAt: created(),
+});
+
+/** Uploaded files: specimen and apomorphy images (public), and publication copies (private). */
+export const attachments = pgTable("attachments", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  registrationId: uuid("registration_id")
+    .notNull()
+    .references(() => registrations.id, { onDelete: "cascade" }),
+  purpose: attachmentPurpose("purpose").notNull(),
+  filename: text("filename").notNull(),
+  contentType: text("content_type").notNull(),
+  /** Where the file is kept in object storage. */
+  storageKey: text("storage_key").notNull(),
+  shareAuthorized: boolean("share_authorized"),
+  public: boolean("public").notNull(),
+  createdAt: created(),
+});
