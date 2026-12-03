@@ -7,7 +7,7 @@
  * Reads the same source as regnum:import (regnum-source.ts).
  */
 import { checkRegistration, type Issue } from "../../../packages/regnum-schema/src/validate.ts";
-import { authorityAfter, speciesName } from "./regnum-legacy.ts";
+import { authorityAfter, misspelledSpecies, speciesName } from "./regnum-legacy.ts";
 import { loadSource } from "./regnum-source.ts";
 
 const source = loadSource();
@@ -108,3 +108,24 @@ console.log(
   `\nSpecies named with an authority in public records' definitions but not among their specifiers (${missing.length} records):`,
 );
 for (const line of missing) console.log(line);
+
+// Species a public record's definition spells slightly differently from its specifiers: a typo in
+// one or the other, usually from when the record was entered.
+const misspelled: string[] = [];
+for (const { registration } of source.records) {
+  if (registration.status !== "published" && registration.status !== "registered") continue;
+  if (registration.kind !== "name") continue;
+  const species = registration.definition.specifiers.flatMap((s) =>
+    s.kind === "species" ? [s.name] : [],
+  );
+  const pairs = misspelledSpecies(registration.definition.text, species);
+  if (pairs.length) {
+    misspelled.push(
+      `  ${registration.number?.value} ${registration.name.spelling}: ${pairs.map(([written, specifier]) => `${written} (specifier: ${specifier})`).join("; ")}`,
+    );
+  }
+}
+console.log(
+  `\nSpecies spelled differently in public records' definitions and specifiers (${misspelled.length} records):`,
+);
+for (const line of misspelled) console.log(line);

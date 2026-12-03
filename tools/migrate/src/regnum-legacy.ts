@@ -539,22 +539,95 @@ export function italicizeSpecies(text: string, species: string[]): string {
       `(?<![\\p{L}_-])${genus}(\\s+\\([^)]*\\))?\\s+${epithets.join("\\s+")}(?![\\p{L}_-])`,
       "gu",
     );
-    result = outsideItalics(result, (plain) =>
-      plain.replace(pattern, (match) =>
-        /\(/.test(match)
-          ? match
-              // Each Latin word outside the parentheses, and the genus names inside them.
-              .replace(
-                /\(([^)]*)\)/g,
-                (_, inner: string) =>
-                  `(${inner.replace(/\b(?!originally\b)([A-Z][a-z]+)\b/g, "_$1_")})`,
-              )
-              .replace(/(^|\s)([\p{L}-]+)(?=\s|$)/gu, "$1_$2_")
-          : `_${match}_`,
-      ),
-    );
+    result = outsideItalics(result, (plain) => plain.replace(pattern, italicName));
   }
   return result;
+}
+
+/** A species name in italics; with a parenthesis, each Latin name on its own. */
+function italicName(match: string): string {
+  return /\(/.test(match)
+    ? match
+        // Each Latin word outside the parentheses, and the genus names inside them.
+        .replace(
+          /\(([^)]*)\)/g,
+          (_, inner: string) => `(${inner.replace(/\b(?!originally\b)([A-Z][a-z]+)\b/g, "_$1_")})`,
+        )
+        .replace(/(^|\s)([\p{L}-]+)(?=\s|$)/gu, "$1_$2_")
+    : `_${match}_`;
+}
+
+/** The number of single-letter edits between two words. */
+function distance(a: string, b: string): number {
+  let previous = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const current = [i];
+    for (let j = 1; j <= b.length; j++) {
+      current[j] = Math.min(
+        previous[j]! + 1,
+        current[j - 1]! + 1,
+        previous[j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1),
+      );
+    }
+    previous = current;
+  }
+  return previous[b.length]!;
+}
+
+/**
+ * Italicizes species that a definition spells slightly differently from the record's own
+ * specifiers ("Anhanguera blittersdorfii" for blittersdorffi, "Dsungaripterus" for the
+ * specifier's "Dsugaripterus"): genus and epithet together within two letters of one.
+ */
+export function italicizeNearSpecies(text: string, species: string[]): string {
+  const known = knownSpecies(species);
+  if (!known.length) return text;
+  return outsideItalics(text, (plain) =>
+    plain.replace(NEAR_PATTERN, (match, genus: string, _paren, epithet: string) =>
+      nearest(genus, epithet, known) ? italicName(match) : match,
+    ),
+  );
+}
+
+/** "Genus epithet", allowing a parenthesis between: the shape of a species name in a definition. */
+const NEAR_PATTERN =
+  /(?<![\p{L}_-])(\p{Lu}\p{Ll}+)(\s+\([^)]*\))?\s+(\p{Ll}[\p{Ll}-]+)(?![\p{L}_-])/gu;
+
+function knownSpecies(species: string[]): { name: string; genus: string; epithet: string }[] {
+  return species.flatMap((raw) => {
+    const name = speciesName(raw);
+    const [genus, epithet] = name.toLowerCase().split(" ");
+    return genus && epithet ? [{ name, genus, epithet }] : [];
+  });
+}
+
+/** The specifier a "Genus epithet" matches or nearly matches: within two letters in all. */
+function nearest(
+  genus: string,
+  epithet: string,
+  known: { name: string; genus: string; epithet: string }[],
+): { name: string; exact: boolean } | undefined {
+  for (const k of known) {
+    const g = distance(genus.toLowerCase(), k.genus);
+    const e = distance(epithet, k.epithet);
+    // Not a different species of the same genus: the epithets must be alike too.
+    if (g + e <= 2 && e < Math.max(2, epithet.length / 3)) return { name: k.name, exact: !g && !e };
+  }
+  return undefined;
+}
+
+/**
+ * Species a definition spells slightly differently from the record's own specifiers, as
+ * [written, specifier]: likely typos in one or the other.
+ */
+export function misspelledSpecies(text: string, species: string[]): [string, string][] {
+  const known = knownSpecies(species);
+  const found: [string, string][] = [];
+  for (const [, genus, , epithet] of text.replace(/_/g, "").matchAll(NEAR_PATTERN)) {
+    const match = nearest(genus!, epithet!, known);
+    if (match && !match.exact) found.push([`${genus} ${epithet}`, match.name]);
+  }
+  return found;
 }
 
 /**
@@ -780,9 +853,14 @@ export function toRegistration(row: Row, changes: Row[]): Converted {
           : { type: "new", spelling: text(row.name) ?? "" },
       definition: {
         type,
-        text: italicizeSpecies(definitionText, species),
+        text: italicizeNearSpecies(italicizeSpecies(definitionText, species), species),
         ...(text(row.qualifying_clause)
-          ? { qualifyingClause: italicizeSpecies(text(row.qualifying_clause)!, species) }
+          ? {
+              qualifyingClause: italicizeNearSpecies(
+                italicizeSpecies(text(row.qualifying_clause)!, species),
+                species,
+              ),
+            }
           : {}),
         // Species names are always italic; the old database stored them as plain text.
         specifiers: [...recorded, ...backfill.added].map(italicSpecies),
