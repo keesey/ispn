@@ -10,6 +10,12 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Registration } from "../../../packages/regnum-schema/src/model.ts";
 import type { SnapshotFile } from "../../../packages/regnum-schema/src/snapshot.ts";
+import {
+  addToRecords,
+  correctColumns,
+  loadCorrections,
+  type Applied,
+} from "./regnum-corrections.ts";
 import { readDump, type Row } from "./regnum-dump.ts";
 import {
   toRegistration as fromLegacy,
@@ -45,6 +51,9 @@ export function loadSource(dump = process.argv[2] ?? process.env.REGNUM_DUMP): S
       const id = change.submission_id ?? "";
       changes.set(id, [...(changes.get(id) ?? []), change]);
     }
+    const corrections = loadCorrections();
+    const applied: Applied = { applied: 0, skipped: [] };
+    correctColumns(tables.submissions, corrections, applied);
     const records = tables.submissions.map((row) =>
       fromLegacy(row, changes.get(row.id ?? "") ?? []),
     );
@@ -72,6 +81,12 @@ export function loadSource(dump = process.argv[2] ?? process.env.REGNUM_DUMP): S
         ),
         clades,
       );
+    addToRecords(
+      records.map(({ registration }) => registration),
+      corrections,
+      applied,
+    );
+    for (const skipped of applied.skipped) console.warn(`Correction skipped: ${skipped}`);
     for (const { registration } of records) {
       const { definition } = registration;
       definition.text = italicize(definition.text);
@@ -80,7 +95,7 @@ export function loadSource(dump = process.argv[2] ?? process.env.REGNUM_DUMP): S
       }
     }
     return {
-      description: `the old database's dump (${tables.submissions.length} submissions)`,
+      description: `the old database's dump (${tables.submissions.length} submissions, ${applied.applied} ${applied.applied === 1 ? "correction" : "corrections"})`,
       records,
     };
   }

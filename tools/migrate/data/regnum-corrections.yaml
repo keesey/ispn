@@ -1,0 +1,69 @@
+# Corrections to the old RegNum database (FLMNH's dump), applied by `regnum:import` and
+# `regnum:check` before records are converted, so the importer's rules (restoring specifiers,
+# italics) run on the corrected text, and every fresh dump gets the same corrections.
+#
+# A correction either replaces one column of one submission, before it is converted:
+#   number:  the registration number (the old submission id)
+#   column:  the old database's column: definition, qualifying_clause, abbreviation, name,
+#            comments, …
+#   expect:  what the old database has now (omit for empty). If the old site changes it before
+#            the cutover, the correction is reported and skipped, so it can be reviewed.
+#   value:   the corrected text: inline Markdown, _underscores_ for italics.
+#   note:    why.
+#
+# or adds to the converted record, in the data model's terms (packages/regnum-schema):
+#   number:  the registration number
+#   add:     referencePhylogeny: a ReferencePhylogeny, appended after the record's others.
+#              Skipped, and reported, if the record has the same reference (by DOI, or title).
+#            preexisting: a converted name's preexisting name, { authors, publication }, the
+#              authors defaulting to the publication's. Skipped, and reported, if the record
+#              has a preexisting publication.
+#   value:   checked against the schema (packages/regnum-schema).
+#   note:    why.
+
+- number: 175 # Archosauromorpha
+  column: definition
+  value: >-
+    The least inclusive clade containing _Gallus_ (originally _Phasianus_) _gallus_ (_Aves_)
+    (Linnaeus 1758), _Alligator_ (originally _Crocodilus_) _mississippiensis_ (Daudin 1802)
+    (_Crocodylia_), _Mesosuchus browni_ Watson 1912 (_Rhynchosauria_), _Trilophosaurus
+    buettneri_ Case 1928 (_Trilophosauruidae_), _Prolacerta broomi_ Parrington 1935
+    (_Prolacertiformes_), and _Protorosaurus speneri_ von Meyer 1830 (_Protorosauria_).
+  note: >-
+    Missing from the old database. As published, including its errors ("Trilophosauruidae",
+    and "Aves" before the authority).
+
+- number: 175 # Archosauromorpha
+  add: referencePhylogeny
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Ezcurra, given: M. D. }
+        - { family: Scheyer, given: T. M. }
+        - { family: Butler, given: R. J. }
+      date: "2014"
+      title: >-
+        The origin and early evolution of _Sauria_: reassessing the Permian saurian fossil
+        record and the timing of the crocodile-lizard divergence
+      journal: PLOS ONE
+      volume: "9"
+      issue: "2"
+      pages: e89165
+      doi: 10.1371/journal.pone.0089165
+    figure: "1"
+  note: Missing from the old database.
+
+- number: 175 # Archosauromorpha
+  add: preexisting
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: von Huene, given: F. }
+      date: "1946"
+      title: Die Grossen Stämme der Tetrapoden in den geologischen Zeiten
+      journal: Biol. Zent.
+      volume: "65"
+      pages: 268–275
+  note: Missing from the old database.

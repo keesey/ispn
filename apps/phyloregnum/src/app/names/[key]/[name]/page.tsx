@@ -212,19 +212,25 @@ function Links({ links }: { links: ExternalLink[] }) {
   );
 }
 
-/** A species name with its authority and code: "_Agama agama_ Linnaeus 1758 (ICZN)". */
+/**
+ * A species name with its authority and code: "_Agama agama_ (Linnaeus 1758) (ICZN)". The
+ * authority is in parentheses when the name is not in its original combination.
+ */
 function SpeciesName({
   name,
   authors,
   year,
+  parenthetical,
   code,
 }: {
   name: string;
   authors: string;
   year: string;
+  parenthetical?: boolean;
   code?: string;
 }) {
-  const authority = [authors, year].filter(Boolean).join(" ");
+  const cited = [authors, year].filter(Boolean).join(" ");
+  const authority = parenthetical && cited ? `(${cited})` : cited;
   return (
     <>
       <Inline text={name} />

@@ -194,11 +194,14 @@ export const specifiers = pgTable(
     speciesAuthors: text("species_authors"),
     speciesYear: text("species_year"),
     speciesCode: rankBasedCode("species_code"),
+    /** The authority in parentheses: not the original combination. */
+    speciesParenthetical: boolean("species_parenthetical"),
     // Type specimens (Art. 11.5)
     typifiedName: text("typified_name"),
     typifiedAuthors: text("typified_authors"),
     typifiedYear: text("typified_year"),
     typifiedCode: rankBasedCode("typified_code"),
+    typifiedParenthetical: boolean("typified_parenthetical"),
     typeKind: text("type_kind"),
     // Other specimens (Arts. 11.7–11.9)
     repository: text("repository"),

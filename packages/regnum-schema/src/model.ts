@@ -130,8 +130,18 @@ export const SpeciesSpecifier = z.object({
   kind: z.literal("species"),
   ...specifierBase,
   name: z.string().describe('The species name as cited, e.g. "_Agama agama_".'),
-  authors: z.string().describe('The species name\'s author(s), e.g. "Linnaeus" (Art. 11.3).'),
+  authors: z
+    .string()
+    .describe(
+      'The species name\'s author(s), e.g. "Linnaeus", "(Jacquin) A. de Candolle" (Art. 11.3).',
+    ),
   year: z.string().describe("The species name's publication year (Art. 11.3)."),
+  parenthetical: z
+    .boolean()
+    .optional()
+    .describe(
+      'Whether the authority is cited in parentheses, "(Linnaeus 1758)", because the name is not in its original combination (ICZN Art. 51.3). A botanical basionym author is part of `authors` instead: "(Jacquin) A. de Candolle".',
+    ),
   code: RankBasedCode.optional().describe("Required (App. A); optional here so drafts parse."),
 });
 
@@ -140,6 +150,12 @@ export const Typification = z.object({
   name: z.string().describe("The species name the specimen typifies."),
   authors: z.string().describe("Its author(s)."),
   year: z.string().describe("Its publication year."),
+  parenthetical: z
+    .boolean()
+    .optional()
+    .describe(
+      'Whether the authority is cited in parentheses, "(Linnaeus 1758)", because the name is not in its original combination (ICZN Art. 51.3). A botanical basionym author is part of `authors` instead: "(Jacquin) A. de Candolle".',
+    ),
   code: RankBasedCode.optional().describe("The code governing it. Required (App. A)."),
   typeKind: z.string().optional().describe("Holotype, lectotype, neotype, …"),
 });

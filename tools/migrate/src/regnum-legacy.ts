@@ -252,15 +252,22 @@ function specifiers(s: LegacySpecifier): Specifier[] {
   const role = kind.startsWith("external") ? "external" : "internal";
   const extant = /extant/.test(kind) ? true : /extinct/.test(kind) ? false : undefined;
   const base = { role, ...(extant === undefined ? {} : { extant }) } as const;
-  const name = text(s.specifier_name);
+  const raw = text(s.specifier_name);
+  const name = raw && speciesName(raw);
+  // An authority written into the old name ("Dolichopoda linderi (Dufour, 1861)") fills in
+  // authors and year where the old fields are empty.
   const speciesCode = code(s.specifier_code);
+  const named = raw && name && raw !== name ? authorityAfter(raw, name, speciesCode) : undefined;
   const species: SpeciesSpecifier[] = name
     ? [
         {
           kind: "species",
           name,
-          authors: authority(people(s.authors)),
-          year: text(s.specifier_year) ?? "",
+          authors: authority(people(s.authors)) || named?.authors || "",
+          year: text(s.specifier_year) || named?.year || "",
+          ...(named?.parenthetical || (raw && recombined(raw, speciesCode))
+            ? { parenthetical: true }
+            : {}),
           ...(speciesCode ? { code: speciesCode } : {}),
           ...base,
           links: links(s),
@@ -304,6 +311,51 @@ function binomial(name: string): string {
     .trim();
 }
 
+/**
+ * A specifier's species name as the current combination, without the original genus or an
+ * authority: "Gallus (originally Phasianus) gallus" and "Chelus (orig. Testudo) fimbriata" →
+ * "Gallus gallus", "Chelus fimbriata"; "Fringilla domestica (now Passer domesticus)" → "Passer
+ * domesticus"; "Loxia (now Colius) colius" → "Colius colius"; "Dolichopoda linderi (Dufour,
+ * 1861)" → "Dolichopoda linderi". A name followed by anything but an authority is kept whole.
+ */
+export function speciesName(raw: string): string {
+  let name = raw.replace(/_/g, "").replace(/\s+/g, " ").trim();
+  const now = name.match(/\(now ([^)]+)\)/);
+  if (now) {
+    const current = now[1]!.trim();
+    name = current.includes(" ")
+      ? current // the whole current combination
+      : name
+          .replace(/^\S+(.*)\(now [^)]+\)/, `${current}$1`)
+          .replace(/\s+/g, " ")
+          .trim(); // a new genus
+  }
+  // The original genus, between genus and epithet.
+  name = name.replace(/^(\p{Lu}\p{Ll}+)\s+\([^)]*\)\s+(?=\p{Ll})/u, "$1 ");
+  const [genus, ...rest] = name.split(" ");
+  const end = rest.findIndex((word) => !/^[\p{Ll}-]+$/u.test(word));
+  const epithets = end < 0 ? rest : rest.slice(0, end);
+  const after = end < 0 ? "" : rest.slice(end).join(" ");
+  // What follows may be only an authority: names, "&", years, parentheses around them.
+  const onlyAuthority = !/[;:]/.test(after) && !/\d/.test(after.replace(/\b\d{4}[a-z]?\b/g, ""));
+  return onlyAuthority && epithets.length ? [genus, ...epithets].join(" ") : name;
+}
+
+/**
+ * Whether an old name shows that the species is no longer in its original genus, so that under
+ * the zoological code its authority is cited in parentheses (ICZN Art. 51.3): "Gallus
+ * (originally Phasianus) gallus", "Fringilla domestica (now Passer domesticus)".
+ */
+function recombined(raw: string, speciesCode: RankBasedCode | undefined): boolean {
+  if (speciesCode !== "ICZN") return false;
+  const plain = raw.replace(/_/g, "");
+  const now = plain.match(/^(\p{Lu}\p{Ll}+).*\(now (\p{Lu}\p{Ll}+)/u);
+  return (
+    /^\p{Lu}\p{Ll}+\s+\((?:originally |orig\. )?\p{Lu}\p{Ll}+\)\s+\p{Ll}/u.test(plain) ||
+    (!!now && now[1] !== now[2])
+  );
+}
+
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /** Lowercase words allowed in an authority: name particles, "ex", "in", "et", "f.". */
@@ -328,34 +380,80 @@ const PARTICLES = new Set([
   "d'",
 ]);
 
+/** A species' authority: authors and year, and whether it is cited in parentheses. */
+export interface Authority {
+  authors: string;
+  year: string;
+  parenthetical?: boolean;
+}
+
 /**
- * A species' authors and year from the definition text right after its name: "Linnaeus 1758",
- * "(Linnaeus 1758)", "(Schaeff.) Redhead, Vilgalys & Moncalvo 2001". As in the existing
- * specifiers, a parenthetical original author is left out.
+ * Whether a parenthesis before an authority holds a botanical basionym author ("(Jacquin) A. de
+ * Candolle") rather than a taxon ("(Aves)", "(Squamata)"): under the botanical code, or else
+ * when it doesn't look like a taxon name.
+ */
+function basionym(inner: string, code: RankBasedCode | undefined): boolean {
+  if (code === "ICNafp") return true;
+  if (code) return false;
+  return !/^\p{Lu}\p{Ll}+(?:a|ae|i|es)$/u.test(inner.trim()) && !RANK_ENDINGS.test(inner.trim());
+}
+
+/**
+ * A species' authority from the definition text right after its name: "Linnaeus 1758",
+ * "(Linnaeus 1758)" (in parentheses: not the original combination), "(Jacquin) A. de Candolle
+ * 1830" (a botanical basionym author), "(Aves) (Linnaeus 1758)" (after a taxon), "Soriano" (no
+ * year, as often in botany).
  */
 export function authorityAfter(
   definition: string,
   name: string,
-): { authors: string; year: string } | undefined {
+  code?: RankBasedCode,
+): Authority | undefined {
   // Genus and epithets, allowing "(originally …)" or a subgenus between them.
   const words = binomial(name).split(" ").map(escape);
   const pattern = new RegExp(`\\b${words.join("\\s+(?:\\([^)]*\\)\\s+)?")}\\b`, "i");
   const match = pattern.exec(definition);
   if (!match) return undefined;
   const rest = definition.slice(match.index + match[0].length, match.index + match[0].length + 160);
-  const dated =
-    rest.match(/^\s*\(([^()\d]+?),?\s+(\d{4}[a-z]?)\)/) ?? // (Linnaeus 1758)
-    // (Linnaeus) Linnaeus 1759, Cope 1872b, Linnaeus,1758, Cuvier in Cuvier and Valenciennes (1829)
-    rest.match(/^\s*(?:\([^()]*\)\s*)?([^()\d;:]+?)(?:,\s*|\s+)\(?(\d{4}[a-z]?)\b/);
+
+  // (Linnaeus 1758), or after a taxon: (Aves) (Linnaeus 1758)
+  const enclosed = rest.match(/^\s*(?:\([^()\d]*\)\s*)?\(([^()\d]+?),?\s+(\d{4}[a-z]?)\)/);
+  const enclosedAuthors = enclosed && authorsIn(enclosed[1]!);
+  if (enclosedAuthors)
+    return { authors: enclosedAuthors, year: enclosed![2]!, parenthetical: true };
+
+  // A parenthesis first: a basionym author, kept, or a taxon, skipped.
+  const lead = rest.match(/^\s*\(([^()]*)\)\s*/);
+  const prefix = lead && basionym(lead[1]!, code) ? `(${lead[1]!.trim()}) ` : "";
+  const after = lead ? rest.slice(lead[0].length) : rest;
+
+  // Linnaeus 1759, Cope 1872b, Linnaeus,1758, Cuvier in Cuvier and Valenciennes (1829)
+  const dated = after.match(/^\s*([^()\d;:]+?)(?:,\s*|\s+)\(?(\d{4}[a-z]?)\b/);
   const withYear = dated && authorsIn(dated[1]!);
-  if (withYear) return { authors: withYear, year: dated[2]! };
+  if (withYear) return { authors: prefix + withYear, year: dated![2]! };
   // Botanical citations often give no year: "Benthamiella skottsbergii Soriano, and …". The
   // authors are then the capitalized names (and "&", "ex", "f.") before the next punctuation.
-  const undated = rest.match(
-    /^\s*(?:\([^()]*\)\s*)?((?:\p{Lu}[\p{L}'’.-]*)(?:,?\s+(?:\p{Lu}[\p{L}'’.-]*|&|ex|et|f\.|fil\.|in))*)(?=\s*(?:[,;(]|\.?$|\.\s|\s(?:and|or|but|nor|not)\b))/u,
+  const undated = after.match(
+    /^\s*((?:\p{Lu}[\p{L}'’.-]*)(?:,?\s+(?:\p{Lu}[\p{L}'’.-]*|&|ex|et|f\.|fil\.|in))*)(?=\s*(?:[,;(]|\.?$|\.\s|\s(?:and|or|but|nor|not)\b))/u,
   );
   const withoutYear = undated && authorsIn(undated[1]!.replace(/\s+(?:&|ex|et|in)$/, ""));
-  return withoutYear ? { authors: withoutYear, year: "" } : undefined;
+  return withoutYear ? { authors: prefix + withoutYear, year: "" } : undefined;
+}
+
+/** Whether two authorities share a surname, ignoring a basionym author. */
+function sameAuthors(a: string, b: string): boolean {
+  // Surnames: words of three letters or more, outside a basionym's parentheses.
+  const surnames = (text: string) =>
+    new Set(
+      text
+        .replace(/^\([^)]*\)\s*/, "")
+        .toLowerCase()
+        .split(/[\s,&.]+/)
+        .filter((word) => word.length > 2),
+    );
+  if (!b) return true;
+  const theirs = surnames(b);
+  return [...surnames(a)].some((word) => theirs.has(word));
 }
 
 /** An authority as the other specifiers write it ("Shear & Dodge"), if it looks like one. */
@@ -375,9 +473,10 @@ function abbreviated(abbreviation: string): { name: string; role: "internal" | "
     part
       .replace(/^\s*>\s*/, "")
       .split(/\s*(?:&|\bV\b)\s*/)
-      .map((entry) => entry.match(/\(([^)]*)\)\s*$/)?.[1] ?? entry) // Seeds(Magnolia tripetala)
-      .map(binomial)
-      .filter((entry) => /^[A-Z][a-z]+ [a-z-]+/.test(entry));
+      .map((entry) => entry.match(/\S\(([^)]*)\)\s*$/)?.[1] ?? entry) // Seeds(Magnolia tripetala)
+      // As written, "(originally …)" and all: it shows whether the name was recombined.
+      .map((entry) => entry.replace(/\s+/g, " ").trim())
+      .filter((entry) => /^[A-Z][a-z]+ [a-z-]+/.test(speciesName(entry)));
   return [
     ...names(internal).map((name) => ({ name, role: "internal" as const })),
     ...names(external).map((name) => ({ name, role: "external" as const })),
@@ -412,7 +511,13 @@ export function italicizeSpecies(text: string, species: string[]): string {
   const names = [
     ...new Set(
       species.map((name) => {
-        const [genus, ...rest] = binomial(name.replace(/_/g, "")).split(" ");
+        // Without any parenthesis: "(originally …)", "(orig. …)", a subgenus.
+        const [genus, ...rest] = name
+          .replace(/_/g, "")
+          .replace(/\([^)]*\)/g, "")
+          .replace(/\s+/g, " ")
+          .trim()
+          .split(" ");
         const end = rest.findIndex((w) => !/^[\p{Ll}-]+$/u.test(w));
         const epithets = end < 0 ? rest : rest.slice(0, end);
         return [genus, ...epithets].join(" ");
@@ -488,7 +593,7 @@ export function backfillSpecifiers(
   existing: Specifier[],
 ): Backfill {
   const recorded = new Set(
-    existing.flatMap((s) => (s.kind === "species" ? [binomial(s.name).toLowerCase()] : [])),
+    existing.flatMap((s) => (s.kind === "species" ? [speciesName(s.name).toLowerCase()] : [])),
   );
   const codes = new Set(existing.flatMap((s) => (s.kind === "species" && s.code ? [s.code] : [])));
   const sharedCode = codes.size === 1 ? [...codes][0] : undefined;
@@ -497,20 +602,26 @@ export function backfillSpecifiers(
   const added: SpeciesSpecifier[] = [];
   const unresolved: string[] = [];
   for (const entry of abbreviated(abbreviation ?? "")) {
-    const key = entry.name.toLowerCase();
+    const key = speciesName(entry.name).toLowerCase();
     if (recorded.has(key)) continue;
     recorded.add(key);
-    const found = authorityAfter(definition, entry.name);
+    // The definition cites the name as the abbreviation does, less any parenthesis.
+    const cited = entry.name
+      .replace(/\([^)]*\)/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    const found = authorityAfter(definition, cited, sharedCode);
     if (!found) {
       unresolved.push(entry.name);
       continue;
     }
-    const role = roleIn(definition, entry.name) ?? entry.role;
+    const role = roleIn(definition, cited) ?? entry.role;
     added.push({
       kind: "species",
-      name: entry.name,
+      name: speciesName(entry.name),
       authors: found.authors,
       year: found.year,
+      ...(found.parenthetical || recombined(entry.name, sharedCode) ? { parenthetical: true } : {}),
       ...(sharedCode ? { code: sharedCode } : {}),
       role,
       ...(crown && role === "internal" ? { extant: true } : {}),
@@ -520,9 +631,13 @@ export function backfillSpecifiers(
   return { added, unresolved };
 }
 
-/** A species specifier's name in italics: "_Agama agama_". */
+/** A species specifier's name in italics: "_Agama agama_", "_Gallus_ (originally _Phasianus_)
+ * _gallus_". */
 function italicSpecies(s: Specifier): Specifier {
-  return s.kind === "species" && !s.name.includes("_") ? { ...s, name: `_${s.name}_` } : s;
+  if (s.kind !== "species" || s.name.includes("_")) return s;
+  // A genus alone ("Hynobius") is italic too.
+  const name = /^\p{Lu}\p{Ll}+$/u.test(s.name) ? `_${s.name}_` : italicizeSpecies(s.name, [s.name]);
+  return { ...s, name };
 }
 
 // ── Registrations ──────────────────────────────────────────────────────────────────────────
@@ -577,10 +692,23 @@ export function toRegistration(row: Row, changes: Row[]): Converted {
     .map((m) => m?.[1] ?? m?.[2])
     .find(Boolean);
   const recorded = legacySpecifiers.filter((s) => s.specifier_type !== "crown").flatMap(specifiers);
-  const backfill = backfillSpecifiers(definitionText, row.abbreviation, type, recorded);
+  // Read without italics: corrected definitions may already have them.
+  const plainDefinition = definitionText.replace(/_/g, "");
+  // The old fields never recorded parentheses in authorities; the definition shows them.
+  for (const s of recorded) {
+    if (s.kind !== "species") continue;
+    const found = authorityAfter(plainDefinition, s.name, s.code);
+    if (!found || !sameAuthors(found.authors, s.authors)) continue;
+    if (found.parenthetical) s.parenthetical = true;
+    if (found.authors.startsWith("(") && !s.authors.startsWith("(")) {
+      s.authors = `${found.authors.slice(0, found.authors.indexOf(")") + 1)} ${s.authors}`;
+    }
+  }
+  const backfill = backfillSpecifiers(plainDefinition, row.abbreviation, type, recorded);
   // Every species the definition names: its specifiers, and any the abbreviation lists.
   const species = [
     ...[...recorded, ...backfill.added].flatMap((s) => (s.kind === "species" ? [s.name] : [])),
+    ...legacySpecifiers.flatMap((s) => (text(s.specifier_name) ? [text(s.specifier_name)!] : [])),
     ...abbreviated(row.abbreviation ?? "").map((entry) => entry.name),
   ];
 

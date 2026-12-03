@@ -58,6 +58,7 @@ function specifierRow(registrationId: string, position: number, s: Specifier) {
         speciesName: s.name,
         speciesAuthors: s.authors,
         speciesYear: s.year,
+        speciesParenthetical: s.parenthetical,
         speciesCode: s.code,
       };
     case "specimen":
@@ -66,6 +67,7 @@ function specifierRow(registrationId: string, position: number, s: Specifier) {
         typifiedName: s.typifies?.name,
         typifiedAuthors: s.typifies?.authors,
         typifiedYear: s.typifies?.year,
+        typifiedParenthetical: s.typifies?.parenthetical,
         typifiedCode: s.typifies?.code,
         typeKind: s.typifies?.typeKind,
         repository: s.repository,
@@ -269,6 +271,7 @@ function toSpecifier(row: typeof t.specifiers.$inferSelect): Specifier {
         name: row.speciesName ?? "",
         authors: row.speciesAuthors ?? "",
         year: row.speciesYear ?? "",
+        parenthetical: orUndefined(row.speciesParenthetical),
         code: orUndefined(row.speciesCode),
       });
     case "specimen":
@@ -280,6 +283,7 @@ function toSpecifier(row: typeof t.specifiers.$inferSelect): Specifier {
               name: row.typifiedName,
               authors: row.typifiedAuthors ?? "",
               year: row.typifiedYear ?? "",
+              parenthetical: orUndefined(row.typifiedParenthetical),
               code: orUndefined(row.typifiedCode),
               typeKind: orUndefined(row.typeKind),
             })
