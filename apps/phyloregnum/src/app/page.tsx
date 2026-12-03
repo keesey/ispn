@@ -1,4 +1,5 @@
-import { css } from "@ispn/ui/css";
+import { hrefFrom } from "@ispn/ui";
+import { css, cx } from "@ispn/ui/css";
 import { container, note, prose } from "@ispn/ui/recipes";
 import Link from "next/link";
 import { listRecords } from "@/lib/records";
@@ -13,8 +14,13 @@ const styles = {
   }),
   eyebrow: css({ textStyle: "eyebrow", color: "brand" }),
   title: css({ textStyle: "title", color: "heading" }),
-  lede: css({ textStyle: "lede", color: "text.muted", fontFamily: "serif" }),
+  preview: css({ marginTop: "8" }),
 };
+
+const phylonames = (path: string) => hrefFrom("phyloregnum", "phylonames", path);
+
+/** Until accounts move here, sign-up stays on the current RegNum application. */
+const SIGN_UP = "https://www.phyloregnum.org/signup";
 
 export default function HomePage() {
   return (
@@ -23,12 +29,28 @@ export default function HomePage() {
         <header className={styles.intro}>
           <p className={styles.eyebrow}>Registration database</p>
           <h1 className={styles.title}>RegNum</h1>
-          <p className={styles.lede}>
-            The registration database for clade names established under the <cite>PhyloCode</cite>.
-          </p>
         </header>
         <div className={prose()}>
-          <aside className={note()}>
+          <p>
+            Welcome to RegNum. RegNum is the official repository of phylogenetic clade names
+            generated according to the rules of the{" "}
+            <a href={phylonames("/code")}>
+              <cite>PhyloCode</cite>
+            </a>
+            .
+          </p>
+          <p>
+            The <a href={phylonames("/")}>International Society for Phylogenetic Nomenclature</a>{" "}
+            encourages the development and use of phylogenetic nomenclature and oversees the
+            implementation of the <cite>PhyloCode</cite>. Please consider{" "}
+            <a href={phylonames("/membership")}>joining ISPN</a>.
+          </p>
+          <p>
+            If you are interested in submitting clade names for review, you may{" "}
+            <a href={SIGN_UP}>register for an account</a>. You can also review a{" "}
+            <Link href="/guide">guide to the requirements for phylogenetically defined names</Link>.
+          </p>
+          <aside className={cx(note(), styles.preview)}>
             <strong>Under construction</strong>
             <p>
               This is the new version of RegNum. Browse the{" "}
