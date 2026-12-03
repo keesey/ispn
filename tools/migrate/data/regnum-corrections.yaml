@@ -385,3 +385,8 @@
       volume: "27"
       pages: 978–994
   note: "Sterli et al. 2015b, Fig. 4, not Sterli 2015 (Joyce et al. 2021: 10)."
+
+- citation:
+    title: "On the systematic position of the genus Miolania, Owen (Ceratochelys, Huxley)"
+  value: { journal: Proceedings of the Zoological Society of London }
+  note: Misspelled "Socieety" (as in the reference list of Joyce et al. 2021).
