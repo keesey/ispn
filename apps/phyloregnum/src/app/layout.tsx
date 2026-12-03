@@ -40,7 +40,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <main id="main" className={main}>
             {children}
           </main>
-          <SiteFooter site="phyloregnum" />
+          <SiteFooter site="phyloregnum">
+            Registration data:{" "}
+            <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license">
+              CC0 1.0
+            </a>
+          </SiteFooter>
           <JsonLd data={[ORGANIZATION, WEBSITE]} />
         </div>
       </body>

@@ -1,13 +1,16 @@
 import type { SnapshotPhylogeny, SnapshotSpecifier } from "@ispn/regnum-schema";
 import { css, cx } from "@ispn/ui/css";
-import { container, note } from "@ispn/ui/recipes";
+import { button, container, note } from "@ispn/ui/recipes";
+import { sites } from "@ispn/ui";
 import type { Metadata } from "next";
 import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Citation } from "@/components/Citation";
 import { CodeName } from "@/components/CodeName";
+import { CopyButton } from "@/components/CopyButton";
 import { Inline } from "@/components/Inline";
+import { UnpublishedBadge } from "@/components/UnpublishedBadge";
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { breadcrumbs, taxonName } from "@/lib/structuredData";
@@ -80,12 +83,6 @@ const styles = {
     color: "brand",
     fontWeight: "600",
   }),
-  // Registered but not published: in the warning colors.
-  pending: css({
-    background: "warning.surface",
-    color: "warning",
-    boxShadow: "inset 0 0 0 1px {colors.warning.border}",
-  }),
   layout: css({
     display: "grid",
     gridTemplateColumns: { base: "1fr", lg: "minmax(0, 2fr) minmax(0, 1fr)" },
@@ -145,6 +142,9 @@ const styles = {
     fontSize: "xs",
     lineHeight: "1.6",
   }),
+  sidebar: css({ display: "grid", gap: "6", alignContent: "start" }),
+  citation: css({ margin: "0", overflowWrap: "anywhere" }),
+  copy: css({ marginTop: "3", paddingBlock: "1", fontSize: "sm" }),
   previewNote: css({ marginTop: "12", fontSize: "sm" }),
 };
 
@@ -228,6 +228,20 @@ function Specifier({ specifier }: { specifier: SnapshotSpecifier }) {
   );
 }
 
+/** The record's permanent address, e.g. https://www.phyloregnum.org/names/4. */
+function permanentLink(record: RegNumRecord): string {
+  return `${sites.phyloregnum.origin}/names/${record.number}`;
+}
+
+/**
+ * How to cite the record: the name with its authorship and status (Art. 20), its registration
+ * number, and its permanent address. Plain text, for copying.
+ */
+function citationText(record: RegNumRecord): string {
+  const temporary = isUnpublished(record) ? " (temporary)" : "";
+  return `${plainText(record.nameString)} RegNum ${record.number}${temporary}, ${permanentLink(record)}`;
+}
+
 function Phylogeny({ phylogeny }: { phylogeny: SnapshotPhylogeny }) {
   return (
     <li>
@@ -265,9 +279,7 @@ export default async function RecordPage({ params }: Props) {
           <Inline text={record.nameString} />
         </p>
         <p className={styles.badges}>
-          {isUnpublished(record) && (
-            <span className={cx(styles.badge, styles.pending)}>Not yet published</span>
-          )}
+          {isUnpublished(record) && <UnpublishedBadge />}
           {record.status && <span className={styles.badge}>{STATUS[record.status]}</span>}
           {record.definitionType && <span className={styles.badge}>{record.definitionType}</span>}
         </p>
@@ -383,35 +395,50 @@ export default async function RecordPage({ params }: Props) {
           )}
         </div>
 
-        <aside className={styles.aside} aria-label="Registration">
-          <h2>Registration</h2>
-          <dl>
-            <div>
-              <dt>Registration number</dt>
-              <dd>{record.number}</dd>
-            </div>
-            {record.authors?.length ? (
+        <div className={styles.sidebar}>
+          <aside className={styles.aside} aria-label="Registration">
+            <h2>Registration</h2>
+            <dl>
               <div>
-                <dt>Authors</dt>
-                <dd>{peopleNames(record.authors)}</dd>
+                <dt>Registration number</dt>
+                <dd>{record.number}</dd>
               </div>
-            ) : null}
-            {record.uuid && (
+              {record.authors?.length ? (
+                <div>
+                  <dt>Authors</dt>
+                  <dd>{peopleNames(record.authors)}</dd>
+                </div>
+              ) : null}
+              {record.uuid && (
+                <div>
+                  <dt>UUID</dt>
+                  <dd>
+                    <code>{record.uuid}</code>
+                  </dd>
+                </div>
+              )}
               <div>
-                <dt>UUID</dt>
+                <dt>Permanent link</dt>
                 <dd>
-                  <code>{record.uuid}</code>
+                  <Link href={`/names/${record.number}`}>
+                    phyloregnum.org/names/{record.number}
+                  </Link>
                 </dd>
               </div>
-            )}
-            <div>
-              <dt>Permanent link</dt>
-              <dd>
-                <Link href={`/names/${record.number}`}>phyloregnum.org/names/{record.number}</Link>
-              </dd>
-            </div>
-          </dl>
-        </aside>
+            </dl>
+          </aside>
+          <aside className={styles.aside} aria-labelledby="cite">
+            <h2 id="cite">Cite this record</h2>
+            <p className={styles.citation}>
+              <Inline text={record.nameString} /> RegNum {record.number}
+              {isUnpublished(record) ? " (temporary)" : ""}, {permanentLink(record)}
+            </p>
+            <CopyButton
+              text={citationText(record)}
+              className={cx(button({ variant: "secondary" }), styles.copy)}
+            />
+          </aside>
+        </div>
       </div>
 
       <aside className={cx(note(), styles.previewNote)}>

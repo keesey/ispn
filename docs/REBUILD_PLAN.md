@@ -202,14 +202,18 @@ Design:
 
 ### Open API
 
+Not part of the initial launch: it follows once the new RegNum is live (phase 7).
+
 - Public, read-only, versioned under `/api/v1`. No key needed for reads.
-- Published names only. Unpublished submissions stay private to their submitters and reviewers.
+- The same names as the public pages: published names, and registered names not yet published,
+  marked as such. Drafts and submissions under review stay private to their submitters and
+  reviewers.
 - Lookup by registration number and by name.
 - Search by name, author, definition type, specifier, and governing code.
 - JSON, described by an OpenAPI document with browsable documentation.
 - Open to browser requests from other sites, with pagination and rate limits.
 - A bulk download of all published records, regenerated on a schedule.
-- A data license chosen by ISPN. CC0 is the usual choice for registries.
+- Data licensed CC0 (decided December 2026), as is usual for registries.
 
 ### Migration
 
@@ -225,9 +229,10 @@ Design:
 1. **Foundation.** Create the monorepo, tooling, and the Vercel team. Build `packages/ui` from the logo palette and prototype it on a Society page, a Code article, and a RegNum record page.
 2. **Society and Code.** Migrate content, add the CMS, deploy with HTTPS, cut over phylonames.org and phylocode.org. Archive the two old repositories.
 3. **RegNum design.** Confirm the feature inventory with FLMNH and the Committee on Phylogenetic Nomenclature. Finalize the schema against Appendix A. Obtain a first data export.
-4. **RegNum read side.** Importer, public record pages, search, API v1, API documentation, bulk download. This can run on a preview address against a data snapshot while the old site stays live.
+4. **RegNum read side.** Importer, public record pages, search. This can run on a preview address against a data snapshot while the old site stays live.
 5. **RegNum write side.** Sign-in, submission form, review workflow, administrator tools, notifications.
 6. **Cutover.** Migration rehearsal, user communication, DNS switch, redirects. Archive the old application.
+7. **RegNum API.** API v1, its documentation, and the bulk download, after the initial launch.
 
 Phases 2 and 3 can overlap.
 

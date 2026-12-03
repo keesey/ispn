@@ -4,7 +4,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Inline } from "@/components/Inline";
 import { SearchForm } from "@/components/SearchForm";
-import { recordPath } from "@/lib/records";
+import { UnpublishedBadge } from "@/components/UnpublishedBadge";
+import { isUnpublished, recordPath } from "@/lib/records";
 import { search, type SearchResult } from "@/lib/search";
 
 type Param = string | string[] | undefined;
@@ -45,6 +46,7 @@ const styles = {
     "& > * + *": { marginTop: "1" },
   }),
   name: css({ fontFamily: "serif", fontSize: "xl", fontStyle: "italic" }),
+  unpublished: css({ marginInlineStart: "3", verticalAlign: "0.2em" }),
   nameString: css({ color: "text.muted" }),
   definition: css({ maxWidth: "measure", fontFamily: "serif" }),
   meta: css({ color: "text.muted", fontSize: "sm" }),
@@ -82,6 +84,7 @@ export default async function SearchPage({ searchParams }: Props) {
               <Link href={recordPath(record)} className={styles.name}>
                 {record.name}
               </Link>
+              {isUnpublished(record) && <UnpublishedBadge className={styles.unpublished} />}
               <p className={styles.nameString}>
                 <Inline text={record.nameString} />
               </p>

@@ -6,7 +6,7 @@ import { hrefFrom, sites, type SiteKey } from "./sites";
 
 export interface SiteFooterProps {
   site: SiteKey;
-  /** Extra content, such as a data license line on RegNum. */
+  /** Inline text after the copyright, separated by a bullet, e.g. RegNum's data license. */
   children?: ReactNode;
 }
 
@@ -56,8 +56,10 @@ export function SiteFooter({ site, children }: SiteFooterProps) {
           <CladeMark className={styles.mark} />
           <div>
             <p className={styles.name}>{sites.phylonames.fullName}</p>
-            <p>© {year} ISPN</p>
-            {children}
+            <p>
+              © {year} ISPN
+              {children ? <> • {children}</> : null}
+            </p>
           </div>
         </div>
         <ul className={styles.links}>

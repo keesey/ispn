@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { CladeBand, COLORS, gelasio, MARK_ASPECT, markDataUri } from "@/lib/brandImages";
-import { findRecord } from "@/lib/records";
+import { findRecord, isUnpublished } from "@/lib/records";
 
 /**
  * A record's preview image when it is shared: the name in Gelasio italic, its status and
@@ -74,8 +74,25 @@ export default async function RecordImage({ params }: Props) {
           {details && <div style={{ fontSize: 36, color: COLORS.aqua }}>{details}</div>}
         </div>
         {record && (
-          <div style={{ fontSize: 32, color: COLORS.aqua }}>
-            {`Registration number ${record.number}`}
+          <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+            {isUnpublished(record) && (
+              // The warning colors of the "Not yet published" badge on the page.
+              <div
+                style={{
+                  padding: "4px 18px",
+                  borderRadius: 999,
+                  background: "#fff4c2",
+                  border: "2px solid #e0a800",
+                  color: "#6b4a00",
+                  fontSize: 28,
+                }}
+              >
+                Not yet published
+              </div>
+            )}
+            <div style={{ fontSize: 32, color: COLORS.aqua }}>
+              {`Registration number ${record.number}`}
+            </div>
           </div>
         )}
       </div>
