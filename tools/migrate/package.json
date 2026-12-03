@@ -10,6 +10,7 @@
     "code": "node src/code.ts",
     "regnum:fetch": "node src/regnum-fetch.ts",
     "regnum:parse": "node src/regnum-parse.ts",
+    "regnum:check": "node src/regnum-model.ts",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },

@@ -97,6 +97,12 @@ export const semanticTokens = defineSemanticTokens({
       DEFAULT: { value: "#ffffff" },
       accent: { value: "{colors.logo.aqua}" },
     },
+    /** Caution, e.g. a name registered but not yet published. The text is 7.3:1 on the surface; the border is decorative. */
+    warning: {
+      DEFAULT: { value: "#6b4a00" },
+      surface: { value: "#fff4c2" },
+      border: { value: "#e0a800" },
+    },
   },
 });
 

@@ -34,6 +34,14 @@ export function recordsByInitial(): { letter: string; records: RegNumRecord[] }[
   }));
 }
 
+/**
+ * Whether the name is registered but not yet published: it has a temporary number (Art. 8.1).
+ * In the snapshot, the old site's "submitted" names cite their protologue as "Submitted".
+ */
+export function isUnpublished(record: RegNumRecord): boolean {
+  return /^(submitted|in press|accepted)$/i.test(record.citation?.year?.trim() ?? "");
+}
+
 /** A record's page: /names/4/Acrodonta. The number identifies it; the name is for readers. */
 export function recordPath(record: Pick<RegNumRecord, "number" | "name">): string {
   return `/names/${record.number}/${encodeURIComponent(record.name)}`;

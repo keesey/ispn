@@ -13,6 +13,7 @@ import { breadcrumbs, taxonName } from "@/lib/structuredData";
 import {
   findRecord,
   initialOf,
+  isUnpublished,
   listRecords,
   peopleNames,
   plainText,
@@ -77,6 +78,12 @@ const styles = {
     background: "surface.tint",
     color: "brand",
     fontWeight: "600",
+  }),
+  // Registered but not published: in the warning colors.
+  pending: css({
+    background: "warning.surface",
+    color: "warning",
+    boxShadow: "inset 0 0 0 1px {colors.warning.border}",
   }),
   layout: css({
     display: "grid",
@@ -231,6 +238,9 @@ export default async function RecordPage({ params }: Props) {
           <Inline text={record.nameString} />
         </p>
         <p className={styles.badges}>
+          {isUnpublished(record) && (
+            <span className={cx(styles.badge, styles.pending)}>Not yet published</span>
+          )}
           {record.status && <span className={styles.badge}>{STATUS[record.status]}</span>}
           {record.definitionType && <span className={styles.badge}>{record.definitionType}</span>}
         </p>
@@ -295,10 +305,19 @@ export default async function RecordPage({ params }: Props) {
 
           {record.citation && (
             <section className={styles.section} aria-labelledby="protologue">
-              <h2 id="protologue">Published in</h2>
+              <h2 id="protologue">
+                {isUnpublished(record) ? "To be published in" : "Published in"}
+              </h2>
               <p>
                 <Citation citation={record.citation} />
               </p>
+              {isUnpublished(record) && (
+                <p className={styles.muted}>
+                  This name is registered but its publication has not been confirmed, so its
+                  registration number is temporary. It is not established until the work is
+                  published (Arts. 7.2, 8.1).
+                </p>
+              )}
             </section>
           )}
 

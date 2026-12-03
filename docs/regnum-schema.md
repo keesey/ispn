@@ -1,0 +1,193 @@
+# RegNum data model
+
+The data model for the new RegNum, in `packages/regnum-schema`. It is designed from the
+_PhyloCode_ (version 6), Article 8 and Appendix A, and the articles they rely on (9, 10, 11, 13,
+15, 17–20). It is not a port of the old schema. This note explains the main decisions, and records
+the answers to the questions raised while designing it.
+
+- `src/model.ts`: the model as Zod schemas, with the TypeScript types inferred from them. One
+  definition serves the forms, the API, and its OpenAPI description (`registrationJsonSchema()`
+  turns it into JSON Schema, with descriptions citing the Code).
+- `src/validate.ts`: the Code's rules. `checkRegistration` checks data from outside, first against
+  the schema, then against the rules.
+
+## What a registration number identifies
+
+A registration number identifies a **registration**, not a name. There are two kinds:
+
+- **Name registrations** establish a name with its definition: a new clade name, a converted
+  clade name, or a replacement name (Arts. 9.1, 9.2, 13.6).
+- **Emendation registrations** register a changed definition for a name that is already
+  registered. Article 15.9 requires emendations to be registered. Each one records whether it is
+  restricted (needs CPN approval) or unrestricted (Arts. 15.8–15.14).
+
+Spelling does not identify anything on its own. Homonyms are separate registrations, and when two
+share a publication date the lower registration number has precedence (Arts. 13.4, 14.3).
+
+## Registration numbers and status
+
+Article 8.1: a name submitted before publication gets a **temporary** number, which becomes
+**permanent** once the work is published and the author confirms the registered definition matches
+the published one. Appendix A says "accepted for publication" instead; RegNum follows Article 8.1,
+as the body of the Code governs and the appendix is provisional. The temporary number itself
+becomes permanent; there is one number per registration, with a `permanent` flag. Numbers of
+withdrawn or rejected registrations are never reused. Existing numbers are imported unchanged.
+
+A registration moves through these statuses: `draft` → `submitted` → (`returned` ↔ `submitted`)
+→ `registered` (temporary number) → `published` (permanent number). It can also end as `rejected`,
+or as `withdrawn` at the submitter's request before publication (Art. 8.2). Every change is kept
+with its date, who made it, and the reviewer's comment.
+
+**Registered and published registrations are public**, as submitted names are on the current
+site; Rec. 8B expects people to be able to find registered names that may never have been
+published. A registration with a temporary number is clearly marked as not yet published. Drafts,
+submissions awaiting review, and returned, rejected and withdrawn registrations are private, and
+so are authors' contact details.
+
+The old site's statuses map onto these: its "submitted" names (public, awaiting approval after
+publication) are `registered`; its "accepted" names are `published`.
+
+## Names
+
+A name has its spelling, its type (new, converted, replacement) and, if the CPN has acted on it,
+its status as conserved or suppressed. Suppression of a heterodefinitional synonym can be
+conditional (Arts. 15.3–15.7). That status names the CPN decision and the other names involved.
+
+- **Converted names** carry the preexisting name: its spelling, authors, original publication,
+  governing code (or "none", for names no code governs) and links to taxonomic databases
+  (App. A; Art. 9.15).
+- **Replacement names** carry the replaced name's registration number and citation (Art. 13.7)
+  and their own nominal authors (Art. 19.3).
+
+Spelling is checked against Article 17.1: one word, an initial capital, Latin letters only, and a
+hyphen only in the permitted forms (Pan-, Apo-, Recs. 10D and 10F).
+
+## Definitions
+
+A definition has:
+
+- its type: minimum-clade, maximum-clade, apomorphy-based, their crown-clade versions,
+  maximum-total-clade, crown-based total-clade, directly-specified-ancestor (used by one existing
+  record), or ad hoc with a description of the kind of definition, since Art. 9.4 allows
+  categories beyond those it describes (Arts. 9.4–9.10);
+- the verbatim text, in English or Latin (Art. 9.3);
+- the optional standard abbreviated form (Rec. 9.4A);
+- a qualifying clause if part of the definition (Art. 11.12);
+- its specifiers;
+- reference phylogenies, one marked primary, or a statement about the distribution of
+  apomorphies (Art. 9.13; Rec. 9.13B).
+
+**Specifiers** are species, specimens or apomorphies (Art. 11.1), each with the fields Appendix A
+requires. A specimen is either a type specimen or another specimen:
+
+| Kind                 | Required                                                                                  | Source                  |
+| -------------------- | ----------------------------------------------------------------------------------------- | ----------------------- |
+| Species              | name, author, year, governing code                                                        | Art. 11.3, App. A       |
+| Specimen: type       | the species name it typifies, that name's author, year and governing code                 | Art. 11.5, App. A       |
+| Specimen: not a type | repository, collection data, and a description or image or reference to a published image | Arts. 11.7–11.9, App. A |
+| Apomorphy            | description                                                                               | Art. 11.1, App. A       |
+
+Each specifier is internal or external (apomorphies are always internal; Art. 11.2), may be marked
+extant or extinct for crown-clade definitions (Arts. 9.9, 9.11), and keeps links to the outside
+database records it was matched to.
+
+Two corrections to how the old RegNum stores definitions:
+
+- **Crown-based total-clade definitions** (the _Pan-_ names) refer to a registered crown-clade
+  name, not to a specifier (Arts. 10.4, 10.5). The old site stores the crown clade as a "crown"
+  specifier. The model gives the definition a `crownClade` reference instead.
+- **Apomorphy specifiers**: the old site stores the apomorphy and the species that has it as one
+  row ("Seeds" in _Magnolia tripetala_). Under Article 11.1 these are two specifiers, the apomorphy
+  and an internal species, and the model keeps them as two.
+
+## People, publications and annotations
+
+- **Authors** of a registration have a name and contact details: email (required), mailing
+  address, phone, fax, home page (App. A), plus an optional ORCID. Contact details are private:
+  never shown on the site or returned by the public API. Rec. 8B expects them to help people
+  reach a registrant, so the administrator can use them.
+- **Publications** have every element Art. 9.16 requires of a "direct and unambiguous" citation:
+  authors' surnames in full and initials, year, title, journal, editors, book title, pages, and
+  plate or figure. Also DOI and URL. Dates are a year or a fuller date (Art. 5), with an optional
+  letter telling apart works by the same authors in the same year (the "a" of Cope 1871a).
+- **Annotations** are dated administrator notes, of the kinds the Code calls for: a corrected
+  definition or spelling (Notes 8.3.1, 8.4.1, 8.5.1, 18.5.1), an error in the protologue, and
+  conservation or suppression (Arts. 15.3, 22.7).
+- **Attachments**: images of specimens and apomorphies, which are public (with authorization for
+  copyrighted images; Art. 11.9), and an optional copy of the publication, which only the submitter
+  and reviewers can see.
+
+RegNum does not record what the Code requires of a protologue but Appendix A doesn't list: the
+clade's hypothesized composition (Art. 9.14) and the rationale for the choice of name (Recs. 10.1A,
+10.1B). They stay in the publication.
+
+## Validation
+
+The schemas check the shape of the data: which fields exist, their types and allowed values. They
+do not check that what the Code requires is filled in (text may be empty and governing codes
+unset), so an incomplete draft still parses.
+
+`validateRegistration` checks a registration against the Code and returns issues citing the
+provision behind each one: errors for what an Article or a mandatory field of Appendix A requires,
+warnings for Recommendations and for things a reviewer should look at. It checks:
+
+- spelling (Art. 17.1), and that a new _Pan-_ name has a crown-based total-clade definition
+  (Arts. 10.3, 10.5);
+- the fields required for each kind of name, specifier, emendation and author;
+- that the specifiers suit the definition type (Arts. 9.5–9.7, 10.4, 11.1, 11.2);
+- non-extant internal specifiers of crown-clade definitions (Art. 9.11);
+- a reference phylogeny or apomorphy statement (Art. 9.13), and a primary phylogeny when there
+  are several (Rec. 9.13B);
+- a full publication reference and permanent number once published (Art. 8.1).
+
+Checks that need the whole database belong in the application: a warning when a spelling or
+definition matches an existing registration (App. A, Rec. 8.1B), and that a crown clade or
+replaced name refers to a real registration.
+
+## Checked against the existing records
+
+`yarn workspace @ispn/migrate regnum:check` converts the 752 records in the snapshot of the
+current site into this model and checks them against the schema and the rules. All of them fit the
+schema. What fails the rules is missing or inconsistent data, some of it because the old site
+does not show everything publicly:
+
+- **All 752** lack authors' email addresses. The old site does not show them; the export should
+  have them.
+- **518** list fewer specifiers than their definition type needs (279 maximum-clade, 239
+  minimum-clade). The old site's public view shows only some specifiers; the export should be
+  checked for the rest.
+- **27** converted names lack the preexisting name's publication, and **15** its author (e.g.
+  115, _Pan-Amphisbaenia_, which records only the code).
+- **30** apomorphy specifiers have no governing code for the species, which the old form did not
+  collect.
+- **15** records have no reference phylogeny, and **4** have no definition text (121
+  _Pan-Serpentes_, 175 _Archosauromorpha_, 241 _Nematoda_, 395 _Podargiformes_).
+- **4** have a definition type that does not match their definition:
+  - 32 _Convolvulaceae_ and 404 _Pan-Aves_ are labelled "Crown Based - Total Clade", but their
+    definitions are minimum-clade and maximum-clade definitions;
+  - 176 _Pan-Archosauria_ and 258 _Pan-Primates_ are labelled "Maximum Total Clade", but are
+    defined by reference to their crown clades.
+- **1** species specifier has the wrong code, and no author or year: _Unenlagia comahuensis_ (a
+  dinosaur, specifier of 694 _Unenlagiinia_) is marked as governed by the botanical code (ICBN).
+- **6** names shown publicly cite their protologue as "Submitted" rather than published: 327
+  _Neodobenia_, 374 _Dusignathinae_, 375 _Odobenidae_, 376 _Odobeninae_, 377 _Odobenini_, 590
+  _Ankylosaurinae_. They are imported as registered with temporary numbers, and shown as not
+  yet published until their publication is confirmed.
+- **3** published names have no publication reference (387 _Caprimulgi_, 813 _Gondwanamorpha_,
+  1066 _Anhanguerinae_).
+
+These are worth sending to the Registration Committee and FLMNH before migration, since some need
+a person who knows the names to fix them.
+
+## Decisions
+
+Questions raised in the first draft of this note, with their answers:
+
+1. **Are names with temporary numbers public?** Yes, marked as not yet published, as on the
+   current site. (First answered "no", before it was clear the current site shows them.)
+2. **When does a number become permanent?** On publication (Art. 8.1).
+3. **Is a temporary number kept when it becomes permanent?** Yes.
+4. **Definition types:** the listed types plus ad hoc definitions, which the Code allows, though
+   they may never be used in practice.
+5. **Composition and rationale for the choice of name:** not recorded.
+6. **Validation library:** Zod.
