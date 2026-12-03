@@ -1,5 +1,6 @@
 import type {
   ExternalLink,
+  RegistrationStatus,
   ReferencePhylogeny,
   Specifier as SpecifierData,
 } from "@ispn/regnum-schema";
@@ -298,6 +299,35 @@ async function CrownClade({ id, number }: { id: string; number?: number }) {
   );
 }
 
+const STATUSES: Record<RegistrationStatus, string> = {
+  draft: "Draft",
+  submitted: "Submitted",
+  returned: "Returned",
+  registered: "Registered",
+  published: "Published",
+  rejected: "Rejected",
+  withdrawn: "Withdrawn",
+};
+
+/** The latest status and when it changed: from the history, else the registration date. */
+function latestStatus(record: RegNumRecord): { status: RegistrationStatus; date?: string } {
+  const { history, status, registeredOn } = record.registration;
+  const last = history.at(-1);
+  return last ? { status: last.to, date: last.at.slice(0, 10) } : { status, date: registeredOn };
+}
+
+/** "7 June 2020"; "June 2020" or "2020" for a partial date. */
+function formatDate(date: string): string {
+  const [year, month, day] = date.split("-").map(Number);
+  if (!month) return String(year);
+  return new Intl.DateTimeFormat("en-GB", {
+    ...(day ? { day: "numeric" } : {}),
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(year!, month - 1, day ?? 1)));
+}
+
 /** The record's permanent address, e.g. https://www.phyloregnum.org/names/4. */
 function permanentLink(record: RegNumRecord): string {
   return `${sites.phyloregnum.origin}/names/${record.number}`;
@@ -340,6 +370,7 @@ export default async function RecordPage({ params }: Props) {
   const record = await resolve(params);
   const { name, definition, publication, definitionalAuthors, authorComments } =
     record.registration;
+  const status = latestStatus(record);
   const { specifiers, crownClade, referencePhylogenies: phylogenies } = definition;
   const preexisting = name.type === "converted" ? name.preexisting : undefined;
   const definitionType = definitionTypeLabel(record);
@@ -488,6 +519,13 @@ export default async function RecordPage({ params }: Props) {
               <div>
                 <dt>Registration number</dt>
                 <dd>{record.number}</dd>
+              </div>
+              <div>
+                {/* The latest status as the heading, with its date. */}
+                <dt>{STATUSES[status.status]}</dt>
+                <dd>
+                  {status.date && <time dateTime={status.date}>{formatDate(status.date)}</time>}
+                </dd>
               </div>
               {definitionalAuthors.length > 0 && (
                 <div>

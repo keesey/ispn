@@ -19,6 +19,11 @@
 #              authors defaulting to the publication's. Skipped, and reported, if the record
 #              has a preexisting publication.
 #   value:   checked against the schema (packages/regnum-schema).
+#
+# or corrects one species specifier of the converted record:
+#   number:     the registration number
+#   specifier:  the specifier's species name, as imported
+#   value:      the fields to change, e.g. { name: Orobanche major }, or null to remove it
 #   note:    why.
 
 - number: 175 # Archosauromorpha
@@ -67,3 +72,60 @@
       volume: "65"
       pages: 268–275
   note: Missing from the old database.
+
+- number: 264 # Bovidae
+  column: abbreviation
+  expect: "Bos taurus & Gazella dorcas"
+  value: "Bos taurus & Antilope cervicapra"
+  note: The definition's second specifier is Antilope cervicapra, not Gazella dorcas.
+
+- number: 266 # Antilopinae
+  column: abbreviation
+  expect: "Gazella dorcas ~ Bos taurus"
+  value: "Antilope cervicapra ~ Bos taurus"
+  note: The definition's specifiers are Antilope cervicapra and Bos taurus.
+
+- number: 266 # Antilopinae
+  specifier: Gazella dorcas
+  value: null
+  note: Not in the definition; Antilope cervicapra is.
+
+- number: 73 # Orobanchaceae
+  specifier: Orobanche majo
+  value: { name: Orobanche major }
+  note: Misspelled.
+
+- number: 218 # Annelida
+  column: abbreviation
+  expect: >-
+    Eulalia viridis & Riftia pachyptila & Aeolosoma hemprichi & Chaetopterus variopedatus &
+    Eurythoe complanata & Notomastus latericeus & Ophelina acuminata & Cirratulus cirratus &
+    Pectinaria regalis & Arenicola marina
+  value: >-
+    Eulalia viridis & Riftia pachyptila & Aeolosoma hemprichi & Chaetopterus variopedatus &
+    Eurythoe complanata & Notomastus latericeus & Ophelina acuminata & Cirratulus cirratus &
+    Pectinaria regalis & Arenicola marina & Terebellides stroemi & Flabelligera affinis &
+    Scoloplos armiger & Sabellaria alveolata & Harmothoe imbricata & Scalibregma inflatum &
+    Nereis pelagica & Eunice pennata & Sabella pavonina & Polydora ciliata &
+    Capilloventer australis & Lumbricus terrestris & Hirudo medicinalis
+  note: Listed only the first ten of the definition's 23 specifiers.
+
+- number: 694 # Unenlagiinia
+  column: abbreviation
+  expect: "Unenlagia comahuensis"
+  value: >-
+    Unenlagia comahuensis & Halszkaraptor escuilliei ~ Microraptor zhaoianus V Dromaeosaurus
+    albertensis
+  note: Listed only the first of the definition's four specifiers.
+
+- number: 1012 # Thalattosuchia
+  column: abbreviation
+  expect: >-
+    Macrospondylus bollensis & Thalattosuchus superciliosus ~ Protosuchus richardsoni V
+    Notosuchus terrestris V Peirosaurus tormini V Anteophthalmosuchus hooleyi V Deltasuchus
+    motherali V Pholidosaurus schaumburgensis V Dyrosaurus phosphaticus
+  value: >-
+    Macrospondylus bollensis & Thalattosuchus superciliosus ~ Protosuchus richardsoni V
+    Notosuchus terrestris V Peirosaurus tormini V Anteophthalmosuchus hooleyi V Deltasuchus
+    motherali V Pholidosaurus schaumburgensis V Dyrosaurus phosphaticus V Crocodylus niloticus
+  note: Left out Crocodylus niloticus, the definition's last external specifier.

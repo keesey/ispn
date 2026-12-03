@@ -468,7 +468,8 @@ function authorsIn(text: string): string | undefined {
 
 /** The species named in the old `abbreviation` column, with the side of "~" each is on. */
 function abbreviated(abbreviation: string): { name: string; role: "internal" | "external" }[] {
-  const [internal = "", external = ""] = abbreviation.split("~");
+  // Some end with an editor's note: "… Mazus japonicus TODO: finalize definition".
+  const [internal = "", external = ""] = abbreviation.replace(/\s*\bTODO\b.*$/s, "").split("~");
   const names = (part: string) =>
     part
       .replace(/^\s*>\s*/, "")
@@ -488,7 +489,10 @@ function roleIn(definition: string, name: string): "internal" | "external" | und
   const words = binomial(name).split(" ").map(escape);
   const at = definition.search(new RegExp(words.join("\\s+(?:\\([^)]*\\)\\s+)?"), "i"));
   if (at < 0) return undefined;
-  const not = definition.search(/\b(but|and|or) not\b|\bexcluding\b|\bexclusive of\b/i);
+  // "but not …", "excluding …", or "closer to A than to B", "… with A than with B".
+  const not = definition.search(
+    /\b(but|and|or) not\b|\bexcluding\b|\bexclusive of\b|\bthan (to|with)\b/i,
+  );
   if (not < 0) return "internal";
   return at > not ? "external" : "internal";
 }
@@ -699,6 +703,9 @@ export function toRegistration(row: Row, changes: Row[]): Converted {
     if (s.kind !== "species") continue;
     const found = authorityAfter(plainDefinition, s.name, s.code);
     if (!found || !sameAuthors(found.authors, s.authors)) continue;
+    // Authors and year the old record left empty.
+    if (!s.authors) s.authors = found.authors;
+    if (!s.year) s.year = found.year;
     if (found.parenthetical) s.parenthetical = true;
     if (found.authors.startsWith("(") && !s.authors.startsWith("(")) {
       s.authors = `${found.authors.slice(0, found.authors.indexOf(")") + 1)} ${s.authors}`;

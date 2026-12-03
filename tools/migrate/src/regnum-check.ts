@@ -7,6 +7,7 @@
  * Reads the same source as regnum:import (regnum-source.ts).
  */
 import { checkRegistration, type Issue } from "../../../packages/regnum-schema/src/validate.ts";
+import { authorityAfter, speciesName } from "./regnum-legacy.ts";
 import { loadSource } from "./regnum-source.ts";
 
 const source = loadSource();
@@ -49,3 +50,61 @@ if (source.records.some(({ backfill }) => backfill)) {
     console.log(`  ${registration.number?.value} ${name}: ${backfill!.unresolved.join(", ")}`);
   }
 }
+
+// Species a public record's definition names, with an authority, that none of its specifiers is:
+// the old abbreviations sometimes name a different species, so the backfill missed them.
+const SPECIES = /(?<![\p{L}-])(\p{Lu}\p{Ll}+)(?:\s+\([^)]*\))?\s+(\p{Ll}[\p{Ll}-]+)(?![\p{L}-])/gu;
+
+/** Lowercase words joining authors' names, which aren't epithets: "Shear and Dodge". */
+const JOINING = new Set([
+  "and",
+  "or",
+  "in",
+  "ex",
+  "et",
+  "al",
+  "de",
+  "da",
+  "del",
+  "der",
+  "den",
+  "di",
+  "du",
+  "la",
+  "le",
+  "van",
+  "von",
+  "y",
+  "e",
+]);
+
+const missing: string[] = [];
+for (const { registration } of source.records) {
+  if (registration.status !== "published" && registration.status !== "registered") continue;
+  if (registration.kind !== "name") continue;
+  const plain = registration.definition.text.replace(/_/g, "");
+  const specified = new Set(
+    registration.definition.specifiers.flatMap((s) =>
+      s.kind === "species" ? [speciesName(s.name).toLowerCase()] : [],
+    ),
+  );
+  const found = new Map<string, string>();
+  for (const [, genus, epithet] of plain.matchAll(SPECIES)) {
+    const name = `${genus} ${epithet}`;
+    if (JOINING.has(epithet!) || specified.has(name.toLowerCase()) || found.has(name)) continue;
+    // Only names followed by an authority with a year: "Antilope cervicapra (Linnaeus 1758)".
+    const authority = authorityAfter(plain, name);
+    if (!authority?.year) continue;
+    const cited = `${authority.authors} ${authority.year}`;
+    found.set(name, authority.parenthetical ? `(${cited})` : cited);
+  }
+  if (found.size) {
+    missing.push(
+      `  ${registration.number?.value} ${registration.name.spelling}: ${[...found].map(([name, authority]) => `${name} ${authority}`).join("; ")}`,
+    );
+  }
+}
+console.log(
+  `\nSpecies named with an authority in public records' definitions but not among their specifiers (${missing.length} records):`,
+);
+for (const line of missing) console.log(line);

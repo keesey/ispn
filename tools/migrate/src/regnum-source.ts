@@ -57,6 +57,13 @@ export function loadSource(dump = process.argv[2] ?? process.env.REGNUM_DUMP): S
     const records = tables.submissions.map((row) =>
       fromLegacy(row, changes.get(row.id ?? "") ?? []),
     );
+    // Corrections to the converted records, before the names they correct are used below.
+    addToRecords(
+      records.map(({ registration }) => registration),
+      corrections,
+      applied,
+    );
+    for (const skipped of applied.skipped) console.warn(`Correction skipped: ${skipped}`);
     // Clade names are italic too: every name submitted to the old database.
     const clades = new Set(
       records.flatMap(({ registration: r }) =>
@@ -81,12 +88,6 @@ export function loadSource(dump = process.argv[2] ?? process.env.REGNUM_DUMP): S
         ),
         clades,
       );
-    addToRecords(
-      records.map(({ registration }) => registration),
-      corrections,
-      applied,
-    );
-    for (const skipped of applied.skipped) console.warn(`Correction skipped: ${skipped}`);
     for (const { registration } of records) {
       const { definition } = registration;
       definition.text = italicize(definition.text);

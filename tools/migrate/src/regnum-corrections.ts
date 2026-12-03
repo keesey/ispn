@@ -14,9 +14,11 @@ import {
   PersonName,
   Publication,
   ReferencePhylogeny,
+  SpeciesSpecifier,
   type Registration,
 } from "../../../packages/regnum-schema/src/model.ts";
 import type { Row } from "./regnum-dump.ts";
+import { italicizeSpecies, speciesName } from "./regnum-legacy.ts";
 
 interface ColumnCorrection {
   number: number;
@@ -33,7 +35,18 @@ interface Addition {
   note?: string;
 }
 
-type Correction = ColumnCorrection | Addition;
+/** Renames or otherwise corrects one species specifier, or removes it (value: null). */
+interface SpecifierCorrection {
+  number: number;
+  /** The specifier's species name, as imported. */
+  specifier: string;
+  value: unknown;
+  note?: string;
+}
+
+type Correction = ColumnCorrection | Addition | SpecifierCorrection;
+
+const SpecifierChange = SpeciesSpecifier.omit({ kind: true }).partial();
 
 /** A converted name's preexisting name: its authors (else the publication's) and publication. */
 const PreexistingAddition = z.object({
@@ -91,6 +104,14 @@ export function addToRecords(
 ) {
   const byNumber = new Map(registrations.map((r) => [r.number?.value, r]));
   for (const c of corrections) {
+    if ("specifier" in c) {
+      const registration = byNumber.get(c.number);
+      const where = `${c.number} specifier ${c.specifier}`;
+      const problem = registration ? correctSpecifier(registration, c) : "no such registration";
+      if (problem) result.skipped.push(`${where}: ${problem}`);
+      else result.applied++;
+      continue;
+    }
     if (!("add" in c)) continue;
     const registration = byNumber.get(c.number);
     const where = `${c.number} add ${c.add}`;
@@ -133,4 +154,26 @@ function add(registration: Registration, c: Addition): string | undefined {
       return undefined;
     }
   }
+}
+
+/** Applies one specifier correction; returns why it couldn't be, if it couldn't. */
+function correctSpecifier(registration: Registration, c: SpecifierCorrection): string | undefined {
+  const list = registration.definition.specifiers;
+  const key = speciesName(c.specifier).toLowerCase();
+  const index = list.findIndex(
+    (s) => s.kind === "species" && speciesName(s.name).toLowerCase() === key,
+  );
+  if (index < 0) return "the record has no such specifier";
+  if (c.value === null) {
+    list.splice(index, 1);
+    return undefined;
+  }
+  const parsed = SpecifierChange.safeParse(c.value);
+  if (!parsed.success) return issues(parsed.error);
+  const change = parsed.data;
+  if (change.name && !change.name.includes("_")) {
+    change.name = italicizeSpecies(change.name, [change.name]);
+  }
+  list[index] = { ...(list[index] as SpeciesSpecifier), ...change };
+  return undefined;
 }
