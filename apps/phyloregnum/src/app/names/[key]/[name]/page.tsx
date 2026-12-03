@@ -423,7 +423,11 @@ export default async function RecordPage({ params }: Props) {
                   <>
                     <dt>Code</dt>
                     <dd>
-                      {preexisting.code === "none" ? "None" : <CodeName code={preexisting.code} />}
+                      {preexisting.code === "none" ? (
+                        "None"
+                      ) : (
+                        <CodeName code={preexisting.code} full />
+                      )}
                     </dd>
                   </>
                 )}

@@ -33,10 +33,13 @@ const CODES: Record<string, { abbreviation: string; name: string; url?: string }
 CODES.ICBN = CODES.ICNafp!;
 CODES.ICNAFP = CODES.ICNafp!;
 
-/** A code's abbreviation, linked to its text, with its full name on hover. */
-export function CodeName({ code }: { code: string }) {
+/**
+ * A code, linked to its text: by its abbreviation, with its full name on hover, or with `full`,
+ * by its full name.
+ */
+export function CodeName({ code, full = false }: { code: string; full?: boolean }) {
   const info = CODES[code];
   if (!info) return <>{code}</>;
-  const abbr = <abbr title={info.name}>{info.abbreviation}</abbr>;
-  return info.url ? <a href={info.url}>{abbr}</a> : abbr;
+  const label = full ? info.name : <abbr title={info.name}>{info.abbreviation}</abbr>;
+  return info.url ? <a href={info.url}>{label}</a> : label;
 }
