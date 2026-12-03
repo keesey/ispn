@@ -390,3 +390,183 @@
     title: "On the systematic position of the genus Miolania, Owen (Ceratochelys, Huxley)"
   value: { journal: Proceedings of the Zoological Society of London }
   note: Misspelled "Socieety" (as in the reference list of Joyce et al. 2021).
+
+- number: 115 # Pan-Amphisbaenia
+  column: preexisting
+  expect: "1"
+  value: "0"
+  note: A new clade name, not a converted one (checked against the publication).
+
+- number: 488 # Peltocephalinae
+  column: preexisting
+  expect: "1"
+  value: "0"
+  note: "A new clade name, not a converted one (Joyce et al. 2021: 21)."
+
+# Preexisting names of turtle clades converted by Joyce et al. 2021, as its headings give their
+# authors, with the works from its reference list.
+
+- number: 476 # Pelomedusoides
+  add: preexisting
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: de Broin, given: F. }
+      date: "1988"
+      title: >-
+        Les tortues et le Gondwana. Examen des rapports entre le fractionnement du Gondwana et
+        la dispersion géographique des tortues pleurodires à partir du Crétacé
+      journal: Studia Palaeocheloniologica
+      volume: "2"
+      pages: 103–142
+  note: "Pelomedusoides Broin, 1988 (Joyce et al. 2021); missing from the old database."
+
+- number: 478 # Pelomedusidae
+  add: preexisting
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Cope, given: E. D. }
+      date: "1868"
+      yearSuffix: a
+      title: >-
+        An examination of the Reptilia and Batrachia obtained by the Orton expedition to Equador
+        and the upper Amazon, with notes on other species
+      journal: Proceedings of the Academy of Natural Sciences of Philadelphia
+      volume: "20"
+      pages: 96–140
+  note: "Pelomedusidae Cope, 1868a (Joyce et al. 2021); missing from the old database."
+
+- number: 480 # Bothremydidae
+  add: preexisting
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Baur, given: G. }
+      date: "1891"
+      yearSuffix: a
+      title: Notes on some little known American fossil tortoises
+      journal: Proceedings of the Academy of Natural Sciences of Philadelphia
+      volume: "43"
+      pages: 411–430
+  note: "Bothremydidae Baur, 1891a (Joyce et al. 2021); missing from the old database."
+
+- number: 481 # Bothremydini
+  add: preexisting
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Gaffney, given: E. S. }
+        - { family: Tong, given: H. }
+        - { family: Meylan, given: P. A. }
+      date: "2006"
+      title: >-
+        Evolution of the side-necked turtles: the families Bothremydidae, Euraxemydidae, and
+        Araripemydidae
+      journal: Bulletin of the American Museum of Natural History
+      volume: "300"
+      pages: 1–318
+  note: "Bothremydini Gaffney et al., 2006 (Joyce et al. 2021); missing from the old database."
+
+- number: 482 # Cearachelyini
+  add: preexisting
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Gaffney, given: E. S. }
+        - { family: Tong, given: H. }
+        - { family: Meylan, given: P. A. }
+      date: "2006"
+      title: >-
+        Evolution of the side-necked turtles: the families Bothremydidae, Euraxemydidae, and
+        Araripemydidae
+      journal: Bulletin of the American Museum of Natural History
+      volume: "300"
+      pages: 1–318
+  note: "Cearachelyini Gaffney et al., 2006 (Joyce et al. 2021); missing from the old database."
+
+- number: 483 # Kurmademydini
+  add: preexisting
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Gaffney, given: E. S. }
+        - { family: Tong, given: H. }
+        - { family: Meylan, given: P. A. }
+      date: "2006"
+      title: >-
+        Evolution of the side-necked turtles: the families Bothremydidae, Euraxemydidae, and
+        Araripemydidae
+      journal: Bulletin of the American Museum of Natural History
+      volume: "300"
+      pages: 1–318
+  note: "Kurmademydini Gaffney et al., 2006 (Joyce et al. 2021); missing from the old database."
+
+- number: 484 # Taphrosphyini
+  add: preexisting
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Gaffney, given: E. S. }
+        - { family: Tong, given: H. }
+        - { family: Meylan, given: P. A. }
+      date: "2006"
+      title: >-
+        Evolution of the side-necked turtles: the families Bothremydidae, Euraxemydidae, and
+        Araripemydidae
+      journal: Bulletin of the American Museum of Natural History
+      volume: "300"
+      pages: 1–318
+  note: "Taphrosphyini Gaffney et al., 2006 (Joyce et al. 2021); missing from the old database."
+
+- number: 485 # Podocnemididae
+  add: preexisting
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Cope, given: E. D. }
+      date: "1868"
+      yearSuffix: b
+      title: On the origin of genera
+      journal: Proceedings of the Academy of Natural Sciences of Philadelphia
+      volume: "20"
+      pages: 242–300
+  note: "Podocnemididae Cope, 1868b (Joyce et al. 2021); missing from the old database."
+
+- number: 486 # Podocnemidinae
+  add: preexisting
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Zangerl, given: R. }
+      date: "1947"
+      title: Redescription of _Taphrosphys olssoni_ a fossil turtle from Peru
+      journal: "Fieldiana: Geology"
+      volume: "10"
+      pages: 29–40
+  note: "Podocnemidinae Zangerl, 1947 (Joyce et al. 2021); missing from the old database."
+
+- number: 487 # Erymnochelyinae
+  add: preexisting
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: de Broin, given: F. }
+      date: "1988"
+      title: >-
+        Les tortues et le Gondwana. Examen des rapports entre le fractionnement du Gondwana et
+        la dispersion géographique des tortues pleurodires à partir du Crétacé
+      journal: Studia Palaeocheloniologica
+      volume: "2"
+      pages: 103–142
+  note: "Erymnochelyinae Broin, 1988 (Joyce et al. 2021); missing from the old database."

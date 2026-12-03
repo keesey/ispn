@@ -1,10 +1,5 @@
 import { db, loadRegistration, REVIEW_TRANSITIONS } from "@ispn/regnum-db";
-import {
-  checkRegistration,
-  type Registration,
-  type RegistrationStatus,
-  type Specifier,
-} from "@ispn/regnum-schema";
+import { checkRegistration, type Registration, type RegistrationStatus } from "@ispn/regnum-schema";
 import { css, cx } from "@ispn/ui/css";
 import { button, container, note } from "@ispn/ui/recipes";
 import type { Metadata } from "next";
@@ -12,6 +7,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Citation } from "@/components/Citation";
 import { Inline } from "@/components/Inline";
+import { Phylogeny } from "@/components/ReferencePhylogeny";
+import { CrownClade, Specifier, specifierList } from "@/components/Specifiers";
 import { formatDate } from "@/lib/dates";
 import { definitionTypeName, peopleNames, personName, recordPath } from "@/lib/records";
 import { requireReviewer } from "@/lib/reviewer";
@@ -111,12 +108,13 @@ const styles = {
     paddingInlineStart: "5",
     borderInlineStart: "3px solid {colors.brand}",
     fontFamily: "serif",
-    fontSize: "lg",
+    fontSize: "xl",
     lineHeight: "1.5",
   }),
+  // A fixed label column, so the fields line up from one section to the next.
   fields: css({
     display: "grid",
-    gridTemplateColumns: "max-content minmax(0, 1fr)",
+    gridTemplateColumns: { base: "1fr", sm: "10rem minmax(0, 1fr)" },
     columnGap: "4",
     rowGap: "2",
     margin: "0",
@@ -161,51 +159,6 @@ const styles = {
 /** A registration by number, or by id for one without a number. */
 async function find(key: string): Promise<Registration | undefined> {
   return loadRegistration(db(), /^\d+$/.test(key) ? { number: Number(key) } : { id: key });
-}
-
-function SpecifierItem({ s }: { s: Specifier }) {
-  const tags = [s.role, s.extant === undefined ? undefined : s.extant ? "extant" : "extinct"]
-    .filter(Boolean)
-    .join(", ");
-  let text: React.ReactNode;
-  switch (s.kind) {
-    case "species": {
-      const cited = [s.authors, s.year].filter(Boolean).join(" ");
-      text = (
-        <>
-          <Inline text={s.name} /> {s.parenthetical && cited ? `(${cited})` : cited}
-          {s.code && ` (${s.code})`}
-        </>
-      );
-      break;
-    }
-    case "specimen":
-      text = (
-        <>
-          Specimen{" "}
-          {s.typifies ? (
-            <>
-              ({s.typifies.typeKind ?? "type"} of <Inline text={s.typifies.name} />)
-            </>
-          ) : (
-            [s.repository, s.collectionData].filter(Boolean).join(" ")
-          )}
-        </>
-      );
-      break;
-    case "apomorphy":
-      text = (
-        <>
-          Apomorphy: <Inline text={s.name ?? s.description} />
-        </>
-      );
-      break;
-  }
-  return (
-    <li>
-      {text} <span className={styles.muted}>— {tags}</span>
-    </li>
-  );
 }
 
 /** A registration as a reviewer sees it: the whole record, its problems, its history. */
@@ -267,7 +220,7 @@ export default async function ReviewRegistrationPage({ params, searchParams }: P
             {issues.length === 0 ? (
               <p>No problems found.</p>
             ) : (
-              <ul className={styles.list}>
+              <ul className={specifierList}>
                 {issues.map((issue, i) => (
                   <li key={i} className={styles.issue}>
                     <strong>{issue.severity === "error" ? "Error" : "Warning"}</strong> (
@@ -302,12 +255,10 @@ export default async function ReviewRegistrationPage({ params, searchParams }: P
               <dt>Specifiers</dt>
               <dd>
                 {r.definition.specifiers.length || r.definition.crownClade ? (
-                  <ul className={styles.list}>
-                    {r.definition.crownClade && (
-                      <li>Crown clade no. {r.definition.crownClade.number ?? "?"}</li>
-                    )}
+                  <ul className={specifierList}>
+                    {r.definition.crownClade && <CrownClade {...r.definition.crownClade} />}
                     {r.definition.specifiers.map((s, i) => (
-                      <SpecifierItem key={i} s={s} />
+                      <Specifier key={i} specifier={s} />
                     ))}
                   </ul>
                 ) : (
@@ -317,12 +268,9 @@ export default async function ReviewRegistrationPage({ params, searchParams }: P
               <dt>Reference phylogenies</dt>
               <dd>
                 {r.definition.referencePhylogenies.length ? (
-                  <ol className={styles.list}>
+                  <ol className={specifierList}>
                     {r.definition.referencePhylogenies.map((p, i) => (
-                      <li key={i}>
-                        {p.figure && `Fig. ${p.figure} in `}
-                        {p.publication ? <Citation publication={p.publication} /> : p.url}
-                      </li>
+                      <Phylogeny key={i} phylogeny={p} />
                     ))}
                   </ol>
                 ) : (
@@ -348,7 +296,7 @@ export default async function ReviewRegistrationPage({ params, searchParams }: P
               <dt>Authors</dt>
               <dd>
                 {r.definitionalAuthors.length ? (
-                  <ul className={styles.list}>
+                  <ul className={specifierList}>
                     {r.definitionalAuthors.map((a, i) => (
                       <li key={i}>
                         {personName(a)}
@@ -365,13 +313,20 @@ export default async function ReviewRegistrationPage({ params, searchParams }: P
                 <>
                   <dt>Preexisting name</dt>
                   <dd>
-                    {peopleNames(preexisting.authors) || "(no author)"}
-                    {preexisting.code && ` (${preexisting.code})`}
-                    {preexisting.publication.title && (
-                      <>
-                        {": "}
-                        <Citation publication={preexisting.publication} />
-                      </>
+                    {/* The author only when it isn't simply the publication's authors. */}
+                    {peopleNames(preexisting.authors) !==
+                      peopleNames(preexisting.publication.authors) && (
+                      <div>{peopleNames(preexisting.authors) || "No author"}</div>
+                    )}
+                    {preexisting.publication.title || preexisting.publication.authors.length ? (
+                      <Citation publication={preexisting.publication} />
+                    ) : (
+                      "No publication"
+                    )}
+                    {preexisting.code && (
+                      <div className={styles.muted}>
+                        {preexisting.code === "none" ? "No code" : preexisting.code}
+                      </div>
                     )}
                   </dd>
                 </>

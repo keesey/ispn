@@ -1,17 +1,13 @@
-import type {
-  ExternalLink,
-  RegistrationStatus,
-  ReferencePhylogeny,
-  Specifier as SpecifierData,
-} from "@ispn/regnum-schema";
+import type { RegistrationStatus } from "@ispn/regnum-schema";
 import { css, cx } from "@ispn/ui/css";
 import { button, container, note } from "@ispn/ui/recipes";
 import { sites } from "@ispn/ui";
 import type { Metadata } from "next";
-import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Citation } from "@/components/Citation";
+import { Phylogeny } from "@/components/ReferencePhylogeny";
+import { CrownClade, Specifier, specifierList } from "@/components/Specifiers";
 import { CodeName } from "@/components/CodeName";
 import { CopyButton } from "@/components/CopyButton";
 import { Inline } from "@/components/Inline";
@@ -23,7 +19,6 @@ import { breadcrumbs, taxonName } from "@/lib/structuredData";
 import {
   definitionTypeLabel,
   findRecord,
-  findRecordById,
   initialOf,
   isUnpublished,
   listRecords,
@@ -143,162 +138,12 @@ const styles = {
     "& dd": { margin: "0", overflowWrap: "anywhere" },
   }),
   list: css({ margin: "0", paddingInlineStart: "5", "& li + li": { marginTop: "3" } }),
-  // In the definition's field list: flush with the other values, so no indent or bullets.
-  specifiers: css({
-    margin: "0",
-    padding: "0",
-    listStyle: "none",
-    "& li + li": { marginTop: "3" },
-  }),
   muted: css({ color: "text.muted", fontSize: "sm" }),
-  // Subtle badges for a specifier's role and whether it is extant.
-  tags: css({ display: "inline-flex", gap: "1", marginInlineStart: "2", verticalAlign: "0.1em" }),
-  tag: css({
-    paddingInline: "1.5",
-    borderRadius: "control",
-    boxShadow: "inset 0 0 0 1px {colors.border}",
-    color: "text.muted",
-    fontSize: "xs",
-    lineHeight: "1.6",
-  }),
   sidebar: css({ display: "grid", gap: "6", alignContent: "start" }),
   citation: css({ margin: "0", overflowWrap: "anywhere" }),
   copy: css({ marginTop: "3", paddingBlock: "1", fontSize: "sm" }),
   previewNote: css({ marginTop: "12", fontSize: "sm" }),
 };
-
-/** A specifier's role (Art. 11.2) and, for crown clades, whether it is extant (Art. 9.9). */
-function Tags({ specifier }: { specifier: SpecifierData }) {
-  const tags = [
-    specifier.role,
-    specifier.extant === undefined ? undefined : specifier.extant ? "extant" : "extinct",
-  ].filter(Boolean);
-  return (
-    <span className={styles.tags}>
-      {tags.map((tag) => (
-        <span key={tag} className={styles.tag}>
-          {tag}
-        </span>
-      ))}
-    </span>
-  );
-}
-
-const LINK_SOURCES: Record<ExternalLink["source"], string> = {
-  ncbi: "NCBI",
-  gbif: "GBIF",
-  pbdb: "PBDB",
-  otl: "Open Tree",
-  treebase: "TreeBASE",
-  ubio: "uBio",
-  other: "Web",
-};
-
-function Links({ links }: { links: ExternalLink[] }) {
-  const shown = links.filter((link) => link.source !== "other" || link.url);
-  if (!shown.length) return null;
-  return (
-    <div className={styles.muted}>
-      {shown.map((link, i) => {
-        const label =
-          link.source === "other" ? "Web" : `${LINK_SOURCES[link.source]} ${link.id ?? ""}`;
-        return (
-          <Fragment key={i}>
-            {i > 0 && " · "}
-            {/* uBio has shut down, so its identifiers are shown without links. */}
-            {link.url && link.source !== "ubio" ? <a href={link.url}>{label}</a> : label}
-          </Fragment>
-        );
-      })}
-    </div>
-  );
-}
-
-/**
- * A species name with its authority and code: "_Agama agama_ (Linnaeus 1758) (ICZN)". The
- * authority is in parentheses when the name is not in its original combination.
- */
-function SpeciesName({
-  name,
-  authors,
-  year,
-  parenthetical,
-  code,
-}: {
-  name: string;
-  authors: string;
-  year: string;
-  parenthetical?: boolean;
-  code?: string;
-}) {
-  const cited = [authors, year].filter(Boolean).join(" ");
-  const authority = parenthetical && cited ? `(${cited})` : cited;
-  return (
-    <>
-      <Inline text={name} />
-      {authority && ` ${authority}`}
-      {code && (
-        <>
-          {" "}
-          (<CodeName code={code} />)
-        </>
-      )}
-    </>
-  );
-}
-
-function Specifier({ specifier }: { specifier: SpecifierData }) {
-  let main: ReactNode;
-  let detail: string | undefined;
-  switch (specifier.kind) {
-    case "species":
-      main = <SpeciesName {...specifier} />;
-      break;
-    case "specimen":
-      main = specifier.typifies ? (
-        <>
-          {specifier.typifies.typeKind ?? "Type specimen"} of{" "}
-          <SpeciesName {...specifier.typifies} />
-        </>
-      ) : (
-        <>Specimen {[specifier.repository, specifier.collectionData].filter(Boolean).join(" ")}</>
-      );
-      detail = specifier.description;
-      break;
-    case "apomorphy":
-      main = (
-        <>
-          Apomorphy: <Inline text={specifier.name ?? specifier.description} />
-        </>
-      );
-      if (specifier.name && specifier.description !== specifier.name)
-        detail = specifier.description;
-      break;
-  }
-  return (
-    <li>
-      {main}
-      <Tags specifier={specifier} />
-      {detail && (
-        <div className={styles.muted}>
-          <Inline text={detail} />
-        </div>
-      )}
-      <Links links={specifier.links} />
-    </li>
-  );
-}
-
-/** A total clade's specifier: the crown clade, itself a registered name (Arts. 9.10, 10.4). */
-async function CrownClade({ id, number }: { id: string; number?: number }) {
-  const crown = (await findRecordById(id)) ?? (number ? await findRecord(number) : undefined);
-  return (
-    <li>
-      Crown clade{" "}
-      <em>{crown ? <Link href={recordPath(crown)}>{crown.name}</Link> : `no. ${number ?? "?"}`}</em>
-    </li>
-  );
-}
 
 const STATUSES: Record<RegistrationStatus, string> = {
   draft: "Draft",
@@ -329,30 +174,6 @@ function permanentLink(record: RegNumRecord): string {
 function citationText(record: RegNumRecord): string {
   const temporary = isUnpublished(record) ? " (temporary)" : "";
   return `${plainText(nameString(record))} RegNum ${record.number}${temporary}, ${permanentLink(record)}`;
-}
-
-/** "Fig. 1 _in_ M. D. Ezcurra, … (2014). …": the figure or tree first, then where it is. */
-function Phylogeny({ phylogeny }: { phylogeny: ReferencePhylogeny }) {
-  const { figure, publication, url } = phylogeny;
-  // References imported as text from the old pages already name the figure.
-  const shownFigure = figure && !publication?.title.includes(figure) ? figure : undefined;
-  return (
-    <li>
-      {shownFigure && (
-        <>
-          {/^fig/i.test(shownFigure) ? shownFigure : `Fig. ${shownFigure}`}
-          {(publication || url) && (
-            <>
-              {" "}
-              <em>in</em>{" "}
-            </>
-          )}
-        </>
-      )}
-      {publication && <Citation publication={publication} />}
-      {!publication && url && <a href={url}>{url}</a>}
-    </li>
-  );
 }
 
 export default async function RecordPage({ params }: Props) {
@@ -416,7 +237,7 @@ export default async function RecordPage({ params }: Props) {
                 <>
                   <dt>Specifiers</dt>
                   <dd>
-                    <ul className={styles.specifiers}>
+                    <ul className={specifierList}>
                       {crownClade && <CrownClade {...crownClade} />}
                       {specifiers.map((specifier, i) => (
                         <Specifier key={i} specifier={specifier} />
@@ -450,12 +271,16 @@ export default async function RecordPage({ params }: Props) {
             <section className={styles.section} aria-labelledby="preexisting">
               <h2 id="preexisting">Preexisting name</h2>
               <dl className={styles.fields}>
-                {preexisting.authors.length > 0 && (
-                  <>
-                    <dt>Author</dt>
-                    <dd>{peopleNames(preexisting.authors)}</dd>
-                  </>
-                )}
+                {/* Only when it isn't simply the publication's authors, e.g. "Cuvier in Cuvier &
+                    Valenciennes" (ICZN Art. 50.1.1). */}
+                {preexisting.authors.length > 0 &&
+                  peopleNames(preexisting.authors) !==
+                    peopleNames(preexisting.publication.authors) && (
+                    <>
+                      <dt>Author</dt>
+                      <dd>{peopleNames(preexisting.authors)}</dd>
+                    </>
+                  )}
                 {preexisting.code && (
                   <>
                     <dt>Code</dt>
