@@ -12,6 +12,7 @@ import type { Registration } from "../../../packages/regnum-schema/src/model.ts"
 import type { SnapshotFile } from "../../../packages/regnum-schema/src/snapshot.ts";
 import {
   addToRecords,
+  correctCitations,
   correctColumns,
   loadCorrections,
   type Applied,
@@ -59,6 +60,11 @@ export function loadSource(dump = process.argv[2] ?? process.env.REGNUM_DUMP): S
     );
     // Corrections to the converted records, before the names they correct are used below.
     addToRecords(
+      records.map(({ registration }) => registration),
+      corrections,
+      applied,
+    );
+    correctCitations(
       records.map(({ registration }) => registration),
       corrections,
       applied,

@@ -1,10 +1,12 @@
 /**
  * Corrections to the old RegNum database (data/regnum-corrections.yaml). See that file for the
- * format. Two kinds:
+ * format:
  *
  * - Column corrections replace a column of a submission before it is converted, so the
  *   importer's rules (restoring specifiers, italics) run on the corrected text.
- * - Additions add to a converted record, in the data model's terms, checked against its schema.
+ * - The rest change converted records, in the data model's terms, checked against its schema:
+ *   additions, a specifier, the protologue's citation, a reference phylogeny, and a cited work
+ *   wherever any record cites it.
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -30,7 +32,7 @@ interface ColumnCorrection {
 
 interface Addition {
   number: number;
-  add: "referencePhylogeny" | "preexisting";
+  add: "referencePhylogeny" | "preexisting" | "apomorphyStatement";
   value: unknown;
   note?: string;
 }
@@ -44,7 +46,41 @@ interface SpecifierCorrection {
   note?: string;
 }
 
-type Correction = ColumnCorrection | Addition | SpecifierCorrection;
+/** Corrects fields of the protologue's citation: { journal: …, issue: … }. */
+interface ProtologueCorrection {
+  number: number;
+  protologue: unknown;
+  note?: string;
+}
+
+/** Corrects one reference phylogeny of a record, by its position (1 for the first). */
+interface ReferencePhylogenyCorrection {
+  number: number;
+  referencePhylogeny: number;
+  /** What it has now, if given: skipped, and reported, if it no longer does. */
+  expect?: { figure?: string; title?: string };
+  /** Fields to change; a publication given replaces the cited work. */
+  value: unknown;
+  note?: string;
+}
+
+/**
+ * Corrects a cited work wherever any record cites it (protologue, preexisting name, reference
+ * phylogeny, decision), matched by DOI or else by title. A field set to null is removed.
+ */
+interface CitationCorrection {
+  citation: { doi?: string; title?: string };
+  value: Record<string, unknown>;
+  note?: string;
+}
+
+type Correction =
+  | ColumnCorrection
+  | Addition
+  | SpecifierCorrection
+  | ProtologueCorrection
+  | ReferencePhylogenyCorrection
+  | CitationCorrection;
 
 const SpecifierChange = SpeciesSpecifier.omit({ kind: true }).partial();
 
@@ -104,6 +140,24 @@ export function addToRecords(
 ) {
   const byNumber = new Map(registrations.map((r) => [r.number?.value, r]));
   for (const c of corrections) {
+    if ("referencePhylogeny" in c) {
+      const registration = byNumber.get(c.number);
+      const where = `${c.number} reference phylogeny ${c.referencePhylogeny}`;
+      const problem = registration
+        ? correctReferencePhylogeny(registration, c)
+        : "no such registration";
+      if (problem) result.skipped.push(`${where}: ${problem}`);
+      else result.applied++;
+      continue;
+    }
+    if ("protologue" in c) {
+      const registration = byNumber.get(c.number);
+      const where = `${c.number} protologue`;
+      const problem = registration ? correctProtologue(registration, c) : "no such registration";
+      if (problem) result.skipped.push(`${where}: ${problem}`);
+      else result.applied++;
+      continue;
+    }
     if ("specifier" in c) {
       const registration = byNumber.get(c.number);
       const where = `${c.number} specifier ${c.specifier}`;
@@ -141,6 +195,13 @@ function add(registration: Registration, c: Addition): string | undefined {
       list.push(parsed.data);
       return undefined;
     }
+    case "apomorphyStatement": {
+      const parsed = z.string().min(1).safeParse(c.value);
+      if (!parsed.success) return issues(parsed.error);
+      if (registration.definition.apomorphyStatement) return "the record already has one";
+      registration.definition.apomorphyStatement = parsed.data;
+      return undefined;
+    }
     case "preexisting": {
       const parsed = PreexistingAddition.safeParse(c.value);
       if (!parsed.success) return issues(parsed.error);
@@ -176,4 +237,95 @@ function correctSpecifier(registration: Registration, c: SpecifierCorrection): s
   }
   list[index] = { ...(list[index] as SpeciesSpecifier), ...change };
   return undefined;
+}
+
+/** Applies one protologue correction; returns why it couldn't be, if it couldn't. */
+function correctProtologue(
+  registration: Registration,
+  c: ProtologueCorrection,
+): string | undefined {
+  if (!registration.publication) return "the record has no protologue";
+  const parsed = Publication.partial().safeParse(c.protologue);
+  if (!parsed.success) return issues(parsed.error);
+  registration.publication = { ...registration.publication, ...parsed.data };
+  return undefined;
+}
+
+/** Titles compared ignoring case, italics and a final period. */
+const titleKey = (title: string | undefined) =>
+  normal(title?.replace(/_/g, "")).replace(/\.$/, "").toLowerCase();
+
+/** Applies one reference phylogeny correction; returns why it couldn't be, if it couldn't. */
+function correctReferencePhylogeny(
+  registration: Registration,
+  c: ReferencePhylogenyCorrection,
+): string | undefined {
+  const list = registration.definition.referencePhylogenies;
+  const current = list[c.referencePhylogeny - 1];
+  if (!current) return "the record has no such reference phylogeny";
+  if (c.expect?.figure !== undefined && normal(current.figure) !== normal(c.expect.figure)) {
+    return `its figure is now ${JSON.stringify(current.figure)}`;
+  }
+  if (
+    c.expect?.title !== undefined &&
+    titleKey(current.publication?.title) !== titleKey(c.expect.title)
+  ) {
+    return `it now cites ${JSON.stringify(current.publication?.title)}`;
+  }
+  const parsed = ReferencePhylogeny.partial().safeParse(c.value);
+  if (!parsed.success) return issues(parsed.error);
+  list[c.referencePhylogeny - 1] = { ...current, ...parsed.data };
+  return undefined;
+}
+
+/** Every citation in a record, to correct in place. */
+function citationsOf(r: Registration): Publication[] {
+  const found: (Publication | undefined)[] = [
+    r.publication,
+    ...r.definition.referencePhylogenies.map((p) => p.publication),
+    ...r.annotations.map((a) => a.source),
+  ];
+  if (r.kind === "name") {
+    if (r.name.type === "converted") found.push(r.name.preexisting.publication);
+    if (r.name.type === "replacement") found.push(r.name.replaced.publication);
+    found.push(r.name.conservation?.decision);
+  } else {
+    found.push(r.cpnDecision);
+  }
+  return found.filter((p) => p !== undefined);
+}
+
+/** Applies the citation corrections to every record, in place. */
+export function correctCitations(
+  registrations: Registration[],
+  corrections: Correction[],
+  result: Applied,
+) {
+  for (const c of corrections) {
+    if (!("citation" in c)) continue;
+    const where = `citation ${c.citation.doi ?? c.citation.title}`;
+    const removed = Object.keys(c.value).filter((key) => c.value[key] === null);
+    const parsed = Publication.partial().safeParse(
+      Object.fromEntries(Object.entries(c.value).filter(([, v]) => v !== null)),
+    );
+    if (!parsed.success) {
+      result.skipped.push(`${where}: ${issues(parsed.error)}`);
+      continue;
+    }
+    const matches = (p: Publication) =>
+      c.citation.doi
+        ? p.doi?.toLowerCase() === c.citation.doi.toLowerCase()
+        : titleKey(p.title) === titleKey(c.citation.title);
+    let count = 0;
+    for (const registration of registrations) {
+      for (const p of citationsOf(registration)) {
+        if (!matches(p)) continue;
+        Object.assign(p, parsed.data);
+        for (const key of removed) delete (p as Record<string, unknown>)[key];
+        count++;
+      }
+    }
+    if (count) result.applied++;
+    else result.skipped.push(`${where}: no record cites it`);
+  }
 }

@@ -18,7 +18,25 @@
 #            preexisting: a converted name's preexisting name, { authors, publication }, the
 #              authors defaulting to the publication's. Skipped, and reported, if the record
 #              has a preexisting publication.
+#            apomorphyStatement: the protologue's statement of the apomorphies supporting the
+#              clade, instead of a reference phylogeny (Art. 9.13). Skipped, and reported, if
+#              the record has one.
 #   value:   checked against the schema (packages/regnum-schema).
+#
+# or corrects fields of the converted record's protologue citation:
+#   number:      the registration number
+#   protologue:  the fields to change, e.g. { journal: …, issue: "1" }
+#
+# or corrects one reference phylogeny of the converted record:
+#   number:              the registration number
+#   referencePhylogeny:  its position in the record's list, 1 for the first
+#   expect:              optional, { figure, title } it has now; skipped and reported if not
+#   value:               fields to change, e.g. { figure: "3" }; a publication replaces the work
+#
+# or corrects a cited work wherever any record cites it (protologue, preexisting name, reference
+# phylogeny), matched by DOI or else by title (ignoring case and a final period):
+#   citation:  { doi: … } or { title: … }
+#   value:     fields to change; null removes a field
 #
 # or corrects one species specifier of the converted record:
 #   number:     the registration number
@@ -147,14 +165,17 @@
 
 - number: 1180 # Ornithocheiroidea
   column: definition
-  expect: The least inclusive clade containing Ornithocheirus simus (Owen, 1861), Anhanguera
+  expect: >-
+    The least inclusive clade containing Ornithocheirus simus (Owen, 1861), Anhanguera
     blittersdorfii Campos & Kellner, 1985, Pteranodon longiceps Marsh, 1876, Dsungaripterus weii
     Young, 1964, and Quetzalcoatlus northopi Lawson, 1975b.
-  value: The least inclusive clade containing Ornithocheirus simus (Owen, 1861), Anhanguera
+  value: >-
+    The least inclusive clade containing Ornithocheirus simus (Owen, 1861), Anhanguera
     blittersdorffi Campos & Kellner, 1985, Pteranodon longiceps Marsh, 1876, Dsungaripterus weii
-    Young, 1964, and Quetzalcoatlus northropi Lawson, 1975b.
-  note: "Mistyped when entered: the publication has Anhanguera blittersdorffi and Quetzalcoatlus
-    northropi."
+    C. C. Young, 1964, and Quetzalcoatlus northopi Lawson, 1975b.
+  note: >-
+    As published (Thomas & McDavid 2025: 12): the old database mistyped "blittersdorffi" and
+    left out "C. C.". The publication spells "northopi" here.
 
 - number: 551 # Colossosauria
   column: definition
@@ -164,3 +185,203 @@
     The largest clade containing Mendozasaurus neguyelap González Riga, 2003, but not Saltasaurus
     loricatus Bonaparte and Powell, 1980, or Epachthosaurus sciuttoi Powell, 1990.
   note: "Mistyped when entered: Mendozasaurus neguyelap."
+
+- number: 453 # Macrobaenidae
+  add: apomorphyStatement
+  value: >-
+    Macrobaenids can be distinguished from other turtles by the combination of the following
+    characters: presence of a carotid fenestra (sensu Rabi et al. 2013), formed cervical
+    vertebrae with the formula 1((2((3((4))5))6))7}}8, a cruciform plastron with strap-like
+    epiplastra, and the absence of extragulars (rephrased from Sukhanov 2000).
+  note: Missing from the old database, which has no field for it; the protologue cites no
+    reference phylogeny (Art. 9.13).
+
+- number: 456 # Thalassochelydia
+  add: apomorphyStatement
+  value: >-
+    Thalassochelydians can be diagnosed by the presence of a long posteroventral process of the
+    parietal that forms the posterior margin of the foramen nervi trigemini and that excludes the
+    prootic from that foramen, a ventrally infolding ridge on the posterior surface of the
+    processus articularis of the quadrate, a dorsally high and pointed coronoid process that
+    forms a posteriorly facing notch, and three cervical scutes (Anquetin et al. 2017; Evers and
+    Benson 2019).
+  note: Missing from the old database, which has no field for it; the protologue cites no
+    reference phylogeny (Art. 9.13).
+
+- number: 1182 # Azhdarchiformes
+  column: definition
+  expect: >-
+    The most inclusive clade containing Chaoyangopterus zhangi Wang & Zhou, 2003 but not
+    Quetzalcoatlus northropi Lawson, 1975b (Andres et al., 2014).
+  value: >-
+    The most inclusive clade containing Azhdarcho lancicollis Nesov, 1984 but not
+    Chaoyangopterus zhangi Wang & Zhou, 2003.
+  note: >-
+    The old database had Chaoyangopteridae's definition. As published (Thomas & McDavid 2025: 15);
+    the specifiers were already right.
+
+- number: 1179 # Serpennata
+  protologue: { journal: Journal of Systematic Palaeontology, issue: "1" }
+  note: The journal was misspelled ("Systemic"); the issue was missing.
+
+- number: 1177 # Concilazhia
+  protologue: { issue: "1" }
+  note: The issue was missing (Journal of Systematic Palaeontology 23(1), 2569368).
+
+- number: 1178 # Shenzhoupterinae
+  protologue: { issue: "1" }
+  note: The issue was missing (Journal of Systematic Palaeontology 23(1), 2569368).
+
+- number: 1180 # Ornithocheiroidea
+  protologue: { issue: "1" }
+  note: The issue was missing (Journal of Systematic Palaeontology 23(1), 2569368).
+
+- number: 1181 # Azhdarchoidea
+  protologue: { issue: "1" }
+  note: The issue was missing (Journal of Systematic Palaeontology 23(1), 2569368).
+
+- number: 1182 # Azhdarchiformes
+  protologue: { issue: "1" }
+  note: The issue was missing (Journal of Systematic Palaeontology 23(1), 2569368).
+
+# Joyce et al. 2021, "A nomenclature for fossil and living turtles using phylogenetically
+# defined clade names" (registration numbers 328 and 439–550), checked against the publication.
+
+- citation: { doi: 10.1186/s13358-020-00211-x }
+  value: { journal: Swiss Journal of Palaeontology, volume: "140", pages: "5" }
+  note: Misspelled journal; "140(5)" is volume 140, article 5.
+
+- citation: { title: A phylogenomic analysis of turtles }
+  value: { date: "2015" }
+  note: Crawford et al. 2015 (Molecular Phylogenetics and Evolution 83), not 2018.
+
+- citation:
+    title: "Total evidence analysis and body size evolution of extant and extinct tortoises (Testudines: Cryptodira: Pan‐Testudinidae)"
+  value:
+    authors:
+      - { family: Vlachos, given: E. }
+      - { family: Rabi, given: M. }
+  note: Rabi was left out of some copies.
+
+- citation:
+    title: "A toothed turtle from the Late Jurassic of China and the global biogeographic history of turtles"
+  value:
+    authors:
+      - { family: Joyce, given: W. G. }
+      - { family: Rabi, given: M. }
+      - { family: Clark, given: J. M. }
+      - { family: Xu, given: X. }
+  note: Clark and Xu were left out of some copies.
+
+- citation:
+    title: "Multilocus phylogeny and statistical biogeography clarify the evolutionary history of major lineages of turtles"
+  value:
+    authors:
+      - { family: Pereira, given: A. G. }
+      - { family: Sterli, given: J. }
+      - { family: Moreira, given: F. R. R. }
+      - { family: Schrago, given: C. G. }
+  note: Some copies misspelled Schrago ("Shrago") or gave "C. J.".
+
+- citation:
+    title: "A new large panchelid turtle (Pleurodira) from the Loncoche Formation (upper Campanian-lower Maastrichtian) of the Mendoza Province (Argentina): morphological, osteohistological studies, and a preliminary phylogenetic analysis"
+  value:
+    authors:
+      - { family: de la Fuente, given: M. S. }
+      - { family: Maniel, given: I. }
+      - { family: Jannello, given: J. M. }
+      - { family: Sterli, given: J. }
+      - { family: González Riga, given: B. }
+      - { family: Novas, given: F. }
+  note: Misspelled "Gonzales Riga".
+
+- citation: { title: Phylogenetic analysis of turtles of the superfamily Adocoidea }
+  value:
+    type: chapter
+    journal: null
+    bookTitle: "Modern Paleontology: Classical and New Methods – 2009"
+    editors:
+      - { family: Rozanov, given: A. Y. }
+      - { family: Lopatin, given: A. V. }
+      - { family: Parkhaev, given: P. Y. }
+    publisher: Paleontological Institute of the Russian Academy of Sciences
+    place: Moscow
+  note: A book chapter (in Russian), not in the Journal of Anatomy.
+
+- number: 439 # Archelosauria
+  referencePhylogeny: 1
+  expect: { figure: "4" }
+  value: { figure: "2" }
+  note: "Crawford et al. 2015, Fig. 2 (Joyce et al. 2021: 7)."
+
+- number: 490 # Adocusia
+  referencePhylogeny: 1
+  expect: { figure: "4" }
+  value: { figure: "3" }
+  note: Danilov and Syromyatnikova 2009, Fig. 3 (Joyce et al. 2021).
+
+- number: 491 # Adocoidea
+  referencePhylogeny: 1
+  expect: { figure: "4" }
+  value: { figure: "3" }
+  note: Danilov and Syromyatnikova 2009, Fig. 3 (Joyce et al. 2021).
+
+- number: 492 # Adocidae
+  referencePhylogeny: 1
+  expect: { figure: "4" }
+  value: { figure: "3" }
+  note: Danilov and Syromyatnikova 2009, Fig. 3 (Joyce et al. 2021).
+
+- number: 493 # Nanhsiungchelyidae
+  referencePhylogeny: 1
+  expect: { figure: "4" }
+  value: { figure: "3" }
+  note: Danilov and Syromyatnikova 2009, Fig. 3 (Joyce et al. 2021).
+
+- number: 498 # Plastomenidae
+  referencePhylogeny: 1
+  expect: { figure: 3b }
+  value: { figure: "4" }
+  note: "Joyce et al. 2018, Fig. 4 (Joyce et al. 2021: 25)."
+
+- number: 537 # Dermochelyidae
+  referencePhylogeny: 1
+  expect:
+    title: "Multilocus phylogeny and statistical biogeography clarify the evolutionary history of major lineages of turtles"
+  value:
+    figure: "4"
+    publication:
+      type: article
+      authors:
+        - { family: Gentry, given: A. D. }
+        - { family: Ebersole, given: J. A. }
+        - { family: Kiernan, given: C. R. }
+      date: "2019"
+      title: >-
+        _Asmodochelys parhami_, a new fossil marine turtle from the Campanian Demopolis Chalk
+        and the stratigraphic congruence of competing marine turtle phylogenies
+      journal: Royal Society Open Science
+      volume: "6"
+      pages: "191950"
+  note: "Gentry et al. 2019, Fig. 4, not Pereira et al. 2017 (Joyce et al. 2021: 35)."
+
+- number: 446 # Meiolaniidae
+  referencePhylogeny: 1
+  expect:
+    title: "A review of the fossil record of Gondwanan turtles of the clade Meiolaniformes"
+  value:
+    figure: "4"
+    publication:
+      type: article
+      authors:
+        - { family: Sterli, given: J. }
+        - { family: de la Fuente, given: M. S. }
+        - { family: Umazano, given: A. M. }
+      date: "2015"
+      title: >-
+        New remains and new insights on the Gondwanan meiolaniform turtle _Chubutemys
+        copelloi_ from the Lower Cretaceous of Patagonia, Argentina
+      journal: Gondwana Research
+      volume: "27"
+      pages: 978–994
+  note: "Sterli et al. 2015b, Fig. 4, not Sterli 2015 (Joyce et al. 2021: 10)."

@@ -178,15 +178,17 @@ function publication(c: LegacyCitation): Publication {
   const chapter = c.citation_type === "book_section";
   // A chapter without its own title is cited by the book's title alone.
   const title = chapter ? text(c.section_title) : text(c.title);
+  const articleNumber = text(c.pages) ? undefined : text(c.volume)?.match(/^(\d+)\/(\d+)$/);
   const optional = {
     bookTitle: chapter ? text(c.title) : undefined,
     journal: text(c.journal),
-    volume: text(c.volume),
+    // "16/236": volume 16, article 236, as online journals number them.
+    volume: articleNumber?.[1] ?? text(c.volume),
     issue: text(c.number),
     edition: text(c.edition),
     publisher: text(c.publisher),
     place: text(c.city),
-    pages: text(c.pages),
+    pages: text(c.pages) ?? articleNumber?.[2],
     doi: text(c.doi)
       ?.replace(/^(doi:\s*)?(https?:\/\/)?(dx\.)?doi\.org\//i, "")
       .replace(/\.$/, ""),
@@ -797,6 +799,9 @@ export function toRegistration(row: Row, changes: Row[]): Converted {
     ...(citations.phylogeny ?? []),
   ]
     .filter(filled)
+    // Placeholders for a missing tree ("no tree", "no reference phylogeny"): such names state
+    // the apomorphies supporting the clade instead (Art. 9.13).
+    .filter((c) => !/^no (tree|reference phylogeny)\b/i.test(text(c.title) ?? ""))
     .map((c) => ({
       publication: publication(c),
       ...(text(c.figure) ? { figure: text(c.figure) } : {}),

@@ -502,6 +502,16 @@ export default async function RecordPage({ params }: Props) {
             </section>
           )}
 
+          {definition.apomorphyStatement && (
+            // Instead of, or as well as, a reference phylogeny (Art. 9.13).
+            <section className={styles.section} aria-labelledby="apomorphies">
+              <h2 id="apomorphies">Diagnostic apomorphies</h2>
+              <p>
+                <Inline text={definition.apomorphyStatement} />
+              </p>
+            </section>
+          )}
+
           {authorComments && (
             <section className={styles.section} aria-labelledby="comments">
               <h2 id="comments">Comments</h2>

@@ -80,6 +80,7 @@ function indexOf(record: RegNumRecord): Indexed {
     definition: text([
       definition.text,
       definition.qualifyingClause,
+      definition.apomorphyStatement,
       definitionTypeLabel(record),
       ...definition.specifiers.flatMap(specifierText),
     ]),
