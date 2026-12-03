@@ -11,7 +11,10 @@
       "dependsOn": ["^lint"]
     },
     "typecheck": {
-      "dependsOn": ["^build"]
+      // After this package's own build, not alongside it: both write generated files (next
+      // build and next typegen write .next/types; the ui package's build and typecheck both run
+      // panda codegen), and running them at once in `yarn verify` made typecheck fail at random.
+      "dependsOn": ["^build", "build"]
     },
     "dev": {
       "cache": false,
