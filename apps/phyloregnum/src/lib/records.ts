@@ -177,8 +177,9 @@ export function yearOf(publication: Publication | undefined): string | undefined
  * The name with its authorship and status, as the Code cites names (Arts. 19, 20): a new name
  * with its authors and the year of its protologue, "_Pan-Caniformia_ M. Wolsan, J. J. Flynn &
  * A. R. Wyss 2020, new clade name"; a converted name with the preexisting name's authors and
- * year, then its definitional authors in brackets, "_Acrodonta_ W. Martin 1838 [J. A. Schulte,
- * II, K. de Queiroz & O. Torres-Carvajal], converted clade name".
+ * year, then its definitional authors and the year of the converting work in brackets,
+ * "_Acrodonta_ W. Martin 1838 [J. A. Schulte, II, K. de Queiroz & O. Torres-Carvajal 2020],
+ * converted clade name" (Art. 19.2).
  */
 export function nameString(record: { registration: NameRegistration }): string {
   const { name, definitionalAuthors, publication } = record.registration;
@@ -189,7 +190,8 @@ export function nameString(record: { registration: NameRegistration }): string {
         peopleNames(name.preexisting.authors),
         yearOf(name.preexisting.publication),
       );
-      const bracketed = definitionalAuthors.length ? `[${peopleNames(definitionalAuthors)}]` : "";
+      const converting = words(peopleNames(definitionalAuthors), yearOf(publication));
+      const bracketed = converting ? `[${converting}]` : "";
       return `${words(`_${name.spelling}_`, preexisting, bracketed)}, converted clade name.`;
     }
     case "replacement":
