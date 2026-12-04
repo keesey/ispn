@@ -1,5 +1,11 @@
 import { db, loadPublicRegistrations, type PublicRegistration } from "@ispn/regnum-db";
-import type { Definition, DefinitionType, PersonName, Publication } from "@ispn/regnum-schema";
+import type {
+  Definition,
+  DefinitionType,
+  NameRegistration,
+  PersonName,
+  Publication,
+} from "@ispn/regnum-schema";
 
 /**
  * The public records, from the RegNum database (packages/regnum-db). Pages use only these
@@ -174,7 +180,7 @@ export function yearOf(publication: Publication | undefined): string | undefined
  * year, then its definitional authors in brackets, "_Acrodonta_ W. Martin 1838 [J. A. Schulte,
  * II, K. de Queiroz & O. Torres-Carvajal], converted clade name".
  */
-export function nameString(record: RegNumRecord): string {
+export function nameString(record: { registration: NameRegistration }): string {
   const { name, definitionalAuthors, publication } = record.registration;
   const words = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(" ");
   switch (name.type) {

@@ -1,16 +1,21 @@
 import { db, loadRegistration, REVIEW_TRANSITIONS } from "@ispn/regnum-db";
-import { checkRegistration, type Registration, type RegistrationStatus } from "@ispn/regnum-schema";
+import {
+  checkRegistration,
+  missingFromPublication,
+  type Registration,
+  type RegistrationStatus,
+} from "@ispn/regnum-schema";
 import { css, cx } from "@ispn/ui/css";
 import { button, container, note } from "@ispn/ui/recipes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Citation } from "@/components/Citation";
 import { Inline } from "@/components/Inline";
-import { Phylogeny } from "@/components/ReferencePhylogeny";
-import { CrownClade, Specifier, specifierList } from "@/components/Specifiers";
+import { Provisions } from "@/components/Provisions";
+import { RecordSections, recordSection } from "@/components/RecordSections";
+import { specifierList } from "@/components/Specifiers";
 import { formatDate } from "@/lib/dates";
-import { definitionTypeName, peopleNames, personName, recordPath } from "@/lib/records";
+import { nameString, personName, recordPath } from "@/lib/records";
 import { requireReviewer } from "@/lib/reviewer";
 import { changeStatusAction } from "../actions";
 
@@ -74,16 +79,17 @@ const ACTIONS: Partial<
 const styles = {
   page: css({ paddingBlock: "12" }),
   crumbs: css({ color: "text.muted", fontSize: "sm" }),
-  title: css({ marginTop: "2", textStyle: "title", color: "heading", fontStyle: "italic" }),
-  meta: css({
+  // The name, then its status, as the name page shows "Not yet published".
+  heading: css({
     display: "flex",
     flexWrap: "wrap",
-    gap: "2",
     alignItems: "center",
-    marginTop: "3",
-    color: "text.muted",
+    columnGap: "4",
+    rowGap: "2",
+    marginTop: "2",
     fontSize: "sm",
   }),
+  title: css({ textStyle: "title", color: "heading", fontStyle: "italic" }),
   badge: css({
     paddingInline: "2.5",
     paddingBlock: "0.5",
@@ -92,6 +98,13 @@ const styles = {
     color: "brand",
     fontWeight: "600",
   }),
+  nameString: css({
+    marginTop: "2",
+    maxWidth: "measure",
+    color: "text.muted",
+    fontFamily: "serif",
+    fontSize: "lg",
+  }),
   layout: css({
     display: "grid",
     gridTemplateColumns: { base: "1fr", lg: "minmax(0, 2fr) minmax(0, 1fr)" },
@@ -99,40 +112,25 @@ const styles = {
     marginTop: "10",
     alignItems: "start",
   }),
-  section: css({
-    "& + &": { marginTop: "10" },
-    "& h2": { marginBottom: "3", color: "heading", fontFamily: "serif", fontSize: "xl" },
-  }),
-  definition: css({
-    margin: "0",
-    paddingInlineStart: "5",
-    borderInlineStart: "3px solid {colors.brand}",
-    fontFamily: "serif",
-    fontSize: "xl",
-    lineHeight: "1.5",
-  }),
-  // A fixed label column, so the fields line up from one section to the next.
-  fields: css({
-    display: "grid",
-    gridTemplateColumns: { base: "1fr", sm: "10rem minmax(0, 1fr)" },
-    columnGap: "4",
-    rowGap: "2",
-    margin: "0",
-    marginTop: "4",
-    "& dt": { color: "text.muted", fontSize: "sm", fontWeight: "600", paddingTop: "0.5" },
-    "& dd": { margin: "0" },
-  }),
-  list: css({ margin: "0", paddingInlineStart: "5", "& li + li": { marginTop: "2" } }),
   muted: css({ color: "text.muted", fontSize: "sm" }),
   issue: css({ "& strong": { color: "warning" } }),
+  sidebar: css({ display: "grid", gap: "6", alignContent: "start" }),
   aside: css({
     padding: "5",
     border: "1px solid {colors.border}",
     borderRadius: "card",
     fontSize: "sm",
-    "& + &": { marginTop: "6" },
     "& h2": { marginBottom: "3", color: "heading", fontFamily: "serif", fontSize: "lg" },
   }),
+  // As the name page's Registration box.
+  registration: css({
+    display: "grid",
+    gap: "3",
+    margin: "0",
+    "& dt": { color: "text.muted", fontWeight: "600" },
+    "& dd": { margin: "0", overflowWrap: "anywhere" },
+  }),
+  authors: css({ margin: "0", padding: "0", listStyle: "none", "& li + li": { marginTop: "1" } }),
   action: css({
     "& + &": { marginTop: "5", paddingTop: "5", borderTop: "1px solid {colors.border}" },
     "& p": { marginBottom: "2", color: "text.muted" },
@@ -156,6 +154,11 @@ const styles = {
   message: css({ marginTop: "6" }),
 };
 
+/** "a", "a and b", "a, b and c". */
+function listOf(items: string[]): string {
+  return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
+}
+
 /** A registration by number, or by id for one without a number. */
 async function find(key: string): Promise<Registration | undefined> {
   return loadRegistration(db(), /^\d+$/.test(key) ? { number: Number(key) } : { id: key });
@@ -173,34 +176,31 @@ export default async function ReviewRegistrationPage({ params, searchParams }: P
   const name = r.kind === "name" ? r.name.spelling || "(unnamed)" : "Emendation";
   const { issues } = checkRegistration(r);
   const transitions = REVIEW_TRANSITIONS[r.status] ?? [];
-  const preexisting =
-    r.kind === "name" && r.name.type === "converted" ? r.name.preexisting : undefined;
   const publicPage =
     r.kind === "name" && r.number && (r.status === "registered" || r.status === "published")
       ? recordPath({ number: r.number.value, name: r.name.spelling })
       : undefined;
+  // Publication can't be confirmed until the reference to it is filled out (Arts. 8.1, 9.16).
+  const unconfirmable = missingFromPublication(r.publication);
+  const last = r.history.at(-1);
+  const statusDate = last ? last.at.slice(0, 10) : r.registeredOn;
 
   return (
     <article className={cx(container(), styles.page)}>
-      <p className={styles.crumbs}>
-        <Link href="/review">Review</Link>
-      </p>
-      <h1 className={styles.title}>{name}</h1>
-      <p className={styles.meta}>
-        <span className={styles.badge}>{STATUSES[r.status]}</span>
-        {r.number && (
-          <span>
-            No. {r.number.value} ({r.number.permanent ? "permanent" : "temporary"})
-          </span>
+      <header>
+        <p className={styles.crumbs}>
+          <Link href="/review">Review</Link>
+        </p>
+        <div className={styles.heading}>
+          <h1 className={styles.title}>{name}</h1>
+          <span className={styles.badge}>{STATUSES[r.status]}</span>
+        </div>
+        {r.kind === "name" && (
+          <p className={styles.nameString}>
+            <Inline text={nameString({ registration: r })} />
+          </p>
         )}
-        {r.registeredOn && <span>· registered {formatDate(r.registeredOn)}</span>}
-        <span>· submitted by {r.submitterId}</span>
-        {publicPage && (
-          <span>
-            · <Link href={publicPage}>public page</Link>
-          </span>
-        )}
-      </p>
+      </header>
 
       {error && (
         <aside className={cx(note(), styles.message)} role="alert">
@@ -215,7 +215,7 @@ export default async function ReviewRegistrationPage({ params, searchParams }: P
 
       <div className={styles.layout}>
         <div>
-          <section className={styles.section} aria-labelledby="issues">
+          <section className={recordSection} aria-labelledby="issues">
             <h2 id="issues">Validator</h2>
             {issues.length === 0 ? (
               <p>No problems found.</p>
@@ -231,138 +231,41 @@ export default async function ReviewRegistrationPage({ params, searchParams }: P
               </ul>
             )}
           </section>
-
-          <section className={styles.section} aria-labelledby="definition">
-            <h2 id="definition">Definition</h2>
-            {r.definition.text ? (
-              <blockquote className={styles.definition}>
-                <Inline text={r.definition.text} />
-              </blockquote>
-            ) : (
-              <p className={styles.muted}>None.</p>
-            )}
-            <dl className={styles.fields}>
-              <dt>Type</dt>
-              <dd>{definitionTypeName(r.definition)}</dd>
-              {r.definition.qualifyingClause && (
-                <>
-                  <dt>Qualifying clause</dt>
-                  <dd>
-                    <Inline text={r.definition.qualifyingClause} />
-                  </dd>
-                </>
-              )}
-              <dt>Specifiers</dt>
-              <dd>
-                {r.definition.specifiers.length || r.definition.crownClade ? (
-                  <ul className={specifierList}>
-                    {r.definition.crownClade && <CrownClade {...r.definition.crownClade} />}
-                    {r.definition.specifiers.map((s, i) => (
-                      <Specifier key={i} specifier={s} />
-                    ))}
-                  </ul>
-                ) : (
-                  "None"
-                )}
-              </dd>
-              <dt>Reference phylogenies</dt>
-              <dd>
-                {r.definition.referencePhylogenies.length ? (
-                  <ol className={specifierList}>
-                    {r.definition.referencePhylogenies.map((p, i) => (
-                      <Phylogeny key={i} phylogeny={p} />
-                    ))}
-                  </ol>
-                ) : (
-                  "None"
-                )}
-              </dd>
-              {r.definition.apomorphyStatement && (
-                <>
-                  <dt>Apomorphies</dt>
-                  <dd>
-                    <Inline text={r.definition.apomorphyStatement} />
-                  </dd>
-                </>
-              )}
-            </dl>
-          </section>
-
-          <section className={styles.section} aria-labelledby="publication">
-            <h2 id="publication">Publication</h2>
-            <dl className={styles.fields}>
-              <dt>Protologue</dt>
-              <dd>{r.publication ? <Citation publication={r.publication} /> : "None"}</dd>
-              <dt>Authors</dt>
-              <dd>
-                {r.definitionalAuthors.length ? (
-                  <ul className={specifierList}>
-                    {r.definitionalAuthors.map((a, i) => (
-                      <li key={i}>
-                        {personName(a)}
-                        {a.email && <span className={styles.muted}> · {a.email}</span>}
-                        {a.orcid && <span className={styles.muted}> · ORCID {a.orcid}</span>}
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  "None"
-                )}
-              </dd>
-              {preexisting && (
-                <>
-                  <dt>Preexisting name</dt>
-                  <dd>
-                    {/* The author only when it isn't simply the publication's authors. */}
-                    {peopleNames(preexisting.authors) !==
-                      peopleNames(preexisting.publication.authors) && (
-                      <div>{peopleNames(preexisting.authors) || "No author"}</div>
-                    )}
-                    {preexisting.publication.title || preexisting.publication.authors.length ? (
-                      <Citation publication={preexisting.publication} />
-                    ) : (
-                      "No publication"
-                    )}
-                    {preexisting.code && (
-                      <div className={styles.muted}>
-                        {preexisting.code === "none" ? "No code" : preexisting.code}
-                      </div>
-                    )}
-                  </dd>
-                </>
-              )}
-              {r.authorComments && (
-                <>
-                  <dt>Comments</dt>
-                  <dd>
-                    <Inline text={r.authorComments} />
-                  </dd>
-                </>
-              )}
-            </dl>
-          </section>
+          <RecordSections registration={r} review />
         </div>
 
-        <div>
+        <div className={styles.sidebar}>
           {transitions.length > 0 && (
             <aside className={styles.aside} aria-labelledby="actions">
               <h2 id="actions">Actions</h2>
               {transitions.map((to) => {
                 const action = ACTIONS[to]!;
+                const blocked = to === "published" && unconfirmable.length > 0;
                 return (
                   <form key={to} action={changeStatusAction} className={styles.action}>
                     <input type="hidden" name="id" value={r.id} />
                     <input type="hidden" name="to" value={to} />
                     <input type="hidden" name="back" value={path} />
-                    <p>{action.explain}</p>
+                    <p>
+                      <Provisions text={action.explain} />
+                    </p>
+                    {blocked && (
+                      <p role="note">
+                        {r.publication
+                          ? `First fill out the publication's ${listOf(unconfirmable)}.`
+                          : "First add the publication."}
+                      </p>
+                    )}
                     <textarea
                       name="comment"
                       aria-label={action.reason ? "Reason" : "Note (optional)"}
                       placeholder={action.reason ? "Reason" : "Note (optional)"}
                       required={action.reason}
+                      disabled={blocked}
                     />
                     <button
                       type="submit"
+                      disabled={blocked}
                       className={button({ variant: action.primary ? undefined : "secondary" })}
                     >
                       {action.label}
@@ -372,6 +275,59 @@ export default async function ReviewRegistrationPage({ params, searchParams }: P
               })}
             </aside>
           )}
+          <aside className={styles.aside} aria-labelledby="registration">
+            <h2 id="registration">Registration</h2>
+            <dl className={styles.registration}>
+              <div>
+                <dt>Registration number</dt>
+                <dd>
+                  {r.number
+                    ? `${r.number.value} (${r.number.permanent ? "permanent" : "temporary"})`
+                    : "None yet"}
+                </dd>
+              </div>
+              <div>
+                <dt>{STATUSES[r.status]}</dt>
+                <dd>{statusDate && <time dateTime={statusDate}>{formatDate(statusDate)}</time>}</dd>
+              </div>
+              <div>
+                <dt>Authors</dt>
+                <dd>
+                  {r.definitionalAuthors.length ? (
+                    <ul className={styles.authors}>
+                      {r.definitionalAuthors.map((a, i) => (
+                        <li key={i}>
+                          {personName(a)}
+                          {a.email && <div className={styles.muted}>{a.email}</div>}
+                          {a.orcid && <div className={styles.muted}>ORCID {a.orcid}</div>}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    "None"
+                  )}
+                </dd>
+              </div>
+              <div>
+                <dt>Submitted by</dt>
+                <dd>{r.submitterId}</dd>
+              </div>
+              <div>
+                <dt>UUID</dt>
+                <dd>
+                  <code>{r.id}</code>
+                </dd>
+              </div>
+              {publicPage && (
+                <div>
+                  <dt>Public page</dt>
+                  <dd>
+                    <Link href={publicPage}>{publicPage}</Link>
+                  </dd>
+                </div>
+              )}
+            </dl>
+          </aside>
           <aside className={styles.aside} aria-labelledby="history">
             <h2 id="history">History</h2>
             {r.history.length ? (

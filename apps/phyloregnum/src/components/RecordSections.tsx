@@ -1,0 +1,210 @@
+import type { Registration } from "@ispn/regnum-schema";
+import { css, cx } from "@ispn/ui/css";
+import { Citation } from "@/components/Citation";
+import { CodeName } from "@/components/CodeName";
+import { Inline } from "@/components/Inline";
+import { Provisions } from "@/components/Provisions";
+import { Phylogeny } from "@/components/ReferencePhylogeny";
+import { CrownClade, Specifier, specifierList } from "@/components/Specifiers";
+import { definitionTypeName, peopleNames } from "@/lib/records";
+
+/** A section of a record, for other sections beside these (e.g. the review page's Validator). */
+export const recordSection = css({
+  "& + &": { marginTop: "10" },
+  "& h2": { marginBottom: "3", color: "heading", fontFamily: "serif", fontSize: "xl" },
+  "& h3": {
+    marginTop: "5",
+    marginBottom: "2",
+    color: "heading",
+    fontSize: "md",
+    fontWeight: "600",
+  },
+});
+
+const styles = {
+  definition: css({
+    margin: "0",
+    paddingInlineStart: "5",
+    borderInlineStart: "3px solid {colors.brand}",
+    fontFamily: "serif",
+    fontSize: "xl",
+    lineHeight: "1.5",
+  }),
+  // Type and specifiers, under the definition text.
+  definitionFields: css({ marginTop: "6" }),
+  // A fixed label column, so the fields line up from one section to the next.
+  fields: css({
+    display: "grid",
+    gridTemplateColumns: { base: "1fr", sm: "8rem minmax(0, 1fr)" },
+    columnGap: "4",
+    rowGap: "2",
+    margin: "0",
+    "& dt": { color: "text.muted", fontSize: "sm", fontWeight: "600", paddingTop: "0.5" },
+    "& dd": { margin: "0" },
+  }),
+  list: css({ margin: "0", paddingInlineStart: "5", "& li + li": { marginTop: "3" } }),
+  muted: css({ color: "text.muted", fontSize: "sm" }),
+};
+
+type Props = {
+  registration: Registration;
+  /**
+   * For reviewers: show what is missing ("None") instead of leaving it out, so a reviewer sees
+   * the gaps.
+   */
+  review?: boolean;
+};
+
+/**
+ * A record's main sections, the same on its public page and its review page: Definition,
+ * Published in, Preexisting name, Reference phylogenies, Diagnostic apomorphies, Comments.
+ */
+export function RecordSections({ registration, review = false }: Props) {
+  const { definition, publication, authorComments, status } = registration;
+  const { specifiers, crownClade, referencePhylogenies: phylogenies } = definition;
+  const preexisting =
+    registration.kind === "name" && registration.name.type === "converted"
+      ? registration.name.preexisting
+      : undefined;
+  const none = <p className={styles.muted}>None.</p>;
+
+  return (
+    <>
+      <section className={recordSection} aria-labelledby="definition">
+        <h2 id="definition">Definition</h2>
+        {definition.text ? (
+          <blockquote className={styles.definition}>
+            <Inline text={definition.text} />
+          </blockquote>
+        ) : (
+          review && none
+        )}
+        {definition.qualifyingClause && (
+          <>
+            <h3>Qualifying clause</h3>
+            <p>
+              <Inline text={definition.qualifyingClause} />
+            </p>
+          </>
+        )}
+        <dl className={cx(styles.fields, styles.definitionFields)}>
+          <dt>Type</dt>
+          <dd>{definitionTypeName(definition)}</dd>
+          {(review || crownClade || specifiers.length > 0) && (
+            <>
+              <dt>Specifiers</dt>
+              <dd>
+                {crownClade || specifiers.length > 0 ? (
+                  <ul className={specifierList}>
+                    {crownClade && <CrownClade {...crownClade} />}
+                    {specifiers.map((specifier, i) => (
+                      <Specifier key={i} specifier={specifier} />
+                    ))}
+                  </ul>
+                ) : (
+                  "None"
+                )}
+              </dd>
+            </>
+          )}
+        </dl>
+      </section>
+
+      {(review || publication) && (
+        <section className={recordSection} aria-labelledby="protologue">
+          <h2 id="protologue">{status === "published" ? "Published in" : "To be published in"}</h2>
+          {publication ? (
+            <p>
+              <Citation publication={publication} />
+            </p>
+          ) : (
+            none
+          )}
+          {status === "registered" && (
+            <p className={styles.muted}>
+              <Provisions text="This name is registered but its publication has not been confirmed, so its registration number is temporary. It is not established until the work is published (Arts. 7.2, 8.1)." />
+            </p>
+          )}
+        </section>
+      )}
+
+      {preexisting && (
+        <section className={recordSection} aria-labelledby="preexisting">
+          <h2 id="preexisting">Preexisting name</h2>
+          <dl className={styles.fields}>
+            {/* Only when it isn't simply the publication's authors, e.g. "Cuvier in Cuvier &
+                Valenciennes" (ICZN Art. 50.1.1). */}
+            {peopleNames(preexisting.authors) !== peopleNames(preexisting.publication.authors) &&
+              (review || preexisting.authors.length > 0) && (
+                <>
+                  <dt>Author</dt>
+                  <dd>{peopleNames(preexisting.authors) || "None"}</dd>
+                </>
+              )}
+            {(review || preexisting.code) && (
+              <>
+                <dt>Code</dt>
+                <dd>
+                  {!preexisting.code || preexisting.code === "none" ? (
+                    "None"
+                  ) : (
+                    <CodeName code={preexisting.code} full />
+                  )}
+                </dd>
+              </>
+            )}
+            {preexisting.publication.title || preexisting.publication.authors.length > 0 ? (
+              <>
+                <dt>Published in</dt>
+                <dd>
+                  <Citation publication={preexisting.publication} />
+                </dd>
+              </>
+            ) : (
+              review && (
+                <>
+                  <dt>Published in</dt>
+                  <dd>None</dd>
+                </>
+              )
+            )}
+          </dl>
+        </section>
+      )}
+
+      {(review || phylogenies.length > 0) && (
+        <section className={recordSection} aria-labelledby="phylogenies">
+          <h2 id="phylogenies">Reference phylogenies</h2>
+          {phylogenies.length > 0 ? (
+            <ol className={styles.list}>
+              {phylogenies.map((phylogeny, i) => (
+                <Phylogeny key={i} phylogeny={phylogeny} />
+              ))}
+            </ol>
+          ) : (
+            none
+          )}
+        </section>
+      )}
+
+      {definition.apomorphyStatement && (
+        // Instead of, or as well as, a reference phylogeny (Art. 9.13).
+        <section className={recordSection} aria-labelledby="apomorphies">
+          <h2 id="apomorphies">Diagnostic apomorphies</h2>
+          <p>
+            <Inline text={definition.apomorphyStatement} />
+          </p>
+        </section>
+      )}
+
+      {authorComments && (
+        <section className={recordSection} aria-labelledby="comments">
+          <h2 id="comments">Comments</h2>
+          <p>
+            <Inline text={authorComments} />
+          </p>
+        </section>
+      )}
+    </>
+  );
+}

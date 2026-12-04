@@ -5,19 +5,15 @@ import { sites } from "@ispn/ui";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { Citation } from "@/components/Citation";
-import { Phylogeny } from "@/components/ReferencePhylogeny";
-import { CrownClade, Specifier, specifierList } from "@/components/Specifiers";
-import { CodeName } from "@/components/CodeName";
 import { CopyButton } from "@/components/CopyButton";
 import { Inline } from "@/components/Inline";
+import { RecordSections } from "@/components/RecordSections";
 import { UnpublishedBadge } from "@/components/UnpublishedBadge";
 import { JsonLd } from "@/components/JsonLd";
 import { formatDate } from "@/lib/dates";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { breadcrumbs, taxonName } from "@/lib/structuredData";
 import {
-  definitionTypeLabel,
   findRecord,
   initialOf,
   isUnpublished,
@@ -73,7 +69,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const styles = {
   page: css({ paddingBlock: "12" }),
   crumbs: css({ color: "text.muted", fontSize: "sm" }),
-  title: css({ marginTop: "2", textStyle: "title", color: "heading", fontStyle: "italic" }),
+  // The name, then "Not yet published" if it applies, wrapping under it on narrow screens.
+  heading: css({
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    columnGap: "4",
+    rowGap: "2",
+    marginTop: "2",
+    fontSize: "sm",
+  }),
+  title: css({ textStyle: "title", color: "heading", fontStyle: "italic" }),
   nameString: css({
     marginTop: "2",
     maxWidth: "measure",
@@ -81,51 +87,12 @@ const styles = {
     fontFamily: "serif",
     fontSize: "lg",
   }),
-  badges: css({ display: "flex", flexWrap: "wrap", gap: "2", marginTop: "4", fontSize: "sm" }),
-  badge: css({
-    paddingInline: "2.5",
-    paddingBlock: "0.5",
-    borderRadius: "full",
-    background: "surface.tint",
-    color: "brand",
-    fontWeight: "600",
-  }),
   layout: css({
     display: "grid",
     gridTemplateColumns: { base: "1fr", lg: "minmax(0, 2fr) minmax(0, 1fr)" },
     gap: { base: "10", lg: "12" },
     marginTop: "10",
     alignItems: "start",
-  }),
-  section: css({
-    "& + &": { marginTop: "10" },
-    "& h2": { marginBottom: "3", color: "heading", fontFamily: "serif", fontSize: "xl" },
-    "& h3": {
-      marginTop: "5",
-      marginBottom: "2",
-      color: "heading",
-      fontSize: "md",
-      fontWeight: "600",
-    },
-  }),
-  definition: css({
-    margin: "0",
-    paddingInlineStart: "5",
-    borderInlineStart: "3px solid {colors.brand}",
-    fontFamily: "serif",
-    fontSize: "xl",
-    lineHeight: "1.5",
-  }),
-  // Type and specifiers, under the definition text.
-  definitionFields: css({ marginTop: "6" }),
-  fields: css({
-    display: "grid",
-    gridTemplateColumns: "max-content minmax(0, 1fr)",
-    columnGap: "4",
-    rowGap: "2",
-    margin: "0",
-    "& dt": { color: "text.muted", fontSize: "sm", fontWeight: "600", paddingTop: "0.5" },
-    "& dd": { margin: "0" },
   }),
   aside: css({
     padding: "5",
@@ -137,8 +104,6 @@ const styles = {
     "& dt": { color: "text.muted", fontWeight: "600" },
     "& dd": { margin: "0", overflowWrap: "anywhere" },
   }),
-  list: css({ margin: "0", paddingInlineStart: "5", "& li + li": { marginTop: "3" } }),
-  muted: css({ color: "text.muted", fontSize: "sm" }),
   sidebar: css({ display: "grid", gap: "6", alignContent: "start" }),
   citation: css({ margin: "0", overflowWrap: "anywhere" }),
   copy: css({ marginTop: "3", paddingBlock: "1", fontSize: "sm" }),
@@ -178,12 +143,8 @@ function citationText(record: RegNumRecord): string {
 
 export default async function RecordPage({ params }: Props) {
   const record = await resolve(params);
-  const { name, definition, publication, definitionalAuthors, authorComments } =
-    record.registration;
+  const { definitionalAuthors } = record.registration;
   const status = latestStatus(record);
-  const { specifiers, crownClade, referencePhylogenies: phylogenies } = definition;
-  const preexisting = name.type === "converted" ? name.preexisting : undefined;
-  const definitionType = definitionTypeLabel(record);
 
   return (
     <article className={cx(container(), styles.page)}>
@@ -202,138 +163,18 @@ export default async function RecordPage({ params }: Props) {
           <Link href="/names">Names</Link> ›{" "}
           <Link href={`/names/${initialOf(record.name)}`}>{initialOf(record.name)}</Link>
         </p>
-        <h1 className={styles.title}>{record.name}</h1>
+        <div className={styles.heading}>
+          <h1 className={styles.title}>{record.name}</h1>
+          {isUnpublished(record) && <UnpublishedBadge />}
+        </div>
         <p className={styles.nameString}>
           <Inline text={nameString(record)} />
-        </p>
-        <p className={styles.badges}>
-          {isUnpublished(record) && <UnpublishedBadge />}
-          <span className={styles.badge}>{NAME_TYPES[name.type]}</span>
-          <span className={styles.badge}>{definitionType}</span>
         </p>
       </header>
 
       <div className={styles.layout}>
         <div>
-          <section className={styles.section} aria-labelledby="definition">
-            <h2 id="definition">Definition</h2>
-            {definition.text && (
-              <blockquote className={styles.definition}>
-                <Inline text={definition.text} />
-              </blockquote>
-            )}
-            {definition.qualifyingClause && (
-              <>
-                <h3>Qualifying clause</h3>
-                <p>
-                  <Inline text={definition.qualifyingClause} />
-                </p>
-              </>
-            )}
-            <dl className={cx(styles.fields, styles.definitionFields)}>
-              <dt>Type</dt>
-              <dd>{definitionType}</dd>
-              {(crownClade || specifiers.length > 0) && (
-                <>
-                  <dt>Specifiers</dt>
-                  <dd>
-                    <ul className={specifierList}>
-                      {crownClade && <CrownClade {...crownClade} />}
-                      {specifiers.map((specifier, i) => (
-                        <Specifier key={i} specifier={specifier} />
-                      ))}
-                    </ul>
-                  </dd>
-                </>
-              )}
-            </dl>
-          </section>
-
-          {publication && (
-            <section className={styles.section} aria-labelledby="protologue">
-              <h2 id="protologue">
-                {isUnpublished(record) ? "To be published in" : "Published in"}
-              </h2>
-              <p>
-                <Citation publication={publication} />
-              </p>
-              {isUnpublished(record) && (
-                <p className={styles.muted}>
-                  This name is registered but its publication has not been confirmed, so its
-                  registration number is temporary. It is not established until the work is
-                  published (Arts. 7.2, 8.1).
-                </p>
-              )}
-            </section>
-          )}
-
-          {preexisting && (
-            <section className={styles.section} aria-labelledby="preexisting">
-              <h2 id="preexisting">Preexisting name</h2>
-              <dl className={styles.fields}>
-                {/* Only when it isn't simply the publication's authors, e.g. "Cuvier in Cuvier &
-                    Valenciennes" (ICZN Art. 50.1.1). */}
-                {preexisting.authors.length > 0 &&
-                  peopleNames(preexisting.authors) !==
-                    peopleNames(preexisting.publication.authors) && (
-                    <>
-                      <dt>Author</dt>
-                      <dd>{peopleNames(preexisting.authors)}</dd>
-                    </>
-                  )}
-                {preexisting.code && (
-                  <>
-                    <dt>Code</dt>
-                    <dd>
-                      {preexisting.code === "none" ? (
-                        "None"
-                      ) : (
-                        <CodeName code={preexisting.code} full />
-                      )}
-                    </dd>
-                  </>
-                )}
-                {(preexisting.publication.title || preexisting.publication.authors.length > 0) && (
-                  <>
-                    <dt>Published in</dt>
-                    <dd>
-                      <Citation publication={preexisting.publication} />
-                    </dd>
-                  </>
-                )}
-              </dl>
-            </section>
-          )}
-
-          {phylogenies.length > 0 && (
-            <section className={styles.section} aria-labelledby="phylogenies">
-              <h2 id="phylogenies">Reference phylogenies</h2>
-              <ol className={styles.list}>
-                {phylogenies.map((phylogeny, i) => (
-                  <Phylogeny key={i} phylogeny={phylogeny} />
-                ))}
-              </ol>
-            </section>
-          )}
-
-          {definition.apomorphyStatement && (
-            // Instead of, or as well as, a reference phylogeny (Art. 9.13).
-            <section className={styles.section} aria-labelledby="apomorphies">
-              <h2 id="apomorphies">Diagnostic apomorphies</h2>
-              <p>
-                <Inline text={definition.apomorphyStatement} />
-              </p>
-            </section>
-          )}
-
-          {authorComments && (
-            <section className={styles.section} aria-labelledby="comments">
-              <h2 id="comments">Comments</h2>
-              <p>
-                <Inline text={authorComments} />
-              </p>
-            </section>
-          )}
+          <RecordSections registration={record.registration} />
         </div>
 
         <div className={styles.sidebar}>

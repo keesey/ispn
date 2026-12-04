@@ -264,9 +264,10 @@ export default function GuidePage() {
             It is recommended (<C to="recommendation-9.4a">Rec. 9.4A</C>) that the wordings provided
             in Arts. <C to="article-9.5">9.5</C>–<C to="article-9.7">9.7</C> and{" "}
             <C to="article-9.9">9.9</C>–<C to="article-9.10">9.10</C> be used; if an alternative
-            wording is used, a standard abbreviated definition (as provided in Arts. 9.5–9.7 and
-            9.9–9.10; see also <C to="note-9.4.1">Note 9.4.1</C>) should be included. Examples of
-            recommended wordings:
+            wording is used, a standard abbreviated definition (as provided in Arts.{" "}
+            <C to="article-9.5">9.5</C>–<C to="article-9.7">9.7</C> and <C to="article-9.9">9.9</C>–
+            <C to="article-9.10">9.10</C>; see also <C to="note-9.4.1">Note 9.4.1</C>) should be
+            included. Examples of recommended wordings:
             <ul>
               <li>minimum-clade definition—“the smallest clade containing A and B”;</li>
               <li>maximum-clade definition—“the largest clade containing A but not Z”;</li>
