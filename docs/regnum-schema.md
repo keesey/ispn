@@ -102,8 +102,9 @@ Two corrections to how the old RegNum stores definitions:
 
 ## People, publications and annotations
 
-- **Authors** of a registration have a name and contact details: email (required), mailing
-  address, phone, fax, home page (App. A), plus an optional ORCID. Contact details are private:
+- **Authors** of a registration have a name and contact details: email (required for each
+  author, as App. A now reads; see the proposed revision below), mailing address, phone, fax,
+  home page (App. A), plus an optional ORCID. Contact details are private:
   never shown on the site or returned by the public API. Rec. 8B expects them to help people
   reach a registrant, so the administrator can use them.
 - **Publications** have every element Art. 9.16 requires of a "direct and unambiguous" citation:
@@ -150,8 +151,9 @@ current site into this model and checks them against the schema and the rules. A
 schema. What fails the rules is missing or inconsistent data, some of it because the old site
 does not show everything publicly:
 
-- **All 752** lack authors' email addresses. The old site does not show them; the export should
-  have them.
+- **All 752** lack authors' email addresses. The old database never recorded them (its export
+  has only authors' names), so no existing record can meet App. A as written; see the proposed
+  revision below.
 - **518** list fewer specifiers than their definition type needs (279 maximum-clade, 239
   minimum-clade). The old site's public view shows only some specifiers; the export should be
   checked for the rest.
@@ -190,3 +192,34 @@ Questions raised in the first draft of this note, with their answers:
    they may never be used in practice.
 5. **Composition and rationale for the choice of name:** not recorded.
 6. **Validation library:** Zod.
+
+## Proposed revision: authors' email addresses (App. A)
+
+_Proposed, not adopted. Nothing in RegNum depends on it: the validator applies App. A as it now
+reads._
+
+**Current text.** App. A's data fields begin: "Contact information (for each author): name\*,
+mailing address, phone number, fax number, email address\*, home page URL", the asterisks marking
+mandatory data. Every author's email address is therefore required.
+
+**Proposed text.** "Contact information (for each author): name\*, mailing address, phone number,
+fax number, email address, home page URL. One author must be designated the corresponding author,
+and that author's email address is required\*."
+
+**Why.**
+
+- RegNum needs a way to reach someone responsible for a registration (Rec. 8B), not every
+  co-author. One corresponding author is what journals require.
+- Collecting co-authors' addresses, often without their knowledge, raises privacy concerns, and
+  keeping them current is impractical.
+- The old RegNum never stored authors' emails. None of the 752 existing registrations meets the
+  current text, and none can be made to without contacting every author.
+- App. A "may be revised more frequently than the main body of the code and without a formal
+  meeting of the CPN" (App. A, introduction), so this needs no change to the Code itself.
+
+**If adopted.**
+
+- The data model marks one author as the corresponding author.
+- The validator requires that author's email, and the others' becomes optional.
+- At the cutover, a registration's corresponding author can be given the submitter's email from
+  the old database's user accounts. Registrations older than those accounts would have none.
