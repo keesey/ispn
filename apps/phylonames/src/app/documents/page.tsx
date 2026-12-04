@@ -162,7 +162,12 @@ export default function DocumentsPage() {
                         <li key={href}>
                           <a className={styles.file} href={href} download>
                             {format}
-                            {size && <span className={styles.size}>{size}</span>}
+                            {size && (
+                              <span className={styles.size}>
+                                <span className={css({ srOnly: true })}>, </span>
+                                {size}
+                              </span>
+                            )}
                           </a>
                         </li>
                       );

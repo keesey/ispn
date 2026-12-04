@@ -8,7 +8,7 @@ const styles = {
     minWidth: "0",
     paddingInline: "3",
     paddingBlock: "2",
-    border: "1px solid {colors.border.strong}",
+    border: "1px solid {colors.border.control}",
     borderRadius: "control",
     background: "surface",
     color: "text",

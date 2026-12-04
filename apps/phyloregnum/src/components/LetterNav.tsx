@@ -20,7 +20,8 @@ const styles = {
     },
     "& a": { textDecoration: "none", _hover: { background: "surface.tint" } },
     "& a[aria-current]": { background: "brand", color: "onBrand" },
-    "& span": { color: "border.strong" },
+    // Letters with no names: muted, not linked, but still readable (text.muted is 6.6:1).
+    "& span": { color: "text.muted", fontWeight: "400" },
   }),
 };
 
@@ -40,7 +41,10 @@ export async function LetterNav({ current }: { current?: string }) {
                 {letter}
               </Link>
             ) : (
-              <span aria-label={`${letter}: no names`}>{letter}</span>
+              <span>
+                {letter}
+                <span className={css({ srOnly: true })}>: no names</span>
+              </span>
             )}
           </li>
         ))}

@@ -38,9 +38,12 @@ function Tags({ specifier }: { specifier: SpecifierData }) {
   ].filter(Boolean);
   return (
     <span className={styles.tags}>
-      {tags.map((tag) => (
+      {/* The tags are boxes beside the name; to a screen reader, a list in parentheses. */}
+      {tags.map((tag, i) => (
         <span key={tag} className={styles.tag}>
+          <span className={css({ srOnly: true })}>{i === 0 ? " (" : ", "}</span>
           {tag}
+          {i === tags.length - 1 && <span className={css({ srOnly: true })}>)</span>}
         </span>
       ))}
     </span>

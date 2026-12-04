@@ -18,6 +18,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/names",
 });
 
+const srOnly = css({ srOnly: true });
+
 const styles = {
   page: css({ paddingBlock: "12" }),
   title: css({ textStyle: "title", color: "heading" }),
@@ -43,7 +45,8 @@ const styles = {
     textDecoration: "none",
     _hover: { borderColor: "brand", background: "surface.raised" },
   }),
-  empty: css({ color: "border.strong", borderStyle: "dashed", _hover: { borderColor: "border" } }),
+  // Not a link: muted, in a dashed box, but still readable (text.muted is 6.6:1).
+  empty: css({ color: "text.muted", borderStyle: "dashed", _hover: { borderColor: "border" } }),
   initial: css({ fontFamily: "serif", fontSize: "2xl", fontWeight: "600" }),
   count: css({ color: "text.muted", fontSize: "sm" }),
 };
@@ -66,12 +69,18 @@ export default async function NamesPage() {
             {records.length ? (
               <Link href={`/names/${letter}`} className={styles.letter}>
                 <span className={styles.initial}>{letter}</span>
-                <span className={styles.count}>{records.length.toLocaleString("en")}</span>
+                <span className={styles.count}>
+                  <span className={srOnly}>: </span>
+                  {records.length.toLocaleString("en")}
+                  <span className={srOnly}>{records.length === 1 ? " name" : " names"}</span>
+                </span>
               </Link>
             ) : (
               <span className={cx(styles.letter, styles.empty)}>
                 <span className={styles.initial}>{letter}</span>
-                <span className={styles.count}>0</span>
+                <span className={styles.count}>
+                  <span className={srOnly}>: </span>0<span className={srOnly}> names</span>
+                </span>
               </span>
             )}
           </li>

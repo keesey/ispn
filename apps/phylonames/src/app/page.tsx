@@ -42,12 +42,12 @@ export default function HomePage() {
             <h1 className={styles.title}>
               The International Society for Phylogenetic Nomenclature
             </h1>
-            <h2 className={styles.lede}>
+            <p className={styles.lede}>
               The <abbr title="International Society for Phylogenetic Nomenclature">ISPN</abbr>{" "}
               encourages the development and use of phylogenetic nomenclature and oversees the
               implementation of a code of rules to govern phylogenetic nomenclature — the{" "}
               <cite>PhyloCode</cite>.
-            </h2>
+            </p>
             <p className={styles.actions}>
               <Link className={button()} href="/code">
                 Read the <cite>PhyloCode</cite>

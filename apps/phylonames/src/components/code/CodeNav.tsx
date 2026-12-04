@@ -1,23 +1,33 @@
 import { css } from "@ispn/ui/css";
-import { codeHref, getToc, type TocEntry } from "@/lib/code";
+import { codeHref, entryName, getToc, type TocEntry } from "@/lib/code";
+
+/**
+ * Every row leaves the same space on its left, and an entry with children has its toggle there:
+ * an arrow, 24px square at least (WCAG 2.5.8), so all labels line up whether or not their row has
+ * one. The toggle is a <summary> of its own, apart from the link: a link inside a <summary> is a
+ * link inside a button, which screen readers flatten or announce confusingly.
+ */
+const GUTTER = "6";
 
 const styles = {
   list: css({
     listStyle: "none",
     margin: "0",
     padding: "0",
-    // Nested lists hang from the arrow of their parent row: the guide line runs under it.
-    "& &": { paddingLeft: "0", marginLeft: "2.5", borderLeft: "1px solid {colors.border}" },
+    // Nested lists hang from the arrow of their parent row: the guide line runs under its middle.
+    "& &": { paddingLeft: "0", marginLeft: "3", borderLeft: "1px solid {colors.border}" },
   }),
-  item: css({ marginBlock: "0.5" }),
-  // Every row leaves the same space on its left (paddingLeft "5"), and a folder's arrow sits in
-  // that space, so all labels line up whether or not their row has an arrow.
-  link: css({
+  item: css({ position: "relative", marginBlock: "0.5" }),
+  details: css({ "&[open] > summary::before": { rotate: "90deg" } }),
+  // A row: the link, or the text of an entry without a page.
+  label: css({
     display: "block",
-    paddingLeft: "5",
+    paddingLeft: GUTTER,
     paddingRight: "2",
     paddingBlock: "1",
     borderRadius: "control",
+  }),
+  link: css({
     color: "text",
     textDecoration: "none",
     _visited: { color: "text" },
@@ -29,40 +39,28 @@ const styles = {
       boxShadow: "inset 3px 0 0 {colors.brand}",
     },
   }),
-  details: css({ "&[open] > summary::before": { rotate: "90deg" } }),
+  // Over the row's left space, in line with its first line of text; the children follow below.
   summary: css({
-    display: "flex",
-    alignItems: "baseline",
-    gap: "1",
-    paddingLeft: "5",
-    paddingRight: "2",
+    position: "absolute",
+    top: "0",
+    left: "0",
+    width: GUTTER,
     paddingBlock: "1",
     borderRadius: "control",
+    color: "text.muted",
+    textAlign: "center",
     cursor: "pointer",
     listStyle: "none",
     "&::-webkit-details-marker": { display: "none" },
     _before: {
       content: '"▸"',
-      flexShrink: "0",
-      // Back into the row's left space: 16px back, 12px wide, then the 4px gap.
-      marginLeft: "-4",
-      width: "3",
-      textAlign: "center",
-      color: "text.muted",
+      display: "inline-block",
       fontSize: "xs",
       transition: "rotate 0.15s",
     },
-    _hover: { background: "surface.tint" },
-    "& > a": { padding: "0", flex: "1" },
-    // When the current page has children (e.g. the Preface), mark the whole row, so the bar sits
-    // at its left edge, before the arrow, like the other current entries. On the link itself it
-    // would fall between the arrow and the text.
-    "&:has(> a[aria-current=page])": {
-      background: "surface.tint",
-      boxShadow: "inset 3px 0 0 {colors.brand}",
-    },
-    "& > a[aria-current=page]": { background: "transparent", boxShadow: "none" },
+    _hover: { background: "surface.tint", color: "link.hover" },
   }),
+  srOnly: css({ srOnly: true }),
 };
 
 function EntryText({ entry }: { entry: TocEntry }) {
@@ -80,29 +78,29 @@ function contains(entry: TocEntry, path: string): boolean {
 
 function Entry({ entry, current }: { entry: TocEntry; current: string }) {
   const isCurrent = entry.path === current;
-  const link = entry.redirect ? (
-    <span>
-      <EntryText entry={entry} />
-    </span>
-  ) : (
-    <a
-      className={styles.link}
-      href={codeHref(entry.path)}
-      aria-current={isCurrent ? "page" : undefined}
-    >
-      <EntryText entry={entry} />
-    </a>
-  );
-
-  if (!entry.children) {
-    return <li className={styles.item}>{link}</li>;
-  }
   return (
     <li className={styles.item}>
-      <details className={styles.details} open={contains(entry, current)}>
-        <summary className={styles.summary}>{link}</summary>
-        <EntryList entries={entry.children} current={current} />
-      </details>
+      {entry.redirect ? (
+        <span className={styles.label}>
+          <EntryText entry={entry} />
+        </span>
+      ) : (
+        <a
+          className={`${styles.label} ${styles.link}`}
+          href={codeHref(entry.path)}
+          aria-current={isCurrent ? "page" : undefined}
+        >
+          <EntryText entry={entry} />
+        </a>
+      )}
+      {entry.children && (
+        <details className={styles.details} open={contains(entry, current)}>
+          <summary className={styles.summary}>
+            <span className={styles.srOnly}>Contents of {entryName(entry)}</span>
+          </summary>
+          <EntryList entries={entry.children} current={current} />
+        </details>
+      )}
     </li>
   );
 }

@@ -114,7 +114,7 @@ const styles = {
   fullNav: css({ display: { base: "none", lg: "block" } }),
   compactNav: css({
     display: { base: "block", lg: "none" },
-    "& > summary": {
+    "& > details > summary": {
       paddingInline: "3",
       paddingBlock: "2",
       borderWidth: "1px",
@@ -126,8 +126,8 @@ const styles = {
       fontWeight: "500",
       listStyle: "none",
     },
-    "& > summary::-webkit-details-marker": { display: "none" },
-    "&[open] > summary": { background: "white/10" },
+    "& > details > summary::-webkit-details-marker": { display: "none" },
+    "& > details[open] > summary": { background: "white/10" },
   }),
   compactList: css({
     position: "absolute",
@@ -188,12 +188,15 @@ export function SiteHeader({
         <nav className={styles.fullNav} aria-label="Main">
           <ul className={styles.list}>{items}</ul>
         </nav>
-        <details className={styles.compactNav}>
-          <summary>Menu</summary>
-          <nav aria-label="Main">
+        {/* The landmark is outside the menu, so it can be found while the menu is closed. Keyed by
+            the path, so the menu is a new, closed one after each navigation: the header stays
+            mounted across client-side navigation, and an open menu would cover the new page. */}
+        <nav className={styles.compactNav} aria-label="Main">
+          <details key={pathname}>
+            <summary>Menu</summary>
             <ul className={cx(styles.list, styles.compactList)}>{items}</ul>
-          </nav>
-        </details>
+          </details>
+        </nav>
       </div>
     </header>
   );

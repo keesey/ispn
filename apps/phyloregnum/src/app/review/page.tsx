@@ -100,6 +100,7 @@ export default async function ReviewPage({ searchParams }: Props) {
           >
             {t.label}
             <span className={styles.count}>
+              <span className={css({ srOnly: true })}>: </span>
               {t.statuses.reduce((n, s) => n + (counts[s] ?? 0), 0).toLocaleString("en")}
             </span>
           </Link>

@@ -25,6 +25,8 @@ export const tokens = defineTokens({
       100: { value: "#eef4f8" },
       200: { value: "#d5dde3" },
       400: { value: "#9fb2bf" },
+      /** 3.5:1 on white: the least for the edges of form controls (WCAG 1.4.11). */
+      500: { value: "#7a8c99" },
       700: { value: "#4f5f6b" },
       900: { value: "#1c2730" },
     },
@@ -88,6 +90,8 @@ export const semanticTokens = defineSemanticTokens({
     border: {
       DEFAULT: { value: "{colors.mist.200}" },
       strong: { value: "{colors.mist.400}" },
+      /** The edge of a text field, select or textarea: 3.5:1 on white, 3.3:1 on raised surfaces. */
+      control: { value: "{colors.mist.500}" },
     },
     brand: {
       DEFAULT: { value: "{colors.logo.blue}" },

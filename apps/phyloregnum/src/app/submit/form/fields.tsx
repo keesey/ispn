@@ -1,8 +1,9 @@
 "use client";
 
 import { css, cx } from "@ispn/ui/css";
-import { useId, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { withProvisions } from "@/components/Provisions";
+import { IssueScope, useIssueProps } from "./issues";
 
 /**
  * The submission form's controls. Each is controlled: it shows `value` and reports changes. An
@@ -27,7 +28,7 @@ export const fieldStyles = {
     width: "100%",
     paddingInline: "2.5",
     paddingBlock: "1.5",
-    border: "1px solid {colors.border}",
+    border: "1px solid {colors.border.control}",
     borderRadius: "control",
     backgroundColor: "surface",
     color: "text",
@@ -85,6 +86,8 @@ interface FieldProps {
   hint?: ReactNode;
   span?: Span;
   required?: boolean;
+  /** Where the validator reports problems with this field, within the IssueScope: "email". */
+  path?: string;
 }
 
 function Field({
@@ -136,7 +139,9 @@ export function TextField(props: TextProps) {
     type = "text",
     autoComplete,
     italic,
+    path,
   } = props;
+  const issueProps = useIssueProps(path, hint ? `${id}-hint` : undefined);
   const change = (value: string) =>
     props.optional ? props.onChange(value === "" ? undefined : value) : props.onChange(value);
   const common = {
@@ -146,7 +151,7 @@ export function TextField(props: TextProps) {
     placeholder,
     autoComplete,
     required,
-    "aria-describedby": hint ? `${id}-hint` : undefined,
+    ...issueProps,
   };
   return (
     <Field label={label} hint={hint} span={span} required={required} id={id}>
@@ -168,14 +173,16 @@ export function SelectField<T extends string>(
     ),
 ) {
   const id = useId();
-  const { label, hint, span, required, options } = props;
+  const { label, hint, span, required, options, path } = props;
+  const issueProps = useIssueProps(path, hint ? `${id}-hint` : undefined);
   return (
     <Field label={label} hint={hint} span={span} required={required} id={id}>
       <select
         id={id}
         className={cx(fieldStyles.control, fieldStyles.select)}
         value={props.value ?? ""}
-        aria-describedby={hint ? `${id}-hint` : undefined}
+        required={required}
+        {...issueProps}
         onChange={(e) => {
           const value = e.target.value as T;
           if (props.optional) props.onChange(e.target.value === "" ? undefined : value);
@@ -303,33 +310,88 @@ export const lists = {
   },
 };
 
+/** What a list editor last did, for the announcement and to put focus back where it belongs. */
+type ListAction =
+  | { kind: "move"; to: number; by: -1 | 1 }
+  | { kind: "remove"; at: number }
+  | { kind: "add"; at: number };
+
 /**
  * A list of items edited in place, each in a box with its title (if any) and buttons to move it
  * up or down and remove it, and a button to add another.
+ *
+ * Each item is a group named by `noun` and its position ("Author 2"), and its buttons name it
+ * ("Remove author 2"). A change is announced, and focus follows the item: to its button in its
+ * new place after a move (or the other one, if that end of the list disables it), to the item
+ * after a removed one (or the add button), to a new item.
  */
 export function ListEditor<T>({
   items,
   onChange,
   title,
+  noun,
   addLabel,
   create,
   render,
   ordered = true,
   minimum = 0,
+  path,
 }: {
   items: T[];
   onChange: (items: T[]) => void;
   title?: (item: T, i: number) => ReactNode;
+  /** What each item is, in lowercase: "author", "specifier". */
+  noun: string;
   addLabel: string;
   create: () => T;
   render: (item: T, change: (item: T) => void, i: number) => ReactNode;
   ordered?: boolean;
   minimum?: number;
+  /** Where the validator reports problems with the items: "definition.specifiers". */
+  path?: string;
 }) {
+  const root = useRef<HTMLDivElement>(null);
+  const [action, setAction] = useState<ListAction>();
+  const [message, setMessage] = useState("");
+  const name = (i: number) => `${noun} ${i + 1}`;
+  const Name = (i: number) => `${noun.charAt(0).toUpperCase()}${noun.slice(1)} ${i + 1}`;
+
+  const act = (next: T[], done: ListAction, said: string) => {
+    onChange(next);
+    setAction(done);
+    setMessage(said);
+  };
+
+  // Once the list has changed, put focus where the action leaves the reader.
+  useEffect(() => {
+    if (!action || !root.current) return;
+    const find = (selector: string) =>
+      root.current!.querySelector<HTMLElement>(selector) ?? undefined;
+    const enabled = (el: HTMLElement | undefined) =>
+      el && !(el as HTMLButtonElement).disabled ? el : undefined;
+    let target: HTMLElement | undefined;
+    if (action.kind === "move") {
+      const at = `[data-list-item="${action.to}"]`;
+      const same = action.by < 0 ? "up" : "down";
+      const other = action.by < 0 ? "down" : "up";
+      target =
+        enabled(find(`${at} [data-list-action="${same}"]`)) ??
+        enabled(find(`${at} [data-list-action="${other}"]`)) ??
+        find(at);
+    } else if (action.kind === "remove") {
+      target = find(`[data-list-item="${Math.min(action.at, items.length - 1)}"]`);
+      if (!target) target = find(`[data-list-action="add"]`);
+    } else {
+      target = find(`[data-list-item="${action.at}"]`);
+    }
+    target?.focus();
+    setAction(undefined);
+  }, [action, items.length]);
+
   return (
-    <div>
+    <div ref={root}>
       {items.map((item, i) => (
-        <div key={i} className={listStyles.item}>
+        <ListItem key={i} index={i} label={Name(i)} path={path}>
           <div className={listStyles.head}>
             {title && <h4>{title(item, i)}</h4>}
             <div className={listStyles.controls}>
@@ -339,8 +401,15 @@ export function ListEditor<T>({
                     type="button"
                     className={fieldStyles.small}
                     disabled={i === 0}
-                    onClick={() => onChange(lists.move(items, i, -1))}
-                    aria-label="Move up"
+                    data-list-action="up"
+                    onClick={() =>
+                      act(
+                        lists.move(items, i, -1),
+                        { kind: "move", to: i - 1, by: -1 },
+                        `Moved ${name(i)} up. It is now ${name(i - 1)} of ${items.length}.`,
+                      )
+                    }
+                    aria-label={`Move ${name(i)} up`}
                   >
                     ↑
                   </button>
@@ -348,8 +417,15 @@ export function ListEditor<T>({
                     type="button"
                     className={fieldStyles.small}
                     disabled={i === items.length - 1}
-                    onClick={() => onChange(lists.move(items, i, 1))}
-                    aria-label="Move down"
+                    data-list-action="down"
+                    onClick={() =>
+                      act(
+                        lists.move(items, i, 1),
+                        { kind: "move", to: i + 1, by: 1 },
+                        `Moved ${name(i)} down. It is now ${name(i + 1)} of ${items.length}.`,
+                      )
+                    }
+                    aria-label={`Move ${name(i)} down`}
                   >
                     ↓
                   </button>
@@ -359,22 +435,78 @@ export function ListEditor<T>({
                 type="button"
                 className={fieldStyles.small}
                 disabled={items.length <= minimum}
-                onClick={() => onChange(lists.remove(items, i))}
+                onClick={() =>
+                  act(
+                    lists.remove(items, i),
+                    { kind: "remove", at: i },
+                    `Removed ${name(i)}. ${items.length - 1} left.`,
+                  )
+                }
+                aria-label={`Remove ${name(i)}`}
               >
                 Remove
               </button>
             </div>
           </div>
-          {render(item, (next) => onChange(lists.replace(items, i, next)), i)}
-        </div>
+          {path === undefined ? (
+            render(item, (next) => onChange(lists.replace(items, i, next)), i)
+          ) : (
+            <IssueScope path={`${path}[${i}]`}>
+              {render(item, (next) => onChange(lists.replace(items, i, next)), i)}
+            </IssueScope>
+          )}
+        </ListItem>
       ))}
       <button
         type="button"
         className={cx(fieldStyles.small, listStyles.add)}
-        onClick={() => onChange([...items, create()])}
+        data-list-action="add"
+        onClick={() =>
+          act(
+            [...items, create()],
+            { kind: "add", at: items.length },
+            `Added ${name(items.length)}.`,
+          )
+        }
       >
         + {addLabel}
       </button>
+      <span role="status" className={css({ srOnly: true })}>
+        {message}
+      </span>
+    </div>
+  );
+}
+
+/**
+ * One item of a ListEditor: a group named by its noun and position (titles, such as "Internal
+ * species", can repeat), and described
+ * by the problems the validator finds with it. Focusable from script, so focus can land on it.
+ */
+function ListItem({
+  index,
+  label,
+  path,
+  children,
+}: {
+  index: number;
+  label: string;
+  path?: string;
+  children: ReactNode;
+}) {
+  const { "aria-describedby": describedBy } = useIssueProps(
+    path === undefined ? undefined : `${path}[${index}]`,
+  );
+  return (
+    <div
+      className={listStyles.item}
+      role="group"
+      aria-label={label}
+      aria-describedby={describedBy}
+      tabIndex={-1}
+      data-list-item={index}
+    >
+      {children}
     </div>
   );
 }

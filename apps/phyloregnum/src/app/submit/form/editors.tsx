@@ -13,6 +13,7 @@ import { css } from "@ispn/ui/css";
 import { Provisions } from "@/components/Provisions";
 import { speciesShown, speciesTyped } from "./species";
 import { Checkbox, fieldStyles, ListEditor, SelectField, TextField } from "./fields";
+import { IssueScope, useIssueProps } from "./issues";
 
 /** Editors for the parts of a registration that recur: people, publications, specifiers. */
 
@@ -43,18 +44,26 @@ export function PeopleEditor({
   people,
   onChange,
   required,
+  path,
 }: {
   label: string;
   /** What each person is, for the add button: "Author", "Editor". */
   noun?: string;
   people: PersonName[];
   onChange: (people: PersonName[]) => void;
+  /** At least one name is needed: the first surname is marked required. */
   required?: boolean;
+  /** Where the validator reports a problem with the whole list: "name.preexisting.authors". */
+  path?: string;
 }) {
   const shown: PersonName[] = people.length ? people : [{ family: "" }];
   const article = /^[AEIOU]/i.test(noun) ? "an" : "a";
+  const issueProps = useIssueProps(path);
   return (
-    <fieldset className={css({ gridColumn: { md: "span 6" } })}>
+    <fieldset
+      className={css({ gridColumn: { md: "span 6" } })}
+      aria-describedby={issueProps["aria-describedby"]}
+    >
       <legend className={peopleStyles.label}>
         {label}
         {required && <span aria-hidden> *</span>}
@@ -62,13 +71,15 @@ export function PeopleEditor({
       <ListEditor<PersonName>
         items={shown}
         onChange={onChange}
+        noun={noun.toLowerCase()}
         addLabel={`Add ${article} ${noun.toLowerCase()}`}
         create={() => ({ family: "" })}
         minimum={1}
-        render={(p, change) => (
+        render={(p, change, i) => (
           <div className={fieldStyles.grid}>
             <TextField
               label="Surname"
+              required={required && i === 0}
               span={3}
               value={p.family}
               onChange={(family) => change({ ...p, family })}
@@ -125,6 +136,7 @@ export function AuthorEditor({
         type="email"
         required
         span={3}
+        path="email"
         value={a.email}
         onChange={(email) => set({ email })}
         hint="Private: only RegNum's administrators see it."
@@ -209,6 +221,7 @@ export function PublicationEditor({
         optional
         span={2}
         placeholder="2020 or 2020-04-29"
+        path="date"
         value={p.date}
         onChange={(date) => set({ date })}
         hint="Year, or the full publication date."
@@ -218,6 +231,7 @@ export function PublicationEditor({
         optional
         span={2}
         placeholder="b"
+        path="yearSuffix"
         value={p.yearSuffix}
         onChange={(yearSuffix) => set({ yearSuffix })}
         hint='The "b" of "1825b", if any.'
@@ -631,10 +645,12 @@ export function PhylogenyEditor({
       />
       {p.publication && (
         <div className={css({ gridColumn: { md: "span 6" } })}>
-          <PublicationEditor
-            publication={p.publication}
-            onChange={(publication) => set({ publication })}
-          />
+          <IssueScope path="publication">
+            <PublicationEditor
+              publication={p.publication}
+              onChange={(publication) => set({ publication })}
+            />
+          </IssueScope>
         </div>
       )}
       <TextField

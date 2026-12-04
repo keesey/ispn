@@ -32,6 +32,7 @@ import {
   specifierTitle,
 } from "./editors";
 import { Checkbox, fieldStyles, ListEditor, RadioField, SelectField, TextField } from "./fields";
+import { IssueProvider, IssueScope } from "./issues";
 
 /**
  * The submission form: a name registration (new or converted name), edited in the browser and
@@ -114,6 +115,9 @@ const SECTIONS = [
 
 type SectionId = (typeof SECTIONS)[number]["id"];
 
+/** An issue with the id of its entry in its section's list, which its field points to. */
+type ListedIssue = Issue & { id: string };
+
 function sectionOf(issue: Issue): SectionId | undefined {
   return SECTIONS.find((s) => s.paths.some((p: string) => issue.path.startsWith(p)))?.id;
 }
@@ -186,7 +190,7 @@ function Section({
   id: SectionId;
   title: string;
   intro?: ReactNode;
-  issues: Issue[];
+  issues: ListedIssue[];
   children: ReactNode;
 }) {
   return (
@@ -195,8 +199,8 @@ function Section({
       {intro && <p>{withProvisions(intro)}</p>}
       {issues.length > 0 && (
         <ul className={styles.issues}>
-          {issues.map((issue, i) => (
-            <li key={i}>
+          {issues.map((issue) => (
+            <li key={issue.id} id={issue.id}>
               {issue.severity === "warning" ? "Check: " : ""}
               <Provisions text={issue.message} />{" "}
               {issue.provision !== "Schema" && (
@@ -228,23 +232,25 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
   const [dirty, setDirty] = useState(false);
   const [pending, startTransition] = useTransition();
 
-  const issues = useMemo(
+  const issues = useMemo<ListedIssue[]>(
     () =>
-      validateRegistration(r).map((issue) =>
-        // The name's authors are the publication's unless the submitter says otherwise, so
+      validateRegistration(r).map((issue, i) => ({
+        id: `issue-${i}`,
+        ...// The name's authors are the publication's unless the submitter says otherwise, so
         // what's missing is the publication's.
-        !ownAuthors && issue.path === "name.preexisting.authors"
+        (!ownAuthors && issue.path === "name.preexisting.authors"
           ? {
               ...issue,
               message:
                 "Required: the authors of the publication where the name was first published, who are taken to be the name's authors.",
             }
-          : issue,
-      ),
+          : issue),
+      })),
     [r, ownAuthors],
   );
   const errors = issues.filter((i) => i.severity === "error");
-  const issuesIn = (id: SectionId) => (checked ? issues.filter((i) => sectionOf(i) === id) : []);
+  const shown = checked ? issues : [];
+  const issuesIn = (id: SectionId) => shown.filter((i) => sectionOf(i) === id);
 
   const update = (change: Partial<NameRegistration>) => {
     setR((current) => ({ ...current, ...change }));
@@ -312,6 +318,8 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
   });
 
   function save(submit: boolean) {
+    // The buttons are aria-disabled rather than disabled, so they keep focus; they still do nothing.
+    if (pending || (submit && errors.length > 0)) return;
     setChecked(true);
     startTransition(async () => {
       const saved = await (submit ? submitAction : saveDraftAction)(content());
@@ -328,6 +336,14 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
   }
 
   const crown = CLADE_CATEGORY[r.definition.type] === "crown";
+
+  // What saving found: what is still needed, by section, or that it can be submitted.
+  const neededIn = SECTIONS.filter((s) => errors.some((i) => sectionOf(i) === s.id)).map(
+    (s) => s.title,
+  );
+  const savedMessage = errors.length
+    ? `Saved. ${errors.length} ${errors.length === 1 ? "thing is" : "things are"} needed before it can be submitted${neededIn.length ? `, in ${neededIn.join(", ")}` : ""}.`
+    : "Saved. It can be submitted for review.";
   const definitionHint = DEFINITION_TYPES.find(([type]) => type === r.definition.type)?.[2];
   const name = r.name;
 
@@ -342,313 +358,332 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
         save(false);
       }}
     >
-      <div>
-        <Section id="name" title="Name" issues={issuesIn("name")}>
-          <div className={fieldStyles.grid}>
-            <TextField
-              label="Clade name"
-              required
-              autoComplete="off"
-              italic
-              span={3}
-              value={name.spelling}
-              onChange={(spelling) => setName({ ...name, spelling })}
-              hint="One word with an initial capital (Art. 17.1)."
-            />
-            <RadioField
-              label="Type"
-              options={[
-                ["new", "New clade name", "not previously published"],
-                ["converted", "Converted clade name", "a preexisting name (Art. 9.2)"],
-              ]}
-              value={name.type === "converted" ? "converted" : "new"}
-              onChange={(type) => {
-                setOwnAuthors(false);
-                setName(
-                  type === "converted"
-                    ? {
-                        type: "converted",
-                        spelling: name.spelling,
-                        preexisting: {
+      <IssueProvider issues={shown}>
+        <div>
+          <Section id="name" title="Name" issues={issuesIn("name")}>
+            <div className={fieldStyles.grid}>
+              <TextField
+                label="Clade name"
+                required
+                autoComplete="off"
+                italic
+                span={3}
+                path="name.spelling"
+                value={name.spelling}
+                onChange={(spelling) => setName({ ...name, spelling })}
+                hint="One word with an initial capital (Art. 17.1)."
+              />
+              <RadioField
+                label="Type"
+                options={[
+                  ["new", "New clade name", "not previously published"],
+                  ["converted", "Converted clade name", "a preexisting name (Art. 9.2)"],
+                ]}
+                value={name.type === "converted" ? "converted" : "new"}
+                onChange={(type) => {
+                  setOwnAuthors(false);
+                  setName(
+                    type === "converted"
+                      ? {
+                          type: "converted",
                           spelling: name.spelling,
-                          authors: [],
-                          publication: emptyPublication(),
-                          links: [],
-                        },
-                      }
-                    : { type: "new", spelling: name.spelling },
-                );
-              }}
-            />
-          </div>
-          {result?.ok && result.sameSpelling.length > 0 && (
-            <aside className={note()} style={{ marginTop: "1rem" }} role="status">
-              Other registrations of this spelling:{" "}
-              {result.sameSpelling
-                .map((s) => (s.number ? `${s.spelling} (${s.number}, ${s.status})` : s.status))
-                .join("; ")}
-              <Provisions text=". A name may not be a homonym of an established one (Art. 13.4). If it is the same clade, check that it isn’t already registered." />
-            </aside>
-          )}
-          {name.type === "converted" && (
-            <div style={{ marginTop: "1.5rem" }}>
-              <h3 className={css({ fontWeight: "600", color: "heading", marginBottom: "3" })}>
-                Preexisting name
-              </h3>
-              <div className={fieldStyles.grid}>
-                <TextField
-                  label="Spelling"
-                  required
-                  span={3}
-                  value={name.preexisting.spelling}
-                  onChange={(spelling) =>
-                    setName({ ...name, preexisting: { ...name.preexisting, spelling } })
-                  }
-                  hint="Usually the same as the converted name."
-                />
-                <SelectField<RankBasedCode | "none">
-                  label="Governing code"
-                  required
-                  optional
-                  span={3}
-                  options={PREEXISTING_CODES}
-                  value={name.preexisting.code}
-                  onChange={(code) =>
-                    setName({ ...name, preexisting: { ...name.preexisting, code } })
-                  }
-                />
-                <div className={styles.block}>
-                  <h4 className={css({ fontWeight: "600", fontSize: "sm", marginBlock: "2" })}>
-                    Where it was first published
-                  </h4>
-                  <PublicationEditor
-                    publication={name.preexisting.publication}
-                    onChange={(publication) =>
+                          preexisting: {
+                            spelling: name.spelling,
+                            authors: [],
+                            publication: emptyPublication(),
+                            links: [],
+                          },
+                        }
+                      : { type: "new", spelling: name.spelling },
+                  );
+                }}
+              />
+            </div>
+            {result?.ok && result.sameSpelling.length > 0 && (
+              <aside className={note()} style={{ marginTop: "1rem" }} role="status">
+                Other registrations of this spelling:{" "}
+                {result.sameSpelling
+                  .map((s) => (s.number ? `${s.spelling} (${s.number}, ${s.status})` : s.status))
+                  .join("; ")}
+                <Provisions text=". A name may not be a homonym of an established one (Art. 13.4). If it is the same clade, check that it isn’t already registered." />
+              </aside>
+            )}
+            {name.type === "converted" && (
+              <div style={{ marginTop: "1.5rem" }}>
+                <h3 className={css({ fontWeight: "600", color: "heading", marginBottom: "3" })}>
+                  Preexisting name
+                </h3>
+                <div className={fieldStyles.grid}>
+                  <TextField
+                    label="Spelling"
+                    required
+                    span={3}
+                    value={name.preexisting.spelling}
+                    onChange={(spelling) =>
+                      setName({ ...name, preexisting: { ...name.preexisting, spelling } })
+                    }
+                    hint="Usually the same as the converted name."
+                  />
+                  <SelectField<RankBasedCode | "none">
+                    label="Governing code"
+                    required
+                    optional
+                    span={3}
+                    options={PREEXISTING_CODES}
+                    path="name.preexisting.code"
+                    value={name.preexisting.code}
+                    onChange={(code) =>
+                      setName({ ...name, preexisting: { ...name.preexisting, code } })
+                    }
+                  />
+                  <div className={styles.block}>
+                    <h4 className={css({ fontWeight: "600", fontSize: "sm", marginBlock: "2" })}>
+                      Where it was first published
+                    </h4>
+                    <IssueScope path="name.preexisting.publication">
+                      <PublicationEditor
+                        publication={name.preexisting.publication}
+                        onChange={(publication) =>
+                          setName({
+                            ...name,
+                            preexisting: {
+                              ...name.preexisting,
+                              publication,
+                              // Unless the name has its own authors, they are the publication's.
+                              ...(ownAuthors ? {} : { authors: publication.authors }),
+                            },
+                          })
+                        }
+                      />
+                    </IssueScope>
+                  </div>
+                  <Checkbox
+                    label="Check this if the authors of the preexisting name are different from the authors of the publication."
+                    checked={ownAuthors}
+                    onChange={(checked) => {
+                      setOwnAuthors(checked);
+                      // Either way, start from the publication's authors: to adjust them
+                      // ("Cuvier in Cuvier & Valenciennes"), or to use them as they are.
                       setName({
                         ...name,
                         preexisting: {
                           ...name.preexisting,
-                          publication,
-                          // Unless the name has its own authors, they are the publication's.
-                          ...(ownAuthors ? {} : { authors: publication.authors }),
+                          authors: name.preexisting.publication.authors,
                         },
-                      })
-                    }
+                      });
+                    }}
                   />
+                  {ownAuthors && (
+                    <PeopleEditor
+                      label="Author(s) of the preexisting name"
+                      required
+                      path="name.preexisting.authors"
+                      people={name.preexisting.authors}
+                      onChange={(authors) =>
+                        setName({ ...name, preexisting: { ...name.preexisting, authors } })
+                      }
+                    />
+                  )}
                 </div>
-                <Checkbox
-                  label="Check this if the authors of the preexisting name are different from the authors of the publication."
-                  checked={ownAuthors}
-                  onChange={(checked) => {
-                    setOwnAuthors(checked);
-                    // Either way, start from the publication's authors: to adjust them
-                    // ("Cuvier in Cuvier & Valenciennes"), or to use them as they are.
-                    setName({
-                      ...name,
-                      preexisting: {
-                        ...name.preexisting,
-                        authors: name.preexisting.publication.authors,
-                      },
-                    });
-                  }}
-                />
-                {ownAuthors && (
-                  <PeopleEditor
-                    label="Author(s) of the preexisting name"
-                    required
-                    people={name.preexisting.authors}
-                    onChange={(authors) =>
-                      setName({ ...name, preexisting: { ...name.preexisting, authors } })
-                    }
-                  />
-                )}
               </div>
-            </div>
-          )}
-        </Section>
-
-        <Section
-          id="authors"
-          title="Authors"
-          issues={issuesIn("authors")}
-          intro="The authors of the definition, in order. For a new name they are also its authors (Art. 19.1). Contact details are private."
-        >
-          <ListEditor
-            items={r.definitionalAuthors}
-            onChange={(definitionalAuthors) => update({ definitionalAuthors })}
-            addLabel="Add an author"
-            create={() => ({ family: "", email: "" })}
-            minimum={1}
-            render={(a, change) => <AuthorEditor author={a} onChange={change} />}
-          />
-        </Section>
-
-        <Section id="definition" title="Definition" issues={issuesIn("definition")}>
-          <div className={fieldStyles.grid}>
-            <SelectField
-              label="Definition type"
-              options={DEFINITION_TYPES.map(([type, label]) => [type, label] as const)}
-              value={r.definition.type}
-              onChange={(type) =>
-                setDefinition({
-                  type,
-                  ...(type === "crown-based-total-clade" ? {} : { crownClade: undefined }),
-                })
-              }
-              hint={definitionHint}
-            />
-            {r.definition.type === "ad-hoc" && (
-              <TextField
-                label="Kind of definition"
-                required
-                optional
-                value={r.definition.typeDescription}
-                onChange={(typeDescription) => setDefinition({ typeDescription })}
-              />
             )}
-            {r.definition.type === "crown-based-total-clade" && (
-              <TextField
-                label="Registration number of the crown clade's name"
-                required
-                optional
-                span={3}
-                value={r.definition.crownClade?.number?.toString()}
-                onChange={(value) => {
-                  const number = Number(value);
-                  setDefinition({
-                    crownClade:
-                      value && Number.isInteger(number) && number > 0
-                        ? { id: "", number }
-                        : undefined,
-                  });
-                }}
-                hint="The crown clade's name must be registered (Arts. 10.4, 10.5)."
-              />
-            )}
-            <TextField
-              label="Definition"
-              required
-              multiline
-              value={r.definition.text}
-              onChange={(text) => setDefinition({ text })}
-              hint="As it will be published, in English or Latin (Art. 9.3). Put taxon names between underscores for italics."
-            />
-            {abbreviatedField}
-            <TextField
-              label="Qualifying clause"
-              optional
-              value={r.definition.qualifyingClause}
-              onChange={(qualifyingClause) => setDefinition({ qualifyingClause })}
-              hint="If the definition has one (Art. 11.12)."
-            />
-            {crown && (
-              <TextField
-                label='What "extant" means'
-                optional
-                multiline
-                value={r.definition.extantMeaning}
-                onChange={(extantMeaning) => setDefinition({ extantMeaning })}
-                hint="If the definition says (Arts. 9.11, 9.12)."
-              />
-            )}
-          </div>
-        </Section>
+          </Section>
 
-        {r.definition.type !== "crown-based-total-clade" && (
           <Section
-            id="specifiers"
-            title="Specifiers"
-            issues={issuesIn("specifiers")}
-            intro="The species, specimens and apomorphies the definition refers to (Art. 11)."
+            id="authors"
+            title="Authors"
+            issues={issuesIn("authors")}
+            intro="The authors of the definition, in order. For a new name they are also its authors (Art. 19.1). Contact details are private."
           >
             <ListEditor
-              items={r.definition.specifiers}
-              onChange={(specifiers) => setDefinition({ specifiers })}
-              title={specifierTitle}
-              addLabel="Add a specifier"
-              create={() =>
-                emptySpecifier(
-                  "species",
-                  r.definition.specifiers.some((s) => s.role === "internal") &&
-                    /^maximum/.test(r.definition.type)
-                    ? "external"
-                    : "internal",
-                  crown ? true : undefined,
-                )
-              }
-              render={(s, change) => (
-                <SpecifierEditor specifier={s} onChange={change} crown={crown} />
-              )}
+              items={r.definitionalAuthors}
+              onChange={(definitionalAuthors) => update({ definitionalAuthors })}
+              noun="author"
+              path="definitionalAuthors"
+              addLabel="Add an author"
+              create={() => ({ family: "", email: "" })}
+              minimum={1}
+              render={(a, change) => <AuthorEditor author={a} onChange={change} />}
             />
           </Section>
-        )}
 
-        <Section
-          id="phylogeny"
-          title="Reference phylogeny"
-          issues={issuesIn("phylogeny")}
-          intro="The phylogeny/ies that provide the context for application of the definition, with the primary phylogeny listed first. If there are no relevant published phylogenies, a statement about the distribution of apomorphies supporting the clade may be provided instead. (Art. 9.13, Rec. 9.13B)"
-        >
-          <ListEditor
-            items={r.definition.referencePhylogenies}
-            onChange={(referencePhylogenies) => setDefinition({ referencePhylogenies })}
-            title={(_, i) => (i === 0 ? "Primary reference phylogeny" : `Phylogeny ${i + 1}`)}
-            addLabel="Add a reference phylogeny"
-            create={() => ({ publication: emptyPublication() })}
-            render={(p, change) => <PhylogenyEditor phylogeny={p} onChange={change} />}
-          />
-          {!r.definition.referencePhylogenies.length && (
-            <div className={fieldStyles.grid} style={{ marginTop: "1.5rem" }}>
-              <TextField
-                label="Distribution of supporting apomorphies"
-                multiline
-                optional
-                value={r.definition.apomorphyStatement}
-                onChange={(apomorphyStatement) => setDefinition({ apomorphyStatement })}
-                hint="Only if no reference phylogeny is cited (Art. 9.13)."
+          <Section id="definition" title="Definition" issues={issuesIn("definition")}>
+            <div className={fieldStyles.grid}>
+              <SelectField
+                label="Definition type"
+                path="definition.type"
+                options={DEFINITION_TYPES.map(([type, label]) => [type, label] as const)}
+                value={r.definition.type}
+                onChange={(type) =>
+                  setDefinition({
+                    type,
+                    ...(type === "crown-based-total-clade" ? {} : { crownClade: undefined }),
+                  })
+                }
+                hint={definitionHint}
               />
+              {r.definition.type === "ad-hoc" && (
+                <TextField
+                  label="Kind of definition"
+                  required
+                  optional
+                  path="definition.typeDescription"
+                  value={r.definition.typeDescription}
+                  onChange={(typeDescription) => setDefinition({ typeDescription })}
+                />
+              )}
+              {r.definition.type === "crown-based-total-clade" && (
+                <TextField
+                  label="Registration number of the crown clade's name"
+                  required
+                  optional
+                  path="definition.crownClade"
+                  span={3}
+                  value={r.definition.crownClade?.number?.toString()}
+                  onChange={(value) => {
+                    const number = Number(value);
+                    setDefinition({
+                      crownClade:
+                        value && Number.isInteger(number) && number > 0
+                          ? { id: "", number }
+                          : undefined,
+                    });
+                  }}
+                  hint="The crown clade's name must be registered (Arts. 10.4, 10.5)."
+                />
+              )}
+              <TextField
+                label="Definition"
+                required
+                multiline
+                path="definition.text"
+                value={r.definition.text}
+                onChange={(text) => setDefinition({ text })}
+                hint="As it will be published, in English or Latin (Art. 9.3). Put taxon names between underscores for italics."
+              />
+              {abbreviatedField}
+              <TextField
+                label="Qualifying clause"
+                optional
+                value={r.definition.qualifyingClause}
+                onChange={(qualifyingClause) => setDefinition({ qualifyingClause })}
+                hint="If the definition has one (Art. 11.12)."
+              />
+              {crown && (
+                <TextField
+                  label='What "extant" means'
+                  optional
+                  multiline
+                  value={r.definition.extantMeaning}
+                  onChange={(extantMeaning) => setDefinition({ extantMeaning })}
+                  hint="If the definition says (Arts. 9.11, 9.12)."
+                />
+              )}
             </div>
-          )}
-        </Section>
+          </Section>
 
-        <Section
-          id="publication"
-          title="Publication"
-          issues={issuesIn("publication")}
-          intro="Names may be registered before the work establishing them is published. The registration number stays temporary until it is, and you confirm the published definition matches (Art. 8.1)."
-        >
-          <div className={fieldStyles.grid}>
-            <Checkbox
-              label="The work establishing this name is already published or in press"
-              checked={!!r.publication}
-              onChange={(published) =>
-                update({ publication: published ? emptyPublication() : undefined })
-              }
+          {r.definition.type !== "crown-based-total-clade" && (
+            <Section
+              id="specifiers"
+              title="Specifiers"
+              issues={issuesIn("specifiers")}
+              intro="The species, specimens and apomorphies the definition refers to (Art. 11)."
+            >
+              <ListEditor
+                items={r.definition.specifiers}
+                onChange={(specifiers) => setDefinition({ specifiers })}
+                title={specifierTitle}
+                noun="specifier"
+                path="definition.specifiers"
+                addLabel="Add a specifier"
+                create={() =>
+                  emptySpecifier(
+                    "species",
+                    r.definition.specifiers.some((s) => s.role === "internal") &&
+                      /^maximum/.test(r.definition.type)
+                      ? "external"
+                      : "internal",
+                    crown ? true : undefined,
+                  )
+                }
+                render={(s, change) => (
+                  <SpecifierEditor specifier={s} onChange={change} crown={crown} />
+                )}
+              />
+            </Section>
+          )}
+
+          <Section
+            id="phylogeny"
+            title="Reference phylogeny"
+            issues={issuesIn("phylogeny")}
+            intro="The phylogeny/ies that provide the context for application of the definition, with the primary phylogeny listed first. If there are no relevant published phylogenies, a statement about the distribution of apomorphies supporting the clade may be provided instead. (Art. 9.13, Rec. 9.13B)"
+          >
+            <ListEditor
+              items={r.definition.referencePhylogenies}
+              onChange={(referencePhylogenies) => setDefinition({ referencePhylogenies })}
+              title={(_, i) => (i === 0 ? "Primary reference phylogeny" : `Phylogeny ${i + 1}`)}
+              noun="phylogeny"
+              path="definition.referencePhylogenies"
+              addLabel="Add a reference phylogeny"
+              create={() => ({ publication: emptyPublication() })}
+              render={(p, change) => <PhylogenyEditor phylogeny={p} onChange={change} />}
             />
-            {r.publication && (
-              <div className={styles.block}>
-                <PublicationEditor
-                  publication={r.publication}
-                  onChange={(publication) => update({ publication })}
+            {!r.definition.referencePhylogenies.length && (
+              <div className={fieldStyles.grid} style={{ marginTop: "1.5rem" }}>
+                <TextField
+                  label="Distribution of supporting apomorphies"
+                  multiline
+                  optional
+                  value={r.definition.apomorphyStatement}
+                  onChange={(apomorphyStatement) => setDefinition({ apomorphyStatement })}
+                  hint="Only if no reference phylogeny is cited (Art. 9.13)."
                 />
               </div>
             )}
-          </div>
-        </Section>
+          </Section>
 
-        <Section id="comments" title="Comments" issues={[]}>
-          <div className={fieldStyles.grid}>
-            <TextField
-              label="Authors' comments"
-              multiline
-              optional
-              value={r.authorComments}
-              onChange={(authorComments) => update({ authorComments })}
-              hint="Shown publicly with the registration (App. A)."
-            />
-          </div>
-        </Section>
-      </div>
+          <Section
+            id="publication"
+            title="Publication"
+            issues={issuesIn("publication")}
+            intro="Names may be registered before the work establishing them is published. The registration number stays temporary until it is, and you confirm the published definition matches (Art. 8.1)."
+          >
+            <div className={fieldStyles.grid}>
+              <Checkbox
+                label="The work establishing this name is already published or in press"
+                checked={!!r.publication}
+                onChange={(published) =>
+                  update({ publication: published ? emptyPublication() : undefined })
+                }
+              />
+              {r.publication && (
+                <div className={styles.block}>
+                  <IssueScope path="publication">
+                    <PublicationEditor
+                      publication={r.publication}
+                      onChange={(publication) => update({ publication })}
+                    />
+                  </IssueScope>
+                </div>
+              )}
+            </div>
+          </Section>
+
+          <Section id="comments" title="Comments" issues={[]}>
+            <div className={fieldStyles.grid}>
+              <TextField
+                label="Authors' comments"
+                multiline
+                optional
+                value={r.authorComments}
+                onChange={(authorComments) => update({ authorComments })}
+                hint="Shown publicly with the registration (App. A)."
+              />
+            </div>
+          </Section>
+        </div>
+      </IssueProvider>
 
       <aside className={styles.panel} aria-label="Save and submit">
         <h2>{r.id ? "Your draft" : "New registration"}</h2>
@@ -663,8 +698,9 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
                 {count ? (
                   <span className={styles.count}>{count} needed</span>
                 ) : (
-                  <span className={styles.done} aria-label="Complete">
-                    ✓
+                  <span className={styles.done}>
+                    <span aria-hidden>✓</span>
+                    <span className={css({ srOnly: true })}>complete</span>
                   </span>
                 )}
               </li>
@@ -676,21 +712,29 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
             {result.error}
           </p>
         )}
-        {result?.ok && !dirty && !pending && <p className={styles.muted}>Saved.</p>}
+        {/* Always present, so screen readers announce what saving found. */}
+        <p className={styles.muted} role="status">
+          {result?.ok && !dirty && !pending ? savedMessage : ""}
+        </p>
         <div className={styles.buttons}>
-          <button type="submit" className={button({ variant: "secondary" })} disabled={pending}>
+          <button
+            type="submit"
+            className={button({ variant: "secondary" })}
+            aria-disabled={pending || undefined}
+          >
             {pending ? "Saving…" : "Save draft"}
           </button>
           <button
             type="button"
             className={button()}
-            disabled={pending || errors.length > 0}
+            aria-disabled={pending || errors.length > 0 || undefined}
+            aria-describedby="submit-help"
             onClick={() => save(true)}
           >
             Submit for review
           </button>
         </div>
-        <p className={styles.muted}>
+        <p id="submit-help" className={styles.muted}>
           {errors.length
             ? "You can save at any time. Once nothing required is missing, you can submit it for review."
             : "Reviewers will check it and register it, or return it to you with comments."}

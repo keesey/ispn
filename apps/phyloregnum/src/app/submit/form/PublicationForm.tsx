@@ -42,6 +42,8 @@ export function PublicationForm({ id, initial }: { id: string; initial?: Publica
       noValidate
       onSubmit={(e) => {
         e.preventDefault();
+        // aria-disabled rather than disabled, so the button keeps focus; it still does nothing.
+        if (pending || !dirty) return;
         startTransition(async () => {
           const saved = await savePublicationAction(id, publication);
           setResult(saved);
@@ -67,9 +69,12 @@ export function PublicationForm({ id, initial }: { id: string; initial?: Publica
             {result.error}
           </p>
         )}
-        {result?.ok && !dirty && !pending && <p className={styles.muted}>Saved.</p>}
+        {/* Always present, so screen readers announce the save. */}
+        <p className={styles.muted} role="status">
+          {result?.ok && !dirty && !pending ? "Saved." : ""}
+        </p>
         <div>
-          <button type="submit" className={button()} disabled={pending || !dirty}>
+          <button type="submit" className={button()} aria-disabled={pending || !dirty || undefined}>
             {pending ? "Saving…" : "Save publication"}
           </button>
         </div>

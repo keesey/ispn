@@ -43,35 +43,50 @@ const STATUSES: Record<RegistrationStatus, string> = {
 
 /** What each action does, for its button and explanation. */
 const ACTIONS: Partial<
-  Record<RegistrationStatus, { label: string; explain: string; reason: boolean; primary?: boolean }>
+  Record<
+    RegistrationStatus,
+    {
+      label: string;
+      explain: string;
+      /** The comment field's label: what to say, and whether it is optional. */
+      comment: string;
+      reason: boolean;
+      primary?: boolean;
+    }
+  >
 > = {
   registered: {
     label: "Register",
     explain:
       "Accept the submission. It keeps its number, which is temporary until the work is published (Art. 8.1), and appears publicly as not yet published.",
+    comment: "Note on registering (optional)",
     reason: false,
     primary: true,
   },
   returned: {
     label: "Return to submitter",
     explain: "Send it back for changes. Say what needs changing.",
+    comment: "What needs changing",
     reason: true,
   },
   rejected: {
     label: "Reject",
     explain: "Decline it. Say why.",
+    comment: "Reason for rejecting",
     reason: true,
   },
   published: {
     label: "Confirm publication",
     explain:
       "The work is published and its definition matches the registered one: the number becomes permanent (Art. 8.1).",
+    comment: "Note on confirming publication (optional)",
     reason: false,
     primary: true,
   },
   withdrawn: {
     label: "Withdraw",
     explain: "At the authors' request, before publication (Art. 8.2). Say why.",
+    comment: "Reason for withdrawing",
     reason: true,
   },
 };
@@ -134,13 +149,14 @@ const styles = {
   action: css({
     "& + &": { marginTop: "5", paddingTop: "5", borderTop: "1px solid {colors.border}" },
     "& p": { marginBottom: "2", color: "text.muted" },
+    "& label": { display: "block", marginBottom: "1", color: "heading", fontWeight: "600" },
     "& textarea": {
       display: "block",
       width: "100%",
       minHeight: "16",
       marginBottom: "2",
       padding: "2",
-      border: "1px solid {colors.border}",
+      border: "1px solid {colors.border.control}",
       borderRadius: "control",
       font: "inherit",
     },
@@ -246,26 +262,28 @@ export default async function ReviewRegistrationPage({ params, searchParams }: P
                     <input type="hidden" name="id" value={r.id} />
                     <input type="hidden" name="to" value={to} />
                     <input type="hidden" name="back" value={path} />
-                    <p>
+                    <p id={`${to}-explain`}>
                       <Provisions text={action.explain} />
                     </p>
                     {blocked && (
-                      <p role="note">
+                      <p id={`${to}-blocked`} role="note">
                         {r.publication
                           ? `First fill out the publication's ${listOf(unconfirmable)}.`
                           : "First add the publication."}
                       </p>
                     )}
+                    <label htmlFor={`${to}-comment`}>{action.comment}</label>
                     <textarea
+                      id={`${to}-comment`}
                       name="comment"
-                      aria-label={action.reason ? "Reason" : "Note (optional)"}
-                      placeholder={action.reason ? "Reason" : "Note (optional)"}
+                      aria-describedby={`${to}-explain`}
                       required={action.reason}
                       disabled={blocked}
                     />
                     <button
                       type="submit"
                       disabled={blocked}
+                      aria-describedby={blocked ? `${to}-blocked` : undefined}
                       className={button({ variant: action.primary ? undefined : "secondary" })}
                     >
                       {action.label}
