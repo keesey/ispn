@@ -819,6 +819,12 @@ export function toRegistration(row: Row, changes: Row[]): Converted {
   // The old fields never recorded parentheses in authorities; the definition shows them.
   for (const s of recorded) {
     if (s.kind !== "species") continue;
+    // Some submitters typed the parentheses into the author's name: "(Wild)".
+    const wrapped = s.authors.match(/^\((.+)\)$/);
+    if (wrapped) {
+      s.authors = wrapped[1]!.trim();
+      s.parenthetical = true;
+    }
     const found = authorityAfter(plainDefinition, s.name, s.code);
     if (!found || !sameAuthors(found.authors, s.authors)) continue;
     // Authors and year the old record left empty.

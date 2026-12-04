@@ -918,3 +918,15 @@
   note: >-
     Described as Phasianus gallus Linnaeus 1758; the importer took "(now Gallus gallus)" from
     the definition as part of the authors.
+
+- number: 848 # Heterotremata
+  column: name
+  expect: Heterotremata D Guinot, 1977 [L. A. Jennings et al.] converted clade name
+  value: Heterotremata
+  note: The name field held the whole name string, with its authors and status.
+
+- number: 849 # Potamoidea
+  column: name
+  expect: Potamoidea Ortmann, 1896 [L. A. Jennings et al.] converted clade name
+  value: Potamoidea
+  note: The name field held the whole name string, with its authors and status.

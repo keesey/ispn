@@ -187,9 +187,10 @@ does not show everything publicly:
   Ambiregnal protists are left as their authors coded them, e.g. _Monosiga_ and _Dictyostelium_
   under the ICZN, and _Opisthokonta_ itself under the botanical code, in 72.
 
-- **1** name field holds a whole name string: 847 "Thoracotremata B. Guinot, 1977 [L. A.
-  Jennings et al. 2023] converted clade name". Its species specifier also has the apomorphy's
-  source as its authority (Guinot 1978) rather than (De Haan 1833).
+- **3** name fields hold a whole name string, by the same authors: 847 "Thoracotremata B.
+  Guinot, 1977 [L. A. Jennings et al. 2023] converted clade name", and likewise 848
+  _Heterotremata_ and 849 _Potamoidea_. 847's species specifier also has the apomorphy's source
+  as its authority (Guinot 1978) rather than (De Haan 1833).
 - **6** names shown publicly cite their protologue as "Submitted" rather than published: 327
   _Neodobenia_, 374 _Dusignathinae_, 375 _Odobenidae_, 376 _Odobeninae_, 377 _Odobenini_, 590
   _Ankylosaurinae_. They are imported as registered with temporary numbers, and shown as not
