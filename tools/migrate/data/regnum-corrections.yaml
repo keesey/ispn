@@ -930,3 +930,9 @@
   expect: Potamoidea Ortmann, 1896 [L. A. Jennings et al.] converted clade name
   value: Potamoidea
   note: The name field held the whole name string, with its authors and status.
+
+- number: 220 # Mammalia
+  column: definition
+  expect: The smallest crown clade containing Homo sapiens Linnaeus 1758 (Placentalia), Didelphis marsupialis Linnaeus 1758 (Marsupialia), and Tachyglossus aculeatus (Shaw 1792) (Monotremata).
+  value: The smallest crown clade containing Homo sapiens Linnaeus 1758 (_Placentalia_), Didelphis marsupialis Linnaeus 1758 (_Marsupialia_), and Tachyglossus aculeatus (Shaw 1792) (Monotremata).
+  note: Placentalia and Marsupialia are clade names, so they are italic as in the other definitions.
