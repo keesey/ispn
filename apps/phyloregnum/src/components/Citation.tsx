@@ -1,6 +1,10 @@
 import type { Publication } from "@ispn/regnum-schema";
+import { css } from "@ispn/ui/css";
 import { peopleNames, yearOf } from "@/lib/records";
 import { Inline } from "./Inline";
+
+/** A whole work's title, in italics; a species name in it is set in roman, as in italic text. */
+const work = css({ fontStyle: "italic", "& em": { fontStyle: "normal" } });
 
 /**
  * A reference, formatted from its fields: "Schulte, J. S., K. de Queiroz & O. Torres-Carvajal
@@ -44,7 +48,14 @@ export function Citation({ publication: p }: { publication: Publication }) {
       {p.title && (
         <>
           {lead && " "}
-          <Inline text={p.title} />
+          {/* A book is a whole work: its title in italics, like a journal's. */}
+          {p.type === "book" ? (
+            <cite className={work}>
+              <Inline text={p.title} />
+            </cite>
+          ) : (
+            <Inline text={p.title} />
+          )}
           {!/[.?!]$/.test(p.title) && "."}
         </>
       )}
@@ -52,10 +63,12 @@ export function Citation({ publication: p }: { publication: Publication }) {
         <>
           {(lead || p.title) && " "}
           {chapter && pages ? `Pp. ${pages} in ` : chapter ? "In " : ""}
-          <cite>
+          <cite className={work}>
             <Inline text={container} />
           </cite>
-          {p.editors?.length ? ` (${peopleNames(p.editors)}, eds.)` : ""}
+          {p.editors?.length
+            ? ` (${peopleNames(p.editors)}, ${p.editors.length === 1 ? "ed." : "eds."})`
+            : ""}
           {/* A journal's volume in bold: "Biology Letters 6: 216–218". */}
           {!chapter && p.volume && (
             <>
