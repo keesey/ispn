@@ -1,7 +1,7 @@
 "use server";
 
-import { changeStatus, db, TransitionError } from "@ispn/regnum-db";
-import { RegistrationStatus } from "@ispn/regnum-schema";
+import { changeStatus, db, loadRegistration, TransitionError } from "@ispn/regnum-db";
+import { missingFromPublication, RegistrationStatus } from "@ispn/regnum-schema";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { forgetRecords } from "@/lib/records";
@@ -26,6 +26,16 @@ export async function changeStatusAction(formData: FormData) {
   if (!to.success) redirect(`${page}?error=${encodeURIComponent("Unknown status")}`);
   if (NEED_REASON.includes(to.data) && !comment) {
     redirect(`${page}?error=${encodeURIComponent("Please give a reason.")}`);
+  }
+
+  if (to.data === "published") {
+    // The form disables this until the publication is filled out (Arts. 8.1, 9.16).
+    const r = await loadRegistration(db(), { id });
+    if (r && missingFromPublication(r.publication).length) {
+      redirect(
+        `${page}?error=${encodeURIComponent("Fill out the publication before confirming it.")}`,
+      );
+    }
   }
 
   let error: string | undefined;

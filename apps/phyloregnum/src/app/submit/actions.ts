@@ -3,13 +3,16 @@
 import {
   db,
   findSameSpelling,
+  loadRegistration,
   saveDraft,
+  savePublication,
   submitRegistration,
   SubmissionError,
   type SameSpelling,
 } from "@ispn/regnum-db";
-import { NameRegistration, type PersonName, type Publication } from "@ispn/regnum-schema";
+import { NameRegistration, Publication, type PersonName } from "@ispn/regnum-schema";
 import { revalidatePath } from "next/cache";
+import { forgetRecords } from "@/lib/records";
 import { requireSubmitter } from "@/lib/submitter";
 import { speciesSaved } from "./form/species";
 
@@ -133,4 +136,41 @@ export async function submitAction(input: unknown): Promise<SaveResult> {
   revalidatePath("/submit");
   revalidatePath("/review");
   return saved;
+}
+
+/**
+ * The name of a registered crown clade, by its registration number, for a crown-based total-clade
+ * definition's abbreviated form ("total ∇ of X"). Only names shown publicly.
+ */
+export async function crownCladeName(number: number): Promise<string | undefined> {
+  await requireSubmitter("/submit");
+  if (!Number.isInteger(number) || number <= 0) return undefined;
+  const r = await loadRegistration(db(), { number });
+  return r?.kind === "name" && (r.status === "registered" || r.status === "published")
+    ? r.name.spelling
+    : undefined;
+}
+
+export type PublicationResult = { ok: true } | { ok: false; error: string };
+
+/**
+ * Saves the publication of the submitter's registered name: added once the work is accepted or
+ * published, or corrected. It shows on the public record, so that is refreshed.
+ */
+export async function savePublicationAction(
+  id: string,
+  input: unknown,
+): Promise<PublicationResult> {
+  const { submitterId } = await requireSubmitter(`/submit/${id}`);
+  const parsed = Publication.optional().safeParse(input);
+  if (!parsed.success) return { ok: false, error: "The form couldn't be read." };
+  try {
+    await savePublication(db(), id, submitterId, withoutBlanks(parsed.data));
+  } catch (e) {
+    if (e instanceof SubmissionError) return { ok: false, error: e.message };
+    throw e;
+  }
+  forgetRecords();
+  revalidatePath("/", "layout");
+  return { ok: true };
 }

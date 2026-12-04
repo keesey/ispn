@@ -126,9 +126,9 @@ clade's hypothesized composition (Art. 9.14) and the rationale for the choice of
 
 The schemas check the shape of the data: which fields exist, their types and allowed values. They
 do not check that what the Code requires is filled in (text may be empty and governing codes
-unset), so an incomplete draft still parses. For the same reason, a publication's date and year
-letter are plain text in the schemas, and `validateRegistration` checks their formats, so a
-mistyped one doesn't stop a draft from saving.
+unset), so an incomplete draft still parses. For the same reason, a publication's date and
+disambiguating letter are plain text in the schemas, and `validateRegistration` checks their
+formats, so a mistyped one doesn't stop a draft from saving.
 
 `validateRegistration` checks a registration against the Code and returns issues citing the
 provision behind each one: errors for what an Article or a mandatory field of Appendix A requires,

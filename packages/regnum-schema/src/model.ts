@@ -70,7 +70,7 @@ export const Publication = z.object({
     .string()
     .optional()
     .describe(
-      'Distinguishes works by the same authors in the same year: the "a" of "1871a". One lowercase letter; checked by validateRegistration.',
+      'Distinguishes works by the same authors in the same year: the "b" of "1825b". One lowercase letter; checked by validateRegistration.',
     ),
   title: z.string().describe("Inline Markdown."),
   journal: z.string().optional(),

@@ -15,9 +15,11 @@ import { css, cx } from "@ispn/ui/css";
 import { button, note } from "@ispn/ui/recipes";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState, useTransition, type ReactNode } from "react";
+import { useEffect, useMemo, useState, useTransition, type ReactNode } from "react";
+import { Inline } from "@/components/Inline";
 import { Provisions, withProvisions } from "@/components/Provisions";
-import { saveDraftAction, submitAction, type SaveResult } from "../actions";
+import { crownCladeName, saveDraftAction, submitAction, type SaveResult } from "../actions";
+import { abbreviate } from "./abbreviate";
 import {
   AuthorEditor,
   CODES,
@@ -163,6 +165,15 @@ const styles = {
   buttons: css({ display: "flex", flexWrap: "wrap", gap: "2" }),
   muted: css({ color: "text.muted" }),
   block: css({ gridColumn: { md: "span 6" } }),
+  abbreviated: css({
+    display: "block",
+    paddingInline: "3",
+    paddingBlock: "2",
+    borderRadius: "control",
+    background: "surface.tint",
+    fontFamily: "serif",
+    fontSize: "body",
+  }),
 };
 
 function Section({
@@ -243,10 +254,58 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
   const setDefinition = (change: Partial<Definition>) =>
     update({ definition: { ...r.definition, ...change } });
 
+  // The crown clade's name, for a crown-based total-clade definition's abbreviated form.
+  const crownNumber = r.definition.crownClade?.number;
+  const [crownName, setCrownName] = useState<{ number: number; name?: string }>();
+  useEffect(() => {
+    if (!crownNumber) return;
+    let current = true;
+    void crownCladeName(crownNumber).then((name) => {
+      if (current) setCrownName({ number: crownNumber, name });
+    });
+    return () => {
+      current = false;
+    };
+  }, [crownNumber]);
+
+  // Generated from the type and specifiers, except for an ad hoc definition, which its authors
+  // write (Note 9.4.1, Rec. 9.4A).
+  const adHoc = r.definition.type === "ad-hoc";
+  const abbreviated = adHoc
+    ? r.definition.abbreviated
+    : abbreviate(r.definition, crownName?.number === crownNumber ? crownName?.name : undefined);
+  // Shown once it can be generated (every specifier it needs is filled in), or for "Other".
+  const abbreviatedField = adHoc ? (
+    <TextField
+      label="Abbreviated form"
+      optional
+      value={r.definition.abbreviated}
+      onChange={(value) => setDefinition({ abbreviated: value })}
+      hint="In the notation of Note 9.4.1 (Rec. 9.4A)."
+    />
+  ) : abbreviated ? (
+    <div className={cx(fieldStyles.field, styles.block)}>
+      <span>Abbreviated form</span>
+      <output className={styles.abbreviated}>
+        <Inline text={abbreviated} />
+      </output>
+      <span className={fieldStyles.hint}>
+        <Provisions text="Generated from the definition type and specifiers (Note 9.4.1, Rec. 9.4A)." />
+      </span>
+    </div>
+  ) : null;
+
   const content = () => ({
     id: r.id,
     name: r.name,
-    definition: r.definition,
+    definition: {
+      ...r.definition,
+      abbreviated,
+      // The statement is hidden once a phylogeny is cited, so it isn't saved either.
+      apomorphyStatement: r.definition.referencePhylogenies.length
+        ? undefined
+        : r.definition.apomorphyStatement,
+    },
     definitionalAuthors: r.definitionalAuthors,
     publication: r.publication,
     authorComments: r.authorComments,
@@ -474,19 +533,10 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
               onChange={(text) => setDefinition({ text })}
               hint="As it will be published, in English or Latin (Art. 9.3). Put taxon names between underscores for italics."
             />
-            <TextField
-              label="Abbreviated form"
-              optional
-              span={3}
-              placeholder="min ∇ (A & B)"
-              value={r.definition.abbreviated}
-              onChange={(abbreviated) => setDefinition({ abbreviated })}
-              hint="Rec. 9.4A."
-            />
+            {abbreviatedField}
             <TextField
               label="Qualifying clause"
               optional
-              span={3}
               value={r.definition.qualifyingClause}
               onChange={(qualifyingClause) => setDefinition({ qualifyingClause })}
               hint="If the definition has one (Art. 11.12)."
@@ -537,7 +587,7 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
           id="phylogeny"
           title="Reference phylogeny"
           issues={issuesIn("phylogeny")}
-          intro="The phylogeny the definition is to be applied in context of, the primary one first (Art. 9.13, Rec. 9.13B). Or, instead, state the distribution of apomorphies supporting the clade."
+          intro="The phylogeny/ies that provide the context for application of the definition, with the primary phylogeny listed first. If there are no relevant published phylogenies, a statement about the distribution of apomorphies supporting the clade may be provided instead. (Art. 9.13, Rec. 9.13B)"
         >
           <ListEditor
             items={r.definition.referencePhylogenies}
@@ -547,16 +597,18 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
             create={() => ({ publication: emptyPublication() })}
             render={(p, change) => <PhylogenyEditor phylogeny={p} onChange={change} />}
           />
-          <div className={fieldStyles.grid} style={{ marginTop: "1.5rem" }}>
-            <TextField
-              label="Distribution of supporting apomorphies"
-              multiline
-              optional
-              value={r.definition.apomorphyStatement}
-              onChange={(apomorphyStatement) => setDefinition({ apomorphyStatement })}
-              hint="Only if no reference phylogeny is cited (Art. 9.13)."
-            />
-          </div>
+          {!r.definition.referencePhylogenies.length && (
+            <div className={fieldStyles.grid} style={{ marginTop: "1.5rem" }}>
+              <TextField
+                label="Distribution of supporting apomorphies"
+                multiline
+                optional
+                value={r.definition.apomorphyStatement}
+                onChange={(apomorphyStatement) => setDefinition({ apomorphyStatement })}
+                hint="Only if no reference phylogeny is cited (Art. 9.13)."
+              />
+            </div>
+          )}
         </Section>
 
         <Section

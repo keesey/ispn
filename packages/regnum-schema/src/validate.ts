@@ -302,7 +302,7 @@ function publicationsOf(r: Registration): [string, Publication][] {
 }
 
 /**
- * The formats of a publication's date and year letter. The model leaves them as text, so a draft
+ * The formats of a publication's date and disambiguating letter. The model leaves them as text, so a draft
  * with a mistyped one still saves; it can't be submitted until it is corrected.
  */
 function checkPublicationFormats(r: Registration): Issue[] {
@@ -321,12 +321,30 @@ function checkPublicationFormats(r: Registration): Issue[] {
       issues.push({
         severity: "error",
         path: `${path}.yearSuffix`,
-        message: 'The year letter is a single lowercase letter, as the "a" of "1871a".',
+        message: 'The disambiguating letter is a single lowercase letter, as the "b" of "1825b".',
         provision: "Schema",
       });
     }
   }
   return issues;
+}
+
+/**
+ * What a publication still lacks to be cited directly and unambiguously (Art. 9.16): its authors,
+ * year, title, and where it appeared. Empty when it is filled out, as it must be before a
+ * registration's publication is confirmed (Art. 8.1).
+ */
+export function missingFromPublication(p: Publication | undefined): string[] {
+  if (!p) return ["the publication"];
+  const missing: string[] = [];
+  if (!p.authors.some((a) => a.family.trim())) missing.push("authors");
+  if (!p.date?.trim() || !IsoDate.safeParse(p.date).success) missing.push("year");
+  if (!p.title.trim()) missing.push("title");
+  if (p.type === "article" && !p.journal?.trim()) missing.push("journal");
+  if (p.type === "chapter" && !p.bookTitle?.trim()) missing.push("book title");
+  if (p.type === "book" && !p.publisher?.trim()) missing.push("publisher");
+  if (p.type === "thesis" && !p.publisher?.trim()) missing.push("institution");
+  return missing;
 }
 
 /** All issues with a registration, in the order of the form. */

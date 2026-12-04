@@ -7,7 +7,7 @@ import { withProvisions } from "@/components/Provisions";
 /**
  * The submission form's controls. Each is controlled: it shows `value` and reports changes. An
  * optional text field reports an empty value as undefined, so absent fields stay absent in the
- * registration (and dates and year letters, which have a format, aren't checked when empty).
+ * registration (and dates and disambiguating letters, which have a format, aren't checked when empty).
  */
 
 export const fieldStyles = {

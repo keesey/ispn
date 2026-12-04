@@ -49,6 +49,7 @@ const styles = {
   }),
   name: css({ fontFamily: "serif", fontSize: "lg", fontStyle: "italic", color: "heading" }),
   muted: css({ color: "text.muted", fontSize: "sm" }),
+  actions: css({ display: "flex", flexWrap: "wrap", gap: "2", alignItems: "start" }),
   comment: css({ marginTop: "1", fontSize: "sm", maxWidth: "measure" }),
 };
 
@@ -98,8 +99,8 @@ export default async function SubmissionsPage({ searchParams }: Props) {
                     <p className={styles.comment}>Reviewer&rsquo;s comments: {last.comment}</p>
                   )}
                 </div>
-                <div>
-                  {editable ? (
+                <div className={styles.actions}>
+                  {editable && (
                     <Link
                       href={`/submit/${r.id}`}
                       className={button({
@@ -108,11 +109,20 @@ export default async function SubmissionsPage({ searchParams }: Props) {
                     >
                       {r.status === "returned" ? "Revise" : "Continue"}
                     </Link>
-                  ) : isPublic ? (
-                    <Link href={recordPath({ number: r.number!.value, name: spelling })}>
+                  )}
+                  {r.status === "registered" && (
+                    <Link href={`/submit/${r.id}`} className={button()}>
+                      Edit record
+                    </Link>
+                  )}
+                  {isPublic && (
+                    <Link
+                      href={recordPath({ number: r.number!.value, name: spelling })}
+                      className={button({ variant: "secondary" })}
+                    >
                       View record
                     </Link>
-                  ) : null}
+                  )}
                 </div>
               </li>
             );

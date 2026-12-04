@@ -14,6 +14,7 @@ export {
   findSameSpelling,
   loadSubmissions,
   saveDraft,
+  savePublication,
   submitRegistration,
   SubmissionError,
   type SameSpelling,

@@ -1,6 +1,7 @@
 import {
   validateRegistration,
   type NameRegistration,
+  type Publication,
   type Registration,
   type RegistrationStatus,
 } from "@ispn/regnum-schema";
@@ -160,6 +161,44 @@ export async function submitRegistration(db: Db, id: string, submitterId: string
       to: "submitted",
       by: submitterId,
     });
+  });
+}
+
+/**
+ * Adds, replaces or removes the publication of a submitter's registered name, which is all they may
+ * change once it is registered: the rest was reviewed, and once the work is published reviewers
+ * confirm it matches (Art. 8.1). Otherwise a SubmissionError.
+ */
+export async function savePublication(
+  db: Db,
+  id: string,
+  submitterId: string,
+  publication: Publication | undefined,
+): Promise<void> {
+  await db.transaction(async (tx) => {
+    const [row] = await tx
+      .select({
+        status: t.registrations.status,
+        submitterId: t.registrations.submitterId,
+        publicationId: t.registrations.publicationId,
+      })
+      .from(t.registrations)
+      .where(eq(t.registrations.id, id))
+      .for("update");
+    if (!row || row.submitterId !== submitterId) throw new SubmissionError("No such registration.");
+    if (row.status !== "registered") {
+      throw new SubmissionError(`A ${row.status} registration's publication can't be changed.`);
+    }
+    await tx
+      .update(t.registrations)
+      .set({
+        publicationId: await insertOptionalPublication(tx, publication),
+        updatedAt: new Date(),
+      })
+      .where(eq(t.registrations.id, id));
+    if (row.publicationId) {
+      await tx.delete(t.publications).where(eq(t.publications.id, row.publicationId));
+    }
   });
 }
 

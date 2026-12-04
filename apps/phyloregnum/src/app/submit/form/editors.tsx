@@ -214,13 +214,13 @@ export function PublicationEditor({
         hint="Year, or the full publication date."
       />
       <TextField
-        label="Year letter"
+        label="Disambiguating letter"
         optional
         span={2}
-        placeholder="a"
+        placeholder="b"
         value={p.yearSuffix}
         onChange={(yearSuffix) => set({ yearSuffix })}
-        hint='The "a" of "1871a", if any.'
+        hint='The "b" of "1825b", if any.'
       />
       <PeopleEditor
         label="Authors"
