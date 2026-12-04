@@ -29,6 +29,16 @@ const styles = {
     fontFamily: "serif",
     fontSize: "xl",
     lineHeight: "1.5",
+    "& p": { margin: "0" },
+  }),
+  clause: css({ marginTop: "4" }),
+  // Like the field labels below, so it reads as a label, not as part of the quoted text.
+  clauseLabel: css({
+    marginBottom: "1",
+    color: "text.muted",
+    fontFamily: "sans",
+    fontSize: "sm",
+    fontWeight: "600",
   }),
   // Type and specifiers, under the definition text.
   definitionFields: css({ marginTop: "6" }),
@@ -72,20 +82,27 @@ export function RecordSections({ registration, review = false }: Props) {
     <>
       <section className={recordSection} aria-labelledby="definition">
         <h2 id="definition">Definition</h2>
-        {definition.text ? (
+        {definition.text || definition.qualifyingClause ? (
+          // The qualifying clause is part of the definition (Art. 11.12), so it is quoted with it.
           <blockquote className={styles.definition}>
-            <Inline text={definition.text} />
+            {definition.text ? (
+              <p>
+                <Inline text={definition.text} />
+              </p>
+            ) : (
+              review && none
+            )}
+            {definition.qualifyingClause && (
+              <div className={styles.clause}>
+                <p className={styles.clauseLabel}>Qualifying clause</p>
+                <p>
+                  <Inline text={definition.qualifyingClause} />
+                </p>
+              </div>
+            )}
           </blockquote>
         ) : (
           review && none
-        )}
-        {definition.qualifyingClause && (
-          <>
-            <h3>Qualifying clause</h3>
-            <p>
-              <Inline text={definition.qualifyingClause} />
-            </p>
-          </>
         )}
         <dl className={cx(styles.fields, styles.definitionFields)}>
           <dt>Type</dt>
