@@ -180,7 +180,7 @@ export const SpecimenSpecifier = z.object({
   collectionData: z
     .string()
     .optional()
-    .describe("Catalogue number or other data to locate it. Required for a non-type (Art. 11.8)."),
+    .describe("Catalog number or other data to locate it. Required for a non-type (Art. 11.8)."),
   description: z
     .string()
     .optional()

@@ -38,7 +38,7 @@ export const fieldStyles = {
     "&[aria-invalid=true]": { borderColor: "warning" },
   }),
   // The browser's own arrow sits against the right edge; this chevron, drawn in the text's
-  // colour, sits further in.
+  // color, sits further in.
   select: css({
     appearance: "none",
     paddingRight: "9",

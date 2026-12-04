@@ -47,7 +47,7 @@ export interface SnapshotRecord {
   qualifyingClause?: string;
   primaryPhylogeny?: SnapshotPhylogeny;
   additionalPhylogenies?: SnapshotPhylogeny[];
-  /** Labelled values the parser didn't recognize, kept as shown. */
+  /** Labeled values the parser didn't recognize, kept as shown. */
   extra?: Record<string, unknown>;
   extraDefinition?: Record<string, unknown>;
 }

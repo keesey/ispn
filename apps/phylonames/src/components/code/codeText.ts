@@ -1,7 +1,7 @@
 import { css } from "@ispn/ui/css";
 
 /** Sections headed by a short label ("8.1", "Note 8.1.1", "Recommendation 8A"). */
-const labelled =
+const labeled =
   'section:is([id^="article-"][id*="."], [id^="note-"], [id^="recommendation-"], [id^="example-"])';
 /** Notes, recommendations and examples that belong to a numbered paragraph: shown as boxes. */
 const boxed =
@@ -26,7 +26,7 @@ export const codeText = css({
 
   // Article and recommendation numbers, and figure numbers ("Fig. 1"): small interface labels
   // rather than large headings.
-  [`& :is(${labelled}, figcaption) > :is(h2, h3, h4, h5, h6)`]: {
+  [`& :is(${labeled}, figcaption) > :is(h2, h3, h4, h5, h6)`]: {
     marginTop: "0",
     color: "brand",
     fontFamily: "sans",

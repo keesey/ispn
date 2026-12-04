@@ -1,5 +1,5 @@
 /**
- * Reads a legacy RegNum record fragment (as saved by regnum-fetch) into labelled values, without
+ * Reads a legacy RegNum record fragment (as saved by regnum-fetch) into labeled values, without
  * interpreting them: "Registration Number" → "4", "Definitional Citation" → an accordion of
  * fields, and so on. regnum-parse turns these into snapshot records.
  */
@@ -20,7 +20,7 @@ import {
 export interface RawAccordion {
   summary: string;
   fields: Record<string, RawValue>;
-  /** Body text that isn't in a labelled field. */
+  /** Body text that isn't in a labeled field. */
   body?: string;
 }
 

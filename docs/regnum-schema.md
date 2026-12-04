@@ -166,9 +166,9 @@ does not show everything publicly:
 - **15** records have no reference phylogeny, and **4** have no definition text (121
   _Pan-Serpentes_, 175 _Archosauromorpha_, 241 _Nematoda_, 395 _Podargiformes_).
 - **4** have a definition type that does not match their definition:
-  - 32 _Convolvulaceae_ and 404 _Pan-Aves_ are labelled "Crown Based - Total Clade", but their
+  - 32 _Convolvulaceae_ and 404 _Pan-Aves_ are labeled "Crown Based - Total Clade", but their
     definitions are minimum-clade and maximum-clade definitions;
-  - 176 _Pan-Archosauria_ and 258 _Pan-Primates_ are labelled "Maximum Total Clade", but are
+  - 176 _Pan-Archosauria_ and 258 _Pan-Primates_ are labeled "Maximum Total Clade", but are
     defined by reference to their crown clades.
 - **Governing codes** are wrong in 38 records of the old database (including drafts and
   submissions), animals marked as botanical (ICBN) and plants, algae and fungi as zoological.
