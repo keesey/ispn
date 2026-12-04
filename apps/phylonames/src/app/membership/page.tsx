@@ -92,7 +92,12 @@ function TypeCard({ type }: { type: MembershipType }) {
         />
       )}
       {type.amount !== undefined ? (
-        <PayPalButton itemName={type.itemName} amount={String(type.amount)} bn="PP-BuyNowBF">
+        <PayPalButton
+          itemName={type.itemName}
+          amount={String(type.amount)}
+          bn="PP-BuyNowBF"
+          context={`for ${type.name}`}
+        >
           Pay now
         </PayPalButton>
       ) : (

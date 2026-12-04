@@ -5,6 +5,7 @@ import { sites } from "@ispn/ui";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CopyButton } from "@/components/CopyButton";
 import { Inline } from "@/components/Inline";
 import { RecordSections } from "@/components/RecordSections";
@@ -68,7 +69,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const styles = {
   page: css({ paddingBlock: "12" }),
-  crumbs: css({ color: "text.muted", fontSize: "sm" }),
   // The name, then "Not yet published" if it applies, wrapping under it on narrow screens.
   heading: css({
     display: "flex",
@@ -159,10 +159,12 @@ export default async function RecordPage({ params }: Props) {
         ]}
       />
       <header>
-        <p className={styles.crumbs}>
-          <Link href="/names">Names</Link> ›{" "}
-          <Link href={`/names/${initialOf(record.name)}`}>{initialOf(record.name)}</Link>
-        </p>
+        <Breadcrumbs
+          items={[
+            { href: "/names", label: "Names" },
+            { href: `/names/${initialOf(record.name)}`, label: initialOf(record.name) },
+          ]}
+        />
         <div className={styles.heading}>
           <h1 className={styles.title}>{record.name}</h1>
           {isUnpublished(record) && <UnpublishedBadge />}

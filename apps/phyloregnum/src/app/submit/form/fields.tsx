@@ -292,7 +292,7 @@ const listStyles = {
     justifyContent: "space-between",
     gap: "2",
     marginBottom: "3",
-    "& h4": { fontWeight: "600", color: "heading", fontSize: "sm" },
+    "& h3": { fontWeight: "600", color: "heading", fontSize: "sm" },
   }),
   controls: css({ display: "flex", gap: "1", marginLeft: "auto" }),
   add: css({ marginTop: "3" }),
@@ -393,7 +393,8 @@ export function ListEditor<T>({
       {items.map((item, i) => (
         <ListItem key={i} index={i} label={Name(i)} path={path}>
           <div className={listStyles.head}>
-            {title && <h4>{title(item, i)}</h4>}
+            {/* Under the section's h2. */}
+            {title && <h3>{title(item, i)}</h3>}
             <div className={listStyles.controls}>
               {ordered && (
                 <>

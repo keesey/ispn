@@ -145,7 +145,6 @@ const styles = {
     listStyle: "none",
     "& li + li": { marginTop: "1" },
   }),
-  provision: css({ opacity: 0.8 }),
   panel: css({
     position: { lg: "sticky" },
     top: "6",
@@ -204,7 +203,7 @@ function Section({
               {issue.severity === "warning" ? "Check: " : ""}
               <Provisions text={issue.message} />{" "}
               {issue.provision !== "Schema" && (
-                <span className={styles.provision}>
+                <span>
                   (<Provisions text={issue.provision} />)
                 </span>
               )}

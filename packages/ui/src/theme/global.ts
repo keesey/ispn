@@ -27,6 +27,9 @@ export const globalCss = defineGlobalStyles({
     outlineOffset: "2px",
     borderRadius: "control",
   },
+  // Placeholders carry format hints ("2020 or 2020-04-29"), so they need text contrast: the
+  // reset's half-transparent black is about 3.9:1; text.muted is 6.6:1.
+  "::placeholder": { color: "text.muted", opacity: 1 },
   "abbr[title]": { textDecoration: "none" },
   "::selection": { background: "logo.aqua", color: "logo.navy" },
   "cite, .taxon": { fontStyle: "italic" },

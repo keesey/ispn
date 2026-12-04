@@ -1,3 +1,4 @@
+import { css } from "@ispn/ui/css";
 import { button } from "@ispn/ui/recipes";
 import type { ReactNode } from "react";
 import { readSocietyJson } from "@/lib/society";
@@ -20,10 +21,13 @@ export interface PayPalButtonProps {
   /** PayPal's "bn" code for the kind of button, e.g. "PP-DonationsBF" or "PP-BuyNowBF". */
   bn: string;
   children: ReactNode;
+  /** What the payment is for, to screen readers, where the button's text alone ("Pay now") is
+   * the same on several buttons: "for Student Membership". */
+  context?: string;
 }
 
 /** A form that takes the reader to PayPal to pay the Society, as the old site's buttons did. */
-export function PayPalButton({ itemName, amount, bn, children }: PayPalButtonProps) {
+export function PayPalButton({ itemName, amount, bn, children, context }: PayPalButtonProps) {
   const { business, currency } = account();
   return (
     <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
@@ -38,6 +42,9 @@ export function PayPalButton({ itemName, amount, bn, children }: PayPalButtonPro
       <input type="hidden" name="bn" value={bn} />
       <button type="submit" className={button()}>
         {children}
+        <span className={css({ srOnly: true })}>
+          {context ? ` ${context}` : ""} (opens PayPal in a new tab)
+        </span>
       </button>
     </form>
   );

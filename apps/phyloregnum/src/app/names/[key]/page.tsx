@@ -3,6 +3,7 @@ import { container } from "@ispn/ui/recipes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { LetterNav } from "@/components/LetterNav";
 import { pageMetadata } from "@/lib/pageMetadata";
@@ -51,7 +52,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const styles = {
   page: css({ paddingBlock: "12" }),
-  crumbs: css({ color: "text.muted", fontSize: "sm" }),
   title: css({ marginTop: "2", textStyle: "title", color: "heading" }),
   nav: css({ marginBlock: "8" }),
   names: css({
@@ -70,9 +70,7 @@ export default async function LetterPage({ params }: Props) {
   return (
     <div className={cx(container(), styles.page)}>
       <JsonLd data={breadcrumbs([{ name: "Names", path: "/names" }, { name: letter }])} />
-      <p className={styles.crumbs}>
-        <Link href="/names">Names</Link>
-      </p>
+      <Breadcrumbs items={[{ href: "/names", label: "Names" }]} />
       <h1 className={styles.title}>Names starting with {letter}</h1>
       <div className={styles.nav}>
         <LetterNav current={letter} />

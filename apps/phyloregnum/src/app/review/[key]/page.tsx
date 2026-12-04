@@ -10,6 +10,7 @@ import { button, container, note } from "@ispn/ui/recipes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Inline } from "@/components/Inline";
 import { Provisions } from "@/components/Provisions";
 import { RecordSections, recordSection } from "@/components/RecordSections";
@@ -93,7 +94,6 @@ const ACTIONS: Partial<
 
 const styles = {
   page: css({ paddingBlock: "12" }),
-  crumbs: css({ color: "text.muted", fontSize: "sm" }),
   // The name, then its status, as the name page shows "Not yet published".
   heading: css({
     display: "flex",
@@ -204,9 +204,7 @@ export default async function ReviewRegistrationPage({ params, searchParams }: P
   return (
     <article className={cx(container(), styles.page)}>
       <header>
-        <p className={styles.crumbs}>
-          <Link href="/review">Review</Link>
-        </p>
+        <Breadcrumbs items={[{ href: "/review", label: "Review" }]} />
         <div className={styles.heading}>
           <h1 className={styles.title}>{name}</h1>
           <span className={styles.badge}>{STATUSES[r.status]}</span>

@@ -1,13 +1,12 @@
 import type { NameRegistration } from "@ispn/regnum-schema";
 import { css, cx } from "@ispn/ui/css";
 import { container, note } from "@ispn/ui/recipes";
-import Link from "next/link";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Provisions } from "@/components/Provisions";
 import { SubmissionForm } from "./SubmissionForm";
 
 const styles = {
   page: css({ paddingBlock: "12" }),
-  crumbs: css({ color: "text.muted", fontSize: "sm" }),
   title: css({ marginTop: "2", textStyle: "title", color: "heading" }),
   lede: css({ marginTop: "4", maxWidth: "measure", color: "text.muted" }),
   message: css({ marginTop: "6", maxWidth: "measure" }),
@@ -18,9 +17,7 @@ export function FormPage({ registration: r }: { registration: NameRegistration }
   const returned = r.status === "returned" ? r.history.at(-1) : undefined;
   return (
     <div className={cx(container(), styles.page)}>
-      <p className={styles.crumbs}>
-        <Link href="/submit">Your registrations</Link>
-      </p>
+      <Breadcrumbs items={[{ href: "/submit", label: "Your registrations" }]} />
       <h1 className={styles.title}>
         {r.id && r.name.spelling ? (
           <>

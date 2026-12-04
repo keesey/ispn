@@ -1,6 +1,7 @@
 import type { ComponentType, ReactNode } from "react";
 import { css, cx } from "../styled-system/css";
 import { container } from "../styled-system/recipes";
+import { CompactMenu } from "./CompactMenu";
 import { CladeMark, RegNumMark } from "./Logo";
 import { hrefFrom, navItemForPath, navs, sites, type NavKey, type SiteKey } from "./sites";
 import { cladeBand } from "./theme/band";
@@ -192,10 +193,9 @@ export function SiteHeader({
             the path, so the menu is a new, closed one after each navigation: the header stays
             mounted across client-side navigation, and an open menu would cover the new page. */}
         <nav className={styles.compactNav} aria-label="Main">
-          <details key={pathname}>
-            <summary>Menu</summary>
+          <CompactMenu key={pathname}>
             <ul className={cx(styles.list, styles.compactList)}>{items}</ul>
-          </details>
+          </CompactMenu>
         </nav>
       </div>
     </header>
