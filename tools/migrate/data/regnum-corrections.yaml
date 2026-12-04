@@ -85,6 +85,22 @@
     figure: "1"
   note: Missing from the old database.
 
+- number: 174 # Archosauriformes
+  add: preexisting
+  value:
+    publication:
+      type: chapter
+      authors:
+        - { family: Gauthier, given: J. A. }
+      date: "1994"
+      title: The diversification of the amniotes
+      bookTitle: "Major Features of Vertebrate Evolution: Short Courses in Paleontology"
+      editors:
+        - { family: Prothero, given: D. }
+      publisher: Paleontological Society
+      pages: 129–159
+  note: Missing from the old database.
+
 - number: 175 # Archosauromorpha
   add: preexisting
   value:
@@ -98,6 +114,39 @@
       volume: "65"
       pages: 268–275
   note: Missing from the old database.
+
+- number: 297 # Foraminifera
+  add: preexisting
+  value:
+    publication:
+      type: book
+      authors:
+        - { family: Eichwald, given: C. E. }
+      date: "1830"
+      title: >-
+        Zoologia specialis quam expositus animalibus tum vivis, tum fossilibus potissimum
+        Rossiae in universum et Poloniae in species
+      publisher: Josephi Zawadzki
+      place: Vilnae
+  note: Missing from the old database.
+
+- number: 297 # Foraminifera
+  specifier: Bulimina margin
+  value: { name: Bulimina marginata }
+  note: Cut short in the old database.
+
+- number: 297 # Foraminifera
+  column: definition
+  expect: >-
+    The crown clade originating in the most recent common ancestor of Bulimina marginata
+    d’Orbigny 1826 (Globothalamea) and all extant organisms or species that inherited
+    granuloreticulose pseudopodia synapomorphic with those in Bulimina marginata d’Orbigny 1826.
+  value: >-
+    The crown clade originating in the most recent common ancestor of _Bulimina marginata_
+    d’Orbigny 1826 (_Globothalamea_) and all extant organisms or species that inherited
+    granuloreticulose pseudopodia synapomorphic with those in _Bulimina marginata_ d’Orbigny
+    1826.
+  note: Italics.
 
 - number: 264 # Bovidae
   column: abbreviation
