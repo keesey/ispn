@@ -1,6 +1,5 @@
 import { css } from "@ispn/ui/css";
 import type { Person } from "@/lib/governance";
-import { Email } from "./Email";
 
 const styles = {
   // A role or group in one column, the people in the other; stacked on small screens.
@@ -38,11 +37,9 @@ function PersonEntry({ person }: { person: Person }) {
       <span className={styles.name}>{person.name}</span>
       {person.organization && <span className={styles.organization}>, {person.organization}</span>}
       {person.email && (
-        <Email
-          className={styles.email}
-          user={person.email.split("@")[0]!}
-          domain={person.email.split("@")[1]!}
-        />
+        <a className={styles.email} href={`mailto:${person.email}`}>
+          {person.email}
+        </a>
       )}
     </dd>
   );

@@ -4,7 +4,6 @@ import { SiteFooter } from "@ispn/ui";
 import { css } from "@ispn/ui/css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { EmailLinks } from "@/components/EmailLinks";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { ORIGIN, ORGANIZATION, WEBSITE } from "@/lib/structuredData";
@@ -33,7 +32,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             {children}
           </main>
           <SiteFooter site="phylonames" />
-          <EmailLinks />
           <JsonLd data={[ORGANIZATION, WEBSITE]} />
         </div>
       </body>

@@ -53,26 +53,13 @@ export interface SocietyPage<Data> {
   html: string;
 }
 
-/**
- * Email addresses in Markdown (e.g. <cantino@ohio.edu>) become "cantino at ohio.edu", with the
- * two halves in data attributes, so they do not appear whole in the HTML. EmailLinks turns them
- * into mailto links in the browser, as the Email component does for lists of people.
- */
-function maskEmails(html: string): string {
-  return html.replace(
-    /<a href="mailto:([^"@]+)@([^"]+)">[^<]*<\/a>/g,
-    (_, user: string, domain: string) =>
-      `<span data-email-user="${user}" data-email-domain="${domain}">${user} at ${domain}</span>`,
-  );
-}
-
 function markdown(source: string): string {
-  return maskEmails(marked.parse(source, { async: false }));
+  return marked.parse(source, { async: false });
 }
 
 /** Inline Markdown from frontmatter (e.g. a membership type's description) as HTML. */
 export function inlineMarkdown(source: string): string {
-  return maskEmails(marked.parseInline(source, { async: false }));
+  return marked.parseInline(source, { async: false });
 }
 
 /** A page's file, e.g. "about" for content/society/about.md or "news/2024-10-02". */

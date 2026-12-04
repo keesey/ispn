@@ -1,7 +1,6 @@
 import { css, cx } from "@ispn/ui/css";
 import { container, prose } from "@ispn/ui/recipes";
 import type { Metadata } from "next";
-import { Email } from "@/components/Email";
 import { PayPalButton } from "@/components/PayPalButton";
 import { getGovernance } from "@/lib/governance";
 import { inlineMarkdown, readSocietyPage } from "@/lib/society";
@@ -109,7 +108,6 @@ export default function MembershipPage() {
   const { data, html } = readSocietyPage<MembershipData>("membership");
   // The Treasurer's name and email come from the council list, so they change in one place.
   const treasurer = getGovernance().officers.find((officer) => officer.title === "Treasurer");
-  const [user, domain] = treasurer?.email?.split("@") ?? [];
 
   return (
     <div className={cx(container(), styles.page)}>
@@ -141,10 +139,10 @@ export default function MembershipPage() {
               {line}
             </span>
           ))}
-          {user && domain && (
+          {treasurer?.email && (
             <>
               <br />
-              <Email user={user} domain={domain} />
+              <a href={`mailto:${treasurer.email}`}>{treasurer.email}</a>
             </>
           )}
         </address>
