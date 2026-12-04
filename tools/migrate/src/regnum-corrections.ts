@@ -74,7 +74,23 @@ interface CitationCorrection {
   note?: string;
 }
 
+/**
+ * Takes a record the old database marks as published back to registered, with a temporary
+ * number and no publication: a name registered for a work it never appeared in, so it isn't
+ * established (Arts. 7.2, 8.1). The change is recorded in its history, on the date given.
+ */
+interface Unpublication {
+  number: number;
+  status: "registered";
+  /** The status the old database has now: skipped, and reported, if it no longer does. */
+  expect: "published";
+  /** When the correction was decided: the history event's date. */
+  on: string;
+  note: string;
+}
+
 type Correction =
+  | Unpublication
   | ColumnCorrection
   | Addition
   | SpecifierCorrection
@@ -158,6 +174,14 @@ export function addToRecords(
       else result.applied++;
       continue;
     }
+    if ("status" in c) {
+      const registration = byNumber.get(c.number);
+      const where = `${c.number} status`;
+      const problem = registration ? unpublish(registration, c) : "no such registration";
+      if (problem) result.skipped.push(`${where}: ${problem}`);
+      else result.applied++;
+      continue;
+    }
     if ("specifier" in c) {
       const registration = byNumber.get(c.number);
       const where = `${c.number} specifier ${c.specifier}`;
@@ -236,6 +260,27 @@ function correctSpecifier(registration: Registration, c: SpecifierCorrection): s
     change.name = italicizeSpecies(change.name, [change.name]);
   }
   list[index] = { ...(list[index] as SpeciesSpecifier), ...change };
+  return undefined;
+}
+
+/** Applies one unpublication; returns why it couldn't be, if it couldn't. */
+function unpublish(registration: Registration, c: Unpublication): string | undefined {
+  if (c.status !== "registered" || c.expect !== "published") {
+    return "only published → registered is supported";
+  }
+  if (registration.status !== c.expect) return `the record is now ${registration.status}`;
+  const at = new Date(c.on);
+  if (Number.isNaN(at.getTime())) return `"${c.on}" isn't a date`;
+  registration.status = "registered";
+  if (registration.number) registration.number = { ...registration.number, permanent: false };
+  delete registration.publication;
+  registration.history.push({
+    at: at.toISOString(),
+    from: "published",
+    to: "registered",
+    by: "import:corrections",
+    comment: c.note,
+  });
   return undefined;
 }
 

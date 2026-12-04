@@ -41,6 +41,32 @@ export interface Source {
   records: { registration: Registration; backfill?: Backfill }[];
 }
 
+/**
+ * Completes chapters of _Phylonyms_ (de Queiroz, Cantino & Gauthier 2020) cited by the book alone.
+ * Each chapter there is titled with the clade name it establishes and written by that name's
+ * definitional authors, so the protologue's missing title and authors come from the record. Its
+ * pages, which the record can't give, are added in the corrections file.
+ */
+export function completePhylonymsChapter(r: Registration): void {
+  const p = r.publication;
+  if (r.kind !== "name" || !p) return;
+  const book = p.type === "chapter" ? p.bookTitle : p.title;
+  if (!book || !/^Phylonyms\b/.test(book)) return;
+  if (p.type !== "chapter") {
+    p.type = "chapter";
+    p.bookTitle = book;
+    p.title = "";
+  }
+  // The snapshot gives such a chapter the book's title as its own.
+  if (!p.title.trim() || p.title === book) p.title = r.name.spelling;
+  if (!p.authors.length) {
+    p.authors = r.definitionalAuthors.map(({ family, given }) => ({
+      family,
+      ...(given ? { given } : {}),
+    }));
+  }
+}
+
 /** Who imported records from the snapshot, in place of a submitter's account. */
 const IMPORTER = "import:phyloregnum.org";
 
@@ -58,6 +84,7 @@ export function loadSource(dump = process.argv[2] ?? process.env.REGNUM_DUMP): S
     const records = tables.submissions.map((row) =>
       fromLegacy(row, changes.get(row.id ?? "") ?? []),
     );
+    for (const { registration } of records) completePhylonymsChapter(registration);
     // Corrections to the converted records, before the names they correct are used below.
     addToRecords(
       records.map(({ registration }) => registration),
@@ -111,8 +138,10 @@ export function loadSource(dump = process.argv[2] ?? process.env.REGNUM_DUMP): S
   );
   return {
     description: `the public snapshot (${snapshot.records.length} records)`,
-    records: snapshot.records.map((record) => ({
-      registration: { ...fromSnapshot(record), submitterId: IMPORTER },
-    })),
+    records: snapshot.records.map((record) => {
+      const registration: Registration = { ...fromSnapshot(record), submitterId: IMPORTER };
+      completePhylonymsChapter(registration);
+      return { registration };
+    }),
   };
 }

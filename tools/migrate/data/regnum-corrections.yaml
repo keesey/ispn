@@ -27,6 +27,14 @@
 #   number:      the registration number
 #   protologue:  the fields to change, e.g. { journal: …, issue: "1" }
 #
+# or takes a record the old database marks as published back to registered, with a temporary
+# number and no publication, recording the change in its history:
+#   number:  the registration number
+#   status:  registered
+#   expect:  published (skipped and reported if the old database no longer has it so)
+#   on:      the date of the correction, for its history
+#   note:    why; shown in the history
+#
 # or corrects one reference phylogeny of the converted record:
 #   number:              the registration number
 #   referencePhylogeny:  its position in the record's list, 1 for the first
@@ -570,3 +578,30 @@
       volume: "2"
       pages: 103–142
   note: "Erymnochelyinae Broin, 1988 (Joyce et al. 2021); missing from the old database."
+
+# Chapters of Phylonyms cited by the book alone: the importer adds each one's title and authors
+# (completePhylonymsChapter in regnum-source.ts), but only the book gives its pages.
+
+- number: 73 # Orobanchaceae
+  protologue: { pages: 419–422 }
+  note: The old database cited Phylonyms without the chapter's pages.
+
+- number: 130 # Florideophyceae
+  protologue: { pages: 163–164 }
+  note: The old database cited Phylonyms without the chapter's pages.
+
+- number: 131 # Ahnfeltiophycidae
+  protologue: { pages: 173–174 }
+  note: The old database cited Phylonyms without the chapter's pages.
+
+- number: 265 # Bovinae
+  protologue: { pages: 971–974 }
+  note: The old database cited Phylonyms without the chapter's pages.
+
+- number: 187 # Orbiculariae
+  status: registered
+  expect: published
+  on: 2026-12-04
+  note: >-
+    Registered for Phylonyms (2020) but not published there, nor elsewhere as far as is known;
+    the old database marked it published with the rest of that volume's names.
