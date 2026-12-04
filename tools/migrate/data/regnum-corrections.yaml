@@ -35,6 +35,16 @@
 #   on:      the date of the correction, for its history
 #   note:    why; shown in the history
 #
+# or confirms the publication of a record the old database leaves registered, making its number
+# permanent and recording the change in its history:
+#   number:       the registration number
+#   status:       published
+#   expect:       registered (skipped and reported if the old database no longer has it so)
+#   on:           the date for its history: when the publication was confirmed, which may be
+#                 backdated to match other names from the same work
+#   publication:  the protologue, checked against the schema
+#   note:         why; shown in the history
+#
 # or corrects one reference phylogeny of the converted record:
 #   number:              the registration number
 #   referencePhylogeny:  its position in the record's list, 1 for the first
@@ -674,6 +684,44 @@
   note: >-
     Registered for Phylonyms (2020) but not published there, nor elsewhere as far as is known;
     the old database marked it published with the rest of that volume's names.
+
+- number: 387 # Caprimulgi
+  status: published
+  expect: registered
+  on: 2021-12-20
+  publication:
+    type: article
+    authors:
+      - { family: Chen, given: A. }
+      - { family: Field, given: D. J. }
+    date: "2020"
+    title: >-
+      Phylogenetic definitions for _Caprimulgimorphae_ (_Aves_) and major constituent clades
+      under the International Code of Phylogenetic Nomenclature
+    journal: Vertebrate Zoology
+    volume: "70"
+    issue: "4"
+    pages: 571–585
+    doi: 10.26049/VZ70-4-2020-03
+  note: >-
+    Published by Chen & Field (2020) with the rest of that paper's names (383–402, 422, 423);
+    the old database left it registered, without its publication.
+
+- citation:
+    title: >-
+      Phylogenetic definitions for Caprimulgimorphae (Aves) and major constituent clades under
+      the International Code of Phylogenetic Nomenclature
+  value:
+    title: >-
+      Phylogenetic definitions for _Caprimulgimorphae_ (_Aves_) and major constituent clades
+      under the International Code of Phylogenetic Nomenclature
+    volume: "70"
+    issue: "4"
+    pages: 571–585
+    doi: 10.26049/VZ70-4-2020-03
+  note: >-
+    The issue was missing, and Podargiformes (395) also lacked the DOI and volume. Italics as
+    published.
 
 # Governing codes recorded wrongly in the old database: animals under the botanical code (ICBN)
 # and plants, algae and fungi under the zoological code. Preexisting names' codes are corrected

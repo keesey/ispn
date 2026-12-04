@@ -89,8 +89,29 @@ interface Unpublication {
   note: string;
 }
 
+/**
+ * Confirms the publication of a record the old database leaves registered: the work it was
+ * registered for has appeared, so its number becomes permanent (Art. 8.1). The change is
+ * recorded in its history, on the date given.
+ */
+interface PublicationConfirmation {
+  number: number;
+  status: "published";
+  /** The status the old database has now: skipped, and reported, if it no longer does. */
+  expect: "registered";
+  /**
+   * The history event's date: when the publication was confirmed, which may be backdated to
+   * match other names from the same work.
+   */
+  on: string;
+  /** The protologue: the work it was published in. */
+  publication: unknown;
+  note: string;
+}
+
 type Correction =
   | Unpublication
+  | PublicationConfirmation
   | ColumnCorrection
   | Addition
   | SpecifierCorrection
@@ -177,7 +198,11 @@ export function addToRecords(
     if ("status" in c) {
       const registration = byNumber.get(c.number);
       const where = `${c.number} status`;
-      const problem = registration ? unpublish(registration, c) : "no such registration";
+      const problem = !registration
+        ? "no such registration"
+        : c.status === "published"
+          ? publish(registration, c)
+          : unpublish(registration, c);
       if (problem) result.skipped.push(`${where}: ${problem}`);
       else result.applied++;
       continue;
@@ -265,7 +290,7 @@ function correctSpecifier(registration: Registration, c: SpecifierCorrection): s
 
 /** Applies one unpublication; returns why it couldn't be, if it couldn't. */
 function unpublish(registration: Registration, c: Unpublication): string | undefined {
-  if (c.status !== "registered" || c.expect !== "published") {
+  if (c.expect !== "published") {
     return "only published → registered is supported";
   }
   if (registration.status !== c.expect) return `the record is now ${registration.status}`;
@@ -278,6 +303,27 @@ function unpublish(registration: Registration, c: Unpublication): string | undef
     at: at.toISOString(),
     from: "published",
     to: "registered",
+    by: "import:corrections",
+    comment: c.note,
+  });
+  return undefined;
+}
+
+/** Applies one confirmation of publication; returns why it couldn't be, if it couldn't. */
+function publish(registration: Registration, c: PublicationConfirmation): string | undefined {
+  if (c.expect !== "registered") return "only registered → published is supported";
+  if (registration.status !== c.expect) return `the record is now ${registration.status}`;
+  const at = new Date(c.on);
+  if (Number.isNaN(at.getTime())) return `"${c.on}" isn't a date`;
+  const parsed = Publication.safeParse(c.publication);
+  if (!parsed.success) return issues(parsed.error);
+  registration.status = "published";
+  if (registration.number) registration.number = { ...registration.number, permanent: true };
+  registration.publication = parsed.data;
+  registration.history.push({
+    at: at.toISOString(),
+    from: "registered",
+    to: "published",
     by: "import:corrections",
     comment: c.note,
   });

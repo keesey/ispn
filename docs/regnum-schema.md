@@ -204,8 +204,10 @@ does not show everything publicly:
 - **5** _Phylonyms_ chapters are cited by the book alone, without their authors, title or pages
   (73 _Orobanchaceae_, 130 _Florideophyceae_, 131 _Ahnfeltiophycidae_, 187, 265 _Bovinae_). The
   importer completes them from the records, and corrections add their pages.
-- **3** published names have no publication reference (387 _Caprimulgi_, 813 _Gondwanamorpha_,
-  1066 _Anhanguerinae_).
+- **1** published name had no publication reference: 387 _Caprimulgi_, published by Chen & Field
+  (2020) with the rest of that paper's names. A correction adds the publication. (813
+  _Gondwanamorpha_ and 1066 _Anhanguerinae_ have none either, but they are marked not yet
+  published, so none is expected.)
 
 These are worth sending to the Registration Committee and FLMNH before migration, since some need
 a person who knows the names to fix them.
