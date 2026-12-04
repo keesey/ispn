@@ -11,6 +11,7 @@ import {
 import { NameRegistration, type PersonName, type Publication } from "@ispn/regnum-schema";
 import { revalidatePath } from "next/cache";
 import { requireSubmitter } from "@/lib/submitter";
+import { speciesSaved } from "./form/species";
 
 /** What the submitter writes; everything else about a registration is the registry's. */
 const Content = NameRegistration.pick({
@@ -43,8 +44,8 @@ function withoutBlanks(p: Publication | undefined): Publication | undefined {
   };
 }
 
-/** The content without the people left blank in its lists of names. */
-function removeBlankPeople(c: SubmitterContent): SubmitterContent {
+/** The content tidied for saving: people left blank removed, species names normalized. */
+function tidy(c: SubmitterContent): SubmitterContent {
   const { name, definition } = c;
   return {
     ...c,
@@ -62,6 +63,13 @@ function removeBlankPeople(c: SubmitterContent): SubmitterContent {
         : name,
     definition: {
       ...definition,
+      specifiers: definition.specifiers.map((s) =>
+        s.kind === "species"
+          ? { ...s, name: speciesSaved(s.name) }
+          : s.kind === "specimen" && s.typifies
+            ? { ...s, typifies: { ...s.typifies, name: speciesSaved(s.typifies.name) } }
+            : s,
+      ),
       referencePhylogenies: definition.referencePhylogenies.map((p) => ({
         ...p,
         publication: withoutBlanks(p.publication),
@@ -87,7 +95,7 @@ async function save(input: unknown): Promise<SaveResult> {
     const id = await saveDraft(
       db(),
       {
-        ...removeBlankPeople(parsed.data),
+        ...tidy(parsed.data),
         kind: "name",
         status: "draft",
         history: [],

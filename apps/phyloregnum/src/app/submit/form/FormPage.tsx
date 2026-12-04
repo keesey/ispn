@@ -22,7 +22,15 @@ export function FormPage({ registration: r }: { registration: NameRegistration }
         <Link href="/submit">Your registrations</Link>
       </p>
       <h1 className={styles.title}>
-        {r.id ? `Registering ${r.name.spelling || "a name"}` : "Register a name"}
+        {r.id && r.name.spelling ? (
+          <>
+            Registering <i>{r.name.spelling}</i>
+          </>
+        ) : r.id ? (
+          "Registering a name"
+        ) : (
+          "Register a name"
+        )}
       </h1>
       <p className={styles.lede}>
         <Provisions text="Fields marked * are required by the PhyloCode (Art. 8, App. A). Save your draft at any time and come back to it." />

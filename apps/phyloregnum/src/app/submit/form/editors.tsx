@@ -11,7 +11,8 @@ import type {
 } from "@ispn/regnum-schema";
 import { css } from "@ispn/ui/css";
 import { Provisions } from "@/components/Provisions";
-import { Checkbox, fieldStyles, lists, SelectField, TextField } from "./fields";
+import { speciesShown, speciesTyped } from "./species";
+import { Checkbox, fieldStyles, ListEditor, SelectField, TextField } from "./fields";
 
 /** Editors for the parts of a registration that recur: people, publications, specifiers. */
 
@@ -28,61 +29,60 @@ const ITALICS_HINT = "Put taxon names between underscores for italics: _Homo sap
 // ── People ─────────────────────────────────────────────────────────────────────────────────
 
 const peopleStyles = {
-  row: css({
-    display: "grid",
-    gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)",
-    gap: "2",
-    alignItems: "end",
-    "& + &": { marginTop: "2" },
-  }),
-  label: css({ fontWeight: "600", color: "heading", fontSize: "sm", marginBottom: "1" }),
+  label: css({ fontWeight: "600", color: "heading", fontSize: "sm", marginBottom: "2" }),
 };
 
 /**
- * Names as printed: a publication's authors or editors, a preexisting name's authors. A row left
- * blank is dropped when the draft is saved, which is how a person is removed.
+ * Names as printed: a publication's authors or editors, a preexisting name's authors. Each in a
+ * box with buttons to reorder or remove it, as the Authors section has; surname and
+ * given names side by side on wider screens. A row left blank is dropped when the draft is saved.
  */
 export function PeopleEditor({
   label,
+  noun = "Author",
   people,
   onChange,
   required,
 }: {
   label: string;
+  /** What each person is, for the add button: "Author", "Editor". */
+  noun?: string;
   people: PersonName[];
   onChange: (people: PersonName[]) => void;
   required?: boolean;
 }) {
-  const shown = people.length ? people : [{ family: "" }];
+  const shown: PersonName[] = people.length ? people : [{ family: "" }];
+  const article = /^[AEIOU]/i.test(noun) ? "an" : "a";
   return (
     <fieldset className={css({ gridColumn: { md: "span 6" } })}>
       <legend className={peopleStyles.label}>
         {label}
         {required && <span aria-hidden> *</span>}
       </legend>
-      {shown.map((p, i) => (
-        <div key={i} className={peopleStyles.row}>
-          <TextField
-            label="Surname"
-            value={p.family}
-            onChange={(family) => onChange(lists.replace(shown, i, { ...p, family }))}
-          />
-          <TextField
-            label="Given names or initials"
-            optional
-            value={p.given}
-            onChange={(given) => onChange(lists.replace(shown, i, { ...p, given }))}
-          />
-        </div>
-      ))}
-      <button
-        type="button"
-        className={fieldStyles.small}
-        style={{ marginTop: "0.5rem" }}
-        onClick={() => onChange([...shown, { family: "" }])}
-      >
-        + Add another
-      </button>
+      <ListEditor<PersonName>
+        items={shown}
+        onChange={onChange}
+        addLabel={`Add ${article} ${noun.toLowerCase()}`}
+        create={() => ({ family: "" })}
+        minimum={1}
+        render={(p, change) => (
+          <div className={fieldStyles.grid}>
+            <TextField
+              label="Surname"
+              span={3}
+              value={p.family}
+              onChange={(family) => change({ ...p, family })}
+            />
+            <TextField
+              label="Given names or initials"
+              optional
+              span={3}
+              value={p.given}
+              onChange={(given) => change({ ...p, given })}
+            />
+          </div>
+        )}
+      />
     </fieldset>
   );
 }
@@ -278,6 +278,7 @@ export function PublicationEditor({
           />
           <PeopleEditor
             label="Editors"
+            noun="Editor"
             people={p.editors ?? []}
             onChange={(editors) => set({ editors: editors.length ? editors : undefined })}
           />
@@ -415,11 +416,11 @@ function SpeciesNameFields({
       <TextField
         label={label}
         required
+        italic
         span={3}
-        placeholder="_Homo sapiens_"
-        value={v.name}
-        onChange={(name) => onChange({ name })}
-        hint={ITALICS_HINT}
+        placeholder="Homo sapiens"
+        value={speciesShown(v.name)}
+        onChange={(typed) => onChange({ name: speciesTyped(typed) })}
       />
       <TextField
         label="Author(s)"

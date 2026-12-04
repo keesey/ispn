@@ -8,6 +8,7 @@ import {
   type DefinitionType,
   type Issue,
   type NameRegistration,
+  type PersonName,
   type RankBasedCode,
 } from "@ispn/regnum-schema";
 import { css, cx } from "@ispn/ui/css";
@@ -77,6 +78,13 @@ const PREEXISTING_CODES: readonly (readonly [RankBasedCode | "none", string])[] 
   ...CODES,
   ["none", "None"],
 ];
+
+/** Whether two lists of names are the same, ignoring spaces around them. */
+function samePeople(a: PersonName[], b: PersonName[]): boolean {
+  const key = (people: PersonName[]) =>
+    JSON.stringify(people.map((p) => [p.family.trim(), p.given?.trim() ?? ""]));
+  return key(a) === key(b);
+}
 
 /** The sections of the form, each with the issues it shows: those whose paths start so. */
 const SECTIONS = [
@@ -199,11 +207,31 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
   const [r, setR] = useState(initial);
   // Problems are shown once the submitter has saved, so a blank form isn't all warnings.
   const [checked, setChecked] = useState(!!initial.id);
+  // Whether the preexisting name's authors differ from its publication's; otherwise they are
+  // kept the same as the publication's.
+  const [ownAuthors, setOwnAuthors] = useState(
+    initial.name.type === "converted" &&
+      !samePeople(initial.name.preexisting.authors, initial.name.preexisting.publication.authors),
+  );
   const [result, setResult] = useState<SaveResult>();
   const [dirty, setDirty] = useState(false);
   const [pending, startTransition] = useTransition();
 
-  const issues = useMemo(() => validateRegistration(r), [r]);
+  const issues = useMemo(
+    () =>
+      validateRegistration(r).map((issue) =>
+        // The name's authors are the publication's unless the submitter says otherwise, so
+        // what's missing is the publication's.
+        !ownAuthors && issue.path === "name.preexisting.authors"
+          ? {
+              ...issue,
+              message:
+                "Required: the authors of the publication where the name was first published, who are taken to be the name's authors.",
+            }
+          : issue,
+      ),
+    [r, ownAuthors],
+  );
   const errors = issues.filter((i) => i.severity === "error");
   const issuesIn = (id: SectionId) => (checked ? issues.filter((i) => sectionOf(i) === id) : []);
 
@@ -262,6 +290,7 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
               label="Clade name"
               required
               autoComplete="off"
+              italic
               span={3}
               value={name.spelling}
               onChange={(spelling) => setName({ ...name, spelling })}
@@ -270,15 +299,12 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
             <RadioField
               label="Type"
               options={[
-                ["new", "New clade name", "not previously in use"],
-                [
-                  "converted",
-                  "Converted clade name",
-                  "a name already in use under a rank-based code, given a phylogenetic definition (Art. 9.2)",
-                ],
+                ["new", "New clade name", "not previously published"],
+                ["converted", "Converted clade name", "a preexisting name (Art. 9.2)"],
               ]}
               value={name.type === "converted" ? "converted" : "new"}
-              onChange={(type) =>
+              onChange={(type) => {
+                setOwnAuthors(false);
                 setName(
                   type === "converted"
                     ? {
@@ -292,8 +318,8 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
                         },
                       }
                     : { type: "new", spelling: name.spelling },
-                )
-              }
+                );
+              }}
             />
           </div>
           {result?.ok && result.sameSpelling.length > 0 && (
@@ -332,14 +358,6 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
                     setName({ ...name, preexisting: { ...name.preexisting, code } })
                   }
                 />
-                <PeopleEditor
-                  label="Author(s) of the preexisting name"
-                  required
-                  people={name.preexisting.authors}
-                  onChange={(authors) =>
-                    setName({ ...name, preexisting: { ...name.preexisting, authors } })
-                  }
-                />
                 <div className={styles.block}>
                   <h4 className={css({ fontWeight: "600", fontSize: "sm", marginBlock: "2" })}>
                     Where it was first published
@@ -347,10 +365,44 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
                   <PublicationEditor
                     publication={name.preexisting.publication}
                     onChange={(publication) =>
-                      setName({ ...name, preexisting: { ...name.preexisting, publication } })
+                      setName({
+                        ...name,
+                        preexisting: {
+                          ...name.preexisting,
+                          publication,
+                          // Unless the name has its own authors, they are the publication's.
+                          ...(ownAuthors ? {} : { authors: publication.authors }),
+                        },
+                      })
                     }
                   />
                 </div>
+                <Checkbox
+                  label="Check this if the authors of the preexisting name are different from the authors of the publication."
+                  checked={ownAuthors}
+                  onChange={(checked) => {
+                    setOwnAuthors(checked);
+                    // Either way, start from the publication's authors: to adjust them
+                    // ("Cuvier in Cuvier & Valenciennes"), or to use them as they are.
+                    setName({
+                      ...name,
+                      preexisting: {
+                        ...name.preexisting,
+                        authors: name.preexisting.publication.authors,
+                      },
+                    });
+                  }}
+                />
+                {ownAuthors && (
+                  <PeopleEditor
+                    label="Author(s) of the preexisting name"
+                    required
+                    people={name.preexisting.authors}
+                    onChange={(authors) =>
+                      setName({ ...name, preexisting: { ...name.preexisting, authors } })
+                    }
+                  />
+                )}
               </div>
             </div>
           )}
@@ -365,7 +417,6 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
           <ListEditor
             items={r.definitionalAuthors}
             onChange={(definitionalAuthors) => update({ definitionalAuthors })}
-            title={(a, i) => a.family || `Author ${i + 1}`}
             addLabel="Add an author"
             create={() => ({ family: "", email: "" })}
             minimum={1}

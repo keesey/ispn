@@ -29,13 +29,25 @@ export const fieldStyles = {
     paddingBlock: "1.5",
     border: "1px solid {colors.border}",
     borderRadius: "control",
-    background: "surface",
+    backgroundColor: "surface",
     color: "text",
     font: "inherit",
     fontSize: "ui",
     _focusVisible: { outline: "2px solid {colors.brand}", outlineOffset: "1px" },
     "&[aria-invalid=true]": { borderColor: "warning" },
   }),
+  // The browser's own arrow sits against the right edge; this chevron, drawn in the text's
+  // colour, sits further in.
+  select: css({
+    appearance: "none",
+    paddingRight: "9",
+    backgroundImage:
+      "linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%)",
+    backgroundPosition: "calc(100% - 1.25rem) 50%, calc(100% - 0.9rem) 50%",
+    backgroundSize: "0.35rem 0.35rem",
+    backgroundRepeat: "no-repeat",
+  }),
+  italic: css({ fontStyle: "italic" }),
   hint: css({ color: "text.muted", fontSize: "sm" }),
   check: css({
     display: "flex",
@@ -105,6 +117,8 @@ type TextProps = FieldProps & {
   type?: "text" | "email" | "url";
   /** The browser's autofill hint, e.g. "off" for a field it would mistake for a person's. */
   autoComplete?: string;
+  /** Whether the text is a taxon name, set in italics. */
+  italic?: boolean;
 } & (
     | { optional?: false; value: string; onChange: (value: string) => void }
     | { optional: true; value: string | undefined; onChange: (value: string | undefined) => void }
@@ -121,12 +135,13 @@ export function TextField(props: TextProps) {
     multiline,
     type = "text",
     autoComplete,
+    italic,
   } = props;
   const change = (value: string) =>
     props.optional ? props.onChange(value === "" ? undefined : value) : props.onChange(value);
   const common = {
     id,
-    className: fieldStyles.control,
+    className: cx(fieldStyles.control, italic && fieldStyles.italic),
     value: props.value ?? "",
     placeholder,
     autoComplete,
@@ -158,7 +173,7 @@ export function SelectField<T extends string>(
     <Field label={label} hint={hint} span={span} required={required} id={id}>
       <select
         id={id}
-        className={fieldStyles.control}
+        className={cx(fieldStyles.control, fieldStyles.select)}
         value={props.value ?? ""}
         aria-describedby={hint ? `${id}-hint` : undefined}
         onChange={(e) => {
@@ -272,7 +287,7 @@ const listStyles = {
     marginBottom: "3",
     "& h4": { fontWeight: "600", color: "heading", fontSize: "sm" },
   }),
-  controls: css({ display: "flex", gap: "1" }),
+  controls: css({ display: "flex", gap: "1", marginLeft: "auto" }),
   add: css({ marginTop: "3" }),
 };
 
@@ -289,8 +304,8 @@ export const lists = {
 };
 
 /**
- * A list of items edited in place, each in a box with its title and buttons to move it up or
- * down and remove it, and a button to add another.
+ * A list of items edited in place, each in a box with its title (if any) and buttons to move it
+ * up or down and remove it, and a button to add another.
  */
 export function ListEditor<T>({
   items,
@@ -304,7 +319,7 @@ export function ListEditor<T>({
 }: {
   items: T[];
   onChange: (items: T[]) => void;
-  title: (item: T, i: number) => ReactNode;
+  title?: (item: T, i: number) => ReactNode;
   addLabel: string;
   create: () => T;
   render: (item: T, change: (item: T) => void, i: number) => ReactNode;
@@ -316,7 +331,7 @@ export function ListEditor<T>({
       {items.map((item, i) => (
         <div key={i} className={listStyles.item}>
           <div className={listStyles.head}>
-            <h4>{title(item, i)}</h4>
+            {title && <h4>{title(item, i)}</h4>}
             <div className={listStyles.controls}>
               {ordered && (
                 <>

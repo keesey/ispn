@@ -28,6 +28,8 @@ export const button = defineRecipe({
     lineHeight: "1.5",
     textDecoration: "none",
     cursor: "pointer",
+    // Disabled buttons look it, and don't respond to hovering.
+    _disabled: { opacity: 0.45, pointerEvents: "none" },
   },
   variants: {
     variant: {
