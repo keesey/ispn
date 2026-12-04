@@ -21,7 +21,7 @@ import * as t from "./schema.ts";
  * the submission form and the pages use these rather than the tables directly.
  */
 
-type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
+export type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
 type Writer = Db | Tx;
 
 /** Leaves out undefined values, which the model uses for absent fields. */
@@ -38,7 +38,7 @@ async function insertPublication(w: Writer, p: Publication): Promise<string> {
   return row!.id;
 }
 
-async function insertOptionalPublication(w: Writer, p: Publication | undefined) {
+export async function insertOptionalPublication(w: Writer, p: Publication | undefined) {
   return p ? insertPublication(w, p) : null;
 }
 
@@ -89,7 +89,7 @@ function specifierRow(registrationId: string, position: number, s: Specifier) {
 
 /**
  * Saves a new registration and everything belonging to it, in one transaction. Returns its id.
- * (Updating an existing registration comes with the submission form.)
+ * Drafts are updated by saveDraft (submissions.ts).
  */
 export async function insertRegistration(db: Db, r: Registration): Promise<string> {
   return db.transaction(async (tx) => {
@@ -120,16 +120,7 @@ export async function insertRegistration(db: Db, r: Registration): Promise<strin
       .returning({ id: t.registrations.id });
     const id = row!.id;
 
-    if (r.kind === "name") await insertName(tx, id, r.name);
-    await insertDefinition(tx, id, r.definition);
-
-    const authors = [
-      ...r.definitionalAuthors.map((a, position) => authorRow(id, "definitional", position, a)),
-      ...(r.kind === "name" && r.name.type === "replacement"
-        ? r.name.nominalAuthors.map((a, position) => authorRow(id, "nominal", position, a))
-        : []),
-    ];
-    if (authors.length) await tx.insert(t.registrationAuthors).values(authors);
+    await insertContent(tx, id, r);
 
     if (r.history.length) {
       await tx.insert(t.statusEvents).values(
@@ -155,6 +146,23 @@ export async function insertRegistration(db: Db, r: Registration): Promise<strin
     }
     return id;
   });
+}
+
+/**
+ * What a submitter writes: the name, the definition and the authors. The submission form
+ * replaces these whole when a draft is saved (submissions.ts).
+ */
+export async function insertContent(tx: Tx, id: string, r: Registration) {
+  if (r.kind === "name") await insertName(tx, id, r.name);
+  await insertDefinition(tx, id, r.definition);
+
+  const authors = [
+    ...r.definitionalAuthors.map((a, position) => authorRow(id, "definitional", position, a)),
+    ...(r.kind === "name" && r.name.type === "replacement"
+      ? r.name.nominalAuthors.map((a, position) => authorRow(id, "nominal", position, a))
+      : []),
+  ];
+  if (authors.length) await tx.insert(t.registrationAuthors).values(authors);
 }
 
 function authorRow(

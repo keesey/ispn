@@ -1,4 +1,11 @@
-import { Registration, type CladeName, type Definition, type Specifier } from "./model.ts";
+import {
+  IsoDate,
+  Registration,
+  type CladeName,
+  type Definition,
+  type Publication,
+  type Specifier,
+} from "./model.ts";
 
 /**
  * Checks of a registration against the PhyloCode. Each issue cites the provision it comes from.
@@ -268,6 +275,60 @@ function checkDefinition(d: Definition): Issue[] {
   return issues;
 }
 
+/** Every publication a registration cites, with where it is. */
+function publicationsOf(r: Registration): [string, Publication][] {
+  const found: [string, Publication | undefined][] = [["publication", r.publication]];
+  if (r.kind === "name") {
+    if (r.name.type === "converted") {
+      found.push(["name.preexisting.publication", r.name.preexisting.publication]);
+    }
+    if (r.name.type === "replacement") {
+      found.push(["name.replaced.publication", r.name.replaced.publication]);
+    }
+    found.push(["name.conservation.decision", r.name.conservation?.decision]);
+  } else {
+    found.push(["cpnDecision", r.cpnDecision]);
+  }
+  r.definition.referencePhylogenies.forEach((p, i) =>
+    found.push([`definition.referencePhylogenies[${i}].publication`, p.publication]),
+  );
+  r.definition.specifiers.forEach((s, i) => {
+    if (s.kind === "specimen") {
+      found.push([`definition.specifiers[${i}].publishedImage`, s.publishedImage]);
+    }
+  });
+  r.annotations.forEach((a, i) => found.push([`annotations[${i}].source`, a.source]));
+  return found.filter((entry): entry is [string, Publication] => !!entry[1]);
+}
+
+/**
+ * The formats of a publication's date and year letter. The model leaves them as text, so a draft
+ * with a mistyped one still saves; it can't be submitted until it is corrected.
+ */
+function checkPublicationFormats(r: Registration): Issue[] {
+  const issues: Issue[] = [];
+  for (const [path, p] of publicationsOf(r)) {
+    if (p.date !== undefined && !IsoDate.safeParse(p.date).success) {
+      issues.push({
+        severity: "error",
+        path: `${path}.date`,
+        message:
+          "Write the date as a year (2020), a year and month (2020-04), or a full date (2020-04-29).",
+        provision: "Schema",
+      });
+    }
+    if (p.yearSuffix !== undefined && !/^[a-z]$/.test(p.yearSuffix)) {
+      issues.push({
+        severity: "error",
+        path: `${path}.yearSuffix`,
+        message: 'The year letter is a single lowercase letter, as the "a" of "1871a".',
+        provision: "Schema",
+      });
+    }
+  }
+  return issues;
+}
+
 /** All issues with a registration, in the order of the form. */
 export function validateRegistration(r: Registration): Issue[] {
   const issues: Issue[] = [];
@@ -284,6 +345,7 @@ export function validateRegistration(r: Registration): Issue[] {
         required(`definitionalAuthors[${i}].email`, "the author's email address", "App. A"),
       );
   });
+  issues.push(...checkPublicationFormats(r));
   if (r.kind === "emendation" && r.emendationType === "restricted" && !r.cpnDecision) {
     issues.push(
       required(
@@ -311,7 +373,7 @@ export function validateRegistration(r: Registration): Issue[] {
 
 /**
  * Checks data from outside (a form, an API request): first its shape against the schema, then the
- * Code's rules. Shape problems come back as errors with provision "Schema".
+ * Code's rules. Shape and format problems come back as errors with provision "Schema".
  */
 export function checkRegistration(input: unknown): {
   registration?: Registration;

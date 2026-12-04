@@ -1,0 +1,203 @@
+import {
+  validateRegistration,
+  type NameRegistration,
+  type Registration,
+  type RegistrationStatus,
+} from "@ispn/regnum-schema";
+import { and, eq, inArray, ne, sql } from "drizzle-orm";
+import type { Db } from "./client.ts";
+import {
+  insertContent,
+  insertOptionalPublication,
+  insertRegistration,
+  loadRegistration,
+  loadRegistrations,
+  type Tx,
+} from "./registrations.ts";
+import * as t from "./schema.ts";
+
+/**
+ * The submission form's side of the workflow (packages/regnum-schema, RegistrationStatus): a
+ * submitter's drafts, saving them, and submitting them for review. Reviewers take it from there
+ * (review.ts).
+ */
+
+/** Statuses in which the submitter may change a registration: their draft, or one sent back. */
+export const EDITABLE_STATUSES: readonly RegistrationStatus[] = ["draft", "returned"];
+
+export class SubmissionError extends Error {}
+
+/** A submitter's registrations, whatever their status, most recently changed first. */
+export async function loadSubmissions(db: Db, submitterId: string): Promise<Registration[]> {
+  const registrations = await loadRegistrations(db, eq(t.registrations.submitterId, submitterId));
+  const lastChange = (r: Registration) => r.history.at(-1)?.at ?? "";
+  return registrations.sort((a, b) => lastChange(b).localeCompare(lastChange(a)));
+}
+
+/**
+ * The submitter's registration, if it is theirs and they may change it; otherwise a
+ * SubmissionError. Locks the row until the transaction ends.
+ */
+async function lockEditable(tx: Tx, id: string, submitterId: string) {
+  const [row] = await tx
+    .select({
+      status: t.registrations.status,
+      submitterId: t.registrations.submitterId,
+      publicationId: t.registrations.publicationId,
+    })
+    .from(t.registrations)
+    .where(eq(t.registrations.id, id))
+    .for("update");
+  if (!row || row.submitterId !== submitterId) throw new SubmissionError("No such registration.");
+  if (!EDITABLE_STATUSES.includes(row.status)) {
+    throw new SubmissionError(`A ${row.status} registration can't be changed.`);
+  }
+  return row;
+}
+
+/**
+ * Saves a submitter's name registration. Without an id, it is a new draft; otherwise it replaces
+ * the name, definition and authors of their draft or returned registration, keeping its status,
+ * number and history. What the submitter doesn't control (status, number, annotations,
+ * attachments, conservation) is never taken from `r`. Returns the registration's id.
+ */
+export async function saveDraft(db: Db, r: NameRegistration, submitterId: string): Promise<string> {
+  const content: NameRegistration = {
+    ...r,
+    name: { ...r.name, conservation: undefined },
+  };
+
+  if (!r.id) {
+    return insertRegistration(db, {
+      ...content,
+      id: "",
+      number: undefined,
+      status: "draft",
+      history: [{ at: new Date().toISOString(), to: "draft", by: submitterId }],
+      registeredOn: undefined,
+      submitterId,
+      annotations: [],
+      attachments: [],
+    });
+  }
+
+  return db.transaction(async (tx) => {
+    const current = await lockEditable(tx, r.id, submitterId);
+
+    // Publications belong to one registration each: collect the old ones to delete once
+    // nothing refers to them.
+    const id = r.id;
+    const [name] = await tx
+      .select({
+        preexisting: t.names.preexistingPublicationId,
+        replaced: t.names.replacedPublicationId,
+      })
+      .from(t.names)
+      .where(eq(t.names.registrationId, id));
+    const phylogenies = await tx
+      .select({ id: t.referencePhylogenies.publicationId })
+      .from(t.referencePhylogenies)
+      .where(eq(t.referencePhylogenies.registrationId, id));
+    const images = await tx
+      .select({ id: t.specifiers.publishedImageId })
+      .from(t.specifiers)
+      .where(eq(t.specifiers.registrationId, id));
+    const oldPublications = [
+      current.publicationId,
+      name?.preexisting,
+      name?.replaced,
+      ...phylogenies.map((p) => p.id),
+      ...images.map((p) => p.id),
+    ].filter((p): p is string => !!p);
+
+    await tx.delete(t.names).where(eq(t.names.registrationId, id));
+    await tx.delete(t.definitions).where(eq(t.definitions.registrationId, id));
+    await tx.delete(t.specifiers).where(eq(t.specifiers.registrationId, id));
+    await tx.delete(t.referencePhylogenies).where(eq(t.referencePhylogenies.registrationId, id));
+    await tx.delete(t.registrationAuthors).where(eq(t.registrationAuthors.registrationId, id));
+
+    await tx
+      .update(t.registrations)
+      .set({
+        publicationId: await insertOptionalPublication(tx, content.publication),
+        authorComments: content.authorComments ?? null,
+        updatedAt: new Date(),
+      })
+      .where(eq(t.registrations.id, id));
+    if (oldPublications.length) {
+      await tx.delete(t.publications).where(inArray(t.publications.id, oldPublications));
+    }
+
+    await insertContent(tx, id, content);
+    return id;
+  });
+}
+
+/**
+ * Submits a submitter's draft or returned registration for review, if it meets the Code's
+ * requirements (validateRegistration finds no errors). Otherwise a SubmissionError.
+ */
+export async function submitRegistration(db: Db, id: string, submitterId: string): Promise<void> {
+  const registration = await loadRegistration(db, { id });
+  const errors = registration
+    ? validateRegistration(registration).filter((i) => i.severity === "error")
+    : [];
+  if (errors.length) {
+    throw new SubmissionError(
+      `It can't be submitted yet: ${errors.length} ${errors.length === 1 ? "problem needs" : "problems need"} fixing.`,
+    );
+  }
+  await db.transaction(async (tx) => {
+    const current = await lockEditable(tx, id, submitterId);
+    await tx
+      .update(t.registrations)
+      .set({ status: "submitted", updatedAt: new Date() })
+      .where(eq(t.registrations.id, id));
+    await tx.insert(t.statusEvents).values({
+      registrationId: id,
+      at: new Date(),
+      from: current.status,
+      to: "submitted",
+      by: submitterId,
+    });
+  });
+}
+
+/** Statuses others' registrations are compared against: not drafts, nor the ones turned down. */
+const COMPARED: RegistrationStatus[] = ["submitted", "returned", "registered", "published"];
+
+export interface SameSpelling {
+  id: string;
+  number: number | null;
+  status: RegistrationStatus;
+  spelling: string;
+}
+
+/**
+ * Other registrations of a name spelled the same, ignoring case: App. A, part I, "the author will
+ * be warned" (homonyms, Art. 13.4).
+ */
+export async function findSameSpelling(
+  db: Db,
+  spelling: string,
+  exceptId?: string,
+): Promise<SameSpelling[]> {
+  if (!spelling.trim()) return [];
+  return db
+    .select({
+      id: t.registrations.id,
+      number: t.registrations.number,
+      status: t.registrations.status,
+      spelling: t.names.spelling,
+    })
+    .from(t.names)
+    .innerJoin(t.registrations, eq(t.registrations.id, t.names.registrationId))
+    .where(
+      and(
+        sql`lower(${t.names.spelling}) = lower(${spelling.trim()})`,
+        inArray(t.registrations.status, COMPARED),
+        exceptId ? ne(t.registrations.id, exceptId) : undefined,
+      ),
+    )
+    .orderBy(t.registrations.number);
+}

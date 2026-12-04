@@ -31,6 +31,7 @@ const styles = {
     "& dd": { margin: "0" },
   }),
   form: css({ marginTop: "8" }),
+  actions: css({ display: "flex", flexWrap: "wrap", gap: "3", marginTop: "8" }),
 };
 
 type Props = { searchParams: Promise<{ callbackUrl?: string }> };
@@ -94,27 +95,28 @@ export default async function AccountPage({ searchParams }: Props) {
           <a href={orcidUrl(orcid)}>{orcidUrl(orcid)}</a>
         </dd>
         <dt>Role</dt>
-        <dd>
-          {ROLES[role]}
-          {canReview(role) && (
-            <>
-              {" · "}
-              <Link href="/review">Review queue</Link>
-            </>
-          )}
-        </dd>
+        <dd>{ROLES[role]}</dd>
       </dl>
-      <form
-        className={styles.form}
-        action={async () => {
-          "use server";
-          await signOut({ redirectTo: "/" });
-        }}
-      >
-        <button type="submit" className={button({ variant: "secondary" })}>
-          Sign out
-        </button>
-      </form>
+      <div className={styles.actions}>
+        {canReview(role) && (
+          <Link href="/review" className={button()}>
+            Review queue
+          </Link>
+        )}
+        <Link href="/submit" className={button()}>
+          Your registrations
+        </Link>
+        <form
+          action={async () => {
+            "use server";
+            await signOut({ redirectTo: "/" });
+          }}
+        >
+          <button type="submit" className={button({ variant: "secondary" })}>
+            Sign out
+          </button>
+        </form>
+      </div>
     </div>
   );
 }

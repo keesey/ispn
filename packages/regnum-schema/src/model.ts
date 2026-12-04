@@ -60,14 +60,18 @@ export type Author = z.infer<typeof Author>;
 export const Publication = z.object({
   type: z.enum(["article", "chapter", "book", "thesis", "decision", "other"]),
   authors: z.array(PersonName),
-  date: IsoDate.optional().describe(
-    "Year, or a fuller date when known: the publication date (Art. 5).",
-  ),
+  date: z
+    .string()
+    .optional()
+    .describe(
+      'Year, or a fuller date when known: the publication date (Art. 5). ISO 8601, as IsoDate ("2020-04-29", "2020-04" or "2020"); checked by validateRegistration, so a draft with a mistyped date still saves.',
+    ),
   yearSuffix: z
     .string()
-    .regex(/^[a-z]$/)
     .optional()
-    .describe('Distinguishes works by the same authors in the same year: the "a" of "1871a".'),
+    .describe(
+      'Distinguishes works by the same authors in the same year: the "a" of "1871a". One lowercase letter; checked by validateRegistration.',
+    ),
   title: z.string().describe("Inline Markdown."),
   journal: z.string().optional(),
   volume: z.string().optional(),
@@ -331,7 +335,9 @@ export const PreexistingName = z.object({
   code: z
     .union([RankBasedCode, z.literal("none")])
     .optional()
-    .describe('The code governing it, or "none" (e.g. names above family in zoology).'),
+    .describe(
+      'The code governing it, or "none" if no rank-based code does. Zoological names above the family group are governed by the ICZN, although it has few rules for them.',
+    ),
   links: z.array(ExternalLink).describe('App. A: "URL of taxonomic database".'),
 });
 export type PreexistingName = z.infer<typeof PreexistingName>;

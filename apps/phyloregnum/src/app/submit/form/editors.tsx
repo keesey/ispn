@@ -1,0 +1,682 @@
+"use client";
+
+import type {
+  Author,
+  ExternalLink,
+  PersonName,
+  Publication,
+  RankBasedCode,
+  ReferencePhylogeny,
+  Specifier,
+} from "@ispn/regnum-schema";
+import { css } from "@ispn/ui/css";
+import { Provisions } from "@/components/Provisions";
+import { Checkbox, fieldStyles, lists, SelectField, TextField } from "./fields";
+
+/** Editors for the parts of a registration that recur: people, publications, specifiers. */
+
+export const CODES: readonly (readonly [RankBasedCode, string])[] = [
+  ["ICZN", "ICZN (zoological)"],
+  ["ICNafp", "ICNafp (algae, fungi and plants)"],
+  ["ICNP", "ICNP (prokaryotes)"],
+  ["ICVCN", "ICVCN (viruses)"],
+  ["ICNCP", "ICNCP (cultivated plants)"],
+];
+
+const ITALICS_HINT = "Put taxon names between underscores for italics: _Homo sapiens_.";
+
+// ── People ─────────────────────────────────────────────────────────────────────────────────
+
+const peopleStyles = {
+  row: css({
+    display: "grid",
+    gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)",
+    gap: "2",
+    alignItems: "end",
+    "& + &": { marginTop: "2" },
+  }),
+  label: css({ fontWeight: "600", color: "heading", fontSize: "sm", marginBottom: "1" }),
+};
+
+/**
+ * Names as printed: a publication's authors or editors, a preexisting name's authors. A row left
+ * blank is dropped when the draft is saved, which is how a person is removed.
+ */
+export function PeopleEditor({
+  label,
+  people,
+  onChange,
+  required,
+}: {
+  label: string;
+  people: PersonName[];
+  onChange: (people: PersonName[]) => void;
+  required?: boolean;
+}) {
+  const shown = people.length ? people : [{ family: "" }];
+  return (
+    <fieldset className={css({ gridColumn: { md: "span 6" } })}>
+      <legend className={peopleStyles.label}>
+        {label}
+        {required && <span aria-hidden> *</span>}
+      </legend>
+      {shown.map((p, i) => (
+        <div key={i} className={peopleStyles.row}>
+          <TextField
+            label="Surname"
+            value={p.family}
+            onChange={(family) => onChange(lists.replace(shown, i, { ...p, family }))}
+          />
+          <TextField
+            label="Given names or initials"
+            optional
+            value={p.given}
+            onChange={(given) => onChange(lists.replace(shown, i, { ...p, given }))}
+          />
+        </div>
+      ))}
+      <button
+        type="button"
+        className={fieldStyles.small}
+        style={{ marginTop: "0.5rem" }}
+        onClick={() => onChange([...shown, { family: "" }])}
+      >
+        + Add another
+      </button>
+    </fieldset>
+  );
+}
+
+/** A registration's author, with the contact details App. A asks for (kept private). */
+export function AuthorEditor({
+  author: a,
+  onChange,
+}: {
+  author: Author;
+  onChange: (author: Author) => void;
+}) {
+  const set = (change: Partial<Author>) => onChange({ ...a, ...change });
+  return (
+    <div className={fieldStyles.grid}>
+      <TextField
+        label="Surname"
+        required
+        span={3}
+        value={a.family}
+        onChange={(family) => set({ family })}
+      />
+      <TextField
+        label="Given names"
+        optional
+        span={2}
+        value={a.given}
+        onChange={(given) => set({ given })}
+      />
+      <TextField
+        label="Suffix"
+        optional
+        span={1}
+        placeholder="Jr."
+        value={a.suffix}
+        onChange={(suffix) => set({ suffix })}
+      />
+      <TextField
+        label="Email"
+        type="email"
+        required
+        span={3}
+        value={a.email}
+        onChange={(email) => set({ email })}
+        hint="Private: only RegNum's administrators see it."
+      />
+      <TextField
+        label="ORCID iD"
+        optional
+        span={3}
+        placeholder="0000-0000-0000-0000"
+        value={a.orcid}
+        onChange={(orcid) => set({ orcid })}
+      />
+      <TextField
+        label="Home page"
+        type="url"
+        optional
+        span={6}
+        value={a.homepage}
+        onChange={(homepage) => set({ homepage })}
+      />
+      <details className={css({ gridColumn: { md: "span 6" }, fontSize: "sm" })}>
+        <summary className={css({ cursor: "pointer", color: "text.muted" })}>
+          More contact details (optional, private)
+        </summary>
+        <div className={fieldStyles.grid} style={{ marginTop: "0.75rem" }}>
+          <TextField
+            label="Mailing address"
+            multiline
+            optional
+            value={a.mailingAddress}
+            onChange={(mailingAddress) => set({ mailingAddress })}
+          />
+          <TextField
+            label="Phone"
+            optional
+            span={3}
+            value={a.phone}
+            onChange={(phone) => set({ phone })}
+          />
+          <TextField label="Fax" optional span={3} value={a.fax} onChange={(fax) => set({ fax })} />
+        </div>
+      </details>
+    </div>
+  );
+}
+
+// ── Publications ───────────────────────────────────────────────────────────────────────────
+
+const PUBLICATION_TYPES: readonly (readonly [Publication["type"], string])[] = [
+  ["article", "Journal article"],
+  ["chapter", "Book chapter"],
+  ["book", "Book"],
+  ["thesis", "Thesis"],
+  ["other", "Other"],
+];
+
+export const emptyPublication = (): Publication => ({ type: "article", authors: [], title: "" });
+
+/** A bibliographic reference, with the elements Art. 9.16 asks for. */
+export function PublicationEditor({
+  publication: p,
+  onChange,
+  figure = false,
+}: {
+  publication: Publication;
+  onChange: (publication: Publication) => void;
+  /** Whether to ask for the plate or figure cited. */
+  figure?: boolean;
+}) {
+  const set = (change: Partial<Publication>) => onChange({ ...p, ...change });
+  return (
+    <div className={fieldStyles.grid}>
+      <SelectField
+        label="Type"
+        span={2}
+        options={PUBLICATION_TYPES}
+        value={p.type}
+        onChange={(type) => set({ type })}
+      />
+      <TextField
+        label="Date"
+        optional
+        span={2}
+        placeholder="2020 or 2020-04-29"
+        value={p.date}
+        onChange={(date) => set({ date })}
+        hint="Year, or the full publication date."
+      />
+      <TextField
+        label="Year letter"
+        optional
+        span={2}
+        placeholder="a"
+        value={p.yearSuffix}
+        onChange={(yearSuffix) => set({ yearSuffix })}
+        hint='The "a" of "1871a", if any.'
+      />
+      <PeopleEditor
+        label="Authors"
+        required
+        people={p.authors}
+        onChange={(authors) => set({ authors })}
+      />
+      <TextField
+        label="Title"
+        required
+        multiline
+        value={p.title}
+        onChange={(title) => set({ title })}
+        hint={ITALICS_HINT}
+      />
+      {p.type === "article" && (
+        <>
+          <TextField
+            label="Journal"
+            optional
+            span={3}
+            value={p.journal}
+            onChange={(journal) => set({ journal })}
+          />
+          <TextField
+            label="Volume"
+            optional
+            span={1}
+            value={p.volume}
+            onChange={(volume) => set({ volume })}
+          />
+          <TextField
+            label="Issue"
+            optional
+            span={1}
+            value={p.issue}
+            onChange={(issue) => set({ issue })}
+          />
+          <TextField
+            label="Pages"
+            optional
+            span={1}
+            value={p.pages}
+            onChange={(pages) => set({ pages })}
+          />
+        </>
+      )}
+      {p.type === "chapter" && (
+        <>
+          <TextField
+            label="Book title"
+            optional
+            value={p.bookTitle}
+            onChange={(bookTitle) => set({ bookTitle })}
+          />
+          <PeopleEditor
+            label="Editors"
+            people={p.editors ?? []}
+            onChange={(editors) => set({ editors: editors.length ? editors : undefined })}
+          />
+          <TextField
+            label="Pages"
+            optional
+            span={2}
+            value={p.pages}
+            onChange={(pages) => set({ pages })}
+          />
+        </>
+      )}
+      {(p.type === "chapter" || p.type === "book" || p.type === "thesis") && (
+        <>
+          <TextField
+            label={p.type === "thesis" ? "Institution" : "Publisher"}
+            optional
+            span={2}
+            value={p.publisher}
+            onChange={(publisher) => set({ publisher })}
+          />
+          <TextField
+            label="Place"
+            optional
+            span={2}
+            value={p.place}
+            onChange={(place) => set({ place })}
+          />
+        </>
+      )}
+      {p.type === "book" && (
+        <TextField
+          label="Edition"
+          optional
+          span={2}
+          value={p.edition}
+          onChange={(edition) => set({ edition })}
+        />
+      )}
+      <TextField
+        label="DOI"
+        optional
+        span={3}
+        placeholder="10.1234/…"
+        value={p.doi}
+        onChange={(doi) => set({ doi })}
+      />
+      <TextField
+        label="URL"
+        type="url"
+        optional
+        span={3}
+        value={p.url}
+        onChange={(url) => set({ url })}
+      />
+      {figure && (
+        <TextField
+          label="Plate or figure"
+          optional
+          span={3}
+          value={p.figure}
+          onChange={(figure) => set({ figure })}
+        />
+      )}
+    </div>
+  );
+}
+
+// ── Specifiers ─────────────────────────────────────────────────────────────────────────────
+
+const SPECIFIER_KINDS: readonly (readonly [string, string])[] = [
+  ["species", "Species"],
+  ["type-specimen", "Type specimen"],
+  ["specimen", "Other specimen"],
+  ["apomorphy", "Apomorphy"],
+];
+
+type SpecifierKind = "species" | "type-specimen" | "specimen" | "apomorphy";
+
+function kindOf(s: Specifier): SpecifierKind {
+  return s.kind === "specimen" && s.typifies ? "type-specimen" : s.kind;
+}
+
+/** A blank specifier of a kind, keeping what all kinds share. */
+export function emptySpecifier(
+  kind: SpecifierKind,
+  role: Specifier["role"] = "internal",
+  extant?: boolean,
+): Specifier {
+  const base = { role, links: [], ...(extant === undefined ? {} : { extant }) };
+  switch (kind) {
+    case "species":
+      return { kind: "species", ...base, name: "", authors: "", year: "" };
+    case "type-specimen":
+      return { kind: "specimen", ...base, typifies: { name: "", authors: "", year: "" } };
+    case "specimen":
+      return { kind: "specimen", ...base };
+    case "apomorphy":
+      return { kind: "apomorphy", ...base, role: "internal", description: "" };
+  }
+}
+
+export function specifierTitle(s: Specifier): string {
+  const role = s.role === "internal" ? "Internal" : "External";
+  switch (kindOf(s)) {
+    case "species":
+      return `${role} species`;
+    case "type-specimen":
+      return `${role} type specimen`;
+    case "specimen":
+      return `${role} specimen`;
+    case "apomorphy":
+      return "Apomorphy";
+  }
+}
+
+/** A species name with its authority, as a species specifier or a typified name has. */
+function SpeciesNameFields({
+  value: v,
+  onChange,
+  label,
+}: {
+  value: {
+    name: string;
+    authors: string;
+    year: string;
+    parenthetical?: boolean;
+    code?: RankBasedCode;
+  };
+  onChange: (value: Partial<typeof v>) => void;
+  label: string;
+}) {
+  return (
+    <>
+      <TextField
+        label={label}
+        required
+        span={3}
+        placeholder="_Homo sapiens_"
+        value={v.name}
+        onChange={(name) => onChange({ name })}
+        hint={ITALICS_HINT}
+      />
+      <TextField
+        label="Author(s)"
+        required
+        span={2}
+        placeholder="Linnaeus"
+        value={v.authors}
+        onChange={(authors) => onChange({ authors })}
+      />
+      <TextField
+        label="Year"
+        required
+        span={1}
+        placeholder="1758"
+        value={v.year}
+        onChange={(year) => onChange({ year })}
+      />
+      <SelectField<RankBasedCode>
+        label="Governing code"
+        required
+        optional
+        span={3}
+        options={CODES}
+        value={v.code}
+        onChange={(code) => onChange({ code })}
+      />
+      <div className={css({ gridColumn: { md: "span 3" }, alignSelf: "end", paddingBottom: "2" })}>
+        <Checkbox
+          label="Authority in parentheses (not the original combination)"
+          checked={!!v.parenthetical}
+          onChange={(parenthetical) => onChange({ parenthetical: parenthetical || undefined })}
+        />
+      </div>
+    </>
+  );
+}
+
+/** A species, specimen or apomorphy specifier (Art. 11), with the fields its kind requires. */
+export function SpecifierEditor({
+  specifier: s,
+  onChange,
+  crown,
+}: {
+  specifier: Specifier;
+  onChange: (specifier: Specifier) => void;
+  /** Whether the definition is a crown-clade one, which asks whether specifiers are extant. */
+  crown: boolean;
+}) {
+  const kind = kindOf(s);
+  return (
+    <div className={fieldStyles.grid}>
+      <SelectField
+        label="Kind"
+        span={3}
+        options={SPECIFIER_KINDS}
+        value={kind}
+        onChange={(next) => onChange(emptySpecifier(next as SpecifierKind, s.role, s.extant))}
+      />
+      {s.kind === "apomorphy" ? (
+        <p className={fieldStyles.hint} style={{ gridColumn: "span 3", alignSelf: "end" }}>
+          <Provisions text="An apomorphy is always internal (Art. 11.2)." />
+        </p>
+      ) : (
+        <SelectField
+          label="Role"
+          span={3}
+          options={[
+            ["internal", "Internal: within the clade"],
+            ["external", "External: outside the clade"],
+          ]}
+          value={s.role}
+          onChange={(role) => onChange({ ...s, role })}
+        />
+      )}
+      {crown && s.kind !== "apomorphy" && (
+        <Checkbox
+          label="Extant"
+          checked={s.extant !== false}
+          onChange={(extant) => onChange({ ...s, extant })}
+        />
+      )}
+
+      {s.kind === "species" && (
+        <SpeciesNameFields
+          label="Species name"
+          value={s}
+          onChange={(change) => onChange({ ...s, ...change })}
+        />
+      )}
+
+      {s.kind === "specimen" && s.typifies && (
+        <>
+          <SpeciesNameFields
+            label="Species name it typifies"
+            value={s.typifies}
+            onChange={(change) => onChange({ ...s, typifies: { ...s.typifies!, ...change } })}
+          />
+          <TextField
+            label="Kind of type"
+            optional
+            span={3}
+            placeholder="Holotype"
+            value={s.typifies.typeKind}
+            onChange={(typeKind) => onChange({ ...s, typifies: { ...s.typifies!, typeKind } })}
+          />
+          <TextField
+            label="Collection and number"
+            optional
+            span={3}
+            placeholder="USNM 12345"
+            value={s.collectionData}
+            onChange={(collectionData) => onChange({ ...s, collectionData })}
+          />
+        </>
+      )}
+
+      {s.kind === "specimen" && !s.typifies && (
+        <>
+          <TextField
+            label="Institution or collection"
+            required
+            optional
+            span={3}
+            value={s.repository}
+            onChange={(repository) => onChange({ ...s, repository })}
+          />
+          <TextField
+            label="Collection number or other data"
+            required
+            optional
+            span={3}
+            value={s.collectionData}
+            onChange={(collectionData) => onChange({ ...s, collectionData })}
+          />
+          <TextField
+            label="Description"
+            multiline
+            optional
+            value={s.description}
+            onChange={(description) => onChange({ ...s, description })}
+            hint="A description of the specimen, or a published image of it (Art. 11.9). Uploading an image will come later."
+          />
+          <TextField
+            label="Why a specimen that is not a type"
+            multiline
+            optional
+            value={s.justification}
+            onChange={(justification) => onChange({ ...s, justification })}
+            hint="Which situation of Art. 11.7 permits it."
+          />
+        </>
+      )}
+
+      {s.kind === "apomorphy" && (
+        <>
+          <TextField
+            label="Short name"
+            optional
+            span={6}
+            placeholder="Feathers"
+            value={s.name}
+            onChange={(name) => onChange({ ...s, name })}
+          />
+          <TextField
+            label="Description"
+            required
+            multiline
+            value={s.description}
+            onChange={(description) => onChange({ ...s, description })}
+          />
+          <TextField
+            label="Aspects that must be present"
+            multiline
+            optional
+            value={s.requiredAspects}
+            onChange={(requiredAspects) => onChange({ ...s, requiredAspects })}
+            hint="For a complex apomorphy (Rec. 9.7B, Art. 9.8)."
+          />
+        </>
+      )}
+    </div>
+  );
+}
+
+// ── Reference phylogenies ──────────────────────────────────────────────────────────────────
+
+const ACCESSION_SOURCES: readonly (readonly [ExternalLink["source"], string])[] = [
+  ["treebase", "TreeBASE"],
+  ["otl", "Open Tree of Life"],
+  ["other", "Other"],
+];
+
+/** A reference phylogeny: where it was published, or where it is deposited (Art. 9.13). */
+export function PhylogenyEditor({
+  phylogeny: p,
+  onChange,
+}: {
+  phylogeny: ReferencePhylogeny;
+  onChange: (phylogeny: ReferencePhylogeny) => void;
+}) {
+  const set = (change: Partial<ReferencePhylogeny>) => onChange({ ...p, ...change });
+  return (
+    <div className={fieldStyles.grid}>
+      <Checkbox
+        label="Published"
+        checked={!!p.publication}
+        onChange={(published) => set({ publication: published ? emptyPublication() : undefined })}
+      />
+      {p.publication && (
+        <div className={css({ gridColumn: { md: "span 6" } })}>
+          <PublicationEditor
+            publication={p.publication}
+            onChange={(publication) => set({ publication })}
+          />
+        </div>
+      )}
+      <TextField
+        label="Figure or tree"
+        optional
+        span={2}
+        placeholder="Fig. 2"
+        value={p.figure}
+        onChange={(figure) => set({ figure })}
+      />
+      <TextField
+        label="URL"
+        type="url"
+        optional
+        span={4}
+        value={p.url}
+        onChange={(url) => set({ url })}
+      />
+      <SelectField<ExternalLink["source"]>
+        label="Deposited in"
+        optional
+        span={2}
+        options={ACCESSION_SOURCES}
+        value={p.accession?.source}
+        onChange={(source) => set({ accession: source ? { ...p.accession, source } : undefined })}
+      />
+      {p.accession && (
+        <TextField
+          label="Accession number"
+          optional
+          span={4}
+          value={p.accession.id}
+          onChange={(id) => set({ accession: { ...p.accession!, id } })}
+        />
+      )}
+      <TextField
+        label="Specifiers not on the tree"
+        multiline
+        optional
+        value={p.specifierNote}
+        onChange={(specifierNote) => set({ specifierNote })}
+        hint="If some specifiers are not on the tree, how they relate to taxa that are (Art. 11.11)."
+      />
+    </div>
+  );
+}

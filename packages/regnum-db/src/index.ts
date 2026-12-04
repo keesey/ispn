@@ -10,6 +10,15 @@ export {
   type PublicRegistration,
 } from "./registrations.ts";
 export {
+  EDITABLE_STATUSES,
+  findSameSpelling,
+  loadSubmissions,
+  saveDraft,
+  submitRegistration,
+  SubmissionError,
+  type SameSpelling,
+} from "./submissions.ts";
+export {
   changeStatus,
   countByStatus,
   loadForReview,
