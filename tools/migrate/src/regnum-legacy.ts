@@ -314,6 +314,37 @@ function binomial(name: string): string {
 }
 
 /**
+ * The specifiers with each species once. The old database stored an apomorphy together with the
+ * species that has it, so a species that is also a specifier of its own, or has several of the
+ * apomorphies, appears more than once. Repeats of the same species in the same role are merged
+ * into the first, filling in what it lacks (often the governing code).
+ */
+function withoutRepeats(list: Specifier[]): Specifier[] {
+  const kept: Specifier[] = [];
+  for (const s of list) {
+    const first =
+      s.kind === "species"
+        ? kept.find(
+            (k): k is SpeciesSpecifier =>
+              k.kind === "species" &&
+              k.role === s.role &&
+              speciesName(k.name).toLowerCase() === speciesName(s.name).toLowerCase(),
+          )
+        : undefined;
+    if (!first || s.kind !== "species") {
+      kept.push(s);
+      continue;
+    }
+    first.authors ||= s.authors;
+    first.year ||= s.year;
+    first.code ??= s.code;
+    first.extant ??= s.extant;
+    if (s.parenthetical) first.parenthetical = true;
+  }
+  return kept;
+}
+
+/**
  * A specifier's species name as the current combination, without the original genus or an
  * authority: "Gallus (originally Phasianus) gallus" and "Chelus (orig. Testudo) fimbriata" →
  * "Gallus gallus", "Chelus fimbriata"; "Fringilla domestica (now Passer domesticus)" → "Passer
@@ -780,7 +811,9 @@ export function toRegistration(row: Row, changes: Row[]): Converted {
     .map((s) => JSON.stringify(s).match(/regnum_id=(\d+)|\/submissions\/(\d+)/))
     .map((m) => m?.[1] ?? m?.[2])
     .find(Boolean);
-  const recorded = legacySpecifiers.filter((s) => s.specifier_type !== "crown").flatMap(specifiers);
+  const recorded = withoutRepeats(
+    legacySpecifiers.filter((s) => s.specifier_type !== "crown").flatMap(specifiers),
+  );
   // Read without italics: corrected definitions may already have them.
   const plainDefinition = definitionText.replace(/_/g, "");
   // The old fields never recorded parentheses in authorities; the definition shows them.

@@ -144,6 +144,26 @@
     albertensis
   note: Listed only the first of the definition's four specifiers.
 
+- number: 694 # Unenlagiinia
+  specifier: Unenlagia comahuensis
+  value: { code: ICZN }
+  note: A dinosaur, recorded under the botanical code (ICBN).
+
+- number: 694 # Unenlagiinia
+  specifier: Halszkaraptor escuilliei
+  value: { code: ICZN }
+  note: Restored from the definition with the first specifier's code, which was wrong.
+
+- number: 694 # Unenlagiinia
+  specifier: Microraptor zhaoianus
+  value: { code: ICZN }
+  note: Restored from the definition with the first specifier's code, which was wrong.
+
+- number: 694 # Unenlagiinia
+  specifier: Dromaeosaurus albertensis
+  value: { code: ICZN }
+  note: Restored from the definition with the first specifier's code, which was wrong.
+
 - number: 1012 # Thalattosuchia
   column: abbreviation
   expect: >-
@@ -605,3 +625,296 @@
   note: >-
     Registered for Phylonyms (2020) but not published there, nor elsewhere as far as is known;
     the old database marked it published with the rest of that volume's names.
+
+# Governing codes recorded wrongly in the old database: animals under the botanical code (ICBN)
+# and plants, algae and fungi under the zoological code. Preexisting names' codes are corrected
+# in the old column (ICBN is read as the ICNafp); specifiers' codes in the data model's terms.
+
+- number: 13 # Anthracosauria
+  column: preexisting_code
+  expect: ICBN
+  value: ICZN
+  note: An animal name, recorded under the botanical code.
+
+- number: 44 # Feliformia
+  column: preexisting_code
+  expect: ICBN
+  value: ICZN
+  note: An animal name, recorded under the botanical code.
+
+- number: 199 # Siluriformes
+  column: preexisting_code
+  expect: ICBN
+  value: ICZN
+  note: An animal name, recorded under the botanical code.
+
+- number: 238 # Chiroptera
+  column: preexisting_code
+  expect: ICBN
+  value: ICZN
+  note: An animal name, recorded under the botanical code.
+
+- number: 257 # Xenarthra
+  column: preexisting_code
+  expect: ICBN
+  value: ICZN
+  note: An animal name, recorded under the botanical code.
+
+- number: 278 # Cryptodira
+  column: preexisting_code
+  expect: ICBN
+  value: ICZN
+  note: An animal name, recorded under the botanical code.
+
+- number: 26 # Charophyta
+  column: preexisting_code
+  expect: ICZN
+  value: ICBN
+  note: An algal name, recorded under the zoological code.
+
+- number: 35 # Dikarya
+  column: preexisting_code
+  expect: ICZN
+  value: ICBN
+  note: A fungal name, recorded under the zoological code.
+
+- number: 55 # Labiatae
+  column: preexisting_code
+  expect: ICZN
+  value: ICBN
+  note: A plant family name, recorded under the zoological code.
+
+- number: 27 # Chlorophyta
+  specifier: Chlamydomonas reinhardti
+  value: { code: ICNafp }
+  note: Green algae, recorded under the zoological code; 26 Charophyta has them under the botanical code.
+
+- number: 27 # Chlorophyta
+  specifier: Chara vulgaris
+  value: { code: ICNafp }
+  note: Green algae, recorded under the zoological code; 26 Charophyta has them under the botanical code.
+
+- number: 72 # Opisthokonta
+  specifier: Neurospora crassa
+  value: { code: ICNafp }
+  note: A fungus and a plant, recorded under the zoological code.
+
+- number: 72 # Opisthokonta
+  specifier: Arabidopsis thaliana
+  value: { code: ICNafp }
+  note: A fungus and a plant, recorded under the zoological code.
+
+- number: 255 # Gnathostomata
+  specifier: Scyliorhinus canicula
+  value: { code: ICZN }
+  note: A shark, recorded under the botanical code (ICBN).
+
+- number: 263 # Cavicornia
+  specifier: Bos taurus
+  value: { code: ICZN }
+  note: Cattle, recorded under the botanical code (ICBN).
+
+- number: 273 # Testudinata
+  specifier: Testudo graeca
+  value: { code: ICZN }
+  note: A tortoise, recorded under the botanical code (ICBN).
+
+- number: 329 # Lophocratia
+  specifier: Quetzalcoatlus northropi
+  value: { code: ICZN }
+  note: A pterosaur, recorded under the botanical code (ICBN).
+
+- number: 343 # Ornithocheiromorpha
+  specifier: Pteranodon longiceps
+  value: { code: ICZN }
+  note: A pterosaur, recorded under the botanical code (ICBN).
+
+- number: 354 # Anhangueridae
+  specifier: Anhanguera blittersdorffi
+  value: { code: ICZN }
+  note: A pterosaur, recorded under the botanical code (ICBN).
+
+- number: 405 # Ornithodira
+  specifier: Compsognathus longipes
+  value: { code: ICZN }
+  note: Animals, recorded under the botanical code (ICBN).
+
+- number: 405 # Ornithodira
+  specifier: Pterodactylus antiquus
+  value: { code: ICZN }
+  note: Animals, recorded under the botanical code (ICBN).
+
+- number: 405 # Ornithodira
+  specifier: Alligator mississippiensis
+  value: { code: ICZN }
+  note: Animals, recorded under the botanical code (ICBN).
+
+- number: 407 # Dinosauromorpha
+  specifier: Compsognathus longipes
+  value: { code: ICZN }
+  note: Animals, recorded under the botanical code (ICBN).
+
+- number: 407 # Dinosauromorpha
+  specifier: Pterodactylus antiquus
+  value: { code: ICZN }
+  note: Animals, recorded under the botanical code (ICBN).
+
+- number: 407 # Dinosauromorpha
+  specifier: Alligator mississippiensis
+  value: { code: ICZN }
+  note: Animals, recorded under the botanical code (ICBN).
+
+- number: 408 # Dinosauriformes
+  specifier: Compsognathus longipes
+  value: { code: ICZN }
+  note: Animals, recorded under the botanical code (ICBN).
+
+- number: 408 # Dinosauriformes
+  specifier: Lagosuchus talampayensis
+  value: { code: ICZN }
+  note: Animals, recorded under the botanical code (ICBN).
+
+- number: 700 # Neoaves
+  specifier: Passer domesticus
+  value: { code: ICZN }
+  note: Birds, recorded under the botanical code (ICBN).
+
+- number: 700 # Neoaves
+  specifier: Gallus gallus
+  value: { code: ICZN }
+  note: Birds, recorded under the botanical code (ICBN).
+
+- number: 1030 # Heterodontosaurinae
+  specifier: Echinodon becklesii
+  value: { code: ICZN }
+  note: Dinosaurs, recorded under the botanical code (ICBN).
+
+- number: 1030 # Heterodontosaurinae
+  specifier: Tianyulong confuciusi
+  value: { code: ICZN }
+  note: Dinosaurs, recorded under the botanical code (ICBN).
+
+- number: 1032 # Parankylosauria
+  specifier: Ankylosaurus magniventris
+  value: { code: ICZN }
+  note: Dinosaurs, recorded under the botanical code (ICBN).
+
+- number: 1032 # Parankylosauria
+  specifier: Nodosaurus textilis
+  value: { code: ICZN }
+  note: Dinosaurs, recorded under the botanical code (ICBN).
+
+- number: 1033 # Prionodontia
+  specifier: Scelidosaurus harrisonii
+  value: { code: ICZN }
+  note: A dinosaur, recorded under the botanical code (ICBN).
+
+- number: 1034 # Pyrodontia
+  specifier: Iguanodon bernissartensis
+  value: { code: ICZN }
+  note: Dinosaurs, recorded under the botanical code (ICBN).
+
+- number: 1034 # Pyrodontia
+  specifier: Pachycephalosaurus wyomingensis
+  value: { code: ICZN }
+  note: Dinosaurs, recorded under the botanical code (ICBN).
+
+- number: 1038 # Silesauridae
+  specifier: Iguanodon bernissartensis
+  value: { code: ICZN }
+  note: A dinosaur, recorded under the botanical code (ICBN).
+
+- number: 1087 # Neodiapsida
+  specifier: Milleretta rubidgei
+  value: { code: ICZN }
+  note: Reptiles, recorded under the botanical code (ICBN).
+
+- number: 1087 # Neodiapsida
+  specifier: Claudiosaurus germaini
+  value: { code: ICZN }
+  note: Reptiles, recorded under the botanical code (ICBN).
+
+- number: 1092 # Dermochelyini
+  specifier: Ueloca colemanorum
+  value: { code: ICZN }
+  note: A turtle, recorded under the botanical code (ICBN).
+
+- number: 1145 # Caimaninae
+  specifier: Alligator mississippiensis
+  value: { code: ICZN }
+  note: An alligator, recorded under the botanical code (ICBN).
+
+- number: 1181 # Azhdarchoidea
+  specifier: Tapejara wellnhoferi
+  value: { code: ICZN }
+  note: A pterosaur, recorded under the botanical code (ICBN).
+
+- number: 1183 # Euornithocheiroidea
+  specifier: Quetzalcoatlus northropi
+  value: { code: ICZN }
+  note: Pterosaurs, recorded under the botanical code (ICBN).
+
+- number: 1183 # Euornithocheiroidea
+  specifier: Dsungaripterus weii
+  value: { code: ICZN }
+  note: Pterosaurs, recorded under the botanical code (ICBN).
+
+- number: 1184 # Eudimorphodontoidea
+  specifier: Preondactylus buffarinii
+  value: { code: ICZN }
+  note: A pterosaur, recorded under the botanical code (ICBN).
+
+- number: 1208 # Nanotyrannidae
+  specifier: Albertosaurus sarcophagus
+  value: { code: ICZN }
+  note: A dinosaur, recorded under the botanical code (ICBN).
+
+- number: 1209 # Stenorhynchosuchia
+  specifier: Antheophthalmosuchus hooleyi
+  value: { code: ICZN }
+  note: A crocodyliform, recorded under the botanical code (ICBN).
+
+- number: 8 # Amorphea
+  specifier: Arabidopsis thaliana
+  value: { code: ICNafp }
+  note: A plant, recorded under the zoological code.
+
+- number: 8 # Amorphea
+  specifier: Neurospora crassa
+  value: { code: ICNafp }
+  note: A fungus, recorded under the zoological code.
+
+- number: 37 # Discoba
+  specifier: Arabidopsis thaliana
+  value: { code: ICNafp }
+  note: A plant, recorded under the zoological code.
+
+- number: 92 # Sar
+  specifier: Arabidopsis thaliana
+  value: { code: ICNafp }
+  note: A plant, recorded under the zoological code.
+
+- number: 847 # Thoracotremata
+  column: name
+  expect: Thoracotremata B. Guinot, 1977 [L. A. Jennings et al. 2023] converted clade name
+  value: Thoracotremata
+  note: The name field held the whole name string, with its authors and status.
+
+- number: 847 # Thoracotremata
+  specifier: Chiromantes haematocheir
+  value: { authors: De Haan, year: "1833", parenthetical: true, code: ICZN }
+  note: >-
+    The species' authority is (De Haan 1833), as the definition gives it; the old record had
+    the apomorphy's source (Guinot 1978), and no code.
+
+- number: 700 # Neoaves
+  specifier: Passer domesticus
+  value: { parenthetical: true }
+  note: Described as Fringilla domestica Linnaeus 1758, so the authority is in parentheses.
+
+- number: 700 # Neoaves
+  specifier: Gallus gallus
+  value: { authors: Linnaeus, parenthetical: true }
+  note: >-
+    Described as Phasianus gallus Linnaeus 1758; the importer took "(now Gallus gallus)" from
+    the definition as part of the authors.

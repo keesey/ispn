@@ -170,8 +170,26 @@ does not show everything publicly:
     definitions are minimum-clade and maximum-clade definitions;
   - 176 _Pan-Archosauria_ and 258 _Pan-Primates_ are labelled "Maximum Total Clade", but are
     defined by reference to their crown clades.
-- **1** species specifier has the wrong code, and no author or year: _Unenlagia comahuensis_ (a
-  dinosaur, specifier of 694 _Unenlagiinia_) is marked as governed by the botanical code (ICBN).
+- **Governing codes** are wrong in 38 records of the old database (including drafts and
+  submissions), animals marked as botanical (ICBN) and plants, algae and fungi as zoological.
+  Corrections in `tools/migrate/data` fix them:
+  - preexisting names of animals under the botanical code: 13 _Anthracosauria_, 44
+    _Feliformia_, 199 _Siluriformes_, 238 _Chiroptera_, 257 _Xenarthra_, 278 _Cryptodira_;
+  - preexisting names of algae, fungi and plants under the zoological code: 26 _Charophyta_, 35
+    _Dikarya_, 55 _Labiatae_;
+  - animal specifiers under the botanical code, mostly pterosaurs, dinosaurs and crocodilians:
+    255, 263, 273, 329, 343, 354, 405, 407, 408, 694 _Unenlagiinia_, 700, 1030, 1032, 1033,
+    1034, 1038, 1087, 1092, 1145, 1181, 1183, 1184, 1208, 1209;
+  - plant, alga and fungus specifiers under the zoological code: 8 _Amorphea_, 27
+    _Chlorophyta_, 37 _Discoba_, 72 _Opisthokonta_, 92 _Sar_ (_Arabidopsis_, _Neurospora_,
+    _Chara_, _Chlamydomonas_).
+
+  Ambiregnal protists are left as their authors coded them, e.g. _Monosiga_ and _Dictyostelium_
+  under the ICZN, and _Opisthokonta_ itself under the botanical code, in 72.
+
+- **1** name field holds a whole name string: 847 "Thoracotremata B. Guinot, 1977 [L. A.
+  Jennings et al. 2023] converted clade name". Its species specifier also has the apomorphy's
+  source as its authority (Guinot 1978) rather than (De Haan 1833).
 - **6** names shown publicly cite their protologue as "Submitted" rather than published: 327
   _Neodobenia_, 374 _Dusignathinae_, 375 _Odobenidae_, 376 _Odobeninae_, 377 _Odobenini_, 590
   _Ankylosaurinae_. They are imported as registered with temporary numbers, and shown as not
