@@ -24,8 +24,9 @@ export const codeText = css({
   "& section > * + *": { marginTop: "0.75em" },
   "& section + section": { marginTop: "2em" },
 
-  // Article and recommendation numbers: small interface labels rather than large headings.
-  [`& ${labelled} > :is(h2, h3, h4, h5, h6)`]: {
+  // Article and recommendation numbers, and figure numbers ("Fig. 1"): small interface labels
+  // rather than large headings.
+  [`& :is(${labelled}, figcaption) > :is(h2, h3, h4, h5, h6)`]: {
     marginTop: "0",
     color: "brand",
     fontFamily: "sans",
