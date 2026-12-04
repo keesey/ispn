@@ -141,6 +141,19 @@ export const codeText = css({
   "& figure": { marginInline: "0", textAlign: "center", breakInside: "avoid" },
   "& figure > :is(svg, img)": { maxWidth: "full", height: "auto" },
   "& figcaption": { textAlign: "left" },
+  // The caption's links point into the figure ("X" → #fig-1-x, "(a)" → #fig-1a): mark what
+  // the link points to: a letter with a halo, a panel in color. (The figure sets its lines'
+  // color inline, so only !important overrides it.)
+  "& figure text:target": {
+    fill: "brand",
+    stroke: "logo.aqua",
+    strokeWidth: "8px",
+    strokeLinejoin: "round",
+    paintOrder: "stroke",
+  },
+  "& figure g:target": { filter: "drop-shadow(0 0 3px {colors.logo.aqua})" },
+  "& figure g:target text": { fill: "brand" },
+  '& figure g:target g[style*="stroke"]': { stroke: "brand !important" },
   "& td:empty::after": { content: '"—"', color: "text.muted" },
   "& td.section-header": {
     paddingTop: "4",
