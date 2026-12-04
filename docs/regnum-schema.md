@@ -176,6 +176,15 @@ does not show everything publicly:
   _Neodobenia_, 374 _Dusignathinae_, 375 _Odobenidae_, 376 _Odobeninae_, 377 _Odobenini_, 590
   _Ankylosaurinae_. They are imported as registered with temporary numbers, and shown as not
   yet published until their publication is confirmed.
+- **1** name shown as published was never published: 187 _Orbiculariae_ was registered for
+  _Phylonyms_ (2020) and marked published with the rest of that volume's names, but it isn't
+  in the book, nor published elsewhere as far as is known. It is imported as registered, with a
+  temporary number and no publication (a correction in `tools/migrate/data`). The authors (M.
+  Kuntner and I. Agnarsson) may want to withdraw it, since the group has since been found not
+  to be a clade.
+- **5** _Phylonyms_ chapters are cited by the book alone, without their authors, title or pages
+  (73 _Orobanchaceae_, 130 _Florideophyceae_, 131 _Ahnfeltiophycidae_, 187, 265 _Bovinae_). The
+  importer completes them from the records, and corrections add their pages.
 - **3** published names have no publication reference (387 _Caprimulgi_, 813 _Gondwanamorpha_,
   1066 _Anhanguerinae_).
 
