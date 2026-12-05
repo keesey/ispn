@@ -300,6 +300,13 @@ const listStyles = {
     "& h3": { fontWeight: "600", color: "heading", fontSize: "sm" },
   }),
   controls: css({ display: "flex", gap: "1", marginLeft: "auto" }),
+  // The fields on the left, the buttons beside them at the top right.
+  beside: css({
+    display: "flex",
+    alignItems: "start",
+    gap: "4",
+    "& > :first-child": { flex: "1" },
+  }),
   add: css({ marginTop: "3" }),
 };
 
@@ -323,7 +330,8 @@ type ListAction =
 
 /**
  * A list of items edited in place, each in a box with its title (if any) and buttons to move it
- * up or down and remove it, and a button to add another.
+ * up or down and remove it, and a button to add another. With `beside`, an item has no title and
+ * its buttons sit beside its fields instead of above them.
  *
  * Each item is a group named by `noun` and its position ("Author 2"), and its buttons name it
  * ("Remove author 2"). A change is announced, and focus follows the item: to its button in its
@@ -340,6 +348,7 @@ export function ListEditor<T>({
   render,
   ordered = true,
   minimum = 0,
+  beside = false,
   path,
 }: {
   items: T[];
@@ -352,6 +361,8 @@ export function ListEditor<T>({
   render: (item: T, change: (item: T) => void, i: number) => ReactNode;
   ordered?: boolean;
   minimum?: number;
+  /** Whether the buttons sit beside the item's fields, rather than above them with its title. */
+  beside?: boolean;
   /** Where the validator reports problems with the items: "definition.specifiers". */
   path?: string;
 }) {
@@ -393,73 +404,89 @@ export function ListEditor<T>({
     setAction(undefined);
   }, [action, items.length]);
 
+  // An item's fields, and its buttons.
+  const fields = (item: T, i: number) => {
+    const rendered = render(item, (next) => onChange(lists.replace(items, i, next)), i);
+    return path === undefined ? (
+      rendered
+    ) : (
+      <IssueScope path={`${path}[${i}]`}>{rendered}</IssueScope>
+    );
+  };
+  const controls = (i: number) => (
+    <div className={listStyles.controls}>
+      {ordered && (
+        <>
+          <button
+            type="button"
+            className={fieldStyles.small}
+            disabled={i === 0}
+            data-list-action="up"
+            onClick={() =>
+              act(
+                lists.move(items, i, -1),
+                { kind: "move", to: i - 1, by: -1 },
+                `Moved ${name(i)} up. It is now ${name(i - 1)} of ${items.length}.`,
+              )
+            }
+            aria-label={`Move ${name(i)} up`}
+          >
+            ↑
+          </button>
+          <button
+            type="button"
+            className={fieldStyles.small}
+            disabled={i === items.length - 1}
+            data-list-action="down"
+            onClick={() =>
+              act(
+                lists.move(items, i, 1),
+                { kind: "move", to: i + 1, by: 1 },
+                `Moved ${name(i)} down. It is now ${name(i + 1)} of ${items.length}.`,
+              )
+            }
+            aria-label={`Move ${name(i)} down`}
+          >
+            ↓
+          </button>
+        </>
+      )}
+      <button
+        type="button"
+        className={fieldStyles.small}
+        disabled={items.length <= minimum}
+        onClick={() =>
+          act(
+            lists.remove(items, i),
+            { kind: "remove", at: i },
+            `Removed ${name(i)}. ${items.length - 1} left.`,
+          )
+        }
+        aria-label={`Remove ${name(i)}`}
+      >
+        ✕
+      </button>
+    </div>
+  );
+
   return (
     <div ref={root}>
       {items.map((item, i) => (
         <ListItem key={i} index={i} label={Name(i)} path={path}>
-          <div className={listStyles.head}>
-            {/* Under the section's h2. */}
-            {title && <h3>{title(item, i)}</h3>}
-            <div className={listStyles.controls}>
-              {ordered && (
-                <>
-                  <button
-                    type="button"
-                    className={fieldStyles.small}
-                    disabled={i === 0}
-                    data-list-action="up"
-                    onClick={() =>
-                      act(
-                        lists.move(items, i, -1),
-                        { kind: "move", to: i - 1, by: -1 },
-                        `Moved ${name(i)} up. It is now ${name(i - 1)} of ${items.length}.`,
-                      )
-                    }
-                    aria-label={`Move ${name(i)} up`}
-                  >
-                    ↑
-                  </button>
-                  <button
-                    type="button"
-                    className={fieldStyles.small}
-                    disabled={i === items.length - 1}
-                    data-list-action="down"
-                    onClick={() =>
-                      act(
-                        lists.move(items, i, 1),
-                        { kind: "move", to: i + 1, by: 1 },
-                        `Moved ${name(i)} down. It is now ${name(i + 1)} of ${items.length}.`,
-                      )
-                    }
-                    aria-label={`Move ${name(i)} down`}
-                  >
-                    ↓
-                  </button>
-                </>
-              )}
-              <button
-                type="button"
-                className={fieldStyles.small}
-                disabled={items.length <= minimum}
-                onClick={() =>
-                  act(
-                    lists.remove(items, i),
-                    { kind: "remove", at: i },
-                    `Removed ${name(i)}. ${items.length - 1} left.`,
-                  )
-                }
-                aria-label={`Remove ${name(i)}`}
-              >
-                Remove
-              </button>
+          {beside ? (
+            <div className={listStyles.beside}>
+              <div>{fields(item, i)}</div>
+              {controls(i)}
             </div>
-          </div>
-          {path === undefined ? (
-            render(item, (next) => onChange(lists.replace(items, i, next)), i)
           ) : (
-            <IssueScope path={`${path}[${i}]`}>
-              {render(item, (next) => onChange(lists.replace(items, i, next)), i)}
-            </IssueScope>
+            <>
+              <div className={listStyles.head}>
+                {/* Under the section's h2. */}
+                {title && <h3>{title(item, i)}</h3>}
+                {controls(i)}
+              </div>
+              {fields(item, i)}
+            </>
           )}
         </ListItem>
       ))}

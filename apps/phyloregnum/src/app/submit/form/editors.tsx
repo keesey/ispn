@@ -36,7 +36,8 @@ const peopleStyles = {
 /**
  * Names as printed: a publication's authors or editors, a preexisting name's authors. Each in a
  * box with buttons to reorder or remove it, as the Authors section has; surname and
- * given names side by side on wider screens. A row left blank is dropped when the draft is saved.
+ * given names side by side on wider screens, or (`stacked`) one above the other with the buttons
+ * beside them. A row left blank is dropped when the draft is saved.
  */
 export function PeopleEditor({
   label,
@@ -44,6 +45,7 @@ export function PeopleEditor({
   people,
   onChange,
   required,
+  stacked = false,
   path,
 }: {
   label: string;
@@ -53,6 +55,8 @@ export function PeopleEditor({
   onChange: (people: PersonName[]) => void;
   /** At least one name is needed: the first surname is marked required. */
   required?: boolean;
+  /** Whether surname and given names are stacked, with the buttons beside them. */
+  stacked?: boolean;
   /** Where the validator reports a problem with the whole list: "name.preexisting.authors". */
   path?: string;
 }) {
@@ -75,19 +79,20 @@ export function PeopleEditor({
         addLabel={`Add ${article} ${noun.toLowerCase()}`}
         create={() => ({ family: "" })}
         minimum={1}
+        beside={stacked}
         render={(p, change, i) => (
           <div className={fieldStyles.grid}>
             <TextField
               label="Surname"
               required={required && i === 0}
-              span={3}
+              span={stacked ? 6 : 3}
               value={p.family}
               onChange={(family) => change({ ...p, family })}
             />
             <TextField
               label="Given names or initials"
               optional
-              span={3}
+              span={stacked ? 6 : 3}
               value={p.given}
               onChange={(given) => change({ ...p, given })}
             />
@@ -200,11 +205,14 @@ export function PublicationEditor({
   publication: p,
   onChange,
   figure = false,
+  stackedPeople = false,
 }: {
   publication: Publication;
   onChange: (publication: Publication) => void;
   /** Whether to ask for the plate or figure cited. */
   figure?: boolean;
+  /** Whether authors' and editors' names are stacked, with their buttons beside them. */
+  stackedPeople?: boolean;
 }) {
   const set = (change: Partial<Publication>) => onChange({ ...p, ...change });
   return (
@@ -239,6 +247,7 @@ export function PublicationEditor({
       <PeopleEditor
         label="Authors"
         required
+        stacked={stackedPeople}
         people={p.authors}
         onChange={(authors) => set({ authors })}
       />
@@ -293,6 +302,7 @@ export function PublicationEditor({
           <PeopleEditor
             label="Editors"
             noun="Editor"
+            stacked={stackedPeople}
             people={p.editors ?? []}
             onChange={(editors) => set({ editors: editors.length ? editors : undefined })}
           />

@@ -460,6 +460,7 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
                     <IssueScope path="name.preexisting.publication">
                       <PublicationEditor
                         publication={name.preexisting.publication}
+                        stackedPeople
                         onChange={(publication) =>
                           setName({
                             ...name,
@@ -494,6 +495,7 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
                     <PeopleEditor
                       label="Author(s) of the preexisting name"
                       required
+                      stacked
                       path="name.preexisting.authors"
                       people={name.preexisting.authors}
                       onChange={(authors) =>
