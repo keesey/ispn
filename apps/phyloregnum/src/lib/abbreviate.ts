@@ -3,9 +3,10 @@ import type { Definition, Specifier } from "@ispn/regnum-schema";
 /**
  * The abbreviated form of a definition (Note 9.4.1, Rec. 9.4A), from its type and specifiers, in
  * the forms of Arts. 9.5–9.10 and Note 9.5.1: "min ∇ (A & B)", "max ∇ (A ~ Z)", "∇ apo M [A]",
- * "min crown ∇ (A & B)" or "min crown ∇ (A)" (Note 9.9.2), "max crown ∇ (A ~ Z)", "crown ∇ apo M [A]", "max total ∇ (A ~ Z)",
- * "total ∇ of X". A qualifying clause excluding species follows in the form of Art. 11.12, Ex. 1
- * (Note 11.12.1): "min ∇ (A & B) | ~ (Y ∨ Z)"; other qualifying clauses aren't abbreviated.
+ * "min crown ∇ (A & B)" or "min crown ∇ (A)" (Note 9.9.2), "max crown ∇ (A ~ Z)",
+ * "crown ∇ apo M [A]", "max total ∇ (A ~ Z)", "total ∇ of X". A qualifying clause excluding
+ * species follows in the form of Art. 11.12, Ex. 1 (Note 11.12.1): "min ∇ (A & B) | ~ (Y ∨ Z)";
+ * other qualifying clauses aren't abbreviated.
  *
  * Specifiers are cited as in published protologues and on the record pages: a species name with
  * its authority, "_Apteryx australis_ Shaw 1813", in parentheses when it is not the original
@@ -55,6 +56,8 @@ export function abbreviate(
         // One internal specifier will do: "min crown ∇ (A)" (Note 9.9.2).
         return all(a) ? `min crown ∇ (${a})` : undefined;
       case "maximum-crown-clade":
+        // With nothing excluded, the crown clade of all extant life: "max crown ∇ (A)" (Biota).
+        if (all(a) && !external.length) return `max crown ∇ (${a})`;
         return all(a, z) ? `max crown ∇ (${a} ~ ${z})` : undefined;
       case "apomorphy-modified-crown-clade":
         return all(m, a) ? `crown ∇ apo ${m} [${a}]` : undefined;

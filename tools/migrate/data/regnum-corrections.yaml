@@ -3954,6 +3954,419 @@
     figure: "1"
   note: Missing from the old database; from the printed protologue.
 
+# Specifiers the definitions exclude ("but not", "than"), recorded as internal.
+
+- number: 216 # Theropoda
+  specifier: Plateosaurus engelhardti
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 216 # Theropoda
+  specifier: Heterodontosaurus tucki
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 663 # Persististrombus
+  specifier: Thetystrombus latus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 663 # Persististrombus
+  specifier: Thetystrombus exbonellii
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 663 # Persististrombus
+  specifier: Antestrombus chipolanus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 663 # Persististrombus
+  specifier: Edpetuchistrombus aldrichi
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 664 # Thetystrombus
+  specifier: Persististrombus granulatus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 664 # Thetystrombus
+  specifier: Persististrombus nodosa
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 664 # Thetystrombus
+  specifier: Antestrombus chipolanus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 664 # Thetystrombus
+  specifier: Edpetuchistrombus aldrichi
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 666 # Aligerina
+  specifier: Thetystrombus latus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 666 # Aligerina
+  specifier: Persististrombus granulatus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 666 # Aligerina
+  specifier: Antestrombus chipolanus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 667 # Aliger
+  specifier: Lobatus raninus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 667 # Aliger
+  specifier: Macrostrombus costatus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 667 # Aliger
+  specifier: Edpetuchistrombus aldrichi
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 667 # Aliger
+  specifier: Titanostrombus goliath
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 667 # Aliger
+  specifier: Persististrombus granulatus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 667 # Aliger
+  specifier: Antestrombus chipolanus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 667 # Aliger
+  specifier: Strombus pugilis
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 668 # Lobatus
+  specifier: Aliger gallus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 668 # Lobatus
+  specifier: Macrostrombus costatus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 668 # Lobatus
+  specifier: Edpetuchistrombus aldrichi
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 668 # Lobatus
+  specifier: Titanostrombus goliath
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 668 # Lobatus
+  specifier: Antestrombus chipolanus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 668 # Lobatus
+  specifier: Strombus pugilis
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 668 # Lobatus
+  specifier: Persististrombus granulatus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 669 # Macrostrombus
+  specifier: Aliger gallus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 669 # Macrostrombus
+  specifier: Lobatus raninus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 669 # Macrostrombus
+  specifier: Edpetuchistrombus aldrichi
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 669 # Macrostrombus
+  specifier: Titanostrombus goliath
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 669 # Macrostrombus
+  specifier: Antestrombus chipolanus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 669 # Macrostrombus
+  specifier: Strombus pugilis
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 669 # Macrostrombus
+  specifier: Persististrombus granulatus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 670 # Edpetuchistrombus
+  specifier: Aliger gallus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 670 # Edpetuchistrombus
+  specifier: Lobatus raninus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 670 # Edpetuchistrombus
+  specifier: Macrostrombus costatus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 670 # Edpetuchistrombus
+  specifier: Titanostrombus goliath
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 670 # Edpetuchistrombus
+  specifier: Antestrombus chipolanus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 670 # Edpetuchistrombus
+  specifier: Strombus pugilis
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 670 # Edpetuchistrombus
+  specifier: Persististrombus granulatus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 671 # Titanostrombus
+  specifier: Aliger gallus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 671 # Titanostrombus
+  specifier: Lobatus raninus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 671 # Titanostrombus
+  specifier: Macrostrombus costatus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 671 # Titanostrombus
+  specifier: Antestrombus chipolanus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 671 # Titanostrombus
+  specifier: Edpetuchistrombus aldrichi
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 671 # Titanostrombus
+  specifier: Strombus pugilis
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 671 # Titanostrombus
+  specifier: Persististrombus granulatus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 672 # Strombina
+  specifier: Edpetuchistrombus aldrichi
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 672 # Strombina
+  specifier: Thetystrombus latus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 672 # Strombina
+  specifier: Persististrombus granulatus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 673 # Antestrombus
+  specifier: Edpetuchistrombus aldrichi
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 673 # Antestrombus
+  specifier: Strombus pugilis
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 673 # Antestrombus
+  specifier: Persististrombus granulatus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 674 # Strombus
+  specifier: Edpetuchistrombus aldrichi
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 674 # Strombus
+  specifier: Antestrombus chipolanus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 674 # Strombus
+  specifier: Persististrombus granulatus
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 1115 # Anthocercideae
+  specifier: Nicotiana tabacum
+  value: { role: external }
+  note: The definition excludes it.
+
+- number: 666 # Aligerina
+  add: specifier
+  value:
+    name: Titanostrombus goliath
+    authors: Schröter
+    year: "1805"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: Named in the definition ("Schröter,1805", without a space); missing from the old database.
+
+# Definition types that don't match the wording.
+
+- number: 374 # Dusignathinae
+  column: clade_type
+  expect: minimum-clade_standard
+  value: maximum-clade_standard
+  note: '"The largest clade including … but not …"'
+
+- number: 676 # Seraphsinae
+  column: clade_type
+  expect: minimum-clade_standard
+  value: maximum-clade_standard
+  note: '"The maximum clade consisting of … than with …"'
+
+- number: 677 # Seraphs
+  column: clade_type
+  expect: minimum-clade_standard
+  value: maximum-clade_standard
+  note: '"The maximum clade consisting of … than with …"'
+
+- number: 821 # Caupedactylia
+  column: clade_type
+  expect: minimum-clade_standard
+  value: maximum-clade_standard
+  note: '"The most inclusive clade containing … but not …"'
+
+- number: 1039 # Tenontosauridae
+  column: clade_type
+  expect: minimum-clade_standard
+  value: maximum-clade_standard
+  note: '"The largest clade containing … but not …"'
+
+- number: 1056 # Sulcimentisauria
+  column: clade_type
+  expect: minimum-clade_standard
+  value: maximum-clade_standard
+  note: '"The largest clade within Silesauridae containing … but not …"'
+
+- number: 1078 # Brachychampsini
+  column: clade_type
+  expect: minimum-clade_standard
+  value: maximum-clade_standard
+  note: '"The largest clade of alligatorids more closely related to … than to …"'
+
+- number: 1116 # Solanoideae
+  column: clade_type
+  expect: minimum-clade_standard
+  value: maximum-crown-clade
+  note: '"The maximum crown clade containing … but not …"'
+
+- number: 446 # Meiolaniidae
+  column: clade_type
+  expect: maximum-clade_standard
+  value: minimum-clade_standard
+  note: '"The smallest extinct clade containing A and B": a minimum-clade definition.'
+
+- number: 450 # Baenoidea
+  column: clade_type
+  expect: maximum-clade_standard
+  value: minimum-clade_standard
+  note: '"The smallest extinct clade containing A and B": a minimum-clade definition.'
+
+# "The largest (or smallest) extinct clade containing …": "extinct" qualifies the definition.
+
+- number: 445 # Meiolaniformes
+  column: qualifying_clause
+  value: extinct
+  note: The definition's "extinct clade".
+
+- number: 446 # Meiolaniidae
+  column: qualifying_clause
+  value: extinct
+  note: The definition's "extinct clade".
+
+- number: 448 # Paracryptodira
+  column: qualifying_clause
+  value: extinct
+  note: The definition's "extinct clade".
+
+- number: 450 # Baenoidea
+  column: qualifying_clause
+  value: extinct
+  note: The definition's "extinct clade".
+
+- number: 456 # Thalassochelydia
+  column: qualifying_clause
+  value: extinct
+  note: The definition's "extinct clade".
+
+- number: 459 # Platychelyidae
+  column: qualifying_clause
+  value: extinct
+  note: The definition's "extinct clade".
+
+- number: 460 # Dortokidae
+  column: qualifying_clause
+  value: extinct
+  note: The definition's "extinct clade".
+
+- number: 490 # Adocusia
+  column: qualifying_clause
+  value: extinct
+  note: The definition's "extinct clade".
+
+- number: 498 # Plastomenidae
+  column: qualifying_clause
+  value: extinct
+  note: The definition's "extinct clade".
+
 # Governing codes recorded wrongly in the old database: animals under the botanical code (ICBN)
 # and plants, algae and fungi under the zoological code. Preexisting names' codes are corrected
 # in the old column (ICBN is read as the ICNafp); specifiers' codes in the data model's terms.

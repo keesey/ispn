@@ -229,7 +229,22 @@ function checkDefinition(d: Definition): Issue[] {
     case "maximum-clade":
     case "maximum-crown-clade":
     case "maximum-total-clade":
-      if (!internal.length || !external.length) {
+      // The largest crown clade containing A, with nothing excluded, is the crown clade of all
+      // extant life: _Biota_ (298), "the largest crown clade containing _Homo sapiens_".
+      if (d.type === "maximum-crown-clade" && internal.length && !external.length) {
+        issues.push({
+          severity: "warning",
+          path: "definition.specifiers",
+          message:
+            "A maximum-crown-clade definition without external specifiers names the crown clade of all extant life.",
+          provision: "Arts. 9.9, 11.2",
+        });
+      } else if (
+        !internal.length ||
+        // "Extinct" as the qualifying clause excludes every extant organism, in place of a named
+        // external specifier: "the largest extinct clade containing A" (e.g. Meiolaniformes, 445).
+        (!external.length && !/^extinct\.?$/i.test(d.qualifyingClause?.trim() ?? ""))
+      ) {
         error(
           "definition.specifiers",
           "A maximum-clade definition needs at least one internal and one external specifier.",
