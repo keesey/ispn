@@ -356,3 +356,194 @@ RegNum could record the corrected definitions without an emendation.
 **Related.** Two other published records had the Art. 10.5 wording but were recorded with the
 wrong type: 176 _Pan-Archosauria_ and 258 _Pan-Primates_. RegNum has corrected those as data
 errors.
+
+## Question for the Council: genera cited in place of species
+
+_Open. RegNum records the type species as the specifiers until the Council decides._
+
+**Question.** Several definitions cite genera or other clades where specifiers would go. Does a
+definition that cites a genus thereby cite its type species as a specifier? Or does it lack that
+specifier?
+
+**The cases.** RegNum 415, _Panhynobia_ (Jia, Anderson & Gao 2021):
+
+> "The largest total clade containing _Neimengtriton daohugouensis_, com. nov. (Middle Jurassic);
+> _Linglongtriton daxishanensis_ (Late Jurassic); and _Liaoxitriton zhongjiani_, _Nuominerpeton
+> aquilonaris_, and _Regalerpeton weichangensis_ (all Early Cretaceous) and _Hynobius_ (extant),
+> but not _Andrias_ (extant) and _Cryptobranchus_ (extant)."
+
+Its only extant reference points are the genera _Hynobius_, _Andrias_ and _Cryptobranchus_.
+RegNum records their type species as its specifiers, with the definition left as published:
+
+- internal: _Hynobius nebulosus_ Temminck & Schlegel 1838
+- external: _Andrias japonicus_ Temminck 1836
+- external: _Cryptobranchus alleganiensis_ (Daudin 1803)
+
+RegNum 559, _Neostrombini_ (Liverani, Dekkers & Maxwell 2021), is a second case:
+
+> "The clade has the characteristics outlined in the diagnosis, and contains _Canarium_
+> Schumacher, 1817, _Maculastrombus_ n. gen., _Neostrombus_ n. gen., _Tridentarius_ Kronenberg
+> and Vermeij, 2002 and _Terestrombus_ Kronenberg and Vermeij, 2002 and taxa more closely related
+> to them than other members of _Strombidae_ Rafinesque, 1815."
+
+It cites no species at all. RegNum records as its internal specifiers the type species that the
+same protologue gives for the five genera, in the genera's own definitions, in their combinations
+with those genera:
+
+- _Canarium urceus_ (Linnaeus 1758) (_Canarium_)
+- _Maculastrombus maculatus_ (Sowerby II 1842) (_Maculastrombus_)
+- _Neostrombus fusiformis_ (Sowerby II 1842) (_Neostrombus_)
+- _Tridentarius dentatus_ (Linnaeus 1758) (_Tridentarius_)
+- _Terestrombus fragilis_ (Röding 1798) (_Terestrombus_)
+
+If the genera don't stand in for their type species, it has no specifiers.
+
+_Neostrombinae_ (567) and _Neoaligerinae_ (568) (Maxwell & Rymer 2021, _The Festivus_ 53(1): 47)
+go further: they cite tribes, and each excludes the other subfamily. Neither names a species.
+RegNum records as their internal specifiers those of the tribes they cite (_Dolomenini_ and
+_Neostrombini_; _Aligerini_ and _Persististrombini_). As external specifiers it records the
+species of the submitter's abbreviation for _Neostrombinae_, "Strombus pulchellus & Strombus
+fusiformis ~ Strombus gallus". This raises the same question for tribes as for genera. It also
+brings in two extinct species, _Antestrombus chipolanus_ and _Edpetuchistrombus aldrichi_, as
+internal specifiers of a minimum-crown-clade definition. Its exclusion of
+"other members of _Strombidae_" is a separate question (below).
+
+**The provisions.**
+
+- Art. 11.1: "Specifiers are species, specimens, or apomorphies".
+- Note 11.1.1: "subordinate clades cannot be specifiers". But they "may be cited … to clarify the
+  phylogenetic position" of a specifier.
+- Art. 11.10 already ties a genus name to its type species, for a clade name based on the genus.
+  It requires that type species as an internal specifier. That supports reading a cited genus as
+  its type species. But the Article doesn't say a genus name may stand in for the species.
+
+**What the answer decides.**
+
+- If a genus implicitly cites its type species, the definition has its specifiers. Then RegNum's
+  record is right.
+- If it doesn't, the definition has no extant specifiers, and only one internal (_Hynobius_). It
+  would need emending.
+- The five fossil species are cited without authorities. RegNum records them as internal
+  specifiers, with the authorities from the protologue's references.
+
+**Related.** _Panhynobia_ isn't a panclade name in the sense of Art. 10.3, which would be
+"Pan-Hynobia". Its definition is a maximum-total-clade definition.
+
+## Question for the Council: _Neostrombini_, defined by excluding its own family
+
+_Open. RegNum records the definition as a minimum-clade definition until the Council decides._
+
+**Question.** Is the definition of _Neostrombini_ (RegNum 559) valid? If not, how should it be
+corrected?
+
+> "The clade has the characteristics outlined in the diagnosis, and contains _Canarium_
+> Schumacher, 1817, _Maculastrombus_ n. gen., _Neostrombus_ n. gen., _Tridentarius_ Kronenberg
+> and Vermeij, 2002 and _Terestrombus_ Kronenberg and Vermeij, 2002 and taxa more closely related
+> to them than other members of _Strombidae_ Rafinesque, 1815."
+> (Liverani, Dekkers & Maxwell 2021, _The Festivus_ 53(1): 28)
+
+**Why it may be invalid.**
+
+1. It excludes a clade, "other members of _Strombidae_", in place of external specifiers. Under
+   Art. 11.2, an external specifier is a species or specimen. Note 11.1.1 says subordinate
+   clades can't be specifiers, and the same reasoning applies to a family.
+2. _Neostrombini_ is a subclade of _Strombidae_. Read literally, the clade of taxa closer to the
+   five genera than to members of _Strombidae_ excludes the genera themselves, so it is empty.
+   The authors evidently meant the other members of _Strombidae_ outside _Neostrombini_.
+3. Its wording ("taxa more closely related to them than …") is that of a maximum-clade
+   definition, but it names no external species. RegNum records it as a minimum-clade definition
+   of the five genera's type species. That is the only form its specifiers support, though it is
+   probably not what the authors meant.
+
+**What correcting it would take.** A maximum-clade definition needs external specifiers. Picking
+them means choosing species of _Strombidae_ outside _Neostrombini_, which the protologue doesn't
+name. RegNum hasn't made that choice. It could be done by an emendation, which would be a
+restricted emendation if the definition type changes (Arts. 15.10, 15.11).
+
+**Another case.** _Neostromboidae_ (565), as Maxwell & Rymer 2021 quote it from Maxwell et al.
+2019, contains "taxa more closely related to _Strombus pugilis_ Linné, 1758 (_Strombidae_),
+_Terebellum terebellum_ (Linné, 1758) (_Seraphsidae_) and _Tibia fusus_ (Linné, 1758)
+(_Rostellariidae_) than _Struthiolariidae_ Gabb, 1868 and _Aporrhaidae_ Gray, 1850". It excludes
+two families and no species. RegNum records it provisionally as a maximum-crown-clade definition
+(see "the definition type of _Neoaligerinae_", below). For now, it records as external specifiers
+the type species of the families' type genera: _Struthiolaria nodulosa_ Lamarck 1816
+(_Struthiolariidae_) and _Aporrhais quadrifidus_ da Costa 1778 (_Aporrhaidae_). Without them, a
+maximum-crown-clade definition would name the crown clade of all extant life, as _Biota_'s does.
+
+**Related.** Its internal specifiers are genera, cited in place of their type species: see
+"genera cited in place of species", above.
+
+## Question for the Council: _Neostrombini_ and its registration number
+
+_Open. RegNum records it as published until the Council decides._
+
+**Question.** Is _Neostrombini_ (RegNum 559) established? Its protologue (Liverani, Dekkers &
+Maxwell 2021, _The Festivus_ 53(1): 26–43) doesn't cite a registration number. The article
+doesn't mention RegNum or registration anywhere.
+
+**The provisions.** To be established, a name must "be registered as provided for in Article 8,
+and the registration number be cited in the protologue" (Art. 7.2(e)). The registration number is
+among what the protologue must include (Art. 7.2(g)).
+
+**Other names.** The same article is the protologue of _Neostrombus_ (562), _Terestrombus_ (563)
+and _Tridentarius_ (564), and probably of _Maculastrombus_ (561), whose citation lacks its DOI.
+They would share the problem.
+
+Maxwell & Rymer 2021 (_The Festivus_ 53(1): 44–51, doi 10.54173/f531044), in the same issue,
+doesn't cite registration numbers either. It is the protologue of _Neostrombinae_ (567) and
+_Neoaligerinae_ (568), and RegNum cites it for _Strombidae_ (566) and _Neostromboidae_ (565).
+For _Neostromboidae_ it quotes the "Original Definition" of Maxwell et al. 2019, so its
+protologue may be that earlier work.
+
+RegNum hasn't checked the third _Festivus_ article in which these authors named clades (doi
+10.54173/F533192, 25 more names).
+
+**If it isn't established.** RegNum would take these records back to registered, with temporary
+numbers, as it has for other names registered for a work they never appeared in (Arts. 7.2,
+8.1). The authors could then establish the names in a new publication that cites the numbers.
+
+**Related.** Its definition may also be invalid: see "_Neostrombini_, defined by excluding its
+own family", above.
+
+
+## Question for the Council: the definition type of _Neoaligerinae_
+
+_Open. RegNum records it provisionally as a maximum-crown-clade definition._
+
+**Question.** Which type of definition is that of _Neoaligerinae_ (RegNum 568), and of seven similar
+ones?
+
+> "Contains all recent taxa of the most common ancestors of _Aligerini_ Maxwell, Dekkers, Rymer and
+> Congdon, 2020 and _Persististrombini_ Maxwell, Dekkers, Rymer and Congdon, 2020 and does not
+> include those ancestors more closely related to members of _Neostrombinae_ n. subfam. (Figure 4)."
+> (Maxwell & Rymer 2021, _The Festivus_ 53(1): 47)
+
+It can be read two ways:
+
+- **Maximum-crown-clade.** The crown clade of the tribes' members, excluding everything closer to
+  _Neostrombinae_. "Does not include those ancestors more closely related to …" reads as the
+  exclusion of a maximum-clade definition (Art. 9.10).
+- **Minimum-crown-clade with a qualifying clause.** "All recent taxa of the most common ancestors"
+  of the two tribes is a minimum-crown-clade definition (Art. 9.9). The exclusion of
+  _Neostrombinae_ would then be a qualifying clause, so the name doesn't apply if the clade
+  includes it (Art. 11.12).
+
+The two can name different clades. The minimum crown clade of the tribes may be smaller than the
+maximum crown clade.
+
+RegNum records it as a maximum-crown-clade definition for now. It was submitted as a
+minimum-crown-clade definition. So were five others from the same authors, which RegNum also
+records provisionally as maximum-crown-clade definitions:
+
+- _Neostrombinae_ (567): "Contains all recent and ancestors of … and does not include those
+  ancestors more closely related to members of _Neoaligerinae_".
+- _Maculastrombus_ (561), _Neostrombus_ (562), _Terestrombus_ (563) and _Tridentarius_ (564):
+  "contains [its type species] and taxa more closely related to it than to other members of the
+  _Neostrombini_". These don't say "recent", so they could also be maximum-clade definitions.
+- _Neostromboidae_ (565) and _Strombidae_ (566): "contains taxa more closely related to [species]
+  than to [others]". These don't say "recent" either. _Neostromboidae_ excludes only families,
+  so RegNum records the type species of their type genera as its external specifiers (see
+  "_Neostrombini_, defined by excluding its own family").
+
+**Related.** Both definitions cite clades in place of species, and their protologue cites no
+registration numbers: see the items above.
