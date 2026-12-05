@@ -723,6 +723,148 @@
     The issue was missing, and Podargiformes (395) also lacked the DOI and volume. Italics as
     published.
 
+- number: 704 # Phaethoquornithes
+  column: definition
+  expect: >-
+    The least inclusive crown clade containing Phaёthon (now Phaethon) aethereus Linnaeus, 1758
+    (Phaethontiformes) and Pelecanus onocrotalus Linnaeus, 1758 (Pelecaniformes) but not Hirundo
+    (now Apus) apus Linnaeus, 1758 (Strisores), Charadrius hiaticula Linnaeus, 1758
+    (Charadriiformes) or Musophaga violacea Isert, 1789 (Musophagiformes) or Fringilla domestica
+    (now Passer domesticus) Linnaeus, 1758 (Passeriformes).
+  value: >-
+    The least inclusive crown clade containing _Phaëthon_ (now _Phaethon_) _aethereus_ Linnaeus,
+    1758 (_Phaethontiformes_) and _Pelecanus onocrotalus_ Linnaeus, 1758 (_Pelecaniformes_) but
+    not _Hirundo_ (now _Apus_) _apus_ Linnaeus, 1758 (_Strisores_), _Charadrius hiaticula_
+    Linnaeus, 1758 (_Charadriiformes_) or _Musophaga violacea_ Isert, 1789 (_Musophagiformes_) or
+    _Fringilla domestica_ (now _Passer domesticus_) Linnaeus, 1758 (_Passeriformes_).
+  note: >-
+    "Phaëthon" was entered with the Cyrillic letter ё instead of the Latin ë. Italics, including
+    Fringilla domestica.
+
+- number: 704 # Phaethoquornithes
+  column: abbreviation
+  expect: >-
+    Phaёthon (now Phaethon) aethereus & Pelecanus onocrotalus ~ Charadrius hiaticula V
+    Musophaga violacea V Hirundo (now Apus) apus
+  value: >-
+    Phaëthon (now Phaethon) aethereus & Pelecanus onocrotalus ~ Charadrius hiaticula V
+    Musophaga violacea V Hirundo (now Apus) apus V Fringilla domestica
+  note: >-
+    The Cyrillic ё, as in the definition; and the definition's last external specifier, Passer
+    domesticus (originally Fringilla domestica), was missing.
+
+- number: 704 # Phaethoquornithes
+  specifier: Fringilla domestica
+  value: { name: Passer domesticus, parenthetical: true }
+  note: Now Passer domesticus (Linnaeus 1758), as the definition says.
+
+- number: 704 # Phaethoquornithes
+  specifier: Phaethon aethereus
+  value: { parenthetical: false }
+  note: >-
+    Linnaeus's own combination: "Phaëthon" is only its original spelling, so the authority takes
+    no parentheses.
+
+- number: 1130 # Pinnatifida
+  specifier: Solanum tuberosum
+  value: { year: "1753" }
+  note: Linnaeus's Species Plantarum is 1753, as the definition has it.
+
+- number: 1130 # Pinnatifida
+  specifier: Solanum mite
+  value: { authors: Ruiz & Pavón }
+  note: The accent, as in the definition.
+
+- number: 383 # Caprimulgimorphae
+  column: definition
+  expect: >-
+    The total clade containing Caprimulgus europaeus Linnaeus, 1758 (Caprimulgidae), Steatornis
+    caripensis Humboldt, 1817 (Steatornithidae), Nyctibius (originally Caprimulgus) grandis (Gmelin,
+    1789) (Nyctibiidae), Podargus (originally Caprimulgus) strigoides (Latham, 1801) (Podargidae),
+    Aegotheles (originally Caprimulgus) cristatus (Shaw in White, 1790) (Aegothelidae), and Apus
+    (originally Hirundo) apus (Linnaeus, 1758) (Apodiformes) but not Phoenicopterus ruber Linnaeus,
+    1758 (Mirandornithes or Phoenicopterimorphae), Columba oenas Linnaeus, 1758 (Columbimorphae),
+    Otis tarda Linnaeus, 1758 (Otidimorphae), Musophaga (originally Tauraco) violacea (Isert, 1788)
+    (Otidimorphae), Opisthocomus (originally Phasianus) hoazin (Statius Müller, 1776)
+    (Opisthocomiformes), Grus (originally Ardea) grus (Linnaeus, 1758) (Gruiformes), Charadrius
+    hiaticula Linnaeus, 1758 (Charadriiformes), Phaethon aethereus Linnaeus, 1758
+    (Phaethontimorphae), Procellaria aequinoctialis Linnaeus, 1758 (Aequornithes), and Vultur
+    gryphus Linnaeus, 1758 (Telluraves).
+  value: >-
+    The total clade containing _Caprimulgus europaeus_ Linnaeus, 1758 (_Caprimulgidae_), _Steatornis
+    caripensis_ Humboldt, 1817 (_Steatornithidae_), _Nyctibius_ (originally _Caprimulgus_) _grandis_
+    (Gmelin, 1789) (_Nyctibiidae_), _Podargus_ (originally _Caprimulgus_) _strigoides_ (Latham,
+    1801) (_Podargidae_), _Aegotheles_ (originally _Caprimulgus_) _cristatus_ (Shaw in White, 1790)
+    (_Aegothelidae_), and _Apus_ (originally _Hirundo_) _apus_ (Linnaeus, 1758) (_Apodiformes_) but
+    not _Phoenicopterus ruber_ Linnaeus, 1758 (_Mirandornithes_ or _Phoenicopterimorphae_), _Columba
+    oenas_ Linnaeus, 1758 (_Columbimorphae_), _Otis tarda_ Linnaeus, 1758 (_Otidimorphae_),
+    _Musophaga_ (originally _Tauraco_) _violacea_ (Isert, 1788) (_Otidimorphae_), _Opisthocomus_
+    (originally _Phasianus_) _hoazin_ (Statius Müller, 1776) (_Opisthocomiformes_), _Grus_
+    (originally _Ardea_) _grus_ (Linnaeus, 1758) (_Gruiformes_), _Charadrius hiaticula_ Linnaeus,
+    1758 (_Charadriiformes_), _Phaethon aethereus_ Linnaeus, 1758 (_Phaethontimorphae_),
+    _Procellaria aequinoctialis_ Linnaeus, 1758 (_Aequornithes_), and _Vultur gryphus_ Linnaeus,
+    1758 (_Telluraves_).
+  note: Italics.
+
+- number: 383 # Caprimulgimorphae
+  column: abbreviation
+  expect: >-
+    Caprimulgus europaeus & Steatornis caripensis & Nyctibius (originally Caprimulgus) grandis &
+    Podargus (originally Caprimulgus) strigoides & Aegotheles (originally Caprimulgus) cristatus &
+    Apus (originally Hirundo) apus ~ Phoenicopterus ruber
+  value: >-
+    Caprimulgus europaeus & Steatornis caripensis & Nyctibius (originally Caprimulgus) grandis &
+    Podargus (originally Caprimulgus) strigoides & Aegotheles (originally Caprimulgus) cristatus &
+    Apus (originally Hirundo) apus ~ Phoenicopterus ruber V Columba oenas V Otis tarda V Musophaga
+    (originally Tauraco) violacea V Opisthocomus (originally Phasianus) hoazin V Grus (originally
+    Ardea) grus V Charadrius hiaticula V Phaethon aethereus V Procellaria aequinoctialis V Vultur
+    gryphus
+  note: >-
+    The old database's list stops after the first external specifier, so the other nine the
+    definition names were missing.
+
+- number: 396 # Podargidae
+  column: definition
+  expect: >-
+    The smallest crown clade containing Rigidipenna inexpectata (originally Podargus inexpectatus
+    Hartert in Sclater, 1901), Podargus (originally Caprimulgus) strigoides (Latham, 1801), and
+    Batrachostomus (originally Podargus) auritus (Gray in Griffth, 1829).
+  value: >-
+    The smallest crown clade containing _Rigidipenna inexpectata_ (originally _Podargus
+    inexpectatus_ Hartert in Sclater, 1901), _Podargus_ (originally _Caprimulgus_) _strigoides_
+    (Latham, 1801), and _Batrachostomus_ (originally _Podargus_) _auritus_ (Gray in Griffith,
+    1829).
+  note: Italics, and "Griffith".
+
+- number: 396 # Podargidae
+  specifier: Batrachostomus auritus
+  value: { authors: Gray in Griffith }
+  note: Misspelled "Griffth".
+
+- number: 396 # Podargidae
+  specifier: Rigidipenna inexpectata
+  value: { authors: Hartert in Sclater, parenthetical: true }
+  note: As the definition gives the authority; originally in Podargus.
+
+- number: 402 # Apodidae
+  column: definition
+  expect: >-
+    The smallest crown clade containing Cypseloides fumigatus (originally Hemiprocne fumigata
+    Streubel, 1848), Streptoprocne (originally Hirundo) zonaris (Shaw, 1796), Collocalia
+    (originally Hirundo) esculenta (Linnaeus, 1758), Chaetura (originally Hirundo) pelagica
+    (Linnaeus, 1758), and Apus (originally Hirundo) apus (Linnaeus, 1758).
+  value: >-
+    The smallest crown clade containing _Cypseloides fumigatus_ (originally _Hemiprocne fumigata_
+    Streubel, 1848), _Streptoprocne_ (originally _Hirundo_) _zonaris_ (Shaw, 1796), _Collocalia_
+    (originally _Hirundo_) _esculenta_ (Linnaeus, 1758), _Chaetura_ (originally _Hirundo_)
+    _pelagica_ (Linnaeus, 1758), and _Apus_ (originally _Hirundo_) _apus_ (Linnaeus, 1758).
+  note: Italics.
+
+- number: 402 # Apodidae
+  specifier: Cypseloides fumigatus
+  value: { parenthetical: true }
+  note: Originally in Hemiprocne.
+
 # Governing codes recorded wrongly in the old database: animals under the botanical code (ICBN)
 # and plants, algae and fungi under the zoological code. Preexisting names' codes are corrected
 # in the old column (ICBN is read as the ICNafp); specifiers' codes in the data model's terms.

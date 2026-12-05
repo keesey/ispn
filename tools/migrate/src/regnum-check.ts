@@ -53,7 +53,19 @@ if (source.records.some(({ backfill }) => backfill)) {
 
 // Species a public record's definition names, with an authority, that none of its specifiers is:
 // the old abbreviations sometimes name a different species, so the backfill missed them.
-const SPECIES = /(?<![\p{L}-])(\p{Lu}\p{Ll}+)(?:\s+\([^)]*\))?\s+(\p{Ll}[\p{Ll}-]+)(?![\p{L}-])/gu;
+const SPECIES = /(?<![\p{L}-])(\p{Lu}\p{Ll}+)(\s+\([^)]*\))?\s+(\p{Ll}[\p{Ll}-]+)(?![\p{L}-])/gu;
+
+/**
+ * The name a species has now, when the definition gives one: "Hirundo (now Apus) apus" is Apus
+ * apus, and "Fringilla domestica (now Passer domesticus)" is Passer domesticus.
+ */
+function currentName(genus: string, aside: string | undefined, epithet: string, after: string) {
+  const now = /\((?:now|currently)\s+(\p{Lu}\p{Ll}+)\)/u;
+  const inside = aside?.match(now)?.[1];
+  if (inside) return `${inside} ${epithet}`;
+  const following = after.match(/^\s*\((?:now|currently)\s+(\p{Lu}\p{Ll}+\s+\p{Ll}[\p{Ll}-]+)\)/u)?.[1];
+  return following ?? `${genus} ${epithet}`;
+}
 
 /** Lowercase words joining authors' names, which aren't epithets: "Shear and Dodge". */
 const JOINING = new Set([
@@ -89,9 +101,18 @@ for (const { registration } of source.records) {
     ),
   );
   const found = new Map<string, string>();
-  for (const [, genus, epithet] of plain.matchAll(SPECIES)) {
+  for (const match of plain.matchAll(SPECIES)) {
+    const [whole, genus, aside, epithet] = match;
     const name = `${genus} ${epithet}`;
-    if (JOINING.has(epithet!) || specified.has(name.toLowerCase()) || found.has(name)) continue;
+    const now = currentName(genus!, aside, epithet!, plain.slice(match.index + whole.length));
+    // "Rigidipenna inexpectata (originally Podargus inexpectatus …)": the original combination
+    // of the species before it.
+    const original = plain
+      .slice(0, match.index)
+      .match(/(\p{Lu}\p{Ll}+\s+\p{Ll}[\p{Ll}-]+)\s+\((?:originally|formerly)\s+$/u)?.[1];
+    if (JOINING.has(epithet!) || found.has(name)) continue;
+    if (specified.has(name.toLowerCase()) || specified.has(now.toLowerCase())) continue;
+    if (original && specified.has(original.toLowerCase())) continue;
     // Only names followed by an authority with a year: "Antilope cervicapra (Linnaeus 1758)".
     const authority = authorityAfter(plain, name);
     if (!authority?.year) continue;
@@ -111,6 +132,11 @@ for (const line of missing) console.log(line);
 
 // Species a public record's definition spells slightly differently from its specifiers: a typo in
 // one or the other, usually from when the record was entered.
+// Spellings checked against the publication and kept as published: "number written".
+const AS_PUBLISHED = new Set([
+  // The definition has "northopi" as published; the specifier has the correct "northropi".
+  "1180 Quetzalcoatlus northopi",
+]);
 const misspelled: string[] = [];
 for (const { registration } of source.records) {
   if (registration.status !== "published" && registration.status !== "registered") continue;
@@ -118,7 +144,9 @@ for (const { registration } of source.records) {
   const species = registration.definition.specifiers.flatMap((s) =>
     s.kind === "species" ? [s.name] : [],
   );
-  const pairs = misspelledSpecies(registration.definition.text, species);
+  const pairs = misspelledSpecies(registration.definition.text, species).filter(
+    ([written]) => !AS_PUBLISHED.has(`${registration.number?.value} ${written}`),
+  );
   if (pairs.length) {
     misspelled.push(
       `  ${registration.number?.value} ${registration.name.spelling}: ${pairs.map(([written, specifier]) => `${written} (specifier: ${specifier})`).join("; ")}`,

@@ -640,6 +640,9 @@ function nearest(
   epithet: string,
   known: { name: string; genus: string; epithet: string }[],
 ): { name: string; exact: boolean } | undefined {
+  // An exact match first, so "Solanum etuberosum" isn't taken for "Solanum tuberosum".
+  const exact = known.find((k) => k.genus === genus.toLowerCase() && k.epithet === epithet);
+  if (exact) return { name: exact.name, exact: true };
   for (const k of known) {
     const g = distance(genus.toLowerCase(), k.genus);
     const e = distance(epithet, k.epithet);
@@ -656,7 +659,10 @@ function nearest(
 export function misspelledSpecies(text: string, species: string[]): [string, string][] {
   const known = knownSpecies(species);
   const found: [string, string][] = [];
-  for (const [, genus, , epithet] of text.replace(/_/g, "").matchAll(NEAR_PATTERN)) {
+  for (const [, genus, aside, epithet] of text.replace(/_/g, "").matchAll(NEAR_PATTERN)) {
+    // "Phaëthon (now Phaethon) aethereus": the genus as originally spelled, then as now.
+    const now = aside?.match(/\((?:now|originally)\s+(\p{Lu}\p{Ll}+)\)/u)?.[1];
+    if (now && nearest(now, epithet!, known)?.exact) continue;
     const match = nearest(genus!, epithet!, known);
     if (match && !match.exact) found.push([`${genus} ${epithet}`, match.name]);
   }
