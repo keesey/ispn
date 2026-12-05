@@ -59,7 +59,9 @@
 # or corrects one species specifier of the converted record:
 #   number:     the registration number
 #   specifier:  the specifier's species name, as imported
-#   value:      the fields to change, e.g. { name: Orobanche major }, or null to remove it
+#   value:      the fields to change, e.g. { name: Orobanche major }, or null to remove it, or a
+#               specimen ({ kind: specimen, … }, see packages/regnum-schema) to record it as
+#               one, keeping its role and links unless given
 #   note:    why.
 
 - number: 175 # Archosauromorpha
@@ -1190,3 +1192,17 @@
   note: >-
     Erebor (557). Italics as published; also "gen. nov., comb. nov." and "incertae sedis", for
     "gen. n., comb. n." and "insertae sedis".
+
+- number: 557 # Erebor
+  specifier: _the specimens of_ Microheliella maris ZI172 strain studied here
+  value:
+    kind: specimen
+    description: the specimens of _Microheliella maris_ ZI172 strain studied here (Shɨshkin 2021)
+    links:
+      - source: ncbi
+        id: MW054466.1
+        url: https://www.ncbi.nlm.nih.gov/nuccore/MW054466.1/
+  note: >-
+    The definition names "the specimens of Microheliella maris ZI172 strain studied here", a
+    specimen, not a species. The link went to NCBI Taxonomy with the GenBank accession
+    MW054466.1 as its id; it now goes to that accession in NCBI Nucleotide.

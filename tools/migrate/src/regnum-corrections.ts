@@ -17,6 +17,7 @@ import {
   Publication,
   ReferencePhylogeny,
   SpeciesSpecifier,
+  SpecimenSpecifier,
   type Registration,
 } from "../../../packages/regnum-schema/src/model.ts";
 import type { Row } from "./regnum-dump.ts";
@@ -37,7 +38,10 @@ interface Addition {
   note?: string;
 }
 
-/** Renames or otherwise corrects one species specifier, or removes it (value: null). */
+/**
+ * Renames or otherwise corrects one species specifier, makes it a specimen (value with
+ * kind: specimen), or removes it (value: null).
+ */
 interface SpecifierCorrection {
   number: number;
   /** The specifier's species name, as imported. */
@@ -120,6 +124,9 @@ type Correction =
   | CitationCorrection;
 
 const SpecifierChange = SpeciesSpecifier.omit({ kind: true }).partial();
+
+/** A species specifier recorded as a specimen: its role and links are kept unless given. */
+const SpecimenChange = SpecimenSpecifier.partial({ role: true, links: true });
 
 /** A converted name's preexisting name: its authors (else the publication's) and publication. */
 const PreexistingAddition = z.object({
@@ -278,13 +285,21 @@ function correctSpecifier(registration: Registration, c: SpecifierCorrection): s
     list.splice(index, 1);
     return undefined;
   }
+  const current = list[index] as SpeciesSpecifier;
+  if ((c.value as { kind?: unknown }).kind === "specimen") {
+    const specimen = SpecimenChange.safeParse(c.value);
+    if (!specimen.success) return issues(specimen.error);
+    const { role, extant, links } = current;
+    list[index] = { role, ...(extant === undefined ? {} : { extant }), links, ...specimen.data };
+    return undefined;
+  }
   const parsed = SpecifierChange.safeParse(c.value);
   if (!parsed.success) return issues(parsed.error);
   const change = parsed.data;
   if (change.name && !change.name.includes("_")) {
     change.name = italicizeSpecies(change.name, [change.name]);
   }
-  list[index] = { ...(list[index] as SpeciesSpecifier), ...change };
+  list[index] = { ...current, ...change };
   return undefined;
 }
 
