@@ -75,12 +75,26 @@ const redirects = legacy.map(([source, destination]) => ({
   permanent: true,
 }));
 
+/**
+ * Sent with every response. Pages may not be framed by other sites, so no one can lay a page
+ * under their own and trick a click (frame-ancestors, and X-Frame-Options for older browsers).
+ * Vercel adds Strict-Transport-Security itself.
+ */
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+];
+
 const nextConfig: NextConfig = {
   agentRules: false,
   // URLs have no trailing slash: /code/articles/8. Next answers /code/articles/8/ (the form the
   // old site redirected to, so also cited) with a permanent redirect, keeping any fragment.
   transpilePackages: ["@ispn/ui"],
   redirects: async () => redirects,
+  headers: async () => [{ source: "/:path*", headers: securityHeaders }],
 };
 
 export default nextConfig;

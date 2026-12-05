@@ -100,7 +100,9 @@ export function roleOf(orcidId: string): Role {
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [orcid],
-  session: { strategy: "jwt" },
+  // A week, rather than Auth.js's 30 days: a session in a cookie can't be ended from the server,
+  // except by changing AUTH_SECRET, which signs everyone out. Using the site renews it.
+  session: { strategy: "jwt", maxAge: 7 * 24 * 60 * 60 },
   pages: { signIn: "/account" },
   callbacks: {
     // After signing in or out, stay on the site's own address (AUTH_URL, when set): locally the

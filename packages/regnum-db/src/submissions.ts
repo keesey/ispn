@@ -58,6 +58,12 @@ async function lockEditable(tx: Tx, id: string, submitterId: string) {
 }
 
 /**
+ * How many drafts one submitter may have at once. Anyone with an ORCID iD can sign in, so this
+ * keeps a single account (or a script using one) from filling the database.
+ */
+export const MAX_DRAFTS = 50;
+
+/**
  * Saves a submitter's name registration. Without an id, it is a new draft; otherwise it replaces
  * the name, definition and authors of their draft or returned registration, keeping its status,
  * number and history. What the submitter doesn't control (status, number, annotations,
@@ -70,6 +76,17 @@ export async function saveDraft(db: Db, r: NameRegistration, submitterId: string
   };
 
   if (!r.id) {
+    const [{ drafts }] = (await db
+      .select({ drafts: sql<number>`count(*)::int` })
+      .from(t.registrations)
+      .where(
+        and(eq(t.registrations.submitterId, submitterId), eq(t.registrations.status, "draft")),
+      )) as [{ drafts: number }];
+    if (drafts >= MAX_DRAFTS) {
+      throw new SubmissionError(
+        `You have ${drafts} drafts, the most allowed at once. Finish and submit some of them before starting another.`,
+      );
+    }
     return insertRegistration(db, {
       ...content,
       id: "",

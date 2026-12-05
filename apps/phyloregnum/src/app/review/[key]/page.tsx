@@ -20,6 +20,7 @@ import { isRegistrationId } from "@/lib/ids";
 import { nameString, personName, recordPath } from "@/lib/records";
 import { requireReviewer } from "@/lib/reviewer";
 import { changeStatusAction } from "../actions";
+import { reviewErrorMessage } from "../messages";
 
 export const metadata: Metadata = {
   title: "Review",
@@ -185,7 +186,11 @@ async function find(key: string): Promise<Registration | undefined> {
 /** A registration as a reviewer sees it: the whole record, its problems, its history. */
 export default async function ReviewRegistrationPage({ params, searchParams }: Props) {
   const { key } = await params;
-  const { error, done } = await searchParams;
+  const query = await searchParams;
+  const error = reviewErrorMessage(query.error);
+  const doneStatus = Object.hasOwn(STATUSES, query.done ?? "")
+    ? STATUSES[query.done as RegistrationStatus]
+    : undefined;
   const path = `/review/${key}`;
   await requireReviewer(path);
   const r = await find(key);
@@ -223,9 +228,9 @@ export default async function ReviewRegistrationPage({ params, searchParams }: P
           <p>{error}</p>
         </aside>
       )}
-      {done && !error && (
+      {doneStatus && !error && (
         <aside className={cx(note(), styles.message)} role="status">
-          <p>Now {STATUSES[done as RegistrationStatus]?.toLowerCase() ?? done}.</p>
+          <p>Now {doneStatus.toLowerCase()}.</p>
         </aside>
       )}
 
