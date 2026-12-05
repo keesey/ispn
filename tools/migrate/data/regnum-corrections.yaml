@@ -3624,6 +3624,118 @@
     An untitled second entry for Hilu et al. (2003), which the record already cites; not in the
     printed protologue.
 
+# Citation errors found in the DOI review, checked against the works (2026-12-05).
+
+- citation: { title: "The amphibian tree of life", pages: "1-370" }
+  value: { pages: "1–291" }
+  note: The article; 1–370 counts the appendices and index too (Crossref has 1–291).
+
+- citation: { title: "Catalogue of the fossil Reptilia and Amphibia in the British Museum. Part III. Chelonia" }
+  value:
+    title: >-
+      Catalogue of the fossil Reptilia and Amphibia in the British Museum (Natural History),
+      Cromwell Road, S.W. Part III. Containing the order Chelonia
+    journal: null
+    publisher: British Museum (Natural History)
+  note: >-
+    A book, not in the Journal of Paleontology; title from its title page (London, 1889;
+    Biodiversity Heritage Library item 125711).
+
+- citation: { title: "Catalogue of the fossil Reptilia and Amphibia in the British Museum (Natural History), Cromwell Road, S.W., Part 1. Containing the orders Ornithosauria, Crocodilia, Dinosauria, Squamata, Rhynchocephalia, and Proterosauria" }
+  value: { publisher: British Museum (Natural History) }
+
+- citation: { title: "The smallest known heliozoans are the Erebor lineage (nom. clad. n.) inside Microheliella maris (Eukaryota, Diaphoretickes), with the amendation of M. maris diagnosis and description of Berkeleyaesol magnus gen. n., comb. n. (Eukaryota, insertae sedis)" }
+  value:
+    volume: "71"
+    issue: "4"
+    doi: 10.1099/ijsem.0.004776
+  note: >-
+    PubMed 33886450. The byline has "Shishkin"; "Shɨshkin" is kept, as the author entered it.
+
+- citation: { title: "From Toad to Frog: description and reattribution of the mummified holotype of Bufo servatus, an Eocene Anuran from France, based on Micro-CT Examination" }
+  value:
+    title: >-
+      From toad to frog, a CT-based reconsideration of _Bufo servatus_, an Eocene anuran mummy
+      from Quercy (France)
+    journal: Journal of Vertebrate Paleontology
+    date: "2021"
+    volume: "41"
+    issue: "3"
+    pages: e1989694
+    doi: 10.1080/02724634.2021.1989694
+  note: The preprint (PaleorXiv), as published.
+
+- citation: { title: "The assembly of the avian body plan: a 160-million-year-long process" }
+  value: &cau
+    authors:
+      - { family: Cau, given: Andrea }
+    title: "The assembly of the avian body plan: a 160-million-year long process"
+    volume: "57"
+    pages: 1–25
+    doi: 10.4435/BSPI.2018.01
+  note: As its other citation; "1" isn't the volume.
+
+- citation: { title: "The assembly of the avian body plan: a 160-million-year long proces" }
+  value: *cau
+  note: Cut short, and as its other citation.
+
+- citation: { title: "Revision of the family Strombidae (Gastropoda) on the supra specific level, part 1" }
+  value: &dekkers2008
+    title: Revision of the family Strombidae (Gastropoda) on the supra specific level, part 1
+    issue: "3"
+  note: "As Dekkers cites it (Dekkers & Maxwell 2020, The Festivus 52(1): 51)."
+
+- citation: { title: "Revision of the family Strombidae (Gastropoda) on the supra specific level. Part1" }
+  value: *dekkers2008
+  note: As its other citation.
+
+- citation: { title: "Ahybridinthegenus MinistrombusBandel,2007(Gastropoda: Strombidae)andanewcombinationforStrombus variabilisSwainson,1820" }
+  value:
+    authors:
+      - { family: Dekkers, given: Aart M. }
+    title: >-
+      A hybrid in the genus _Ministrombus_ Bandel, 2007 (Gastropoda: Strombidae) and a new
+      combination for _Strombus variabilis_ Swainson, 1820
+    issue: "1"
+    url: https://www.vliz.be/imisdocs/publications/305673.pdf
+  note: "The spaces were lost. From the article (Gloria Maris 49(1): 7–12, January 2010)."
+
+- citation: { doi: 10.54173/f521039 }
+  value:
+    authors:
+      - { family: Dekkers, given: Aart M. }
+      - { family: Maxwell, given: Stephen J. }
+    title: >-
+      An Examination of the Relationships Between Extant _Dolomena_ Wenz, 1940, _Doxander_
+      Wenz, 1940, _Mirabilistrombus_ Kronenberg, 1998, _Neodilatilabrum_ Dekkers, 2008 and
+      _Labiostrombus_ Oostingh, 1925 (Stromboidea: Neostromboidae: Strombidae)
+    journal: The Festivus
+  note: >-
+    From the article: the genera italic as published; some citations had no authors, one
+    author, "The Festvus" or no journal.
+
+- citation: { title: "Terestrombus and Tridentarius, new genera of Indo-Pacific Strombidae (Gastropoda), with comments on included taxa and on shell characters in Strombidae" }
+  value:
+    authors:
+      - { family: Kronenberg, given: G. C. }
+      - { family: Vermeij, given: G. J. }
+  note: One citation had "Kronendberg".
+
+- citation: { title: "On a new species of Agelacrinites and on the structural relations of that genus" }
+  value:
+    authors:
+      - { family: Chapman, given: E. J. }
+    date: "1860"
+  note: The year was run into the surname ("Chapman1860").
+
+- citation: { doi: 10.1139/B08-058 }
+  value: { date: "2008" }
+  fill: true
+
+- citation: { doi: 10.1080/02724634.2020.1801703 }
+  value: { date: "2021" }
+  fill: true
+
 # Governing codes recorded wrongly in the old database: animals under the botanical code (ICBN)
 # and plants, algae and fungi under the zoological code. Preexisting names' codes are corrected
 # in the old column (ICBN is read as the ICNafp); specifiers' codes in the data model's terms.
