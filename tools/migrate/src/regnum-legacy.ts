@@ -561,7 +561,8 @@ export function italicizeSpecies(text: string, species: string[]): string {
       }),
     ),
   ]
-    .filter((name) => name.includes(" "))
+    // A genus is capitalized: not "the specimens of …", a specimen entered as a species (557).
+    .filter((name) => name.includes(" ") && /^\P{L}*\p{Lu}/u.test(name))
     // Longest first, so "Homo sapiens neanderthalensis" isn't cut short by "Homo sapiens".
     .sort((a, b) => b.length - a.length);
   let result = text;
