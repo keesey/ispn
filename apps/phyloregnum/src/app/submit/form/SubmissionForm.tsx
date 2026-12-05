@@ -20,7 +20,7 @@ import { useEffect, useMemo, useRef, useState, useTransition, type ReactNode } f
 import { Inline } from "@/components/Inline";
 import { Provisions, withProvisions } from "@/components/Provisions";
 import { crownCladeName, saveDraftAction, submitAction, type SaveResult } from "../actions";
-import { abbreviate } from "./abbreviate";
+import { abbreviate } from "@/lib/abbreviate";
 import {
   AuthorEditor,
   CODES,

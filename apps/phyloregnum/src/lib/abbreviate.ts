@@ -1,0 +1,111 @@
+import type { Definition, Specifier } from "@ispn/regnum-schema";
+
+/**
+ * The abbreviated form of a definition (Note 9.4.1, Rec. 9.4A), from its type and specifiers, in
+ * the forms of Arts. 9.5–9.10 and Note 9.5.1: "min ∇ (A & B)", "max ∇ (A ~ Z)", "∇ apo M [A]",
+ * "min crown ∇ (A & B)", "max crown ∇ (A ~ Z)", "crown ∇ apo M [A]", "max total ∇ (A ~ Z)",
+ * "total ∇ of X". A qualifying clause excluding species follows in the form of Art. 11.12, Ex. 1
+ * (Note 11.12.1): "min ∇ (A & B) | ~ (Y ∨ Z)"; other qualifying clauses aren't abbreviated.
+ *
+ * Specifiers are cited as in published protologues and on the record pages: a species name with
+ * its authority, "_Apteryx australis_ Shaw 1813", in parentheses when it is not the original
+ * combination.
+ *
+ * Undefined until it can be generated: while the definition lacks a specifier its form needs, or
+ * one isn't filled in, or (for a crown-based total clade) the crown clade's name isn't known. And
+ * for an ad hoc definition ("Other"), whose abbreviated form its authors write.
+ *
+ * Without `authorities`, species are cited by name alone: "min ∇ (_Apteryx australis_ & …)".
+ */
+export function abbreviate(
+  d: Definition,
+  crownName?: string,
+  { authorities = true }: { authorities?: boolean } = {},
+): string | undefined {
+  const cited1 = (s: Specifier) => citedSpecifier(s, authorities);
+  // The species a qualifying clause excludes, cited after the rest, whatever their recorded role.
+  const excluded = excludedByClause(d);
+  const rest = d.specifiers.filter((s) => !excluded.includes(s));
+  const internal = rest.filter((s) => s.role === "internal" && s.kind !== "apomorphy");
+  const external = rest.filter((s) => s.role === "external" && s.kind !== "apomorphy");
+  const apomorphy = rest.find((s) => s.kind === "apomorphy");
+
+  // Each list as cited, or undefined if it has fewer than `minimum` or any isn't filled in.
+  const cite = (list: Specifier[], minimum: number, joiner: string) => {
+    const cited = list.map(cited1);
+    return cited.length >= minimum && cited.every(Boolean) ? cited.join(joiner) : undefined;
+  };
+  const a = cite(internal, 1, " & ");
+  const ab = cite(internal, 2, " & ");
+  const z = cite(external, 1, " ∨ ");
+  const m = apomorphy && cited1(apomorphy);
+  const all = (...parts: (string | undefined)[]) => parts.every(Boolean);
+
+  const form = ((): string | undefined => {
+    switch (d.type) {
+      case "minimum-clade":
+        return all(ab) ? `min ∇ (${ab})` : undefined;
+      case "directly-specified-ancestor":
+        return all(a) ? `min ∇ (${a})` : undefined;
+      case "maximum-clade":
+        return all(a, z) ? `max ∇ (${a} ~ ${z})` : undefined;
+      case "apomorphy-based":
+        return all(m, a) ? `∇ apo ${m} [${a}]` : undefined;
+      case "minimum-crown-clade":
+        return all(ab) ? `min crown ∇ (${ab})` : undefined;
+      case "maximum-crown-clade":
+        return all(a, z) ? `max crown ∇ (${a} ~ ${z})` : undefined;
+      case "apomorphy-modified-crown-clade":
+        return all(m, a) ? `crown ∇ apo ${m} [${a}]` : undefined;
+      case "maximum-total-clade":
+        return all(a, z) ? `max total ∇ (${a} ~ ${z})` : undefined;
+      case "crown-based-total-clade":
+        return crownName ? `total ∇ of _${crownName}_` : undefined;
+      case "ad-hoc":
+        return undefined;
+    }
+  })();
+  if (!form || !excluded.length) return form;
+  const clause = cite(excluded, 1, " ∨ ");
+  return clause && `${form} | ~ (${clause})`;
+}
+
+/**
+ * The species specifiers a qualifying clause excludes, "provided that it does not include Y or Z"
+ * (Art. 11.12, Ex. 1): those it names, if it is worded as an exclusion.
+ */
+function excludedByClause(d: Definition): Specifier[] {
+  const plain = (text: string) => text.replace(/_/g, "").replace(/\s+/g, " ").trim();
+  const clause = plain(d.qualifyingClause ?? "");
+  if (!/\bnot\s+include\b/i.test(clause)) return [];
+  return d.specifiers.filter((s) => s.kind === "species" && clause.includes(plain(s.name)));
+}
+
+/** A species name with its authority, if wanted: "_Agama agama_ (Linnaeus 1758)". */
+function speciesName(
+  s: { name: string; authors: string; year: string; parenthetical?: boolean },
+  authorities: boolean,
+) {
+  if (!s.name.trim()) return "";
+  if (!authorities) return s.name.trim();
+  const cited = [s.authors.trim(), s.year.trim()].filter(Boolean).join(" ");
+  const authority = s.parenthetical && cited ? `(${cited})` : cited;
+  return [s.name.trim(), authority].filter(Boolean).join(" ");
+}
+
+/** One specifier as cited in the abbreviated form, or "" while it isn't filled in. */
+function citedSpecifier(s: Specifier, authorities: boolean): string {
+  switch (s.kind) {
+    case "species":
+      return speciesName(s, authorities);
+    case "specimen": {
+      if (s.typifies) {
+        const name = speciesName(s.typifies, authorities);
+        return name && `${s.typifies.typeKind?.trim() || "type specimen"} of ${name}`;
+      }
+      return [s.repository, s.collectionData].filter((part) => part?.trim()).join(" ");
+    }
+    case "apomorphy":
+      return (s.name || s.description).trim();
+  }
+}

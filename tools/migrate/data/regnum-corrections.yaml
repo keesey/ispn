@@ -1353,6 +1353,164 @@
   value: { role: external }
   note: The qualifying clause excludes it ("provided that this clade does not include …").
 
+- number: 650 # Saurolophinae
+  column: definition
+  expect: >-
+    The largest clade containing Saurolophus osborni Brown, 1912 but not Lambeosaurus lambei Parks,
+    1923, provided that it does not include Hadrosaurus foulkii Leidy, 1858.
+  value: >-
+    The largest clade containing _Saurolophus osborni_ Brown, 1912 but not _Lambeosaurus lambei_
+    Parks, 1923
+  note: The qualifying clause, from "provided", is in its own column too.
+
+- number: 650 # Saurolophinae
+  column: qualifying_clause
+  expect: provided that it does not include Hadrosaurus foulkii Leidy, 1858
+  value: provided that it does not include _Hadrosaurus foulkii_ Leidy, 1858.
+  note: The definition's final period.
+
+- number: 609 # Elasmaria
+  column: definition
+  expect: >-
+    The smallest clade containing Macrogryphosaurus gondwanicus Calvo, Porfiri & Novas, 2007 and
+    Talenkauen santacrucensis Novas, Cambiaso & Ambrosio, 2004, provided that it does not include
+    Hypsilophodon foxii Huxley, 1869, Iguanodon bernissartensis Boulenger in Beneden, 1881, or
+    Thescelosaurus neglectus Gilmore, 1913.
+  value: >-
+    The smallest clade containing _Macrogryphosaurus gondwanicus_ Calvo, Porfiri & Novas, 2007 and
+    _Talenkauen santacrucensis_ Novas, Cambiaso & Ambrosio, 2004
+  note: The qualifying clause, from "provided", is in its own column too.
+
+- number: 611 # Euhadrosauria
+  column: definition
+  expect: >-
+    The smallest clade containing Lambeosaurus lambei Parks, 1923 and Saurolophus osborni Brown,
+    1912, provided that it does not include Hadrosaurus foulkii Leidy, 1858.
+  value: >-
+    The smallest clade containing _Lambeosaurus lambei_ Parks, 1923 and _Saurolophus osborni_
+    Brown, 1912
+  note: The qualifying clause, from "provided", is in its own column too.
+
+- number: 611 # Euhadrosauria
+  column: qualifying_clause
+  expect: >-
+    provided that it does not include Hadrosaurus foulkii Leidy, 1858
+  value: >-
+    provided that it does not include _Hadrosaurus foulkii_ Leidy, 1858.
+  note: The definition's final period.
+
+- number: 612 # Euiguanodontia
+  column: definition
+  expect: >-
+    The smallest clade containing Camptosaurus dispar (Marsh, 1879), Dryosaurus altus (Marsh,
+    1878), and Gasparinisaura cincosaltensis Coria & Salgado, 1996, provided that it does not
+    include Tenontosaurus tilletti Ostrom, 1970.
+  value: >-
+    The smallest clade containing _Camptosaurus dispar_ (Marsh, 1879), _Dryosaurus altus_ (Marsh,
+    1878), and _Gasparinisaura cincosaltensis_ Coria & Salgado, 1996
+  note: The qualifying clause, from "provided", is in its own column too.
+
+- number: 612 # Euiguanodontia
+  column: qualifying_clause
+  expect: >-
+    provided that it does not include Tenontosaurus tilletti Ostrom, 1970
+  value: >-
+    provided that it does not include _Tenontosaurus tilletti_ Ostrom, 1970.
+  note: The definition's final period.
+
+- number: 624 # Hypsilophodontia
+  column: definition
+  expect: >-
+    The smallest clade within Ornithopoda containing Hypsilophodon foxii Huxley, 1869 and
+    Tenontosaurus tilletti Ostrom, 1970, provided that it does not include Iguanodon
+    bernissartensis Boulenger in Beneden, 1881.
+  value: >-
+    The smallest clade within _Ornithopoda_ containing _Hypsilophodon foxii_ Huxley, 1869 and
+    _Tenontosaurus tilletti_ Ostrom, 1970
+  note: The qualifying clause, from "provided", is in its own column too.
+
+- number: 626 # Iguanodontia
+  column: definition
+  expect: >-
+    The smallest clade containing Dryosaurus altus (Marsh, 1878), Iguanodon bernissartensis
+    Boulenger in Beneden, 1881, Rhabdodon priscus Matheron, 1869, and Tenontosaurus tilletti
+    Ostrom, 1970, provided that it does not include Hypsilophodon foxii Huxley, 1869.
+  value: >-
+    The smallest clade containing _Dryosaurus altus_ (Marsh, 1878), _Iguanodon bernissartensis_
+    Boulenger in Beneden, 1881, _Rhabdodon priscus_ Matheron, 1869, and _Tenontosaurus tilletti_
+    Ostrom, 1970
+  note: The qualifying clause, from "provided", is in its own column too.
+
+- number: 626 # Iguanodontia
+  column: qualifying_clause
+  expect: >-
+    provided that it does not include Hypsilophodon foxii Huxley, 1869
+  value: >-
+    provided that it does not include _Hypsilophodon foxii_ Huxley, 1869.
+  note: The definition's final period.
+
+- number: 643 # Pachycephalosauridae
+  column: definition
+  expect: >-
+    The smallest clade containing Pachycephalosaurus wyomingensis (Gilmore, 1931) and Stegoceras
+    validum Lambe, 1902, provided that it does not include Heterodontosaurus tucki Crompton &
+    Charig, 1962.
+  value: >-
+    The smallest clade containing _Pachycephalosaurus wyomingensis_ (Gilmore, 1931) and _Stegoceras
+    validum_ Lambe, 1902
+  note: The qualifying clause, from "provided", is in its own column too.
+
+- number: 657 # Thescelosauridae
+  column: definition
+  expect: >-
+    The largest clade containing Thescelosaurus neglectus Gilmore, 1913 but not Iguanodon
+    bernissartensis Boulenger in Beneden, 1881, provided that it does not include Hypsilophodon
+    foxii Huxley, 1869.
+  value: >-
+    The largest clade containing _Thescelosaurus neglectus_ Gilmore, 1913 but not _Iguanodon
+    bernissartensis_ Boulenger in Beneden, 1881
+  note: The qualifying clause, from "provided", is in its own column too.
+
+- number: 609 # Elasmaria
+  specifier: Hypsilophodon foxii
+  value: { role: external }
+  note: The qualifying clause excludes it ("provided that it does not include …").
+
+- number: 609 # Elasmaria
+  specifier: Iguanodon bernissartensis
+  value: { role: external }
+  note: The qualifying clause excludes it ("provided that it does not include …").
+
+- number: 609 # Elasmaria
+  specifier: Thescelosaurus neglectus
+  value: { role: external }
+  note: The qualifying clause excludes it ("provided that it does not include …").
+
+- number: 611 # Euhadrosauria
+  specifier: Hadrosaurus foulkii
+  value: { role: external }
+  note: The qualifying clause excludes it ("provided that it does not include …").
+
+- number: 612 # Euiguanodontia
+  specifier: Tenontosaurus tilletti
+  value: { role: external }
+  note: The qualifying clause excludes it ("provided that it does not include …").
+
+- number: 624 # Hypsilophodontia
+  specifier: Iguanodon bernissartensis
+  value: { role: external }
+  note: The qualifying clause excludes it ("provided that it does not include …").
+
+- number: 626 # Iguanodontia
+  specifier: Hypsilophodon foxii
+  value: { role: external }
+  note: The qualifying clause excludes it ("provided that it does not include …").
+
+- number: 643 # Pachycephalosauridae
+  specifier: Heterodontosaurus tucki
+  value: { role: external }
+  note: The qualifying clause excludes it ("provided that it does not include …").
+
 - number: 441 # Ankylopoda
   specifier: Lacerta agilis
   value: { code: ICZN }
@@ -3735,6 +3893,20 @@
 - citation: { doi: 10.1080/02724634.2020.1801703 }
   value: { date: "2021" }
   fill: true
+
+# Definition types recorded wrongly.
+
+- number: 32 # Convolvulaceae
+  column: clade_type
+  expect: crown-based_total_clade
+  value: minimum-clade_standard
+  note: '"The least inclusive clade containing …": a minimum-clade definition.'
+
+- number: 404 # Pan-Aves
+  column: clade_type
+  expect: crown-based_total_clade
+  value: maximum-total-clade
+  note: '"The most inclusive clade containing … but not …", for a Pan- name: a maximum total clade.'
 
 # Governing codes recorded wrongly in the old database: animals under the botanical code (ICBN)
 # and plants, algae and fungi under the zoological code. Preexisting names' codes are corrected

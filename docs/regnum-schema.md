@@ -258,3 +258,60 @@ and that author's email address is required\*."
 - The validator requires that author's email, and the others' becomes optional.
 - At the cutover, a registration's corresponding author can be given the submitter's email from
   the old database's user accounts. Registrations older than those accounts would have none.
+
+## Question for the Council: specifiers in qualifying clauses
+
+_Open. RegNum follows the provisional reading below until the Council answers._
+
+**Question.** Do the species, specimens, and clades named in a qualifying clause (Art. 11.12)
+count as specifiers? If they do, are they internal or external? The answer decides how RegNum
+records a definition's specifiers, whether Art. 11.3 requires authors and years for the species
+in such clauses, and how the definition is abbreviated.
+
+**1. Species excluded by a qualifying clause.** In "the clade originating in the most recent
+common ancestor of A, B, and C, provided that it does not include Y or Z", are Y and Z external
+specifiers?
+
+The Code suggests they are, but never says so outright:
+
+- Note 9.6.2 speaks of "a minimum-clade definition with multiple external specifiers, including
+  those used in qualifying clauses".
+- Art. 11.2 defines an external specifier as "a species or specimen that is explicitly excluded
+  from" the clade, and allows external specifiers in minimum-clade definitions "to prevent use of
+  a name under certain hypotheses", which is the purpose of a qualifying clause (Art. 11.12).
+- Art. 11.12, Ex. 1 cites the excluded species with their authors and years, as Art. 11.3
+  requires of specifiers, and abbreviates them like specifiers: "min ∇ (A & B & C) | ~ (X ∨ Y ∨ Z)".
+- But Arts. 11.12 and 11.13 never call them specifiers, and Art. 11.13 presents external
+  specifiers in a minimum-clade definition as an alternative to a qualifying clause.
+
+RegNum's records disagreed. Six minimum-clade definitions recorded species their qualifying
+clauses exclude as internal specifiers: 609 _Elasmaria_, 611 _Euhadrosauria_, 612
+_Euiguanodontia_, 624 _Hypsilophodontia_, 626 _Iguanodontia_, and 643 _Pachycephalosauridae_.
+Others, such as 292 _Ungulata_, 650 _Saurolophinae_, and 657 _Thescelosauridae_, listed them as
+external. All are now recorded as external specifiers, which an answer of "no" would undo.
+
+**2. Clades named in a qualifying clause.** What counts as a specifier when a clause names a clade
+rather than a species? Seven registrations have clauses of this kind:
+
+- "within _Ornithopoda_" (604 _Clypeodonta_)
+- "within _Hypsilophodontidae_ or _Thescelosauridae_" (641 _Orodrominae_, 658 _Thescelosaurinae_)
+- "outside _Hypsilophodontidae_ or _Thescelosauridae_" (628 _Jeholosauridae_)
+- "within _Ankylosauridae_ or _Nodosauridae_" (646 _Polacanthinae_)
+- "Provided it does not nest within _Azhdarchidae_ nor _Thalassodrominae_." (576 _Alanqidae_)
+- "Provided it is included in _Tapejarini_ Andres et al. 2014 [Andres, 2021]." (976
+  _Caiuajarina_)
+
+Clades cannot be specifiers (Art. 11.1, Note 11.1.1). Such a clause could be read in three ways:
+
+- **(a)** It depends on the named clade's definition. Its specifiers would act as specifiers of
+  this definition too, which makes the definition change if that one does.
+- **(b)** The clade name stands for some species in it, perhaps its type species, which would
+  then be the specifier. Some of these records list such species as external specifiers. For
+  example, 641 lists _Hypsilophodon foxii_ and _Thescelosaurus neglectus_.
+- **(c)** It contributes no specifiers, and isn't allowed as written.
+
+The Code gives no form for abbreviating these clauses either.
+
+**Provisional reading in RegNum.** Species that a qualifying clause excludes are cited after the
+rest in the abbreviated definition, in the form of Art. 11.12, Ex. 1. Clauses that name clades
+are not abbreviated, and those records are unchanged until the Council answers.
