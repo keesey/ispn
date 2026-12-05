@@ -107,6 +107,10 @@ export const semanticTokens = defineSemanticTokens({
       surface: { value: "#fff4c2" },
       border: { value: "#e0a800" },
     },
+    /** An error, e.g. a field that isn't filled in correctly. 6.5:1 on the surface. */
+    danger: {
+      DEFAULT: { value: "#b3261e" },
+    },
   },
 });
 

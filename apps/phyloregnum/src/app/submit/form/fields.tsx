@@ -35,7 +35,7 @@ export const fieldStyles = {
     font: "inherit",
     fontSize: "ui",
     _focusVisible: { outline: "2px solid {colors.brand}", outlineOffset: "1px" },
-    "&[aria-invalid=true]": { borderColor: "warning" },
+    "&[aria-invalid=true]": { borderColor: "danger" },
   }),
   // The browser's own arrow sits against the right edge; this chevron, drawn in the text's
   // color, sits further in.
@@ -122,6 +122,7 @@ type TextProps = FieldProps & {
   autoComplete?: string;
   /** Whether the text is a taxon name, set in italics. */
   italic?: boolean;
+  onBlur?: () => void;
 } & (
     | { optional?: false; value: string; onChange: (value: string) => void }
     | { optional: true; value: string | undefined; onChange: (value: string | undefined) => void }
@@ -140,6 +141,7 @@ export function TextField(props: TextProps) {
     autoComplete,
     italic,
     path,
+    onBlur,
   } = props;
   const issueProps = useIssueProps(path, hint ? `${id}-hint` : undefined);
   const change = (value: string) =>
@@ -151,6 +153,7 @@ export function TextField(props: TextProps) {
     placeholder,
     autoComplete,
     required,
+    onBlur,
     ...issueProps,
   };
   return (
@@ -167,13 +170,15 @@ export function TextField(props: TextProps) {
 export function SelectField<T extends string>(
   props: FieldProps & {
     options: readonly (readonly [T, string])[];
+    /** Options shown but not selectable. */
+    disabled?: (value: T) => boolean;
   } & (
       | { optional?: false; value: T; onChange: (value: T) => void }
       | { optional: true; value: T | undefined; onChange: (value: T | undefined) => void }
     ),
 ) {
   const id = useId();
-  const { label, hint, span, required, options, path } = props;
+  const { label, hint, span, required, options, disabled, path } = props;
   const issueProps = useIssueProps(path, hint ? `${id}-hint` : undefined);
   return (
     <Field label={label} hint={hint} span={span} required={required} id={id}>
@@ -191,7 +196,7 @@ export function SelectField<T extends string>(
       >
         {props.optional && <option value="">—</option>}
         {options.map(([value, text]) => (
-          <option key={value} value={value}>
+          <option key={value} value={value} disabled={disabled?.(value)}>
             {text}
           </option>
         ))}

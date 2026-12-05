@@ -221,6 +221,8 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
   const [r, setR] = useState(initial);
   // Problems are shown once the submitter has saved, so a blank form isn't all warnings.
   const [checked, setChecked] = useState(!!initial.id);
+  // The clade name's own problems are shown as soon as the submitter leaves the field.
+  const [spellingChecked, setSpellingChecked] = useState(false);
   // Whether the preexisting name's authors differ from its publication's; otherwise they are
   // kept the same as the publication's.
   const [ownAuthors, setOwnAuthors] = useState(
@@ -248,7 +250,11 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
     [r, ownAuthors],
   );
   const errors = issues.filter((i) => i.severity === "error");
-  const shown = checked ? issues : [];
+  const shown = checked
+    ? issues
+    : spellingChecked
+      ? issues.filter((i) => i.path === "name.spelling")
+      : [];
   const issuesIn = (id: SectionId) => shown.filter((i) => sectionOf(i) === id);
 
   const update = (change: Partial<NameRegistration>) => {
@@ -335,6 +341,8 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
   }
 
   const crown = CLADE_CATEGORY[r.definition.type] === "crown";
+  // A panclade name designates a total clade, defined by reference to its crown (Arts. 10.3, 10.5).
+  const pan = r.name.spelling.startsWith("Pan-");
 
   // What saving found: what is still needed, by section, or that it can be submitted.
   const neededIn = SECTIONS.filter((s) => errors.some((i) => sectionOf(i) === s.id)).map(
@@ -369,7 +377,16 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
                 span={3}
                 path="name.spelling"
                 value={name.spelling}
-                onChange={(spelling) => setName({ ...name, spelling })}
+                onChange={(spelling) =>
+                  update({
+                    name: { ...name, spelling },
+                    ...(spelling.startsWith("Pan-") &&
+                    r.definition.type !== "crown-based-total-clade"
+                      ? { definition: { ...r.definition, type: "crown-based-total-clade" } }
+                      : {}),
+                  })
+                }
+                onBlur={() => setSpellingChecked(true)}
                 hint="One word with an initial capital (Art. 17.1)."
               />
               <RadioField
@@ -513,13 +530,24 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
                 path="definition.type"
                 options={DEFINITION_TYPES.map(([type, label]) => [type, label] as const)}
                 value={r.definition.type}
+                disabled={(type) => pan && type !== "crown-based-total-clade"}
                 onChange={(type) =>
                   setDefinition({
                     type,
                     ...(type === "crown-based-total-clade" ? {} : { crownClade: undefined }),
                   })
                 }
-                hint={definitionHint}
+                hint={
+                  pan ? (
+                    <>
+                      <Provisions text={`${definitionHint} A `} />
+                      <i>Pan-</i>
+                      <Provisions text=" name always has this kind of definition (Arts. 10.3, 10.5)." />
+                    </>
+                  ) : (
+                    definitionHint
+                  )
+                }
               />
               {r.definition.type === "ad-hoc" && (
                 <TextField

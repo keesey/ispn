@@ -26,8 +26,9 @@ export interface Issue {
 }
 
 /**
- * Art. 17.1: one word, an initial capital, more than one letter, Latin letters only; a hyphen
- * only in the forms the Code allows (Pan-, Apo-, and those of Recs. 10D and 10F).
+ * Art. 17.1: one word, an initial capital, more than one letter, Latin letters only, lowercase
+ * apart from the initial capital (and the capital after a hyphen); a hyphen only in the forms the
+ * Code allows (Pan-, Apo-, and those of Recs. 10D and 10F).
  */
 export function checkSpelling(spelling: string, path = "name.spelling"): Issue[] {
   const issues: Issue[] = [];
@@ -42,6 +43,11 @@ export function checkSpelling(spelling: string, path = "name.spelling"): Issue[]
     );
   }
   const parts = spelling.split("-");
+  if (parts.some((part) => /[A-Z]/.test(part.slice(1)))) {
+    error(
+      "Apart from the initial capital (and the capital after a hyphen), the letters of a clade name must be lowercase.",
+    );
+  }
   if (parts.length > 2) error("A clade name may contain at most one hyphen.");
   if (parts.length === 2) {
     if (!/^[A-Z]/.test(parts[1] ?? "")) {
