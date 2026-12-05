@@ -948,6 +948,392 @@
     doi: 10.1002/ar.70085
   note: Italics; the same capitalization, journal, date, pages and DOI in every citation.
 
+- number: 806 # Zimiamviasaurus
+  column: definition
+  expect: >-
+    The largest crown clade including Enyalioides/Zimiamviasaurus annularis (O’Shaughnessy 1881) and
+    excluding Enyalioides/Morunasaurus groi Dunn 1933 and Enyalioides oshaughnessyi (Boulenger 1881)
+    and Enyalioides palpebralis (Boulenger 1883) and Enyalioides microlepis (O’Shaughnessyi 1881).
+  value: >-
+    The largest crown clade including _Enyalioides_/_Zimiamviasaurus annularis_ (O’Shaughnessy 1881)
+    and excluding _Enyalioides_/_Morunasaurus groi_ Dunn 1933 and _Enyalioides oshaughnessyi_
+    (Boulenger 1881) and _Enyalioides palpebralis_ (Boulenger 1883) and _Enyalioides microlepis_
+    (O’Shaughnessy 1881).
+  note: Italics, and "O’Shaughnessy" for "O’Shaughnessyi".
+
+- number: 806 # Zimiamviasaurus
+  specifier: Enyalioides microlepis
+  value: { authors: O’Shaughnessy }
+  note: Misspelled "O’Shaughnessyi".
+
+- number: 806 # Zimiamviasaurus
+  specifier: Enyalioides annularis
+  value: { authors: O’Shaughnessy, parenthetical: true }
+  note: As the definition gives the authority, "(O’Shaughnessy 1881)".
+
+- number: 8 # Amorphea
+  add: specifier
+  value:
+    name: Tetrahymena thermophila
+    authors: Nanney & McCoy
+    year: "1976"
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 98 # Solanaceae
+  add: specifier
+  value:
+    name: Goetzea elegans
+    authors: Wydler
+    year: "1830"
+    code: ICNafp
+    role: internal
+    extant: true
+  note: Named in the definition; missing from the old database.
+
+- number: 117 # Pentapetalae
+  add: specifier
+  value:
+    name: Gunnera perpensa
+    authors: L.
+    year: "1767"
+    code: ICNafp
+    role: internal
+    extant: true
+  note: Named in the definition; missing from the old database.
+
+- number: 172 # Octocorallia
+  add: specifier
+  value:
+    name: Nematostella vectensis
+    authors: Stephenson
+    year: "1935"
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 192 # Metazoa
+  add: specifier
+  value:
+    name: Monosiga ovata
+    authors: Kent
+    year: "1881"
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 292 # Ungulata
+  add: specifier
+  value:
+    name: Vespertilio murinus
+    authors: Linnaeus
+    year: "1758"
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 432 # Diocotea
+  add: specifier
+  value:
+    name: Umbellularia californica
+    authors: (Hook. & Arn.) Nutt.
+    year: "1842"
+    code: ICNafp
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 432 # Diocotea
+  add: specifier
+  value:
+    name: Aiouea saligna
+    authors: Meisn.
+    year: "1864"
+    code: ICNafp
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 441 # Ankylopoda
+  add: specifier
+  value:
+    name: Chrysemys picta
+    authors: Schneider
+    year: "1783"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: Named in the definition; missing from the old database.
+
+- number: 529 # Americhelydia
+  add: specifier
+  value:
+    name: Dermatemys mawii
+    authors: Gray
+    year: "1847"
+    code: ICZN
+    role: internal
+    extant: true
+  note: Named in the definition; missing from the old database.
+
+- number: 581 # Doxanderina
+  add: specifier
+  value:
+    name: Laevistrombus vanikorensis
+    authors: Quoy & Gaimard
+    year: "1834"
+    parenthetical: true
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 584 # Dolomenina
+  add: specifier
+  value:
+    name: Laevistrombus vanikorensis
+    authors: Quoy & Gaimard
+    year: "1834"
+    parenthetical: true
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 586 # Amabiliplicatus
+  add: specifier
+  value:
+    name: Laevistrombus vanikorensis
+    authors: Quoy & Gaimard
+    year: "1834"
+    parenthetical: true
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 587 # Dolomena
+  add: specifier
+  value:
+    name: Laevistrombus vanikorensis
+    authors: Quoy & Gaimard
+    year: "1834"
+    parenthetical: true
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 591 # Dominus
+  add: specifier
+  value:
+    name: Laevistrombus vanikorensis
+    authors: Quoy & Gaimard
+    year: "1834"
+    parenthetical: true
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 600 # Labiostrombus
+  add: specifier
+  value:
+    name: Laevistrombus vanikorensis
+    authors: Quoy & Gaimard
+    year: "1834"
+    parenthetical: true
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 621 # Ministrombus
+  add: specifier
+  value:
+    name: Laevistrombus vanikorensis
+    authors: Quoy & Gaimard
+    year: "1834"
+    parenthetical: true
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 621 # Ministrombus
+  add: specifier
+  value:
+    name: Dominus labiosus
+    authors: Wood
+    year: "1828"
+    parenthetical: true
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 661 # Pacificus
+  add: specifier
+  value:
+    name: Laevistrombus vanikorensis
+    authors: Quoy & Gaimard
+    year: "1834"
+    parenthetical: true
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 676 # Seraphsinae
+  add: specifier
+  value:
+    name: Mauryna plicata
+    authors: d’Archiac & Haime
+    year: "1853"
+    parenthetical: true
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 676 # Seraphsinae
+  add: specifier
+  value:
+    name: Paraseraphs tetanus
+    authors: Jung
+    year: "1974"
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 711 # Coraciimorphae
+  add: specifier
+  value:
+    name: Passer domesticus
+    authors: Linnaeus
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 807 # Hoplocercinae
+  add: specifier
+  value:
+    name: Morunasaurus groi
+    authors: Dunn
+    year: "1933"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: Named in the definition; missing from the old database.
+
+- number: 807 # Hoplocercinae
+  add: specifier
+  value:
+    name: Enyalioides oshaughnessyi
+    authors: Boulenger
+    year: "1881"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: Named in the definition; missing from the old database.
+
+- number: 821 # Caupedactylia
+  add: specifier
+  value:
+    name: Caupedactylus ybaka
+    authors: Kellner
+    year: "2013"
+    code: ICZN
+    role: internal
+    extant: false
+  note: Named in the definition; missing from the old database.
+
+- number: 821 # Caupedactylia
+  add: specifier
+  value:
+    name: Tapejara wellnhoferi
+    authors: Kellner
+    year: "1989"
+    code: ICZN
+    role: external
+    extant: false
+  note: Named in the definition; missing from the old database.
+
+- number: 822 # Eutapejaria
+  add: specifier
+  value:
+    name: Tapejara wellnhoferi
+    authors: Kellner
+    year: "1989"
+    code: ICZN
+    role: internal
+    extant: false
+  note: Named in the definition; missing from the old database.
+
+- number: 822 # Eutapejaria
+  add: specifier
+  value:
+    name: Caupedactylus ybaka
+    authors: Kellner
+    year: "2013"
+    code: ICZN
+    role: external
+    extant: false
+  note: Named in the definition; missing from the old database.
+
+- number: 1069 # Ornithocheiridae
+  add: specifier
+  value:
+    name: Cimoliopterus cuvieri
+    authors: Bowerbank
+    year: "1851"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: false
+  note: Named in the definition; missing from the old database.
+
+- number: 1069 # Ornithocheiridae
+  add: specifier
+  value:
+    name: Targaryendraco wiedenrothi
+    authors: Wild
+    year: "1990"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: false
+  note: Named in the definition; missing from the old database.
+
+- number: 865 # Appendolippia
+  add: specifier
+  value:
+    name: Lippia rubella
+    authors: (Moldenke) T. Silva
+    year: "2002"
+    code: ICNafp
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 292 # Ungulata
+  specifier: Felis silvestris
+  value: { role: external }
+  note: The definition excludes it ("provided that this clade does not include …").
+
+- number: 292 # Ungulata
+  specifier: Manis pentadactyla
+  value: { role: external }
+  note: The definition excludes it ("provided that this clade does not include …").
+
+- number: 292 # Ungulata
+  specifier: Erinaceus europaeus
+  value: { role: external }
+  note: The definition excludes it ("provided that this clade does not include …").
+
+- number: 441 # Ankylopoda
+  specifier: Lacerta agilis
+  value: { code: ICZN }
+  note: Missing from the old database.
+
+- number: 441 # Ankylopoda
+  specifier: Crocodylus niloticus
+  value: { code: ICZN }
+  note: Missing from the old database.
+
 # Governing codes recorded wrongly in the old database: animals under the botanical code (ICBN)
 # and plants, algae and fungi under the zoological code. Preexisting names' codes are corrected
 # in the old column (ICBN is read as the ICNafp); specifiers' codes in the data model's terms.

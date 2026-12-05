@@ -63,7 +63,9 @@ function currentName(genus: string, aside: string | undefined, epithet: string, 
   const now = /\((?:now|currently)\s+(\p{Lu}\p{Ll}+)\)/u;
   const inside = aside?.match(now)?.[1];
   if (inside) return `${inside} ${epithet}`;
-  const following = after.match(/^\s*\((?:now|currently)\s+(\p{Lu}\p{Ll}+\s+\p{Ll}[\p{Ll}-]+)\)/u)?.[1];
+  const following = after.match(
+    /^\s*\((?:now|currently)\s+(\p{Lu}\p{Ll}+\s+\p{Ll}[\p{Ll}-]+)\)/u,
+  )?.[1];
   return following ?? `${genus} ${epithet}`;
 }
 
@@ -88,7 +90,38 @@ const JOINING = new Set([
   "von",
   "y",
   "e",
+  "sensu", // "Aves sensu Clarke et al. 2020"
 ]);
+
+// Spellings checked against the publication and kept as published: "number written".
+const AS_PUBLISHED = new Set([
+  // The definition has "northopi" as published; the specifier has the correct "northropi".
+  "1180 Quetzalcoatlus northopi",
+]);
+
+// Species a definition mentions without making them specifiers: "number name".
+const NOT_SPECIFIERS = new Set([
+  // An example of what the clade doesn't include: "(e.g. Malawimonas jakobiformis …)".
+  "66 Malawimonas jakobiformis",
+]);
+
+/**
+ * The species a name in parentheses or brackets is an aside to, when it directly follows one:
+ * its synonym or original combination, "Bos primigenius Bojanus 1827 (= Bos taurus …)",
+ * "Pteridium aquilinum (Linnaeus) Kuhn 1879 (originally described as Pteris aquilina …)",
+ * "Myrcia neotomentosa E. Lucas & C. E. Wilson 2016 [≡ Marlierea tomentosa …]".
+ */
+function asideTo(before: string): string | undefined {
+  const open = Math.max(before.lastIndexOf("("), before.lastIndexOf("["));
+  if (open < 0 || /[)\]]/.test(before.slice(open))) return undefined;
+  const preceding = before.slice(0, open);
+  const last = [...preceding.matchAll(SPECIES)].at(-1);
+  if (!last) return undefined;
+  // Only its authority between them, which may have its own parenthesis: "(Thunberg) Sweet 1818".
+  const between = preceding.slice(last.index + last[0].length).replace(/\([^)]*\)/g, "");
+  if (between.length > 60 || /[(;]/.test(between)) return undefined;
+  return currentName(last[1]!, last[2], last[3]!, preceding.slice(last.index + last[0].length));
+}
 
 const missing: string[] = [];
 for (const { registration } of source.records) {
@@ -105,14 +138,17 @@ for (const { registration } of source.records) {
     const [whole, genus, aside, epithet] = match;
     const name = `${genus} ${epithet}`;
     const now = currentName(genus!, aside, epithet!, plain.slice(match.index + whole.length));
-    // "Rigidipenna inexpectata (originally Podargus inexpectatus …)": the original combination
-    // of the species before it.
-    const original = plain
-      .slice(0, match.index)
-      .match(/(\p{Lu}\p{Ll}+\s+\p{Ll}[\p{Ll}-]+)\s+\((?:originally|formerly)\s+$/u)?.[1];
+    const before = plain.slice(0, match.index);
+    // "Rigidipenna inexpectata (originally Podargus inexpectatus …)", "(= Bos taurus …)".
+    const of = asideTo(before);
+    // "Enyalioides/Zimiamviasaurus annularis": either genus.
+    const other = before.match(/(\p{Lu}\p{Ll}+)\/$/u)?.[1];
     if (JOINING.has(epithet!) || found.has(name)) continue;
     if (specified.has(name.toLowerCase()) || specified.has(now.toLowerCase())) continue;
-    if (original && specified.has(original.toLowerCase())) continue;
+    if (of && specified.has(of.toLowerCase())) continue;
+    if (other && specified.has(`${other} ${epithet}`.toLowerCase())) continue;
+    const key = `${registration.number?.value} ${name}`;
+    if (AS_PUBLISHED.has(key) || NOT_SPECIFIERS.has(key)) continue;
     // Only names followed by an authority with a year: "Antilope cervicapra (Linnaeus 1758)".
     const authority = authorityAfter(plain, name);
     if (!authority?.year) continue;
@@ -132,11 +168,6 @@ for (const line of missing) console.log(line);
 
 // Species a public record's definition spells slightly differently from its specifiers: a typo in
 // one or the other, usually from when the record was entered.
-// Spellings checked against the publication and kept as published: "number written".
-const AS_PUBLISHED = new Set([
-  // The definition has "northopi" as published; the specifier has the correct "northropi".
-  "1180 Quetzalcoatlus northopi",
-]);
 const misspelled: string[] = [];
 for (const { registration } of source.records) {
   if (registration.status !== "published" && registration.status !== "registered") continue;

@@ -269,10 +269,18 @@ function add(registration: Registration, c: Addition): string | undefined {
       if (list.some((s) => s.kind === "species" && speciesName(s.name).toLowerCase() === key)) {
         return "the record already has it";
       }
+      // In the definition's order: after the last specifier the definition names before it, or
+      // first if it names none (or at the end if it doesn't name this one).
+      const text = registration.definition.text;
+      const at = whereNamed(text, specifier.name);
+      const after = list.findLastIndex((s) => {
+        const where = s.kind === "species" ? whereNamed(text, s.name) : -1;
+        return where >= 0 && where < at;
+      });
       if (!specifier.name.includes("_")) {
         specifier.name = italicizeSpecies(specifier.name, [specifier.name]);
       }
-      list.push(specifier);
+      list.splice(at < 0 ? list.length : after + 1, 0, specifier);
       return undefined;
     }
     case "preexisting": {
@@ -288,6 +296,22 @@ function add(registration: Registration, c: Addition): string | undefined {
       return undefined;
     }
   }
+}
+
+/**
+ * Where a definition names a species, or -1. The genus may be abbreviated ("E. oshaughnessyi"),
+ * or come before or after another and a slash ("Enyalioides/Zimiamviasaurus annularis",
+ * "Enyalioides/Morunasaurus groi"), and an aside may come between genus and epithet ("Chrysemys
+ * (orig. Testudo) picta").
+ */
+function whereNamed(definition: string, name: string): number {
+  const [genus = "", epithet = ""] = speciesName(name).split(" ");
+  const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = new RegExp(
+    `(?<![\\p{L}-])(?:${escape(genus)}|${escape(genus[0] ?? "")}\\.)(?:/\\p{Lu}\\p{Ll}+)?\\s+(?:\\([^)]*\\)\\s+)?${escape(epithet)}(?![\\p{L}-])`,
+    "u",
+  );
+  return definition.replace(/_/g, "").search(pattern);
 }
 
 /** Applies one specifier correction; returns why it couldn't be, if it couldn't. */
