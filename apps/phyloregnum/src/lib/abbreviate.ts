@@ -3,7 +3,7 @@ import type { Definition, Specifier } from "@ispn/regnum-schema";
 /**
  * The abbreviated form of a definition (Note 9.4.1, Rec. 9.4A), from its type and specifiers, in
  * the forms of Arts. 9.5–9.10 and Note 9.5.1: "min ∇ (A & B)", "max ∇ (A ~ Z)", "∇ apo M [A]",
- * "min crown ∇ (A & B)" or "min crown ∇ (A)" (Note 9.9.2), "max crown ∇ (A ~ Z)",
+ * "min crown ∇ (A & B)" or "min crown ∇ (A)" (Note 9.9.2), "max crown ∇ (A ~ Y & Z)",
  * "crown ∇ apo M [A]", "max total ∇ (A ~ Z)", "total ∇ of X". A qualifying clause excluding
  * species follows in the form of Art. 11.12, Ex. 1 (Note 11.12.1): "min ∇ (A & B) | ~ (Y ∨ Z)";
  * other qualifying clauses aren't abbreviated.
@@ -38,7 +38,9 @@ export function abbreviate(
   };
   const a = cite(internal, 1, " & ");
   const ab = cite(internal, 2, " & ");
-  const z = cite(external, 1, " ∨ ");
+  // External specifiers are joined by "&" (Arts. 9.6, 9.9, 9.10: "Y & X & W"); "∨" is for the
+  // species a qualifying clause excludes.
+  const z = cite(external, 1, " & ");
   const m = apomorphy && cited1(apomorphy);
   const all = (...parts: (string | undefined)[]) => parts.every(Boolean);
 
