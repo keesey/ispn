@@ -33,7 +33,7 @@ interface ColumnCorrection {
 
 interface Addition {
   number: number;
-  add: "referencePhylogeny" | "preexisting" | "apomorphyStatement";
+  add: "referencePhylogeny" | "preexisting" | "apomorphyStatement" | "specifier";
   value: unknown;
   note?: string;
 }
@@ -256,6 +256,23 @@ function add(registration: Registration, c: Addition): string | undefined {
       if (!parsed.success) return issues(parsed.error);
       if (registration.definition.apomorphyStatement) return "the record already has one";
       registration.definition.apomorphyStatement = parsed.data;
+      return undefined;
+    }
+    case "specifier": {
+      // The kind and links default, and the name is italicized if it isn't already.
+      const value = c.value as Record<string, unknown>;
+      const parsed = SpeciesSpecifier.safeParse({ kind: "species", links: [], ...value });
+      if (!parsed.success) return issues(parsed.error);
+      const specifier = parsed.data;
+      const key = speciesName(specifier.name).toLowerCase();
+      const list = registration.definition.specifiers;
+      if (list.some((s) => s.kind === "species" && speciesName(s.name).toLowerCase() === key)) {
+        return "the record already has it";
+      }
+      if (!specifier.name.includes("_")) {
+        specifier.name = italicizeSpecies(specifier.name, [specifier.name]);
+      }
+      list.push(specifier);
       return undefined;
     }
     case "preexisting": {

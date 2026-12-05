@@ -21,6 +21,9 @@
 #            apomorphyStatement: the protologue's statement of the apomorphies supporting the
 #              clade, instead of a reference phylogeny (Art. 9.13). Skipped, and reported, if
 #              the record has one.
+#            specifier: a species specifier the old database left out, appended after the
+#              record's others: { name, authors, year, parenthetical, code, role, extant }.
+#              Skipped, and reported, if the record has a species of that name.
 #   value:   checked against the schema (packages/regnum-schema).
 #
 # or corrects fields of the converted record's protologue citation:
@@ -866,6 +869,84 @@
   specifier: Cypseloides fumigatus
   value: { parenthetical: true }
   note: Originally in Hemiprocne.
+
+- number: 566 # Strombidae
+  column: definition
+  expect: >-
+    The clade is nested within Neostromboidae, with the characteristics outlined in the diagnosis,
+    and contains taxa more closely related to Aliger gigas (Linné, 1758) (Neoaligerinae n. subfam.)
+    and Strombus urceus (Linné, 1758) (Neostrombinae n. subfam.) than to Terebellum terebellum
+    (Linné, 1758) (Seraphsidae) and Tibia fusus (Linné, 1758)(Rostellariidae).
+  value: >-
+    The clade is nested within _Neostromboidae_, with the characteristics outlined in the diagnosis,
+    and contains taxa more closely related to _Aliger gigas_ (Linné, 1758) (_Neoaligerinae_ n.
+    subfam.) and _Strombus urceus_ (Linné, 1758) (_Neostrombinae_ n. subfam.) than to _Terebellum
+    terebellum_ (Linné, 1758) (_Seraphsidae_) and _Tibia fusus_ (Linné, 1758)(_Rostellariidae_).
+  note: Italics.
+
+- number: 566 # Strombidae
+  specifier: Strombus gigas
+  value: { name: Aliger gigas, authors: Linné, parenthetical: true }
+  note: As the definition and the publication give it.
+
+- number: 807 # Hoplocercinae
+  column: definition
+  expect: >-
+    The smallest crown clade including Hoplocercus spinosus Fitzinger 1843, Enyalioides/Morunasaurus
+    groi (Dunn 1933), Enyalioides heterolepis (Bocourt 1874), E. oshaughnessyi (Boulenger 1881), and
+    Enyalioides/Zimiamviasaurus annularis (O’Shaughnessy 1881).
+  value: >-
+    The smallest crown clade including _Hoplocercus spinosus_ Fitzinger 1843,
+    _Enyalioides_/_Morunasaurus groi_ (Dunn 1933), _Enyalioides heterolepis_ (Bocourt 1874), _E.
+    oshaughnessyi_ (Boulenger 1881), and _Enyalioides_/_Zimiamviasaurus annularis_ (O’Shaughnessy
+    1881).
+  note: Italics.
+
+- number: 807 # Hoplocercinae
+  add: specifier
+  value:
+    name: Enyalioides annularis
+    authors: O’Shaughnessy
+    year: "1881"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: >-
+    Missing from the old database. The definition writes it "Enyalioides/Zimiamviasaurus
+    annularis", following the publication's convention for species names.
+
+- number: 1176 # Eutyrannosauria
+  column: definition
+  expect: >-
+    The least inclusive clade containing Tyrannosaurus rex Osborn, 1905 and Dryptosaurus
+    aquilunguis Cope, 1866
+  value: >-
+    The largest clade containing _Tyrannosaurus rex_ Osborn 1905, but not _Megaraptor
+    namunhuaiquii_ Novas 1998.
+  note: >-
+    As published (Table 1 of the protologue). The old database had a different definition, which
+    didn't match the record's type (maximum clade) or its external specifier.
+
+- citation:
+    title: >-
+      Tyrannosauroids from the Southern Hemisphere: Implications for biogeography, evolution, and
+      taxonomy
+  value: { doi: 10.1016/j.palaeo.2018.09.003 }
+
+- citation:
+    title: >-
+      The coelurosaur theropods of the Romualdo Formation, Early Cretaceous (Aptian) of Brazil:
+      Santanaraptor placidus meets Mirischia asymmetrica
+  value:
+    title: >-
+      The coelurosaur theropods of the Romualdo Formation, Early Cretaceous (Aptian) of Brazil:
+      _Santanaraptor placidus_ meets _Mirischia asymmetrica_
+    journal: The Anatomical Record
+    date: "2025"
+    pages: 1-38
+    doi: 10.1002/ar.70085
+  note: Italics; the same capitalization, journal, date, pages and DOI in every citation.
 
 # Governing codes recorded wrongly in the old database: animals under the botanical code (ICBN)
 # and plants, algae and fungi under the zoological code. Preexisting names' codes are corrected
