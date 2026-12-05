@@ -315,3 +315,44 @@ The Code gives no form for abbreviating these clauses either.
 **Provisional reading in RegNum.** Species that a qualifying clause excludes are cited after the
 rest in the abbreviated definition, in the form of Art. 11.12, Ex. 1. Clauses that name clades
 are not abbreviated, and those records are unchanged until the Council answers.
+
+## Question for the Council: panclade names with maximum-clade definitions
+
+_Open. RegNum records these definitions as registered until the Council decides._
+
+**Question.** Three established panclade names have maximum-clade definitions rather than
+definitions that refer to their crown clades. Should their definitions be emended to the form
+of Art. 10.5? If so, how?
+
+| No. | Name | Registered definition | Crown clade in RegNum |
+| --- | --- | --- | --- |
+| 74 | _Pan-Amniota_ | "The largest total clade containing _Homo sapiens_ Linnaeus 1758 (_Amniota_) but not _Pipa pipa_ Linnaeus 1758 (_Pipidae_), _Caecilia tentaculata_ Linnaeus 1758, and _Siren lacertina_ Österdam 1766 (_Sirenidae_)." | _Amniota_ (7) |
+| 399 | _Pan-Apodiformes_ | "The total clade containing _Apus apus_ (Linnaeus, 1758) (_Apodiformes_) but not _Caprimulgus europaeus_ Linnaeus, 1758, _Steatornis caripensis_ Humboldt, 1817, _Nyctibius grandis_ (Gmelin, 1789), _Podargus strigoides_ (Latham, 1801), and _Aegotheles cristatus_ (Shaw, 1790)." (families omitted here) | _Apodiformes_ (288) |
+| 404 | _Pan-Aves_ | "The most inclusive clade containing _Vultur gryphus_ Linnaeus, 1758 (_Aves_), but not _Crocodylus niloticus_ Laurenti, 1768 (_Crocodylia_)" | _Aves_ (113) |
+
+**Why they may be incorrect.**
+
+- Art. 10.5 says "the definition of a panclade name is formulated through reference to its
+  corresponding crown clade". It gives the forms "the total clade composed of the crown clade X
+  and all extinct organisms or species that share a more recent common ancestor with X than with
+  any extant organisms or species that are not members of X", and "the total clade of the crown
+  clade X". The specifiers are implicit (Note 10.5.2).
+- These three instead name specifiers directly. Their clades can differ from the total clades of
+  the crown clades whose names they are formed from. That happens when an extant species outside
+  the crown clade is closer to it than the external specifiers are. Two examples:
+  - _Pan-Aves_ excludes only _Crocodylus niloticus_.
+  - _Pan-Apodiformes_ excludes only five caprimulgiform species.
+- The _Pan-Aves_ definition doesn't say it names a total clade: "the most inclusive clade".
+- Art. 10.3 says panclade names "may only be used to designate total clades". Note 10.3.1 says
+  some panclade names are preexisting names.
+
+**How they might be emended.** Rewriting each one as "the total clade of the crown clade X"
+changes its definition type, from maximum-clade to one defined by reference to a crown clade. An
+unrestricted emendation must keep the same definition type (Art. 15.11). This would therefore be
+a restricted emendation (Art. 15.10), which needs approval by the CPN (Art. 22). Alternatively, the
+Council may decide that Art. 10.5 makes these definitions invalid as registered. In that case,
+RegNum could record the corrected definitions without an emendation.
+
+**Related.** Two other published records had the Art. 10.5 wording but were recorded with the
+wrong type: 176 _Pan-Archosauria_ and 258 _Pan-Primates_. RegNum has corrected those as data
+errors.

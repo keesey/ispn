@@ -208,11 +208,14 @@ function checkDefinition(d: Definition): Issue[] {
   switch (d.type) {
     case "minimum-clade":
     case "minimum-crown-clade":
-      if (internal.length < 2) {
+      // One extant internal specifier is enough for a crown clade: "min crown ∇ (A)" (Note 9.9.2).
+      if (internal.length < (d.type === "minimum-crown-clade" ? 1 : 2)) {
         error(
           "definition.specifiers",
-          "A minimum-clade definition needs at least two internal specifiers.",
-          "Art. 9.5",
+          d.type === "minimum-crown-clade"
+            ? "A minimum-crown-clade definition needs at least one internal specifier."
+            : "A minimum-clade definition needs at least two internal specifiers.",
+          d.type === "minimum-crown-clade" ? "Art. 9.9, Note 9.9.2" : "Art. 9.5",
         );
       }
       if (apomorphies.length) {

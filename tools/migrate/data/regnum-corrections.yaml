@@ -3902,11 +3902,57 @@
   value: minimum-clade_standard
   note: '"The least inclusive clade containing …": a minimum-clade definition.'
 
+- number: 176 # Pan-Archosauria
+  column: clade_type
+  expect: maximum-total-clade
+  value: crown-based_total_clade
+  note: >-
+    A panclade name, defined by reference to its crown clade, Archosauria (173), as Art. 10.5
+    requires: "The total clade of the crown clade Archosauria."
+
+- number: 258 # Pan-Primates
+  column: clade_type
+  expect: maximum-total-clade
+  value: crown-based_total_clade
+  note: >-
+    A panclade name, defined by reference to its crown clade, Primates (259), in the first wording
+    of Art. 10.5.
+
 - number: 404 # Pan-Aves
   column: clade_type
   expect: crown-based_total_clade
   value: maximum-total-clade
   note: '"The most inclusive clade containing … but not …", for a Pan- name: a maximum total clade.'
+
+# Pan-Serpentes, from the printed protologue (2026-12-05).
+
+- number: 121 # Pan-Serpentes
+  column: definition
+  value: The total clade of the crown clade _Serpentes_.
+  note: Missing from the old database; from the printed protologue.
+
+- number: 121 # Pan-Serpentes
+  add: referencePhylogeny
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Gauthier, given: J. A. }
+        - { family: Kearney, given: M. }
+        - { family: Maisano, given: J. A. }
+        - { family: Rieppel, given: O. }
+        - { family: Behlke, given: A. D. B. }
+      date: "2012"
+      title: >-
+        Assembling the squamate tree of life: Perspectives from the phenotype and the fossil
+        record
+      journal: Bulletin of the Peabody Museum of Natural History
+      volume: "53"
+      issue: "1"
+      pages: 3–308
+      doi: 10.3374/014.053.0101
+    figure: "1"
+  note: Missing from the old database; from the printed protologue.
 
 # Governing codes recorded wrongly in the old database: animals under the botanical code (ICBN)
 # and plants, algae and fungi under the zoological code. Preexisting names' codes are corrected
