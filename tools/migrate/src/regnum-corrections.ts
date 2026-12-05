@@ -13,6 +13,7 @@ import path from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
 import {
+  ApomorphySpecifier,
   PersonName,
   Publication,
   ReferencePhylogeny,
@@ -40,11 +41,12 @@ interface Addition {
 
 /**
  * Renames or otherwise corrects one species specifier, makes it a specimen (value with
- * kind: specimen), or removes it (value: null).
+ * kind: specimen), or removes it (value: null). An apomorphy specifier is corrected the same way,
+ * by its name.
  */
 interface SpecifierCorrection {
   number: number;
-  /** The specifier's species name, as imported. */
+  /** The specifier's species name, or an apomorphy's name, as imported. */
   specifier: string;
   value: unknown;
   note?: string;
@@ -130,6 +132,7 @@ const SpecifierChange = SpeciesSpecifier.omit({ kind: true }).partial();
 
 /** A species specifier recorded as a specimen: its role and links are kept unless given. */
 const SpecimenChange = SpecimenSpecifier.partial({ role: true, links: true });
+const ApomorphyChange = ApomorphySpecifier.omit({ kind: true }).partial();
 
 /** A converted name's preexisting name: its authors (else the publication's) and publication. */
 const PreexistingAddition = z.object({
@@ -326,7 +329,20 @@ function correctSpecifier(registration: Registration, c: SpecifierCorrection): s
   const index = list.findIndex(
     (s) => s.kind === "species" && speciesName(s.name).toLowerCase() === key,
   );
-  if (index < 0) return "the record has no such specifier";
+  if (index < 0) {
+    const apomorphy = list.findIndex(
+      (s) => s.kind === "apomorphy" && s.name?.trim().toLowerCase() === key,
+    );
+    if (apomorphy < 0) return "the record has no such specifier";
+    if (c.value === null) {
+      list.splice(apomorphy, 1);
+      return undefined;
+    }
+    const parsed = ApomorphyChange.safeParse(c.value);
+    if (!parsed.success) return issues(parsed.error);
+    list[apomorphy] = { ...(list[apomorphy] as ApomorphySpecifier), ...parsed.data };
+    return undefined;
+  }
   if (c.value === null) {
     list.splice(index, 1);
     return undefined;

@@ -547,3 +547,29 @@ records provisionally as maximum-crown-clade definitions:
 
 **Related.** Both definitions cite clades in place of species, and their protologue cites no
 registration numbers: see the items above.
+
+## Question for the Council: the qualifying clause of _Neoclavifera_
+
+_Open. RegNum records the qualifying clause as registered._
+
+**Question.** Does the qualifying clause of _Neoclavifera_ (RegNum 753) contradict itself? If so,
+how should it be read?
+
+The definition is apomorphy-based. Its apomorphy is the "secondary olistheter" (a locking
+mechanism in the female ovipositor), as exhibited by _Dolichopoda linderi_ and _Homogryllacris
+artinii_. Its qualifying clause:
+
+> "The name _Neoclavifera_ shall be considered as invalid as that of a taxon if it occurs that
+> (i) the defining character state was acquired by the cladotypes / specifiers convergently,
+> (ii) the defining character state is a plesiomorphy, (iii) the cladotypes / specifiers belong
+> to a single species and/or (iv) the defining character state does not occur in the specifiers
+> (unless it is secondarily lost)."
+
+**The apparent contradiction.** Condition (iv) excepts a specifier that has secondarily lost the
+defining character state. But a specifier that has lost it shows the state's absence, which is
+the plesiomorphic condition, and condition (ii) makes the name invalid if the defining state is a
+plesiomorphy. If a specifier is found to lack the olistheter through secondary loss, it is
+unclear which condition governs, or whether the name applies.
+
+**Related.** Art. 11.12 allows qualifying clauses that specify conditions under which a name
+doesn't apply. Art. 9.7 describes apomorphy-based definitions.

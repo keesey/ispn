@@ -5002,6 +5002,133 @@
     Provisionally: its wording could be a maximum-crown-clade definition or a minimum-crown-clade
     definition with a qualifying clause (a question for the Council: docs/regnum-schema.md).
 
+# Supraocotea's qualifying clause is a comment (2026-12-05).
+
+- number: 425 # Supraocotea
+  column: qualifying_clause
+  expect: >-
+    By not using Umbellularia californica or any of the Old World Ocotea species as specifiers, we
+    are allowing these lineages to be included in Supraocotea, as they presently are under our
+    definition. This also allows a less inclusive Supraocotea clade in the event that either or
+    both of these lineages are discovered to be more distantly related.
+  value: ""
+  note: A comment on the choice of specifiers, not a qualifying clause; moved to the comments.
+
+- number: 425 # Supraocotea
+  column: comments
+  expect: >-
+    Etymology: The Latin prefix Supra means “above” and is used here for the clade that includes
+    all species in the crown clade containing Ocotea and its relatives regardless of the precise
+    relationships among the crown-clade lineages. Synonyms: This lineage has been recognized as
+    the Ocotea complex since the early molecular work on Lauraceae (Chanderbali et al., 2001).
+    Composition: This clade currently includes the following genera: Ocotea, Endlicheria,
+    Rhodostemonodaphne, Pleurothyrium, Nectandra, Damburneya, Umbellularia, Licaria,
+    Phyllostemonodaphne, Dicypellium, Urbanodendron, Aniba, Paraia, Kubitzkia, Gamanthera, and
+    Mesphilodaphne, as well as a few species of Aiouea sensu lato (Rohde et al., 2017).
+    Synapomorphies: No morphological synapomorphies are known. Morphological description: Species
+    in this group have hermaphroditic or unisexual flowers (most species are hermaphroditic,
+    followed by dioecious and gynodioecious). The flowers have six tepals, mostly equal in length,
+    and nine, six, or three stamens, with two or four-locular anthers. Fruits are always subtended
+    by a shallow to deep cupule. Cupules are commonly fleshy but sometimes woody. Comments: This
+    clade, with some 950 species, accounts for most of the species of Lauraceae in the Neotropics.
+    Ocotea, as circumscribed by Mez (1889), is well known to be non-monophyletic (Chanderbali et
+    al., 2001; Trofimov et al., 2019, Trofimov and Rohwer, 2020; Penagos et. al., 2020, Fig. 2 and
+    Fig. 3). REFERENCES: CHANDERBALI, A.S., H. VAN DER WERFF, AND S.S. RENNER. 2001. Phylogeny and
+    historical biogeography of Lauraceae: Evidence from the chloroplast and nuclear genomes.
+    Annals of the Missouri Botanical Garden 88: 104–134. MEZ, C. 1889. Lauraceae Americanae.
+    Jahrbuch des Königlichen Botanischen Gartens und des Botanischen Museums zu Berlin1–556.
+    PENAGOS ZULUAGA, J.C., H. VAN DER WERFF, B. PARK, D.A.R. EATON, L.S. COMITA, S.A.
+    QUEENBOROUGH, AND M.J. DONOGHUE. (In review). Restriction-site-associated DNA sequencing
+    resolves phylogenetic relationships in the Ocotea complex (Lauraceae): Phylogenetic
+    classification and character evolution. American Journal of Botany. ROHDE, R., B. RUDOLPH, K.
+    RUTHE, F.G. LOREA-HERNÁNDEZ, P.L.R. DE MORAES, J. LI, AND J.G. ROHWER. 2017. Neither Phoebe
+    nor Cinnamomum – the tetrasporangiate species of Aiouea (Lauraceae). Taxon 66: 1085–1111.
+    TROFIMOV, D., P.L. DE MORAES, AND J.G. ROHWER. 2019. Towards a phylogenetic classification of
+    the Ocotea complex (Lauraceae): Classification principles and reinstatement of Mespilodaphne.
+    Botanical Journal of the Linnean Society 190: 25–50. TROFIMOV, D., AND J.G. ROHWER. 2020.
+    Towards a phylogenetic classification of the Ocotea complex (Lauraceae): an analysis with
+    emphasis on the Old World taxa and description of the new genus Kuloa. Botanical Journal of
+    the Linnean Society1–26
+  value: |-
+    By not using Umbellularia californica or any of the Old World Ocotea species as specifiers, we are allowing these lineages to be included in Supraocotea, as they presently are under our definition. This also allows a less inclusive Supraocotea clade in the event that either or both of these lineages are discovered to be more distantly related.
+
+    Etymology: The Latin prefix Supra means “above” and is used here for the clade that includes all species in the crown clade containing Ocotea and its relatives regardless of the precise relationships among the crown-clade lineages. Synonyms: This lineage has been recognized as the Ocotea complex since the early molecular work on Lauraceae (Chanderbali et al., 2001). Composition: This clade currently includes the following genera: Ocotea, Endlicheria, Rhodostemonodaphne, Pleurothyrium, Nectandra, Damburneya, Umbellularia, Licaria, Phyllostemonodaphne, Dicypellium, Urbanodendron, Aniba, Paraia, Kubitzkia, Gamanthera, and Mesphilodaphne, as well as a few species of Aiouea sensu lato (Rohde et al., 2017). Synapomorphies: No morphological synapomorphies are known. Morphological description: Species in this group have hermaphroditic or unisexual flowers (most species are hermaphroditic, followed by dioecious and gynodioecious). The flowers have six tepals, mostly equal in length, and nine, six, or three stamens, with two or four-locular anthers. Fruits are always subtended by a shallow to deep cupule. Cupules are commonly fleshy but sometimes woody. Comments: This clade, with some 950 species, accounts for most of the species of Lauraceae in the Neotropics. Ocotea, as circumscribed by Mez (1889), is well known to be non-monophyletic (Chanderbali et al., 2001; Trofimov et al., 2019, Trofimov and Rohwer, 2020; Penagos et. al., 2020, Fig. 2 and Fig. 3).
+
+    REFERENCES:
+    CHANDERBALI, A.S., H. VAN DER WERFF, AND S.S. RENNER. 2001. Phylogeny and historical biogeography of Lauraceae: Evidence from the chloroplast and nuclear genomes. Annals of the Missouri Botanical Garden 88: 104–134.
+
+    MEZ, C. 1889. Lauraceae Americanae. Jahrbuch des Königlichen Botanischen Gartens und des Botanischen Museums zu Berlin1–556.
+
+    PENAGOS ZULUAGA, J.C., H. VAN DER WERFF, B. PARK, D.A.R. EATON, L.S. COMITA,  S.A. QUEENBOROUGH, AND M.J. DONOGHUE. (In review). Restriction-site-associated DNA sequencing resolves phylogenetic relationships in the Ocotea complex (Lauraceae): Phylogenetic classification and character evolution. American Journal of Botany.
+
+    ROHDE, R., B. RUDOLPH, K. RUTHE, F.G. LOREA-HERNÁNDEZ, P.L.R. DE MORAES, J. LI, AND J.G. ROHWER. 2017. Neither Phoebe nor Cinnamomum – the tetrasporangiate species of Aiouea (Lauraceae). Taxon 66: 1085–1111.
+
+    TROFIMOV, D., P.L. DE MORAES, AND J.G. ROHWER. 2019. Towards a phylogenetic classification of the Ocotea complex (Lauraceae): Classification principles and reinstatement of Mespilodaphne. Botanical Journal of the Linnean Society 190: 25–50.
+
+    TROFIMOV, D., AND J.G. ROHWER. 2020. Towards a phylogenetic classification of the Ocotea complex (Lauraceae): an analysis with emphasis on the Old World taxa and description of the new genus Kuloa. Botanical Journal of the Linnean Society1–26
+  note: With the comment entered as a qualifying clause, as its first paragraph.
+
+- number: 432 # Diocotea
+  column: qualifying_clause
+  expect: >-
+    We intend for this name to refer to a clade of dioecious species. If it emerges that
+    hermaphroditic species are found to fall within this clade, then we wish the name Diocotea to
+    be restricted to the maximum crown clade of dioecious species that includes O. tomentella.
+  value: >-
+    We intend for this name to refer to a clade of dioecious species. If it emerges that
+    hermaphroditic species are found to fall within this clade, then we wish the name _Diocotea_
+    to be restricted to the maximum crown clade of dioecious species that includes _O.
+    tomentella_.
+  note: Italics.
+
+# Neoclavifera (2026-12-05).
+
+- number: 753 # Neoclavifera
+  column: definition
+  expect: >-
+    Species that evolved from the hypothetical ancestral species in which the character state ‘in
+    female ovipositor, occurrence of a locking mechanism composed of a rhachis on gonostylus IX
+    and of an aulax on gonapophysis IX’ (also called ‘secondary olistheter’; as opposed to ‘in
+    female ovipositor, absence of a locking mechanism composed of a rhachis on gonostylus IX and
+    of an aulax on gonapophysis IX’), as exhibited by linderi Dufour, 1861 (currently assigned to
+    Dolichopoda Bolívar, 1880) and artinii Griffini, 1913 (currently assigned to Homogryllacris
+    Liu, 2007), was acquired
+  value: >-
+    Species that evolved from the hypothetical ancestral species in which the character state ‘in
+    female ovipositor, occurrence of a locking mechanism composed of a rhachis on gonostylus IX
+    and of an aulax on gonapophysis IX’ (also called ‘secondary olistheter’; as opposed to ‘in
+    female ovipositor, absence of a locking mechanism composed of a rhachis on gonostylus IX and
+    of an aulax on gonapophysis IX’), as exhibited by _linderi_ Dufour, 1861 (currently assigned
+    to _Dolichopoda_ Bolívar, 1880) and _artinii_ Griffini, 1913 (currently assigned to
+    _Homogryllacris_ Liu, 2007), was acquired
+  note: Italics; the author Griffini had been set in italics, and the species and genera not.
+
+- number: 753 # Neoclavifera
+  specifier: secondary olistheter
+  value:
+    description: >-
+      in female ovipositor, occurrence of a locking mechanism composed of a rhachis on
+      gonostylus IX and of an aulax on gonapophysis IX (also called ‘secondary olistheter’; as
+      opposed to ‘in female ovipositor, absence of a locking mechanism composed of a rhachis on
+      gonostylus IX and of an aulax on gonapophysis IX’)
+  note: Without the closing quotation mark left from the definition's wording.
+
+- number: 753 # Neoclavifera
+  specifier: Dolichopoda linderi
+  value: { code: ICZN }
+  note: Its code was missing.
+
+- number: 753 # Neoclavifera
+  add: specifier
+  value:
+    name: Homogryllacris artinii
+    authors: Griffini
+    year: "1913"
+    parenthetical: true
+    code: ICZN
+    role: internal
+  note: Named in the definition ("artinii Griffini, 1913 (currently assigned to Homogryllacris"); missing from the old database.
+
 # Pan-Serpentes, from the printed protologue (2026-12-05).
 
 - number: 121 # Pan-Serpentes

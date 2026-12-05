@@ -702,12 +702,18 @@ const RANK_ENDINGS =
 
 /**
  * Italicizes taxon names outside the existing italics: the clade names it is given (those
- * registered), and rank-based names recognized by their endings.
+ * registered), and rank-based names recognized by their endings. A word with such an ending that
+ * a year follows is an author, not a taxon: "Meneghini 1841", "Griffini, 1913".
  */
 export function italicizeClades(text: string, clades: Set<string>): string {
   return outsideItalics(text, (plain) =>
-    plain.replace(/(?<![\p{L}_-])\p{Lu}[\p{Ll}]+(?:-\p{Lu}[\p{Ll}]+)*(?![\p{L}_-])/gu, (word) =>
-      clades.has(word) || RANK_ENDINGS.test(word) ? `_${word}_` : word,
+    plain.replace(
+      /(?<![\p{L}_-])\p{Lu}[\p{Ll}]+(?:-\p{Lu}[\p{Ll}]+)*(?![\p{L}_-])/gu,
+      (word, offset: number, whole: string) =>
+        clades.has(word) ||
+        (RANK_ENDINGS.test(word) && !/^,?\s+\d{4}\b/.test(whole.slice(offset + word.length)))
+          ? `_${word}_`
+          : word,
     ),
   );
 }
