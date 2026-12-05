@@ -52,6 +52,8 @@ const styles = {
     "& dt": { color: "text.muted", fontSize: "sm", fontWeight: "600", paddingTop: "0.5" },
     "& dd": { margin: "0" },
   }),
+  // A blank line between paragraphs.
+  comments: css({ "& p": { margin: "0" }, "& p + p": { marginTop: "1lh" } }),
   list: css({ margin: "0", paddingInlineStart: "5", "& li + li": { marginTop: "3" } }),
   muted: css({ color: "text.muted", fontSize: "sm" }),
 };
@@ -217,9 +219,14 @@ export function RecordSections({ registration, review = false }: Props) {
       {authorComments && (
         <section className={recordSection} aria-labelledby="comments">
           <h2 id="comments">Comments</h2>
-          <p>
-            <Inline text={authorComments} />
-          </p>
+          {/* In paragraphs, separated by blank lines. */}
+          <div className={styles.comments}>
+            {authorComments.split(/\n\s*\n/).map((paragraph, i) => (
+              <p key={i}>
+                <Inline text={paragraph} />
+              </p>
+            ))}
+          </div>
         </section>
       )}
     </>

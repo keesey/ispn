@@ -119,6 +119,28 @@ function text(value: unknown): string | undefined {
   return result || undefined;
 }
 
+/**
+ * Text in paragraphs, separated by blank lines, each tidied as by `text`. A line break starts a
+ * paragraph where it is doubled, follows the end of a sentence or clause (". ", ": ", ")") or
+ * precedes an indent; elsewhere it is a line wrapped in the old form, and becomes a space. So does
+ * a section heading run into the text after a sentence ("… lineages. Synonyms: …").
+ */
+function paragraphs(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const result = value
+    .replace(/\r\n?/g, "\n")
+    .split(/\n[ \t]*\n\s*|(?<=[.:;!?)\]}”"])[ \t]*\n|\n(?=\t)/)
+    .flatMap((p) => p.split(SECTION))
+    .map((p) => p.replace(/\s+/g, " ").trim())
+    .filter(Boolean)
+    .join("\n\n");
+  return result || undefined;
+}
+
+/** The space before a section heading that follows a sentence: ". Etymology:". */
+const SECTION =
+  /(?<=[.)\]])\s+(?=(?:Etymology|Synonyms?|Synonymy|Composition|(?:Syn)?apomorphies|(?:Morphological )?[Dd]escription|Diagnosis|Comments?|Remarks|Notes?|References|REFERENCES|Reference phylogeny)\s*:)/;
+
 /** Name suffixes the old forms put after the surname: "Schulte, II". */
 const SUFFIX = /,\s*(Jr\.?|Sr\.?|II|III|IV)$/;
 
@@ -890,7 +912,7 @@ export function toRegistration(row: Row, changes: Row[]): Converted {
   const preexisting = citations.preexisting;
   const preexistingCode =
     text(row.preexisting_code) === "None" ? ("none" as const) : code(row.preexisting_code);
-  const comments = text(row.comments);
+  const comments = paragraphs(row.comments);
 
   return {
     backfill,
