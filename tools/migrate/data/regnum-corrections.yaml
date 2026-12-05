@@ -56,8 +56,12 @@
 #
 # or corrects a cited work wherever any record cites it (protologue, preexisting name, reference
 # phylogeny), matched by DOI or else by title (ignoring case and a final period):
-#   citation:  { doi: … } or { title: … }
+#   citation:  { doi: … } or { title: … }, and optionally other fields a citation must have to be
+#              corrected, e.g. { doi: …, pages: "551-525" }, to correct only the citations with
+#              that error
 #   value:     fields to change; null removes a field
+#   fill:      true to set only the fields a citation lacks, keeping any it has (for details
+#              found elsewhere, such as a DOI from Crossref)
 #
 # or corrects one species specifier of the converted record:
 #   number:     the registration number
@@ -1385,6 +1389,1873 @@
     pages: a25
     doi: 10.26879/20
   note: The author's initials, volume, issue, article number and DOI.
+
+# DOIs some citations of a work have and others lack, copied to the rest. Only the gaps are
+# filled (fill: true); works whose citations give different DOIs aren't here.
+
+- citation: { title: "3D skull modelling and description of a new baurusuchid (Crocodyliformes, Mesoeucrocodylia) from the Late Cretaceous (Bauru Basin) of Brazil" }
+  value: { doi: "10.1111/joa.13442" }
+  fill: true
+
+- citation: { title: "A large-scale phylogeny of Amphibia including over 2800 species, and a revised classification of extant frogs, salamanders, and caecilians" }
+  value: { doi: "10.1016/j.ympev.2011.06.012" }
+  fill: true
+
+- citation: { title: "A new phylogeny of Stegosauria (Dinosauria, Ornithischia)" }
+  value: { doi: "10.1111/pala.12291" }
+  fill: true
+
+- citation: { title: "A nuclear phylogeny of the Florideophyceae (Rhodophyta) inferred from combined EF2, small subunit and large subunit ribosomal DNA: establishing the new red algal subclass Corallinophycidae." }
+  value: { doi: "10.1016/j.ympev.2006.11.012" }
+  fill: true
+
+- citation: { title: "A phylum-level phylogenetic classification of zygomycete fungi based on genome-scale data." }
+  value: { doi: "10.3852/16-042" }
+  fill: true
+
+- citation: { title: "A taxonomic revision of the Sinopterus complex (Pterosauria, Tapejaridae) from the Early Cretaceous Jehol Biota, with the new genus Huaxiadraco" }
+  value: { doi: "10.7717/peerj.14829" }
+  fill: true
+
+- citation: { title: "An inverse latitudinal gradient in speciation rate for marine fishes" }
+  value: { doi: "10.1038/s41586-018-0273-1" }
+  fill: true
+
+- citation: { title: "An unbiased molecular approach using 3’UTRs resolves the avian family-level tree of life" }
+  value: { doi: "10.1093/molbev/msaa191" }
+  fill: true
+
+- citation: { title: "Animal phylogeny and the ancestry of bilaterians: inferences from morphology and 18S rDNA gene sequences." }
+  value: { doi: "10.1046/j.1525-142x.2001.003003170" }
+  fill: true
+
+- citation: { title: "Assembling the squamate tree of life: Perspectives from the phenotype and the fossil record." }
+  value: { doi: "10.3374/014.053.0101" }
+  fill: true
+
+- citation: { title: "Assessing red algal supraordinal diversity and taxonomy in the context of contemporary systematic data." }
+  value: { doi: "10.3732/ajb.91.10.1494" }
+  fill: true
+
+- citation: { title: "Bizarre tail weaponry in a transitional ankylosaur from subantarctic Chile" }
+  value: { doi: "10.1038/s41586-021-04147-1" }
+  fill: true
+
+- citation: { title: "Comprehensive phylogenomic time tree of bryophytes reveals deep relationships and uncovers gene incongruences in the last 500 million years of diversification" }
+  value: { doi: "10.1002/ajb2.16249" }
+  fill: true
+
+- citation: { title: "Cranial morphology and affinities of Microbrachis, and a reappraisal of the phylogeny and lifestyle of the first amphibians." }
+  value: { doi: "10.1671/5.1" }
+  fill: true
+
+- citation: { title: "Developing a protocol for the conversion of rank-based taxon names to phylogenetically defined clade names, as exemplified by turtles" }
+  value: { doi: "10.1666/0022-3360(2004)078<0989:dapftc>2.0.co;2" }
+  fill: true
+
+- citation: { title: "Entorrhizomycota: a new fungal phylum reveals new perspectives on the evolution of Fungi." }
+  value: { doi: "10.1371/journal.pone.0128183" }
+  fill: true
+
+- citation: { title: "Eolacertidae: a new extinct clade of lizards from the Palaeogene; with comments on the origin of the dominant European reptile group – Lacertidae" }
+  value: { doi: "10.1080/08912963.2017.1327530" }
+  fill: true
+
+- citation: { title: "Filling a gap in the phylogeny of flatworms: relationships within the Rhabdocoela (Platyhelminthes), inferred from 18S ribosomal DNA sequences." }
+  value: { doi: "10.1111/j.1463-6409.2005.00216.x" }
+  fill: true
+
+- citation: { title: "Fossils and plant phylogeny" }
+  value: { doi: "10.3732/ajb.91.10.1683" }
+  fill: true
+
+- citation: { title: "Gradual Assembly of Avian Body Plan Culminated in Rapid Rates of Evolution across the Dinosaur-Bird Transition" }
+  value: { doi: "10.1016/j.cub.2014.08.034" }
+  fill: true
+
+- citation: { title: "Horsetails and ferns are a monophyletic group and the closest living relatives to seed plants" }
+  value: { doi: "10.1038/35054555" }
+  fill: true
+
+- citation: { title: "Improved phylogenomic taxon sampling noticeably affects nonbilaterian relationships." }
+  value: { doi: "10.1093/molbev/msq089" }
+  fill: true
+
+- citation: { title: "Morphological and systematic reinterpretation of two enigmatic edrioasteroids (Echinodermata) from Canada." }
+  value: { doi: "10.1139/e05-114" }
+  fill: true
+
+- citation: { title: "Multilocus phylogeny and statistical biogeography clarify the evolutionary history of major lineages of turtles" }
+  value: { doi: "10.1016/j.ympev.2017.05.008" }
+  fill: true
+
+- citation: { title: "North Africa’s first stegosaur: Implications for Gondwanan thyreophoran dinosaur diversity" }
+  value: { doi: "10.1016/j.gr.2019.07.007" }
+  fill: true
+
+- citation: { title: "Phylogenetic diversification of Early Cretaceous seed plants: The compound seed cone of Doylea tetrahedrasperma." }
+  value: { doi: "10.3732/ajb.1600030" }
+  fill: true
+
+- citation: { title: "Phylogenetics of asterids based on 3 coding and 3 non-coding chloroplast DNA markers and the utility of non-coding DNA at higher taxonomic levels." }
+  value: { doi: "10.1016/s1055-7903(02)00240-3" }
+  fill: true
+
+- citation: { title: "Phylogenomic analyses support the monophyly of Excavata and resolve relationships among eukaryotic “supergroups”." }
+  value: { doi: "10.1073/pnas.0807880106" }
+  fill: true
+
+- citation: { title: "Phylogeny of Lamiidae." }
+  value: { doi: "10.3732/ajb.1300394" }
+  fill: true
+
+- citation: { title: "Prolonged morphological expansion of spiny-rayed fishes following the end-Cretaceous" }
+  value: { doi: "10.1038/s41559-022-01801-3" }
+  fill: true
+
+- citation: { title: "Reconstructing the early evolution of Fungi using a six-gene phylogeny." }
+  value: { doi: "10.1038/nature05110" }
+  fill: true
+
+- citation: { title: "Ribosomal DNA phylogeny of the Bangiophycidae (Rhodophyta) and the origin of secondary plastids." }
+  value: { doi: "10.2307/3558445" }
+  fill: true
+
+- citation: { title: "Systematics and phylogeny of Stegosauria (Dinosauria: Ornithischia)" }
+  value: { doi: "10.1017/s1477201908002459" }
+  fill: true
+
+- citation: { title: "Taxonomic, palaeobiological and evolutionary implications of a phylogenetic hypothesis for Ornithischia (Archosauria: Dinosauria)" }
+  value: { doi: "10.1093/zoolinnean/zlac062" }
+  fill: true
+
+- citation: { title: "The Amphibian Tree of Life" }
+  value: { doi: "10.1206/0003-0090(2006)297[0001:tatol]2.0.co;2" }
+  fill: true
+
+- citation: { title: "The braincase and jaws of a Devonian ‘acanthodian’ and modern gnathostome origins." }
+  value: { doi: "10.1038/nature07436" }
+  fill: true
+
+- citation: { title: "The deepest divergences in land plants inferred from phylogenomic evidence." }
+  value: { doi: "10.1073/pnas.0603335103" }
+  fill: true
+
+- citation: { title: "The Earliest Pterodactyloid and the Origin of the Group" }
+  value: { doi: "10.1016/j.cub.2014.03.030" }
+  fill: true
+
+- citation: { title: "The history, systematics, and nomenclature of Thalattosuchia (Archosauria: Crocodylomorpha)" }
+  value: { doi: "10.1093/zoolinnean/zlad165" }
+  fill: true
+
+- citation: { title: "The new red algal subpylum Proteorhodophytina comprises the largest and most divergent plastid genomes known." }
+  value: { doi: "10.1016/j.cub.2017.04.054" }
+  fill: true
+
+- citation: { title: "The origin of squamates revealed by a Middle Triassic lizard from the Italian Alps." }
+  value: { doi: "10.1038/s41586-018-0093-3" }
+  fill: true
+
+- citation: { title: "The phylogenetics of Teleosauroidea (Crocodylomorpha, Thalattosuchia) and implications for their ecology and evolution" }
+  value: { doi: "10.7717/peerj.9808" }
+  fill: true
+
+- citation: { title: "The phylogeny of the Asteridae sensu lato based on chloroplast ndhF gene sequences." }
+  value: { doi: "10.1006/mpev.1999.0769" }
+  fill: true
+
+- citation: { title: "The revised classification of eukaryotes." }
+  value: { doi: "10.1111/j.1550-7408.2012.00644.x" }
+  fill: true
+
+- citation: { title: "Untangling the dinosaur family tree" }
+  value: { doi: "10.1038/nature21700" }
+  fill: true
+
+- citation: { title: "Whole-genome analyses resolve early branches in the tree of life of modern birds" }
+  value: { doi: "10.1126/science.1253451" }
+  fill: true
+
+- citation: { title: "Why do phylogenomic data sets yield conflicting trees? Data type influences the avian tree of life more than taxon sampling" }
+  value: { doi: "10.1093/sysbio/syx041" }
+  fill: true
+
+# DOIs from Crossref for articles (2000 on) cited without one, matched on title, first author
+# and year (2026-12-05). Only the gaps are filled (fill: true), with the volume, issue and pages
+# too where Crossref has them.
+
+- citation: { title: "A basal ceratopsid (Centrosaurinae: Nasutoceratopsini) from the oldman formation (Campanian) of Alberta, Canada" }
+  value: { doi: "10.1139/cjes-2016-0110", volume: "54", issue: "1", pages: "1-14" }
+  fill: true
+
+- citation: { title: "A basal ornithopod dinosaur from the Cenomanian of the Czech Republic" }
+  value: { doi: "10.1080/14772019.2017.1371258", volume: "16", issue: "11", pages: "967-979" }
+  fill: true
+
+- citation: { title: "A divergence dating analysis of turtles using fossil calibrations: an example of best practices" }
+  value: { doi: "10.1666/12-149", volume: "87", issue: "4", pages: "612-634" }
+  fill: true
+
+- citation: { title: "A global phylogeny of turtles reveals a burst of climate-associated diversification on continental margins" }
+  value: { doi: "10.1073/pnas.2012215118", volume: "118", issue: "7" }
+  fill: true
+
+- citation: { title: "A highly resolved nuclear phylogeny uncovers strong phylogenetic conservatism and correlated evolution of fruit color and size in Solanum L." }
+  value: { doi: "10.1111/nph.19849", volume: "243", issue: "2", pages: "765-780" }
+  fill: true
+
+- citation: { title: "A molecular phylogeny and classification of Bignoniaceae." }
+  value: { doi: "10.3732/ajb.0900004", volume: "96", issue: "9", pages: "1731-1743" }
+  fill: true
+
+- citation: { title: "A molecular phylogeny and classification of Verbenaceae" }
+  value: { doi: "10.3732/ajb.1000144", volume: "97", issue: "10", pages: "1647-1663" }
+  fill: true
+
+- citation: { title: "A Molecular Phylogeny of the Solanaceae" }
+  value: { doi: "10.1002/tax.574010", volume: "57", issue: "4", pages: "1159-1181" }
+  fill: true
+
+- citation: { title: "A multi-gene estimate of higher-level phylogenetic relationships among nightjars (Aves: Caprimulgidae)" }
+  value: { doi: "10.58843/ornneo.v27i0.88", volume: "27", pages: "223-236" }
+  fill: true
+
+- citation: { title: "A name for the clade formed by owlet-nightjars, swifts and hummingbirds (Aves)" }
+  value: { doi: "10.11646/zootaxa.799.1.1", volume: "799", issue: "1" }
+  fill: true
+
+- citation: { title: "A name for the flamingo-grebe clade." }
+  value: { doi: "10.1111/j.1474-919x.2005.00432.x", volume: "147", issue: "3", pages: "612-615" }
+  fill: true
+
+- citation: { title: "A neoceratopsian dinosaur from the Early Cretaceous of Mongolia and the early evolution of Ceratopsia" }
+  value: { doi: "10.1038/s42003-020-01222-7", volume: "3", issue: "1" }
+  fill: true
+
+- citation: { title: "A new ankylosaurine dinosaur from the Judith River Formation of Montana, USA, based on an exceptional skeleton with soft tissue preservation" }
+  value: { doi: "10.1098/rsos.161086", volume: "4", issue: "5", pages: "161086" }
+  fill: true
+
+- citation: { title: "A new basal hadrosaurid (Dinosauria: Ornithischia) from the latest Cretaceous Kita-ama Formation in Japan implies the origin of hadrosaurids" }
+  value: { doi: "10.1038/s41598-021-87719-5", volume: "11", issue: "1" }
+  fill: true
+
+- citation: { title: "A new basal mosasauroid from the Cenomanian (U. Cretaceous) of Slovenia with a review of mosasauroid phylogeny and evolution." }
+  value: { doi: "10.1671/0272-4634(2007)27[863:anbmft]2.0.co;2", volume: "27", issue: "4", pages: "863-880" }
+  fill: true
+
+- citation: { title: "A new basal ornithopod dinosaur from the Lower Cretaceous of China" }
+  value: { doi: "10.7717/peerj.9832", volume: "8", pages: "e9832" }
+  fill: true
+
+- citation: { title: "A New Baurusuchid (Crocodyliformes, Mesoeucrocodylia) from the Late Cretaceous of Brazil and the Phylogeny of Baurusuchidae" }
+  value: { doi: "10.1371/journal.pone.0021916", volume: "6", issue: "7", pages: "e21916" }
+  fill: true
+
+- citation: { title: "A new brachylophosaurin (Dinosauria: Hadrosauridae) from the Upper Cretaceous Menefee Formation of New Mexico" }
+  value: { doi: "10.7717/peerj.11084", volume: "9", pages: "e11084" }
+  fill: true
+
+- citation: { title: "A new crocodyliform from the middle Cretaceous Galula Formation, southwestern Tanzania" }
+  value: { doi: "10.1080/02724634.2013.819808", volume: "34", issue: "3", pages: "576-596" }
+  fill: true
+
+- citation: { title: "A new European Late Jurassic pleurosternid (Testudines, Paracryptodira) and a new hypothesis of paracryptodiran phylogeny." }
+  value: { doi: "10.1080/14772019.2014.911212", volume: "13", issue: "4", pages: "351-369" }
+  fill: true
+
+- citation: { title: "A new hadrosaurine (Dinosauria: Hadrosauridae) from the marine deposits of the late cretaceous Hakobuchi Formation, Yezo Group, Japan" }
+  value: { doi: "10.1038/s41598-019-48607-1", volume: "9", issue: "1" }
+  fill: true
+
+- citation: { title: "A new hadrosauroid (Dinosauria: Ornithopoda) from the Late Cretaceous Baynshire Formation of the Gobi Desert (Mongolia)" }
+  value: { doi: "10.1371/journal.pone.0208480", volume: "14", issue: "4", pages: "e0208480" }
+  fill: true
+
+- citation: { title: "A new horned dinosaur reveals convergent evolution in cranial ornamentation in Ceratopsidae" }
+  value: { doi: "10.1016/j.cub.2015.04.041", volume: "25", issue: "12", pages: "1641-1648" }
+  fill: true
+
+- citation: { title: "A new hypothesis of dinosaur relationships and early dinosaur evolution" }
+  value: { doi: "10.1038/nature21700", volume: "543", issue: "7646", pages: "501-506" }
+  fill: true
+
+- citation: { title: "A new large panchelid turtle (Pleurodira) from the Loncoche Formation (upper Campanian-lower Maastrichtian) of the Mendoza Province (Argentina): morphological, osteohistological studies, and a preliminary phylogenetic analysis" }
+  value: { doi: "10.1016/j.cretres.2016.09.007", volume: "69", pages: "147-168" }
+  fill: true
+
+- citation: { title: "A new leptoceratopsid dinosaur from Maastrichtian-aged deposits of the Sustut Basin, northern British Columbia, Canada" }
+  value: { doi: "10.7717/peerj.7926", volume: "7", pages: "e7926" }
+  fill: true
+
+- citation: { title: "A new Maastrichtian species of the centrosaurine ceratopsid Pachyrhinosaurus from the North Slope of Alaska" }
+  value: { doi: "10.4202/app.2011.0033", volume: "57", issue: "3", pages: "561-573" }
+  fill: true
+
+- citation: { title: "A new metriorhynchid crocodylomorph from the Oxford Clay Formation (Middle Jurassic) of England, with implications for the origin and diversification of Geosaurini" }
+  value: { doi: "10.1080/14772019.2017.1367730", volume: "16", issue: "13", pages: "1123-1143" }
+  fill: true
+
+- citation: { title: "A new Mongolian tyrannosauroid and the evolution of Eutyrannosauria" }
+  value: { doi: "10.1038/s41586-025-08964-6", volume: "642", issue: "8069", pages: "973-979" }
+  fill: true
+
+- citation: { title: "A new notosuchian from the Late Cretaceous of Brazil and the phylogeny of advanced notosuchians" }
+  value: { doi: "10.1371/journal.pone.0093105", volume: "9", issue: "4", pages: "e93105" }
+  fill: true
+
+- citation: { title: "A new pelomedusoid turtle, Sahonachelys mailakavava, from the Late Cretaceous of Madagascar provides evidence for convergent evolution of specialized suction feeding among pleurodires" }
+  value: { doi: "10.1098/rsos.210098", volume: "8", issue: "5" }
+  fill: true
+
+- citation: { title: "A new phylogenetic hypothesis of turtles with implications for the timing and number of evolutionary transitions to marine lifestyles in the group." }
+  value: { doi: "10.1111/pala.12384", volume: "62", issue: "1", pages: "93-134" }
+  fill: true
+
+- citation: { title: "A new phylogeny and phylogenetic classification for Solanaceae" }
+  value: { doi: "10.1002/tax.70129", volume: "75", issue: "2" }
+  fill: true
+
+- citation: { title: "A new phylogeny of cerapodan dinosaurs" }
+  value: { doi: "10.1080/08912963.2020.1793979", volume: "33", issue: "10", pages: "2335-2355" }
+  fill: true
+
+- citation: { title: "A new pipid from the Cretaceous of Africa (In Becet en, Niger) and early evolution of the Pipidae" }
+  value: { doi: "10.1080/14772019.2023.2266428", volume: "21", issue: "1" }
+  fill: true
+
+- citation: { title: "A new pipid from the Cretaceous of Africa (In Becetèn, Niger) and early evolution of the Pipidae" }
+  value: { doi: "10.1080/14772019.2023.2266428", volume: "21", issue: "1" }
+  fill: true
+
+- citation: { title: "A new pipid from the Cretaceous of Africa (In Becetén, Niger) and early evolution of the Pipidae" }
+  value: { doi: "10.1080/14772019.2023.2266428", volume: "21", issue: "1" }
+  fill: true
+
+- citation: { title: "A new pipoid frog (Anura, Pipimorpha) from the Paleogene of Patagonia. Paleobiogeographical implications" }
+  value: { doi: "10.1016/j.crpv.2019.04.003", volume: "18", issue: "7", pages: "725-734" }
+  fill: true
+
+- citation: { title: "A new platychelyid turtle (Pan-Pleurodira) from the Late Jurassic (Kimmeridgian) of Oaxaca, Mexico" }
+  value: { doi: "10.1002/spp2.1069", volume: "3", issue: "2", pages: "161-174" }
+  fill: true
+
+- citation: { title: "A new saurolophine hadrosaurid (Dinosauria: Ornithopoda) from the Upper Cretaceous of Shandong, China" }
+  value: { doi: "10.1590/0001-3765201720160920", volume: "91", issue: "suppl 2" }
+  fill: true
+
+- citation: { title: "A New Sebecid from the Paleogene of Brazil and the Crocodyliform Radiation after the K–Pg Boundary" }
+  value: { doi: "10.1371/journal.pone.0081386", volume: "9", issue: "1", pages: "e81386" }
+  fill: true
+
+- citation: { title: "A new sebecid mesoeucrocodylian from the Paleocene of Northwestern Argentina" }
+  value: { doi: "10.1080/02724634.2021.1979020", volume: "41", issue: "3" }
+  fill: true
+
+- citation: { title: "A new southern Laramidian ankylosaurid, Akainacephalus johnsoni gen. et sp. nov., from the upper Campanian Kaiparowits formation of southern Utah, USA" }
+  value: { doi: "10.7717/peerj.5016", volume: "6", pages: "e5016" }
+  fill: true
+
+- citation: { title: "A new species of Araripesuchus (Crocodylomorpha, Mesoeucrocodylia) from the Lower Cretaceous of Patagonia (Argentina)" }
+  value: { doi: "10.1671/0272-4634(2000)020[0057:ansoac]2.0.co;2", volume: "20", issue: "1", pages: "57-76" }
+  fill: true
+
+- citation: { title: "A new species of Huaxiapterus (Pterosauria: Pterodactyloidea) from the Lower Cretaceous of Western Liaoning, China with comments on the systematics of tapejarid pterosaurs" }
+  value: { doi: "10.1111/j.1755-6724.2006.tb00251.x", volume: "80", issue: "3", pages: "315-326" }
+  fill: true
+
+- citation: { title: "A new species of trionychid turtle from the Upper Cretaceous (Campanian) Fruitland Formation of New Mexico, U.S.A" }
+  value: { doi: "10.1017/jpa.2018.30", volume: "92", issue: "6", pages: "1107-1114" }
+  fill: true
+
+- citation: { title: "A new specimen of Uruguaysuchus aznarezi (Crocodyliformes: Notosuchia) from the Cretaceous of Uruguay and its phylogenetic relationships" }
+  value: { doi: "10.1111/j.1096-3642.2011.00717.x", volume: "163", pages: "S173-S198" }
+  fill: true
+
+- citation: { title: "A new styracosternan hadrosauroid (Dinosauria: Ornithischia) from the Early Cretaceous of Portell, Spain" }
+  value: { doi: "10.1371/journal.pone.0253599", volume: "16", issue: "7", pages: "e0253599" }
+  fill: true
+
+- citation: { title: "A New Taxon of Basal Ceratopsian from China and the early evolution of Ceratopsia" }
+  value: { doi: "10.1371/journal.pone.0143369", volume: "10", issue: "12", pages: "e0143369" }
+  fill: true
+
+- citation: { title: "A new tyrannosaurine (Theropoda: Tyrannosauridae) from the Campanian Foremost Formation of Alberta, Canada, provides insight into the evolution and biogeography of tyrannosaurids" }
+  value: { doi: "10.1016/j.cretres.2020.104388", volume: "110", pages: "104388" }
+  fill: true
+
+- citation: { title: "A new tyrannosauroid from the Upper Cretaceous of Shanxi, China" }
+  value: { doi: "10.1016/j.cretres.2019.104357", volume: "108", pages: "104357" }
+  fill: true
+
+- citation: { title: "A new view of the tree of life." }
+  value: { doi: "10.1038/nmicrobiol.2016.48", volume: "1", issue: "5" }
+  fill: true
+
+- citation: { title: "A new, transitional centrosaurine ceratopsid from the upper Cretaceous two medicine formation of Montana and the evolution of the ‘Styracosaurus-line’ dinosaurs" }
+  value: { doi: "10.1098/rsos.200284", volume: "7", issue: "4", pages: "200284" }
+  fill: true
+
+- citation: { title: "A nine-family classification of caecilians (Amphibia:Gymnophiona)." }
+  value: { doi: "10.11646/zootaxa.2874.1.3", volume: "2874", issue: "1" }
+  fill: true
+
+- citation: { title: "A phylogenetic analysis of myosin heavy chain type II sequences corroborates that Acoela and Nemertodermatida are basal bilaterians." }
+  value: { doi: "10.1073/pnas.172390199", volume: "99", issue: "17", pages: "11246-11251" }
+  fill: true
+
+- citation: { title: "A phylogenetic analysis of the major groups of catfishes (Teleostei: Siluriformes) using rag1 and rag2 nuclear gene sequences" }
+  value: { doi: "10.1016/j.ympev.2006.05.044", volume: "41", issue: "3", pages: "636-662" }
+  fill: true
+
+- citation: { title: "A phylogenomic analysis of turtles" }
+  value: { doi: "10.1016/j.ympev.2014.10.021", volume: "83", pages: "250-257" }
+  fill: true
+
+- citation: { title: "A redescription of Trachelosaurus fischeri from the Buntsandstein (Middle Triassic) of Bernburg, Germany: the first European Dinocephalosaurus-like marine reptile and its systematic implications for long-necked early archosauromorphs" }
+  value: { doi: "10.1186/s13358-024-00309-6", volume: "143", issue: "1" }
+  fill: true
+
+- citation: { title: "A redescription of Trachelosaurus fischeri from the Buntsandstein (Middle Triassic) of Bernburg, Germany:, the first European Dinocephalosaurus-like marine reptile and its systematic implications for long-necked early archosauromorphs" }
+  value: { doi: "10.1186/s13358-024-00309-6", volume: "143", issue: "1" }
+  fill: true
+
+- citation: { title: "A review of the fossil record of basal Mesozoic turtles." }
+  value: { doi: "10.3374/014.058.0105", volume: "58", issue: "1", pages: "65-113" }
+  fill: true
+
+- citation: { title: "A review of the fossil record of North American turtles of the clade Pan-Testudinoidea" }
+  value: { doi: "10.3374/014.059.0101", volume: "59", issue: "1", pages: "3" }
+  fill: true
+
+- citation: { title: "A review of the fossil record of Old World turtles of the clade Pan-Trionychidae" }
+  value: { doi: "10.3374/014.058.0106", volume: "58", issue: "1", pages: "115-208" }
+  fill: true
+
+- citation: { title: "A review of the fossil record of turtles of the clade Pan-Kinosternoidea" }
+  value: { doi: "10.3374/014.057.0104", volume: "57", issue: "1", pages: "57-95" }
+  fill: true
+
+- citation: { title: "A review of the fossil record of turtles of the clade Thalassochelydia." }
+  value: { doi: "10.3374/014.058.0205", volume: "58", issue: "2", pages: "317-369" }
+  fill: true
+
+- citation: { title: "A revision of the pycnodont genus Phacodus and the description of a new species, Phacodus arghiusi sp. nov., from the Eocene of the Transylvanian Basin, Romania" }
+  value: { doi: "10.1080/08912963.2025.2535016", volume: "38", issue: "6", pages: "1834-1846" }
+  fill: true
+
+- citation: { title: "A sinemydid turtle from the Jehol Biota provides insights into the basal divergence of crown turtles" }
+  value: { doi: "10.1038/srep16299", volume: "5", issue: "1" }
+  fill: true
+
+- citation: { title: "A six-gene phylogenetic overview of Basidiomycota and allied phyla with estimated divergence times of higher taxa and a phyloproteomics perspective." }
+  value: { doi: "10.1007/s13225-017-0381-5", volume: "84", issue: "1", pages: "43-74" }
+  fill: true
+
+- citation: { title: "A small Cretaceous crocodyliform in a dinosaur nesting ground and the origin of sebecids" }
+  value: { doi: "10.1038/s41598-020-71975-y", volume: "10", issue: "1" }
+  fill: true
+
+- citation: { title: "A tapejarid pterosaur from the Cambridge Greensand (Cretaceous of England), with comments on its neuroanatomy and the biogeography of the group" }
+  value: { doi: "10.1093/zoolinnean/zlag162", volume: "208", issue: "3" }
+  fill: true
+
+- citation: { title: "A taxonomic and phylogenetic review of the anhanguerid pterosaur group Coloborhynchinae and the new clade Tropeognathinae." }
+  value: { doi: "10.4202/app.00751.2020", volume: "65" }
+  fill: true
+
+- citation: { title: "A taxonomic note on the tapejarid pterosaurs from the Pterosaur Graveyard site (Caiuá Group, ?Early Cretaceous of Southern Brazil): evidence for the presence of two species" }
+  value: { doi: "10.1080/08912963.2024.2355664", volume: "37", issue: "5", pages: "1277-1298" }
+  fill: true
+
+- citation: { title: "ADDITION TO ‘THE PHYLOGENETICS OF TELEOSAUROIDEA (CROCODYLOMORPHA; THALATTOSUCHIA) AND IMPLICATIONS FOR THEIR ECOLOGY AND EVOLUTION'" }
+  value: { doi: "10.11646/bpn.1.1.1", volume: "1", issue: "1", pages: "1-7" }
+  fill: true
+
+- citation: { title: "Additional molecular support for the new chordate phylogeny." }
+  value: { doi: "10.1002/dvg.20450", volume: "46", issue: "11", pages: "592-604" }
+  fill: true
+
+- citation: { title: "Adynomosaurus arcanus, a new lambeosaurine dinosaur from the Late Cretaceous Ibero-Armorican Island of the European Archipelago" }
+  value: { doi: "10.1016/j.cretres.2018.12.002", volume: "96", pages: "19-37" }
+  fill: true
+
+- citation: { title: "An Examination of the Relationships Between Extant Dolomena Wenz, 1940, Doxander Wenz, 1940, Mirabilistrombus Kronenberg, 1998, Neodilatilabrum Dekkers, 2008 and Labiostrombus Oostingh, 1925 (Stromboidea: Neostromboidae: Strombidae)" }
+  value: { doi: "10.54173/f521039", volume: "52", issue: "1", pages: "39-59" }
+  fill: true
+
+- citation: { title: "An exceptionally preserved three-dimensional armored dinosaur reveals insights into coloration and Cretaceous predator-prey dynamics" }
+  value: { doi: "10.1016/j.cub.2017.06.071", volume: "27", issue: "16", pages: "2514-2521.e3" }
+  fill: true
+
+- citation: { title: "An overview of the appendicular skeletal anatomy of South American titanosaurian sauropods, with definition of a newly recognized clade" }
+  value: { doi: "10.1590/0001-3765201920180374", volume: "91", issue: "suppl 2" }
+  fill: true
+
+- citation: { title: "An unexpected early rhabdodontid from Europe (Lower Cretaceous of Salas de los Infantes, Burgos Province, Spain) and a re-examination of Basal Iguanodontian Relationships" }
+  value: { doi: "10.1371/journal.pone.0156251", volume: "11", issue: "6", pages: "e0156251" }
+  fill: true
+
+- citation: { title: "An unusual ‘shovel-billed’ dinosaur with trophic specializations from the early Campanian of Trans-Pecos Texas, and the ancestral hadrosaurian crest" }
+  value: { doi: "10.1080/14772019.2019.1625078", volume: "18", issue: "6", pages: "461-498" }
+  fill: true
+
+- citation: { title: "Ankylosaurian dinosaur palaeoenvironmental associations were influenced by extirpation, sea-level fluctuation, and geodispersal" }
+  value: { doi: "10.1016/j.palaeo.2016.02.033", volume: "449", pages: "289-299" }
+  fill: true
+
+- citation: { title: "Are mitochondrial genes useful for the analysis of monocot relationships?" }
+  value: { doi: "10.2307/25065681", volume: "55", issue: "4", pages: "857-870" }
+  fill: true
+
+- citation: { title: "Are the ICZN and PhyloCode that incompatible? A summary of the shifts in Stromboidean taxonomy and the definition of two new subfamilies in Stromboidae (Mollusca, Neostromboidae)" }
+  value: { doi: "10.54173/f531044", volume: "53", issue: "1", pages: "44-51" }
+  fill: true
+
+- citation: { title: "Asmodochelys parhami, a new fossil marine turtle from the Campanian Demopolis Chalk and the stratigraphic congruence of competing marine turtle phylogenies" }
+  value: { doi: "10.1098/rsos.191950", volume: "6", issue: "12", pages: "191950" }
+  fill: true
+
+- citation: { title: "Assembling the fungal tree of life: progress, classification, and evolution of subcellular traits." }
+  value: { doi: "10.3732/ajb.91.10.1446", volume: "91", issue: "10", pages: "1446-1480" }
+  fill: true
+
+- citation: { title: "Azhdarchid pterosaur diversity in the Bayanshiree Formation, Upper Cretaceous of the Gobi Desert, Mongolia" }
+  value: { doi: "10.7717/peerj.19711", volume: "13", pages: "e19711" }
+  fill: true
+
+- citation: { title: "Baron et al. reply" }
+  value: { doi: "10.1038/nature24012", volume: "551", issue: "7678", pages: "E4-E5" }
+  fill: true
+
+- citation: { title: "Bilaterian phylogeny based on analyses of a region of the sodium-potassium ATPase α-subunit gene." }
+  value: { doi: "10.1007/s00239-003-2548-9", volume: "58", issue: "3", pages: "252-268" }
+  fill: true
+
+- citation: { title: "Bonapartesaurus rionegrensis, a new hadrosaurine dinosaur from South America: implications for phylogenetic and biogeographic relations with North America" }
+  value: { doi: "10.1080/02724634.2017.1289381", volume: "37", issue: "2", pages: "e1289381" }
+  fill: true
+
+- citation: { title: "Chloroplast phylogenomic analyses reveal the deepest-branching lineage of the Chlorophyta, Palmophyllophyceae class. nov." }
+  value: { doi: "10.1038/srep25367", volume: "6", issue: "1" }
+  fill: true
+
+- citation: { title: "Comparative analysis of 343 plastid genomes of Solanum section Petota: Insights into potato diversity, phylogeny, and species discrimination." }
+  value: { doi: "10.1111/jse.12898", volume: "61", issue: "4", pages: "599-612" }
+  fill: true
+
+- citation: { title: "Comparative and phylogenomic plastome analysis of the Physalideae tribe (Solanaceae)" }
+  value: { doi: "10.1007/s00606-025-01939-0", volume: "311", issue: "2" }
+  fill: true
+
+- citation: { title: "Comparative genomics of early-diverging mushroom-forming fungi provides insights into the origins of lignocellulose decay capabilities." }
+  value: { doi: "10.1093/molbev/msv337", volume: "33", issue: "4", pages: "959-970" }
+  fill: true
+
+- citation: { title: "Cranial osteology and phylogenetic position of the theropod dinosaur Proceratosaurus bradleyi (Woodward, 1910) from the Middle Jurassic of England" }
+  value: { doi: "10.1111/j.1096-3642.2009.00591.x", volume: "158", issue: "1", pages: "155-195" }
+  fill: true
+
+- citation: { title: "Cranial osteology and phylogenetic relationships of Hamadasuchus rebouli (Crocody- liformes: Mesoeucrocodylia) from the Cretaceous of Morocco" }
+  value: { doi: "10.1111/j.1096-3642.2007.00271.x", volume: "149", issue: "4", pages: "533-567" }
+  fill: true
+
+- citation: { title: "Cranial osteology and phylogenetic relationships of Hamadasuchus rebouli (Crocodyliformes: Mesoeucrocodylia) from the Cretaceous of Morocco" }
+  value: { doi: "10.1111/j.1096-3642.2007.00271.x", volume: "149", issue: "4", pages: "533-567" }
+  fill: true
+
+- citation: { title: "Cranial variation and systematics of Foraminacephale brevis gen. nov. and the diversity of pachycephalosaurid dinosaurs (Ornithischia: Cerapoda) in the Belly River Group of Alberta, Canada" }
+  value: { doi: "10.1111/zoj.12465" }
+  fill: true
+
+- citation: { title: "Craniofacial form and function in Metriorhynchidae (Crocodylomorpha: Thalattosuchia): modelling phenotypic evolution with maximum likelihood methods" }
+  value: { doi: "10.1098/rsbl.2011.0357", volume: "7", issue: "6", pages: "913-916" }
+  fill: true
+
+- citation: { title: "Cretaceous Crocodyliforms from the Sahara" }
+  value: { doi: "10.3897/zookeys.28.325", volume: "28", pages: "1-143" }
+  fill: true
+
+- citation: { title: "Data reassessment in a phylogenetic context gives insight into chromosomal evolution in the giant genus Solanum (Solanaceae)" }
+  value: { doi: "10.1080/14772000.2018.1431320", volume: "16", issue: "4", pages: "397-416" }
+  fill: true
+
+- citation: { title: "Dating the origin and diversification of Pan-Chelidae (Testudines, Pleurodira) under multiple molecular clock approaches" }
+  value: { doi: "10.1163/18759866-20191419", volume: "89", issue: "2", pages: "146-174" }
+  fill: true
+
+- citation: { title: "Discovery of novel plastid phenylalanine (trnF) pseudogenes defines a distinctive clade in Solanaceae" }
+  value: { doi: "10.1186/2193-1801-2-459", volume: "2", issue: "1" }
+  fill: true
+
+- citation: { title: "Diversity, Relationships, and Biogeography of the Lambeosaurine Dinosaurs from the European Archipelago, with Description of the New Aralosaurin Canardia garonnensis" }
+  value: { doi: "10.1371/journal.pone.0069835", volume: "8", issue: "7", pages: "e69835" }
+  fill: true
+
+- citation: { title: "Eggshell palaeogenomics: Palaeognath evolutionary history revealed through ancient nuclear and mitochondrial DNA from Madagascan elephant bird (Aepyornis sp.) eggshell." }
+  value: { doi: "10.1016/j.ympev.2017.01.005", volume: "109", pages: "151-163" }
+  fill: true
+
+- citation: { title: "Enigmatic dinosaur precursors bridge the gap to the origin of Pterosauria" }
+  value: { doi: "10.1038/s41586-020-3011-4", volume: "588", issue: "7838", pages: "445-449" }
+  fill: true
+
+- citation: { title: "Evolution of a charismatic neotropical clade: Molecular phylogeny of Tabebuia s. l., Crescentieae, and allied genera (Bignoniaceae)." }
+  value: { doi: "10.1600/036364407782250553", volume: "32", issue: "3", pages: "650-659" }
+  fill: true
+
+- citation: { title: "Evolution of terrestrial birds in three continents: biogeography and parallel radiations" }
+  value: { doi: "10.1111/j.1365-2699.2011.02650.x", volume: "39", issue: "5", pages: "813-824" }
+  fill: true
+
+- citation: { title: "Evolution of the major moss lineages: phylogenetic analyses based on multiple gene sequences and morphology." }
+  value: { doi: "10.1639/0007-2745(2000)103[0187:eotmml]2.0.co;2", volume: "103", issue: "2", pages: "187-211" }
+  fill: true
+
+- citation: { title: "Evolution of the side-necked turtles: the families Bothremydidae, Euraxemydidae, and Araripemydidae" }
+  value: { doi: "10.1206/0003-0090(2006)300[1:eotstt]2.0.co;2", volume: "300", pages: "1-698" }
+  fill: true
+
+- citation: { title: "ew evidence from the Palaeocene of Patagonia (Argentina) on the evolution and palaeo-biogeography of Meiolaniformes (Testudinata, new taxon name)." }
+  value: { doi: "10.1080/14772019.2012.708674", volume: "11", issue: "7", pages: "835-852" }
+  fill: true
+
+- citation: { title: "Higher-order phylogeny of modern birds (Theropoda, Aves: Neornithes) based on comparative anatomy. II. Analysis and discussion" }
+  value: { doi: "10.1111/j.1096-3642.2006.00293.x", volume: "149", issue: "1", pages: "1-95" }
+  fill: true
+
+- citation: { title: "Incomplete lineage sorting and hybridization underlie tree discordance in Petunia and related genera (Petunieae, Solanaceae)" }
+  value: { doi: "10.1016/j.ympev.2024.108136", volume: "198", pages: "108136" }
+  fill: true
+
+- citation: { title: "Integrated fossil and molecular data reconstruct bat echolocation." }
+  value: { doi: "10.1073/pnas.111551998", volume: "98", issue: "11", pages: "6241-6246" }
+  fill: true
+
+- citation: { title: "Investigating the evolution of Lantaneae (Verbenaceae) using multiple loci." }
+  value: { doi: "10.1111/j.1095-8339.2012.01305.x", volume: "171", issue: "1", pages: "103-119" }
+  fill: true
+
+- citation: { title: "Juvenile specimen of Megaraptor (Dinosauria, Theropoda) sheds light about tyrannosauroid radiation" }
+  value: { doi: "10.1016/j.cretres.2014.04.007", volume: "51", pages: "35-55" }
+  fill: true
+
+- citation: { title: "Marine reptiles (Thalattosuchia) from the Early Jurassic of Lombardy (northern Italy)" }
+  value: { doi: "10.1016/j.geobios.2005.01.001", volume: "39", issue: "3", pages: "346-354" }
+  fill: true
+
+- citation: { title: "Mesozoic retroposons reveal parrots as the closest living relatives of passerine birds" }
+  value: { doi: "10.1038/ncomms1448", volume: "2", issue: "1" }
+  fill: true
+
+- citation: { title: "Metaves, Mirandornithes, Strisores and other novelties – a critical review of the higher-level phylogeny of neornithine birds" }
+  value: { doi: "10.1111/j.1439-0469.2010.00586.x", volume: "49", issue: "1", pages: "58-76" }
+  fill: true
+
+- citation: { title: "MicroRNAs support a turtle + lizard clade" }
+  value: { doi: "10.1098/rsbl.2011.0477", volume: "8", issue: "1", pages: "104-107" }
+  fill: true
+
+- citation: { title: "Middle Jurassic turtles from the Sichuan Basin, China: a review." }
+  value: { doi: "10.1017/s0016756811000859", volume: "149", issue: "4", pages: "675-695" }
+  fill: true
+
+- citation: { title: "Molecular phylogeny of Hemichordata, with updated status of deep-sea enteropneusts." }
+  value: { doi: "10.1016/j.ympev.2009.03.027", volume: "52", issue: "1", pages: "17-24" }
+  fill: true
+
+- citation: { title: "Nanotyrannus and Tyrannosaurus coexisted at the close of the Cretaceous" }
+  value: { doi: "10.1038/s41586-025-09801-6", volume: "648", issue: "8093", pages: "357-367" }
+  fill: true
+
+- citation: { title: "New anatomical information on Araripesuchus buitre- raensis with implications for the systematics of Uruguaysuchidae (Crocodyliforms, Notosuchia)" }
+  value: { doi: "10.1016/j.cretres.2020.104494", volume: "113", pages: "104494" }
+  fill: true
+
+- citation: { title: "New anatomical information on Araripesuchus buitreraensis with implications for the systematics of Uruguaysuchidae (Crocodyliforms, Notosuchia)" }
+  value: { doi: "10.1016/j.cretres.2020.104494", volume: "113", pages: "104494" }
+  fill: true
+
+- citation: { title: "New data on the diversity and abundance of small-bodied ornithopods (Dinosauria, Ornithischia) from the Belly River Group (Campanian) of Alberta" }
+  value: { doi: "10.1080/02724634.2013.746229", volume: "33", issue: "3", pages: "495-520" }
+  fill: true
+
+- citation: { title: "New lower jaw and teeth referred to Maxakalisaurus topai (Titanosauria: Aeolosaurini) and their implications for the phylogeny of titanosaurid sauropods" }
+  value: { doi: "10.7717/peerj.2054", volume: "4", pages: "e2054" }
+  fill: true
+
+- citation: { title: "New material and systematic re-evaluation of Medusaceratops lokii (Dinosauria, Ceratopsidae) from the Judith River Formation (Campanian, Montana)" }
+  value: { doi: "10.1017/jpa.2017.62", volume: "92", issue: "2", pages: "272-288" }
+  fill: true
+
+- citation: { title: "New material of Pepesuchus (Crocodyliformes; Mesoeucrocodylia) from the Bauru Group: implications about its phylogeny and the age of the Adamantina Formation" }
+  value: { doi: "10.1093/zoolinnean/zly037", volume: "185", issue: "2", pages: "312-334" }
+  fill: true
+
+- citation: { title: "New Patagonian baurusuchids (Crocodylomorpha; Notosuchia) from the Bajo de la Carpa Formation (Upper Cretaceous; Neuquén, Argentina): New evidences of the early sebecosuchian diversification in Gondwana" }
+  value: { doi: "10.1016/j.crpv.2018.02.002", volume: "17", issue: "8", pages: "504-521" }
+  fill: true
+
+- citation: { title: "New Patagonian baurusuchids (Crocodylormorpha; Notosuchia) from the Bajo de la Carpa Formation (Upper Cretaceous; Neuquén, Argentina): New evidences of the early sebecosuchian diversification in Gondwana" }
+  value: { doi: "10.1016/j.crpv.2018.02.002", volume: "17", issue: "8", pages: "504-521" }
+  fill: true
+
+- citation: { title: "New remains and new insights on the Gondwanan meiolaniform turtle _Chubutemys copelloi_ from the Lower Cretaceous of Patagonia, Argentina" }
+  value: { doi: "10.1016/j.gr.2013.08.016", volume: "27", issue: "3", pages: "978-994" }
+  fill: true
+
+- citation: { title: "New small-bodied ornithopods (Dinosauria, Neornithischia) from the Early Cretaceous Wonthaggi Formation (Strzelecki Group) of the Australian-Antarctic rift system, with revision of Qantassaurus intrepidus Rich and Vickers- Rich, 1999" }
+  value: { doi: "10.1017/jpa.2018.95", volume: "93", issue: "3", pages: "543-584" }
+  fill: true
+
+- citation: { title: "New small-bodied ornithopods (Dinosauria, Neornithischia) from the Early Cretaceous Wonthaggi Formation (Strzelecki Group) of the Australian-Antarctic rift system, with revision of Qantassaurus intrepidus Rich and Vickers-Rich, 1999" }
+  value: { doi: "10.1017/jpa.2018.95", volume: "93", issue: "3", pages: "543-584" }
+  fill: true
+
+- citation: { title: "New systematic and phylogenetic data about the early Barremian Iguanodon galvensis (Ornithopoda: Iguanodontoidea) from Spain" }
+  value: { doi: "10.1080/08912963.2017.1287179", volume: "30", issue: "4", pages: "437-474" }
+  fill: true
+
+- citation: { title: "New teleostean fishes from the Jurassic of southern Germany and the systematic problems concerning the ‘pholidophorforms’." }
+  value: { doi: "10.1007/bf02987957", volume: "74", issue: "1-2", pages: "113-143" }
+  fill: true
+
+- citation: { title: "New unadorned hadrosaurine hadrosaurid (Dinosauria, Ornithopoda) from the Campanian of North America" }
+  value: { doi: "10.1080/02724634.2011.577854", volume: "31", issue: "4", pages: "798-811" }
+  fill: true
+
+- citation: { title: "Newly resolved relationships in an early land plant lineage: Bryophyta class Sphagnopsida (peat mosses)" }
+  value: { doi: "10.3732/ajb.1000055", volume: "97", issue: "9", pages: "1511-1531" }
+  fill: true
+
+- citation: { title: "Non-dinosaurian dinosauromorphs from the Chinle Formation (Upper Triassic) of the Eagle Basin, northern Colorado: Dromomeron romeri (Lagerpetidae) and a new taxon, Kwanasaurus williamparkeri (Silesauridae)" }
+  value: { doi: "10.7717/peerj.7551", volume: "7", pages: "e7551" }
+  fill: true
+
+- citation: { title: "Nuevos materiales de titanosaurios (Sauropoda) en el Cretácico Superior de Mato Grosso, Brasil" }
+  value: { doi: "10.4072/rbp.2004.3.04", volume: "7", issue: "3", pages: "329-336" }
+  fill: true
+
+- citation: { title: "Oldest known marine turtle? A new protostegid from the Lower Cretaceous of Colombia" }
+  value: { doi: "10.5070/p9321028615", volume: "32", issue: "1" }
+  fill: true
+
+- citation: { title: "On a new crested pterodactyloid from the Early Cretaceous of the Iberian Peninsula and the radiation of the clade Anhangueria." }
+  value: { doi: "10.1038/s41598-019-41280-4", volume: "9", issue: "1" }
+  fill: true
+
+- citation: { title: "On Targaryendraco wiedenrothi gen. nov. (Pterodactyloidea, Pteranodontoidea, Lanceodontia) and recognition of a new cosmopolitan lineage of Cretaceous toothed pterodactyloids." }
+  value: { doi: "10.1080/08912963.2019.1690482", volume: "33", issue: "8", pages: "1266-1280" }
+  fill: true
+
+- citation: { title: "On the history, osteology, and systematic position of the Wealden (Hastings group) dinosaur Hypselospinus fittoni (Iguanodontia Styracosterna)" }
+  value: { doi: "10.1111/zoj.12193", volume: "173", issue: "1", pages: "92-189" }
+  fill: true
+
+- citation: { title: "On the pterosaur Aerotitan sudamericanus (Neuquén Basin, Late Cretaceous of Argentina), with comments on azhdarchoid phylogeny and jaw anatomy" }
+  value: { doi: "10.1016/j.cretres.2021.104998", volume: "129", pages: "104998" }
+  fill: true
+
+- citation: { title: "On the pterosaur Aerotitan sudamericanus (Neuquén Basin, Upper Cretaceous of Argentina), with comments on azhdarchoid phylogeny and jaw anatomy" }
+  value: { doi: "10.1016/j.cretres.2021.104998", volume: "129", pages: "104998" }
+  fill: true
+
+- citation: { title: "Ontogeny and variation of the pachycephalosaurine dinosaur Sphaerotholus buchholtzae, and its systematics within the genus" }
+  value: { doi: "10.1093/zoolinnean/zlaa179", volume: "193", issue: "2", pages: "563-601" }
+  fill: true
+
+- citation: { title: "Osteological re-assessment and taxonomic revision of “Tanius laiyangensis” (Ornithischia: Hadrosauroidea) from the Upper Cretaceous of Shandong, China" }
+  value: { doi: "10.1002/ar.24097", volume: "303", issue: "4", pages: "790-800" }
+  fill: true
+
+- citation: { title: "Osteology and phylogeny of Zalmoxes (n. g.), an unusual euornithopod dinosaur from the latest Cretaceous of Romania" }
+  value: { doi: "10.1017/s1477201903001032", volume: "1", issue: "2", pages: "65-123" }
+  fill: true
+
+- citation: { title: "Osteology of the Patagonian ornithopod Talenkauen santacrucensis (Dinosauria, Ornithischia)" }
+  value: { doi: "10.1080/14772019.2019.1582562", volume: "17", issue: "24", pages: "2043-2089" }
+  fill: true
+
+- citation: { title: "Osteology, phylogenetic affinities and taxonomic status of the enigmatic late Maastrichtian ornithopod taxon Orthomerus dolloi (Dinosauria, Ornithischia)" }
+  value: { doi: "10.1016/j.cretres.2019.104334", volume: "108", pages: "104334" }
+  fill: true
+
+- citation: { title: "Ovipositor and mouthparts in a fossil insect support a novel ecological role for early orthopterans in 300 million years old forests" }
+  value: { doi: "10.7554/elife.71006", volume: "10" }
+  fill: true
+
+- citation: { title: "Pachycephalosaurs (Dinosauria: Ornithischia) from the upper Cretaceous (upper Campanian) of New Mexico: a reassessment of Stegoceras novomexicanum" }
+  value: { doi: "10.1016/j.cretres.2016.01.012", volume: "62", pages: "29-43" }
+  fill: true
+
+- citation: { title: "Paleodiversity of Late Cretaceous Ankylosauria from Mexico and their phylogenetic significance" }
+  value: { doi: "10.1007/s13358-018-0153-1", volume: "137", issue: "1", pages: "83-93" }
+  fill: true
+
+- citation: { title: "Pangenome analyses reveal impact of transposable elements and ploidy on evolution of potato species" }
+  value: { doi: "10.1073/pnas.2211117120", volume: "120", issue: "31" }
+  fill: true
+
+- citation: { title: "Pareisactus evrostos, a new basal iguanodontian (Dinosauria: Ornithopoda) from the Upper Cretaceous of southwestern Europe" }
+  value: { doi: "10.11646/zootaxa.4555.2.5", volume: "4555", issue: "2" }
+  fill: true
+
+- citation: { title: "Patterns of divergence in the morphology of ceratopsian dinosaurs: sympatry is not a driver of ornament evolution" }
+  value: { doi: "10.1098/rspb.2018.0312", volume: "285", issue: "1875", pages: "20180312" }
+  fill: true
+
+- citation: { title: "Phylogenetic analysis of Cestrum section Habrothamnus (Solanaceae) based on plastid and nuclear DNA sequences." }
+  value: { doi: "10.1600/036364406779695979", volume: "31", issue: "4", pages: "843-850" }
+  fill: true
+
+- citation: { title: "Phylogenetic definitions for Dipsacales, Adoxaceae, and Caprifoliaceae" }
+  value: { doi: "10.11646/bpn.2.2.2", volume: "2", issue: "2", pages: "11-27" }
+  fill: true
+
+- citation: { title: "Phylogenetic history of Auroraceratops rugosus (Ceratopsia: Ornithischia) from the Lower Cretaceous of Gansu Province, China" }
+  value: { doi: "10.1080/02724634.2018.1509866", volume: "38", issue: "sup1", pages: "117-147" }
+  fill: true
+
+- citation: { title: "Phylogenetic nomenclature of Notosuchia (Crocodylomorpha; Crocodyliformes)" }
+  value: { doi: "10.11646/bpn.1.3.2", volume: "1", issue: "3", pages: "44-82" }
+  fill: true
+
+- citation: { title: "Phylogenetic placement of Triaenophora (formerly Scrophulariaceae) with some implications for the phylogeny of Lamiales." }
+  value: { doi: "10.1002/tax.583005", volume: "58", issue: "3", pages: "749-756" }
+  fill: true
+
+- citation: { title: "Phylogenetic relationships of Mesozoic turtles" }
+  value: { doi: "10.3374/0079-032x(2007)48[3:promt]2.0.co;2", volume: "48", issue: "1", pages: "3-102" }
+  fill: true
+
+- citation: { title: "Phylogenetic study of the order Asterales osing one morphological and three molecular data dets." }
+  value: { doi: "10.1086/374829", volume: "164", issue: "4", pages: "553-578" }
+  fill: true
+
+- citation: { title: "Phylogenomic analyses support the monophyly of Taphrinomycotina, including Schizosaccharomyces fission yeasts." }
+  value: { doi: "10.1093/molbev/msn221", volume: "26", issue: "1", pages: "27-34" }
+  fill: true
+
+- citation: { title: "Phylogenomic discordance suggests polytomies along the backbone of the large genus Solanum (Solanaceae" }
+  value: { doi: "10.1002/ajb2.1827", volume: "109", issue: "4", pages: "580-601" }
+  fill: true
+
+- citation: { title: "Phylogenomic discordance suggests polytomies along the backbone of the large genus Solanum (Solanaceae)" }
+  value: { doi: "10.1002/ajb2.1827", volume: "109", issue: "4", pages: "580-601" }
+  fill: true
+
+- citation: { title: "Phylogenomics and morphology of extinct paleognaths reveal the origin and evolution of the ratites" }
+  value: { doi: "10.1016/j.cub.2016.10.029", volume: "27", issue: "1", pages: "68-77" }
+  fill: true
+
+- citation: { title: "Phylogeny and chromosomal differentiation in Cestreae (Solanaceae)." }
+  value: { doi: "10.1002/tax.70049", volume: "75", issue: "1" }
+  fill: true
+
+- citation: { title: "Phylogeny and phylogenetic nomenclature of Campanulideae based on an expanded sample of genes and taxa." }
+  value: { doi: "10.1600/036364410791638306", volume: "35", issue: "2", pages: "425-441" }
+  fill: true
+
+- citation: { title: "Phylogeny and temporal diversification of the New World pond turtles (Emydidae)" }
+  value: { doi: "10.1016/j.ympev.2016.07.007", volume: "103", pages: "85-97" }
+  fill: true
+
+- citation: { title: "Phylogeny of Isoëtes (Lycopsida): Resolving basal relationships using rbcL sequences." }
+  value: { doi: "10.2307/1554965", volume: "51", issue: "1", pages: "83-89" }
+  fill: true
+
+- citation: { title: "Phylogeny of Lantana, Lippia, and related genera (Lantaneae: Verbenaceae)." }
+  value: { doi: "10.1002/ajb2.1708", volume: "108", issue: "8", pages: "1354-1373" }
+  fill: true
+
+- citation: { title: "Phylogeny of the ankylosaurian dinosaurs (Ornithischia: Thyreophora)" }
+  value: { doi: "10.1080/14772019.2011.569091", volume: "10", issue: "2", pages: "301-312" }
+  fill: true
+
+- citation: { title: "Phylogeny of the moss class Polytrichopsida (BRYOPHYTA): Generic-level structure and incongruent gene trees" }
+  value: { doi: "10.1016/j.ympev.2010.02.004", volume: "55", issue: "2", pages: "381-398" }
+  fill: true
+
+- citation: { title: "Phylogeny of the tribes Juanulloeae and Solandreae (Solanaceae)" }
+  value: { doi: "10.12705/662.6", volume: "66", issue: "2", pages: "379-392" }
+  fill: true
+
+- citation: { title: "Phylogeny, biogeography and diversification patterns of side-necked turtles (Testudines: Pleurodira)." }
+  value: { doi: "10.1098/rsos.171773", volume: "5", issue: "3", pages: "171773" }
+  fill: true
+
+- citation: { title: "Phylogeny, character evolution and biogeography of the genus Sclerophylax (Solanaceae)." }
+  value: { doi: "10.1002/tax.12796", volume: "71", issue: "6", pages: "1251-1267" }
+  fill: true
+
+- citation: { title: "Plastid phylogenomics and biogeography of the medicinal plant lineage Hyoscyameae (Solanaceae)" }
+  value: { doi: "10.1016/j.pld.2021.01.005", volume: "43", issue: "3", pages: "192-197" }
+  fill: true
+
+- citation: { title: "Postcranial anatomy of Jeholosaurus shangyuanensis (Dinosauria, Ornithischia) from the Lower Cretaceous Yixian Formation of China" }
+  value: { doi: "10.1080/02724634.2012.694385", volume: "32", issue: "6", pages: "1370-1395" }
+  fill: true
+
+- citation: { title: "Postcranial anatomy of Sebecus icaeorhinus (Crocodyliformes, Sebecidae) from the Eocene of Patagonia" }
+  value: { doi: "10.1080/02724634.2012.646833", volume: "32", issue: "2", pages: "328-354" }
+  fill: true
+
+- citation: { title: "Postcranial anatomy of Yinlong downsi (Dinosauria: Ceratopsia) from the Upper Jurassic Shishugou Formation of China and the phylogeny of basal ornithischians" }
+  value: { doi: "10.1080/14772019.2017.1369185", volume: "16", issue: "14", pages: "1159-1187" }
+  fill: true
+
+- citation: { title: "Progress and challenges toward developing a phylogeny and classification of the hornworts." }
+  value: { doi: "10.1639/0007-2745(2007)110[214:pactda]2.0.co;2", volume: "110", issue: "2", pages: "214-243" }
+  fill: true
+
+- citation: { title: "Pterosaur phylogeny and comments on the evolutionary history of the group." }
+  value: { doi: "10.1144/gsl.sp.2003.217.01.10", volume: "217", issue: "1", pages: "105-137" }
+  fill: true
+
+- citation: { title: "Re-description of a putative Early Cretaceous “teleosaurid” from France, with implications for the survival of metriorhynchids and teleosaurids across the Jurassic-Cretaceous Boundary" }
+  value: { doi: "10.1016/j.annpal.2014.01.002", volume: "100", issue: "2", pages: "165-174" }
+  fill: true
+
+- citation: { title: "Reanalysis of a dataset refutes claims of anagenesis within Tyrannosaurus-line tyrannosaurines (Theropoda, Tyrannosauridae)." }
+  value: { doi: "10.1016/j.cretres.2023.105780", volume: "155", pages: "105780" }
+  fill: true
+
+- citation: { title: "Reassessment of the enigmatic crocodyliform \"Goniopholis\" paulistanus Roxo, 1936: Historical approach, systematic, and description by new materials" }
+  value: { doi: "10.1371/journal.pone.0199984", volume: "13", issue: "8", pages: "e0199984" }
+  fill: true
+
+- citation: { title: "Reassessment of the enigmatic crocodyliforms “Goniopholis” paulistanus Roxo, 1936: Historical approach, systematic, and description by new materials" }
+  value: { doi: "10.1371/journal.pone.0199984", volume: "13", issue: "8", pages: "e0199984" }
+  fill: true
+
+- citation: { title: "Recognising and defining a new crown clade within STROMBOIDEA Rafinesque, 1815 (MOLLUSCA, GASTROPODA)." }
+  value: { doi: "10.3897/zookeys.867.34381", volume: "867", pages: "1-7" }
+  fill: true
+
+- citation: { title: "Reconstructing the basal angiosperm phylogeny: evaluating information content of the mitochondrial genes." }
+  value: { doi: "10.2307/25065680", volume: "55", issue: "4", pages: "837-856" }
+  fill: true
+
+- citation: { title: "Relationships among wild relatives of the tomato, potato, and pepino." }
+  value: { doi: "10.12705/652.4", volume: "65", issue: "2", pages: "262-276" }
+  fill: true
+
+- citation: { title: "Resolving phylogenetic and classical nomenclature: A Revision of Canarium Schumacher,1817 (Mollusca, Neostromboidae, Strombidae)" }
+  value: { doi: "10.54173/f531026", volume: "53", issue: "1", pages: "26-43" }
+  fill: true
+
+- citation: { title: "Resolving phylogenetic and classical nomenclature: A revision of Seraphsidae Jung, 1974 (Gastropoda: Neostromboidae)" }
+  value: { doi: "10.11646/zootaxa.4990.3.1", volume: "4990", issue: "3", pages: "401-453" }
+  fill: true
+
+- citation: { title: "Resolving the genera Aloysia and Acantholippia within the tribe Lantaneae (Verbenaceae), using chloroplast and nuclear sequence data" }
+  value: { doi: "10.1600/036364414x680816", volume: "39", issue: "2", pages: "644-655" }
+  fill: true
+
+- citation: { title: "Revision of the dinosaur Stegoceras Lambe (Ornithischia, Pachycephalosauridae)" }
+  value: { doi: "10.1671/0272-4634(2003)23[181:rotdsl]2.0.co;2", volume: "23", issue: "1", pages: "181-207" }
+  fill: true
+
+- citation: { title: "Ribosomal RNA phylogeny of bodonid and diplonemid flagellates and the evolution of Euglenozoa." }
+  value: { doi: "10.1111/j.1550-7408.2004.tb00387.x", volume: "51", issue: "4", pages: "402-416" }
+  fill: true
+
+- citation: { title: "Roots of the European Cenozoic ecosystems: lizards from the Paleocene (~MP 5) of Walbeck in Germany" }
+  value: { doi: "10.3897/fr.27.109123", volume: "27", issue: "1", pages: "159-186" }
+  fill: true
+
+- citation: { title: "Seed ferns and the origin of angiosperms." }
+  value: { doi: "10.3159/1095-5674(2006)133[169:sfatoo]2.0.co;2", volume: "133", issue: "1", pages: "169-209" }
+  fill: true
+
+- citation: { title: "Spiclypeus shipporum gen. et sp. nov., a Boldly Audacious New Chasmosaurine Ceratopsid (Dinosauria: Ornithischia) from the Judith River Formation (Upper Cretaceous: Campanian) of Montana, USA" }
+  value: { doi: "10.1371/journal.pone.0154218", volume: "11", issue: "5", pages: "e0154218" }
+  fill: true
+
+- citation: { title: "Supplementary cranial description of the types of Edmontosaurus regalis (Ornithischia: Hadrosauridae), with comments on the phylogenetics and biogeography of Hadrosaurinae" }
+  value: { doi: "10.1371/journal.pone.0175253", volume: "12", issue: "4", pages: "e0175253" }
+  fill: true
+
+- citation: { title: "Systematics and paleobiology of a new articulated axial specimen referred to Iguanodon cf. galvensis (Ornithopoda, Iguanodontoidea)" }
+  value: { doi: "10.1080/02724634.2021.1878202", volume: "40", issue: "6", pages: "e1878202" }
+  fill: true
+
+- citation: { title: "Systematics, phylogeny and palaeobiogeography of the ankylosaurid dinosaurs" }
+  value: { doi: "10.1080/14772019.2015.1059985", volume: "14", issue: "5", pages: "385-444" }
+  fill: true
+
+- citation: { title: "Taxonomic and biogeographic implications of a phylogenetic analysis of the Campanulaceae based on three chloroplast genes." }
+  value: { doi: "10.1002/tax.583003", volume: "58", issue: "3", pages: "715-734" }
+  fill: true
+
+- citation: { title: "Taxonomic review of the Ornithocheirus complex (Pterosauria) from the Cretaceous of England" }
+  value: { doi: "10.3897/zookeys.308.5559", volume: "308", pages: "1-112" }
+  fill: true
+
+- citation: { title: "Taxonomy, morphology, masticatory function and phylogeny of heterodontosaurid dinosaurs" }
+  value: { doi: "10.3897/zookeys.223.2840", volume: "226", pages: "1-225" }
+  fill: true
+
+- citation: { title: "Texacephale langstoni, a new genus of pachycephalosaurid (Dinosauria: Ornithischia) from the upper Campanian Aguja Formation, Southern Texas, USA" }
+  value: { doi: "10.1016/j.cretres.2009.12.002", volume: "31", issue: "2", pages: "274-284" }
+  fill: true
+
+- citation: { title: "The anatomy, paleobiology, and evolutionary relationships of the largest extinct side-necked turtle" }
+  value: { doi: "10.1126/sciadv.aay4593", volume: "6", issue: "7" }
+  fill: true
+
+- citation: { title: "The Ascomycota tree of life: a phylum-wide phylogeny clarifies the origin and evolution of fundamental reproductive and ecological traits." }
+  value: { doi: "10.1093/sysbio/syp020", volume: "58", issue: "2", pages: "224-239" }
+  fill: true
+
+- citation: { title: "The chloroplast genome of Hyoscyamus niger and a phylogenetic study of the tribe Hyoscyameae (Solanaceae)" }
+  value: { doi: "10.1371/journal.pone.0098353", volume: "9", issue: "5", pages: "e98353" }
+  fill: true
+
+- citation: { title: "The complete mitochondrial genome of Pyxicephalus adspersus: high gene rearrangement and phylogenetics of one of the world’s largest frogs" }
+  value: { doi: "10.7717/peerj.7532", volume: "7", pages: "e7532" }
+  fill: true
+
+- citation: { title: "The evolutionary history of ferns inferred from 25 low-copy nuclear genes." }
+  value: { doi: "10.3732/ajb.1500089", volume: "102", issue: "7", pages: "1089-1107" }
+  fill: true
+
+- citation: { title: "The first duckbill dinosaur (Hadrosauridae: Lambeosaurinae) from Africa and the role of oceanic dispersal in dinosaur biogeography" }
+  value: { doi: "10.1016/j.cretres.2020.104678", volume: "120", pages: "104678" }
+  fill: true
+
+- citation: { title: "The first South American sandownid turtle from the Lower Cretaceous of Colombia" }
+  value: { doi: "10.7717/peerj.1431", volume: "3", pages: "e1431" }
+  fill: true
+
+- citation: { title: "The genome of the ctenophore Mnemiopsis leidyi and its implications for cell type evolution." }
+  value: { doi: "10.1126/science.1242592", volume: "342", issue: "6164" }
+  fill: true
+
+- citation: { title: "The interplay of past diversification and evolutionary isolation with present imperilment across the amphibian tree of life" }
+  value: { doi: "10.1038/s41559-018-0515-5", volume: "2", issue: "5", pages: "850-858" }
+  fill: true
+
+- citation: { title: "The longirostrine crocodyliforms from Bolivia and their evolution through the Cretaceous–Palaeogene boundary." }
+  value: { doi: "10.1093/zoolinnean/zlaa081", volume: "192", issue: "2", pages: "475-509" }
+  fill: true
+
+- citation: { title: "The most basal ankylosaurine dinosaur from the Albian-Cenomanian of China, with implications for the evolution of the tail club" }
+  value: { doi: "10.1038/s41598-018-21924-7", volume: "8", issue: "1" }
+  fill: true
+
+- citation: { title: "The oldest articulated osteichthyan reveals mosaic gnathostome characters." }
+  value: { doi: "10.1038/nature07855", volume: "458", issue: "7237", pages: "469-474" }
+  fill: true
+
+- citation: { title: "The oldest centrosaurine: a new ceratopsid dinosaur (Dinosauria: Ceratopsidae) from the Allison Member of the Menefee Formation (Upper Cretaceous, early Campanian), Northwestern New Mexico, USA" }
+  value: { doi: "10.1007/s12542-021-00555-w", volume: "95", issue: "2", pages: "291-335" }
+  fill: true
+
+- citation: { title: "The oldest durophagous teleosauroid (Crocodylomorpha, Thalattosuchia) from the lower Bathonian of central High Atlas, Morocco." }
+  value: { doi: "10.1111/pala.12262", volume: "59", issue: "6", pages: "863-876" }
+  fill: true
+
+- citation: { title: "The oldest known metriorhynchid crocodylian from the Middle Jurassic of North-eastern Italy: Neptunidraco ammoniticus gen. et sp. nov." }
+  value: { doi: "10.1016/j.gr.2010.07.007", volume: "19", issue: "2", pages: "550-565" }
+  fill: true
+
+- citation: { title: "The oldest North American pachycephalosaurid and the hidden diversity of small-bodied ornithischian dinosaurs" }
+  value: { doi: "10.1038/ncomms2749", volume: "4", issue: "1" }
+  fill: true
+
+- citation: { title: "The origin and early evolution of dinosaurs" }
+  value: { doi: "10.1111/j.1469-185x.2009.00094.x", volume: "85", issue: "1", pages: "55-110" }
+  fill: true
+
+- citation: { title: "The osteology of Haya griva (Dinosauria: Ornithischia) from the Late Cretaceous of Mongolia" }
+  value: { doi: "10.1206/0003-0090.445.1.1", volume: "445", issue: "1", pages: "1-112" }
+  fill: true
+
+- citation: { title: "The phagotrophic origin of eukaryotes and phylogenetic classification of Protozoa." }
+  value: { doi: "10.1099/00207713-52-2-297", volume: "52", issue: "2", pages: "297-354" }
+  fill: true
+
+- citation: { title: "The phylogenetic position and diversity of the enigmatic mongrel frog Nothophryne Poynton, 1963 (Amphibia, Anura)" }
+  value: { doi: "10.1016/j.ympev.2016.03.021", volume: "99", pages: "89-102" }
+  fill: true
+
+- citation: { title: "The postcranial anatomy of Yacarerani boliviensis and the phylogenetic significance of the notosuchian postcranial skeleton" }
+  value: { doi: "10.1080/02724634.2014.995187", volume: "35", issue: "6" }
+  fill: true
+
+- citation: { title: "The systematic relationships and biogeographic history of ornithischian dinosaurs" }
+  value: { doi: "10.7717/peerj.1523", volume: "3", pages: "e1523" }
+  fill: true
+
+- citation: { title: "THREE NEW MIOCENE SPECIES OF MUSKY RAT-KANGAROOS (HYPSIPRYMNODONTIDAE, MACROPODOIDEA): DESCRIPTION, PHYLOGENETICS, AND PALEOECOLOGY" }
+  value: { doi: "10.1080/02724634.2013.812098", volume: "34", issue: "2", pages: "383-396" }
+  fill: true
+
+- citation: { title: "Time for a change." }
+  value: { doi: "10.1038/441289a", volume: "441", issue: "7091", pages: "289-289" }
+  fill: true
+
+- citation: { title: "Titanoceratops ouranos, a giant horned dinosaur from the late Campanian of New Mexico" }
+  value: { doi: "10.1016/j.cretres.2010.12.007", volume: "32", issue: "3", pages: "264-276" }
+  fill: true
+
+- citation: { title: "Total evidence analysis and body size evolution of extant and extinct tortoises (Testudines: Cryptodira: Pan‐Testudinidae)" }
+  value: { doi: "10.1111/cla.12227", volume: "34", issue: "6", pages: "652-683" }
+  fill: true
+
+- citation: { title: "Towards a phylogenetic nomenclature of Tracheophyta." }
+  value: { doi: "10.1002/tax.563001", volume: "56", issue: "3" }
+  fill: true
+
+- citation: { title: "Towards Resolving the American and West African Strombidae (Mollusca: Gastropoda: Neostromboidae) Using Integrated Taxonomy." }
+  value: { doi: "10.54173/f521003", volume: "52", issue: "1", pages: "3-38" }
+  fill: true
+
+- citation: { title: "Towards understanding the phylogenetic history of Hydrozoa: Hypothesis testing with 18S gene sequence data." }
+  value: { doi: "10.3989/scimar.2000.64s15", volume: "64", issue: "S1", pages: "5-22" }
+  fill: true
+
+- citation: { title: "Transitional evolutionary forms in chasmosaurine ceratopsid dinosaurs: evidence from the Campanian of New Mexico" }
+  value: { doi: "10.7717/peerj.9251", volume: "8", pages: "e9251" }
+  fill: true
+
+- citation: { title: "Uberabasuchus terrificus sp. nov., a New Crocodylormoph from the Bauru Basin (Upper Cretaceous), Brazil" }
+  value: { doi: "10.1016/s1342-937x(05)71079-0", volume: "7", issue: "4", pages: "975-1002" }
+  fill: true
+
+- citation: { title: "Uninterrupted growth in a non-polar hadrosaur explains the gigantism among duck-billed dinosaurs" }
+  value: { doi: "10.1111/pala.12473", volume: "63", issue: "4", pages: "579-599" }
+  fill: true
+
+- citation: { title: "Unraveling the evolutionary history of the liverworts (Marchantiophyta): multiple taxa, genomes and analyses." }
+  value: { doi: "10.1639/0007-2745(2006)109[303:utehot]2.0.co;2", volume: "109", issue: "3", pages: "303-334" }
+  fill: true
+
+- citation: { title: "Xenopus in space and time: Fossils, node calibration, tip-dating, and paleobiogeography" }
+  value: { doi: "10.1159/000438910", volume: "145", issue: "3-4", pages: "283-301" }
+  fill: true
+
+# DOIs that were malformed or conflicting among a work's citations, checked against Crossref
+# (2026-12-05): the DOI whose record has the work's title, on every citation of it.
+
+- citation: { title: "A comprehensive phylogeny of birds (Aves) using targeted next-generation DNA sequencing" }
+  value: { doi: "10.1038/nature15697" }
+  note: "Was 10.1038/nature15697, 10.5281/zenodo.28343."
+
+- citation: { title: "A new Palaeocene crocodylian from southern Argentina sheds light on the early history of caimanines" }
+  value: { doi: "10.1098/rspb.2018.0843" }
+  note: "Was /10.1098/rspb.2018.0843."
+
+- citation: { title: "A new species of Caipirasuchus (Notosuchia, Sphagesauridae) from the Late Cretaceous of Brazil and the evolutionary history of Sphagesauria" }
+  value: { doi: "10.1080/14772019.2021.1888815" }
+  note: "Was 10.1080/14772019.2021.1888815, doi:10.1080/14772019.2021.1888815."
+
+- citation: { title: "A new Tithonian ophthalmosaurid ichthyosaur from Coahuila in northeastern Mexico" }
+  value: { doi: "10.1080/03115518.2021.1922755" }
+  note: "Was 0.1080/03115518.2021.1922755, 10.1080/03115518.2021.1922755."
+
+- citation: { title: "A Phylogenetic, Biogeographic, and Taxonomic study of all Extant Species of Anolis (Squamata; Iguanidae)" }
+  value: { doi: "10.1093/sysbio/syx029" }
+  note: "Was DOI:10.1093/sysbio/syx029."
+
+- citation: { title: "A toothed turtle from the Late Jurassic of China and the global biogeographic history of turtles" }
+  value: { doi: "10.1186/s12862-016-0762-5" }
+  note: "Was 10.1186/s12862-016-0762-5, 10.1666/0022-3360(2004)078<0989:DAPFTC>2.0.CO;2."
+
+- citation: { title: "Ancient proteins resolve the evolutionary history of Darwin’s South American ungulates" }
+  value: { doi: "10.1038/nature14249" }
+  note: "Was doi:10.1038/nature14249, www.nature.com/doifinder/10.1038/nature14249."
+
+- citation: { title: "Angiosperm phylogeny inferred from 18S rDNA, rbcL, and atpB sequences." }
+  value: { doi: "10.1111/j.1095-8339.2000.tb01588.x" }
+  note: "Was 10.1111/j.1095-8339.2000.tb01588, 10.1111/j.1095-8339.2000.tb01588.x."
+
+- citation: { title: "Angiosperm phylogeny: 17 genes, 640 taxa" }
+  value: { doi: "10.3732/ajb.1000404" }
+  note: "Was 10.3732/ajb.1000404, Angiosperm phylogeny: 17 genes, 640 taxa."
+
+- citation: { title: "Angiosperm phylogeny: 17-genes, 640 taxa" }
+  value: { doi: "10.3732/ajb.1000404" }
+  note: "Was 10.1111/j.1095-8339.2000.tb01588.x, 10.3732/ajb.1000404."
+
+- citation: { title: "Conflicting results from mitochondrial genomic data challenge current views of Rubiaceae phylogeny." }
+  value: { doi: "10.3732/ajb.1700255" }
+  note: "Was 0.3732/ajb.1700255."
+
+- citation: { title: "Defining the major lineages of red algae (Rhodophyta)." }
+  value: { doi: "10.1111/j.1529-8817.2006.00210.x" }
+  note: "Was 10.1111/j.1529-8817.2006.00210, 10.1111/j.1529-8817.2006.00210.x."
+
+- citation: { title: "Evaluating hypothesis of deuterostome phylogeny and chordate evolution with new LSU and SSU ribosomal DNA data." }
+  value: { doi: "10.1093/oxfordjournals.molbev.a004134" }
+  note: "Was 10.1093, 10.1093/oxfordjournals.molbev.a004134."
+
+- citation: { title: "Heads and tails: a chordate phylogeny." }
+  value: { doi: "10.1111/j.1096-0031.1986.tb00462.x" }
+  note: "Was 10.1093/icb/22.2.241, 10.1111/j.1096-0031.1986.tb00462."
+
+- citation: { title: "Horsetails are the sister group to all other monilophytes and Marattiales are sister to leptosporangiate ferns." }
+  value: { doi: "10.1016/j.ympev.2015.05.008" }
+  note: "Was 0.1016/j.ympev.2015.05.008."
+
+- citation: { title: "Impact of increased character sampling on the phylogeny of Cetartiodactyla (Mammalia): combined analysis including fossils." }
+  value: { doi: "10.1111/j.1096-0031.2007.00187.x" }
+  note: "Was /10.1111/j.1096-0031.2007.00187.x."
+
+- citation: { title: "Mitogenome of the Extinct Desert ‘Rat-Kangaroo’ Times the Adaptation to Aridity in Macropodoids" }
+  value: { doi: "10.1038/s41598-022-09568-0" }
+  note: "Was 10.1038/s41598-022-09568-0, 10.21203/rs.3.rs-1065679/v1."
+
+- citation: { title: "More characters or more taxa for a robust phylogeny - Case study from the coffee family (Rubiaceae)." }
+  value: { doi: "10.1080/106351599260085" }
+  note: "Was 0.1080/106351599260085."
+
+- citation: { title: "Nematode small subunit phylogeny correlates with alignment parameters." }
+  value: { doi: "10.1080/10635150601089001" }
+  note: "Was 0.1080/10635150601089001."
+
+- citation: { title: "Phylogenetic systematics of Quetzalcoatlus (Pterosauria: Azhdarchidae)" }
+  value: { doi: "10.1080/02724634.2020.1801703" }
+  note: "Was 10.1080/02724634.2020.1801703, 10.1080/02724634.2021.1907587."
+
+- citation: { title: "Phylogenomics places orphan protistan lineages in a novel eukaryotic super-group." }
+  value: { doi: "10.1093/gbe/evy014" }
+  note: "Was 0.1093/gbe/evy014."
+
+- citation: { title: "Phylogeny of the Ichthyopterygia" }
+  value: { doi: "10.1080/02724634.1999.10011160" }
+  note: "Was 0.1080/02724634.1999.10011160."
+
+- citation: { title: "Phylogeny of Trichoptera (caddisflies): Characterization of signal and noise within multiple datasets." }
+  value: { doi: "10.1080/106351501753462812" }
+  note: "Was 0.1080/106351501753462812."
+
+- citation: { title: "Reassessment of Aeolosaurus maximus, a titanosaur dinosaur from the Late Cretaceous of Southeastern Brazil." }
+  value: { doi: "10.1080/08912963.2021.1920016" }
+  note: "Was 0.1080/08912963.2021.1920016, 10.1080/08912963.2021.1920016."
+
+- citation: { title: "Redescription and phylogenetic affinities of the caimanine Eocaiman cavernensis (Crocodylia, Alligatoroidea) from the Eocene of Argentina" }
+  value: { doi: "10.1002/spp2.1339" }
+  note: "Was 10.1002/spp2.1339, 10.1002/spp2.1392."
+
+- citation: { title: "Redescription of Gigantspinosaurus sichuanensis (Dinosauria, Stegosauria) from the Late Jurassic of Sichuan, Southwestern China" }
+  value: { doi: "10.1111/1755-6724.13535" }
+  note: "Was . https://doi.org/10.1111/1755-6724.13535, 10.1111/1755-6724.13535."
+
+- citation: { title: "Relationships of Cetacea (Artiodactyla) among mammals: Increased taxon sampling alters interpretations of key fossils and character evolution." }
+  value: { doi: "10.1371/journal.pone.0007062" }
+  note: "Was 10.1371/ journal.pone.0007062, 10.1371/journal.pone.0007062."
+
+- citation: { title: "Resolved phylogenetic relationships in the Ocotea complex (Supraocotea) facilitate phylogenetic classification and studies of character evolution" }
+  value: { doi: "10.1002/ajb2.1632" }
+  note: "Was 10.1002/ajb2.1632, doi:10.1002/ajb2.1632."
+
+- citation: { title: "The earliest angiosperms: evidence from mitochondrial, plastid and nuclear genomes." }
+  value: { doi: "10.1038/46536" }
+  note: "Was 0.1038/46536."
+
+- citation: { title: "The early evolution of archosaurs: relationships and the origin of major clades." }
+  value: { doi: "10.1206/352.1" }
+  note: "Was 10.1206/351.1, 10.1206/352.1."
+
+- citation: { title: "The first notosuchian crocodyliform from the Araçatuba Formation (Bauru Group, Paraná Basin), and diversification of sphagesaurians" }
+  value: { doi: "10.1590/0001-3765202120201591" }
+  note: "Was 10.1590/0001-3765202120201591, doi:10.1080/14772019.2021.1888815."
+
+- citation: { title: "The Fungal Tree of Life: from molecular systematics to genome-scale phylogenies." }
+  value: { doi: "10.1128/microbiolspec.FUNK-0053-2016" }
+  note: "Was doi:10.1128/microbiolspec.FUNK-0053–-2016."
+
+- citation: { title: "The new view of animal phylogeny." }
+  value: { doi: "10.1146/annurev.ecolsys.35.112202.130124" }
+  note: "Was 10.1038/nature16520, 10.1146/annurev.ecolsys.35.112202.130124."
+
+- citation: { title: "The Triassic turtle of Thailand – revision of 'Proganochelys' ruchae" }
+  value: { doi: "10.1371/journal.pone.0316338" }
+  note: "Was 10.1371/journal. pone.0316338, 10.1371/journal.pone.0316338."
+
+# Volumes, issues and pages that differed from the publishers' (Crossref, 2026-12-05): typos,
+# article numbers in the volume field, an issue given as the volume. Matched by DOI.
+
+- citation: { doi: "10.1002/tax.574010" }  # Olmstead 2008
+  value: { volume: "57", pages: "1159-1181" }
+
+- citation: { doi: "10.1371/journal.pone.0021916" }  # Montefeltro 2011
+  value: { volume: "6" }
+
+- citation: { doi: "10.1371/journal.pone.0093105" }  # Pol 2014
+  value: { volume: "9" }
+
+- citation: { doi: "10.1038/nmicrobiol.2016.48" }  # Hug 2016
+  value: { volume: "1", pages: "16048" }
+
+- citation: { doi: "10.3374/014.058.0205" }  # Anquetin 2017
+  value: { pages: "317-369" }
+
+- citation: { doi: "10.1002/dvg.20450" }  # Delsuc 2008
+  value: { pages: "592-604" }
+
+- citation: { doi: "10.1590/0001-3765201920180374" }  # González-Riga 2018
+  value: { volume: "91", issue: "suppl. 2" }
+
+- citation: { doi: "10.1186/2193-1801-2-459" }  # Poczai 2013
+  value: { volume: "2", pages: "459" }
+
+- citation: { doi: "10.1111/j.1365-2699.2011.02650.x" }  # Ericson 2012
+  value: { pages: "813-824" }
+
+- citation: { doi: "10.1206/0003-0090(2006)300[1:eotstt]2.0.co;2" }  # Gaffney 2006
+  value: { pages: "1-698" }
+
+- citation: { doi: "10.1016/j.ympev.2024.108136" }  # Pezzi 2024
+  value: { volume: "198", pages: "108136" }
+
+- citation: { doi: "10.1111/j.1439-0469.2010.00586.x" }  # Mayr 2011
+  value: { pages: "58-76" }
+
+- citation: { doi: "10.4072/rbp.2004.3.04" }  # Franco-Rosas 2004
+  value: { volume: "7" }
+
+- citation: { doi: "10.1073/pnas.2211117120" }  # Bozan 2023
+  value: { volume: "120", pages: "e2211117120" }
+
+- citation: { doi: "10.11646/bpn.2.2.2" }  # Donoghue 2026
+  value: { pages: "11-27" }
+
+- citation: { doi: "10.11646/bpn.1.3.2" }  # Leardi 2024
+  value: { volume: "1" }
+
+- citation: { doi: "10.3374/0079-032x(2007)48[3:promt]2.0.co;2" }  # Joyce 2007
+  value: { pages: "3-102" }
+
+- citation: { doi: "10.1002/ajb2.1827" }  # Gagnon 2022
+  value: { pages: "580-601" }
+
+- citation: { doi: "10.1016/j.ympev.2016.07.007" }  # Spinks 2016
+  value: { pages: "85-97" }
+
+- citation: { doi: "10.1002/ajb2.1708" }  # Lu-Irving 2021
+  value: { volume: "108" }
+
+- citation: { doi: "10.1080/02724634.2012.646833" }  # Pol 2012
+  value: { volume: "32" }
+
+- citation: { doi: "10.1371/journal.pone.0199984" }  # Pinheiro 2018
+  value: { volume: "13" }
+
+- citation: { doi: "10.12705/652.4" }  # Tepe 2016
+  value: { pages: "262-276" }
+
+- citation: { doi: "10.11646/zootaxa.4990.3.1" }  # Maxwell 2021
+  value: { volume: "4990" }
+
+- citation: { doi: "10.1126/sciadv.aay4593" }  # Cadena 2020
+  value: { volume: "6", pages: "eaay4593" }
+
+- citation: { doi: "10.1371/journal.pone.0098353" }  # Sanchez-Puerta 2014
+  value: { volume: "9", issue: "5", pages: "e98353" }
+
+- citation: { doi: "10.7717/peerj.7532" }  # Cai 2019
+  value: { volume: "7", pages: "e7532" }
+
+- citation: { doi: "10.3732/ajb.1500089" }  # Rothfels 2015
+  value: { pages: "1089-1107" }
+
+- citation: { doi: "10.7717/peerj.1431" }  # Cadena 2015
+  value: { volume: "3", pages: "e1431" }
+
+- citation: { doi: "10.1206/0003-0090.445.1.1" }  # Barta 2021
+  value: { pages: "1-112" }
+
+- citation: { doi: "10.1016/s1342-937x(05)71079-0" }  # Carvalho 2004
+  value: { volume: "7" }
+
+# Articles cited without a date, matched on Crossref by title and first author (2026-12-05).
+# Only the gaps are filled (fill: true): DOI, year, volume, issue and pages.
+
+- citation: { title: "A Comprehensive Phylogenetic Analysis on Early Ornithischian Evolution" }
+  value: { doi: "10.1080/14772019.2024.2346577", date: "2024", volume: "22", issue: "1" }
+  fill: true
+
+- citation: { title: "A new basal hadrosaurid (Dinosauria: Ornithischia) from the latest Cretaceous Kita-ama Formation in Japan implies the origin of hadrosaurids" }
+  value: { doi: "10.1038/s41598-021-87719-5", date: "2021", volume: "11", issue: "1" }
+  fill: true
+
+- citation: { title: "A new large pachycormiform (Teleosteomorpha: Pachycormiformes) from the Lower Jurassic of Germany, with affinities to the suspension-feeding clade and comments on the gastrointestinal anatomy of pachycormid fishes" }
+  value: { doi: "10.3390/d14121026", date: "2022", volume: "14", issue: "12", pages: "1026" }
+  fill: true
+
+- citation: { title: "A new Neosuchian Crocodyliform from the Lower Cretaceous (Albian-Aptian) Holly Creek Formation of southwest Arkansas and its implications on the relationships of Goniopholididae" }
+  value: { doi: "10.1080/02724634.2025.2536843", date: "2025", volume: "45", issue: "2" }
+  fill: true
+
+- citation: { title: "A new notosuchian crocodyliform from the Early Paleocene of Patagonia and the survival of a large-bodied terrestrial lineage across the K–Pg mass extinction." }
+  value: { doi: "10.1098/rspb.2024.1980", date: "2025", volume: "292", issue: "2043" }
+  fill: true
+
+- citation: { title: "A new phylogeny and phylogenetic classification for Solanaceae" }
+  value: { doi: "10.1002/tax.70129", date: "2026", volume: "75", issue: "2" }
+  fill: true
+
+- citation: { title: "A new pipid from the Cretaceous of Africa (In Becetén, Niger) and early evolution of the Pipidae" }
+  value: { doi: "10.1080/14772019.2023.2266428", date: "2023", volume: "21", issue: "1" }
+  fill: true
+
+- citation: { title: "An Examination of the Relationships Between Extant Dolomena Wenz, 1940, Doxander Wenz, 1940, Mirabilistrombus Kronenberg, 1998, Neodilatilabrum Dekkers, 2008 and Labiostrombus Oostingh, 1925 (Stromboidea: Neostromboidae: Strombidae)" }
+  value: { doi: "10.54173/f521039", date: "2020", volume: "52", issue: "1", pages: "39-59" }
+  fill: true
+
+- citation: { title: "Insights on the dental evolution of walruses based on new fossil specimens from California" }
+  value: { doi: "10.1080/02724634.2020.1833896", date: "2020", volume: "40", issue: "5", pages: "e1833896" }
+  fill: true
+
+- citation: { title: "Middle Jurassic stem hynobiid from China shed new light on the evolution of basal salamanders" }
+  value: { doi: "10.1016/j.isci.2021.102744", date: "2021", volume: "24", issue: "7", pages: "102744" }
+  fill: true
+
+- citation: { title: "Morphological Species Delimitation in the Pacific Pond Turtle (Actinemys): Can Machine Learning Methods Aid in Cryptic Species Identification?" }
+  value: { doi: "10.1093/iob/obae010", date: "2024", volume: "6", issue: "1" }
+  fill: true
+
+- citation: { title: "Notes on the embryology and classification of the animal kingdom; comprising a revision of speculations relative to the origin and significance of the germlayers." }
+  value: { doi: "10.1242/jcs.s2-17.68.399", date: "1877", volume: "S2-17", issue: "68", pages: "399-454" }
+  fill: true
+
+- citation: { title: "On the pterosaur Aerotitan sudamericanus (Neuquén Basin, Late Upper Cretaceous of Argentina), with comments on azhdarchoid phylogeny and jaw anatomy" }
+  value: { doi: "10.1016/j.cretres.2021.104998", date: "2022", volume: "129", pages: "104998" }
+  fill: true
+
+- citation: { title: "Phylogenetic analysis of Bignoniaceae based on the cpDNA gene sequences of rbcL and ndhF." }
+  value: { doi: "10.2307/2666216", date: "1999", volume: "86", issue: "1", pages: "33" }
+  fill: true
+
+- citation: { title: "Phylogenetic classification of living and fossil ray-finned fishes (Actinopterygii)" }
+  value: { doi: "10.3374/014.065.0101", date: "2024", volume: "65", issue: "1" }
+  fill: true
+
+- citation: { title: "Phylogenetic definitions for 25 higher-level clade names of birds" }
+  value: { doi: "10.1016/j.avrs.2022.100027", date: "2022", volume: "13", pages: "100027" }
+  fill: true
+
+- citation: { title: "Phylogenetic inference and peristome evolution in haplolepideous mosses, focusing on Pseudoditrichaceae and Ditrichaceae s. l." }
+  value: { doi: "10.1111/boj.12408", date: "2016", volume: "181", issue: "2", pages: "139-155" }
+  fill: true
+
+- citation: { title: "Phylogenetic taxonomy of wrasses and parrotfishes (Labridae)" }
+  value: { doi: "10.3374/014.066.0201", date: "2025", volume: "66", issue: "2", pages: "263-338" }
+  fill: true
+
+- citation: { title: "The anatomy and classification of the Teleostean fishes of the order Iniomi" }
+  value: { doi: "10.1080/00222931108692913", date: "1911", volume: "7", issue: "37", pages: "120-133" }
+  fill: true
+
+- citation: { title: "The history, systematics, and nomenclature of Thalattosuchia (Archosauria: Crocodylomorpha)" }
+  value: { doi: "10.1093/zoolinnean/zlad165", date: "2024", volume: "200", issue: "2", pages: "547-617" }
+  fill: true
+
+- citation: { title: "The phylogenetic nomenclature of ornithischian dinosaurs" }
+  value: { doi: "10.7717/peerj.12362", date: "2021", volume: "9", pages: "e12362" }
+  fill: true
+
+- citation: { title: "The primary divisions of life: a phylogenomic approach employing composition-heterogeneous methods." }
+  value: { doi: "10.1098/rstb.2009.0034", date: "2009", volume: "364", issue: "1527", pages: "2197-2207" }
+  fill: true
+
+- citation: { title: "The systematics and nomenclature of Tethysuchia (Archosauria, Crocodylomorpha) under the International Code of Phylogenetic Nomenclature" }
+  value: { doi: "10.1093/zoolinnean/zlag045", date: "2026", volume: "206", issue: "4" }
+  fill: true
+
+- citation: { title: "Towards a phylogenetic nomenclature of Tracheophyta." }
+  value: { doi: "10.1002/tax.563001", date: "2007", volume: "56", issue: "3" }
+  fill: true
+
+- citation: { title: "Towards a phylogenetic taxonomy of sturgeons (Acipenseriformes: Acipenseridae)" }
+  value: { doi: "10.3374/014.066.0101", date: "2025", volume: "66", issue: "1", pages: "3-23" }
+  fill: true
+
+- citation: { title: "Transitional evolutionary forms in chasmosaurine ceratopsid dinosaurs: evidence from the Campanian of New Mexico" }
+  value: { doi: "10.7717/peerj.9251", date: "2020", volume: "8", pages: "e9251" }
+  fill: true
+
+# Articles (2000 on) Crossref matched less closely, checked one by one (2026-12-05): the
+# DOI, with the year, journal or volume corrected where ours was wrong, and gaps filled.
+
+- citation: { title: "Reconstructing phylogeny of the hornless rhinoceros Aceratheriinae" }  # Lu 2022
+  value: { date: "2023" }
+
+- citation: { title: "Reconstructing phylogeny of the hornless rhinoceros Aceratheriinae" }
+  value: { doi: "10.3389/fevo.2023.1005126", volume: "11" }
+  fill: true
+
+- citation: { title: "Repeated evolution of a morphological novelty: a phylogenetic analysis of the inflated fruiting calyx in the Physalideae tribe (Solanaceae)" }
+  value: { doi: "10.1002/ajb2.1242", volume: "106", issue: "2", pages: "270-279" }
+  fill: true
+
+- citation: { title: "Whole-genome analyses resolve the phylogeny of flightless birds (Palaeognathae) in the presence of an empirical anomaly zone" }  # Cloutier 2017
+  value: { date: "2019" }
+
+- citation: { title: "Whole-genome analyses resolve the phylogeny of flightless birds (Palaeognathae) in the presence of an empirical anomaly zone" }
+  value: { doi: "10.1093/sysbio/syz019", volume: "68", issue: "6", pages: "937-955" }
+  fill: true
+
+- citation: { title: "Dispersals of Hyoscyameae and Mandragoreae (Solanaceae) from the New World to Eurasia in the early Miocene and their biogeographic diversification within Eurasia" }  # Tu 2020
+  value: { date: "2010" }
+
+- citation: { title: "Dispersals of Hyoscyameae and Mandragoreae (Solanaceae) from the New World to Eurasia in the early Miocene and their biogeographic diversification within Eurasia" }
+  value: { doi: "10.1016/j.ympev.2010.09.007", volume: "57", issue: "3", pages: "1226-1237" }
+  fill: true
+
+- citation: { title: "A previously unrecognized radiation of ranid frogs in Southern Africa revealed by nuclear and mitochondrial DNA sequences" }  # Van der Meijden 2011
+  value: { date: "2005" }
+
+- citation: { title: "A previously unrecognized radiation of ranid frogs in Southern Africa revealed by nuclear and mitochondrial DNA sequences" }
+  value: { doi: "10.1016/j.ympev.2005.05.001", volume: "37", issue: "3", pages: "674-685" }
+  fill: true
+
+- citation: { title: "An updated classification of the Class Magnoliopsida (“Angiospermae”)" }  # Thorne 2012
+  value: { date: "2007", journal: "The Botanical Review" }
+
+- citation: { title: "An updated classification of the Class Magnoliopsida (“Angiospermae”)" }
+  value: { doi: "10.1663/0006-8101(2007)73[67:aucotc]2.0.co;2", volume: "73", issue: "2", pages: "67-181" }
+  fill: true
+
+- citation: { title: "Phylogenetics of Datureae (Solanaceae), including description of the new genus Trompettia and re-circumscription of the tribe" }  # Dupin 2013
+  value: { date: "2018" }
+
+- citation: { title: "Phylogenetics of Datureae (Solanaceae), including description of the new genus Trompettia and re-circumscription of the tribe" }
+  value: { doi: "10.12705/672.6", volume: "67", issue: "2", pages: "359-375" }
+  fill: true
+
+- citation: { title: "A new Paleogene pipid frog from northwestern Patagonia" }  # Baez 2003
+  value: { date: "1998" }
+
+- citation: { title: "A new Paleogene pipid frog from northwestern Patagonia" }
+  value: { doi: "10.1080/02724634.1998.10011078", volume: "18", issue: "3", pages: "511-524" }
+  fill: true
+
+- citation: { title: "A new nanoid-titanosaur from the Upper Cretaceous of Brazil" }  # Navarro 2021
+  value: { date: "2022", volume: "59", journal: "Ameghiniana" }
+
+- citation: { title: "A new nanoid-titanosaur from the Upper Cretaceous of Brazil" }
+  value: { doi: "10.5710/amgh.25.08.2022.3477", issue: "5", pages: "317-354" }
+  fill: true
+
+- citation: { title: "A new leatherback marine turtle from the lower Oligocene of Alabama, USA, and a phylogenetic nomenclature for Dermochelyidae" }
+  value: { doi: "10.18476/pale.v18.a6", volume: "18", issue: "1", pages: "127-149" }
+  fill: true
+
+- citation: { title: "Broad phylogenomic sampling improves resolution of the animal tree of life. Nature 452:745–749." }
+  value: { doi: "10.1038/nature06614", volume: "452", issue: "7188", pages: "745-749" }
+  fill: true
+
+- citation: { title: "Phylogeny of Lantana, Lippia, and related genera (Lantaneae: Verbenaceae). American Journal of Botany" }  # Lu-irving 2021
+  value: { journal: "American Journal of Botany" }
+
+- citation: { title: "Phylogeny of Lantana, Lippia, and related genera (Lantaneae: Verbenaceae). American Journal of Botany" }
+  value: { doi: "10.1002/ajb2.1708", volume: "108", issue: "8", pages: "1354-1373" }
+  fill: true
+
+- citation: { title: "Lower Cretaceous fossils from China shed light on the ancestral body plan of crown softshell turtles" }
+  value: { doi: "10.1038/s41598-017-04101-0", volume: "7", issue: "1" }
+  fill: true
+
+- citation: { title: "Reanalysis of a dataset refutes claims of anagenesis within Tyrannosaurus-line tyrannosaurines" }
+  value: { doi: "10.1016/j.cretres.2023.105780", volume: "155", pages: "105780" }
+  fill: true
+
+- citation: { title: "Tracking ancient polyploids: a retroposon reveals an extinct diploid ancestor in the polyploid ancestry of Belladonna" }
+  value: { doi: "10.1093/molbev/msl099", volume: "23", issue: "12", pages: "2263-2267" }
+  fill: true
+
+- citation: { title: "Phylogenetic systematics of Quetzalcoatlus (Pterosauria: Azhdarchidae)" }
+  value: { doi: "10.1080/02724634.2020.1801703", volume: "41", issue: "sup1", pages: "203-217" }
+  fill: true
+
+- citation: { title: "Pteridosperms are the backbone of seed plant evolution." }
+  value: { doi: "10.3159/1095-5674(2006)133[119:patbos]2.0.co;2", volume: "133", issue: "1", pages: "119-168" }
+  fill: true
+
+- citation: { title: "A molecular phylogeny and classification of the Solanaceae." }
+  value: { doi: "10.1002/tax.574010", volume: "57", issue: "4", pages: "1159-1181" }
+  fill: true
+
+- citation: { title: "A new stem kinosternoid turtle, Lutemys warren gen. and sp. nov., from the Upper Cretaceous (Campanian) Kaiparowits Formation of southern Utah" }  # Lyson 2017
+  value: { volume: "37", pages: "e1390672" }
+
+- citation: { title: "A new stem kinosternoid turtle, Lutemys warren gen. and sp. nov., from the Upper Cretaceous (Campanian) Kaiparowits Formation of southern Utah" }
+  value: { doi: "10.1080/02724634.2017.1390672", issue: "6" }
+  fill: true
+
+# Citations of a work that disagreed with the publisher's volume, issue or pages (Crossref,
+# 2026-12-05). Each corrects only the citations with the wrong value; page ranges within the
+# article are kept.
+
+- citation: { doi: "10.1002/ajb2.1708", pages: "1054-1073" }
+  value: { pages: "1354-1373" }
+
+- citation: { doi: "10.1016/j.cub.2009.02.052", pages: "1-7" }
+  value: { pages: "706-712" }
+
+- citation: { doi: "10.1016/j.cub.2014.03.030", volume: "3" }
+  value: { volume: "24" }
+
+- citation: { doi: "10.1016/j.cub.2014.03.030", volume: "2024" }
+  value: { volume: "24" }
+
+- citation: { doi: "10.1016/j.cub.2014.08.034", volume: "20" }
+  value: { volume: "24" }
+
+- citation: { doi: "10.1016/j.ode.2004.12.002", volume: "4" }
+  value: { volume: "5" }
+
+- citation: { doi: "10.1016/j.ode.2004.12.002", volume: "5(4)" }
+  value: { volume: "5" }
+
+- citation: { doi: "10.1016/j.ympev.2006.11.012", pages: "11-1130" }
+  value: { pages: "1118-1130" }
+
+- citation: { doi: "10.1016/j.ympev.2009.11.017", pages: "The 701-708" }
+  value: { pages: "701-708" }
+
+- citation: { doi: "10.1016/j.ympev.2017.05.008", volume: "11321" }
+  value: { volume: "113" }
+
+- citation: { doi: "10.1017/s1477201904001518", volume: "1" }
+  value: { volume: "3" }
+
+- citation: { doi: "10.1038/nature05110", pages: "818-882" }
+  value: { pages: "818-822" }
+
+- citation: { doi: "10.1038/nature06277", volume: "7172" }
+  value: { volume: "450" }
+
+- citation: { doi: "10.1038/nature15697", volume: "7574" }
+  value: { volume: "526" }
+
+- citation: { doi: "10.1038/nature15697", pages: "pages569–573" }
+  value: { pages: "569-573" }
+
+- citation: { doi: "10.1073/pnas.1206625109", volume: "34" }
+  value: { volume: "109" }
+
+- citation: { doi: "10.1073/pnas.1206625109", volume: "109(34)" }
+  value: { volume: "109" }
+
+- citation: { doi: "10.1073/pnas.2012215118", volume: "116" }
+  value: { volume: "118" }
+
+- citation: { doi: "10.1073/pnas.97.9.4469", volume: "97(9)" }
+  value: { volume: "97" }
+
+- citation: { doi: "10.1093/zoolinnean/zlad165", pages: "1-71" }
+  value: { pages: "547-617" }
+
+- citation: { doi: "10.1111/j.1095-8312.2009.01323.x", volume: "998" }
+  value: { volume: "98" }
+
+- citation: { doi: "10.1111/j.1096-0031.1986.tb00462.x", volume: "3" }
+  value: { volume: "2" }
+
+- citation: { doi: "10.1111/pala.12291", pages: "401–418" }
+  value: { pages: "401-408" }
+
+- citation: { doi: "10.1126/science.1253451", volume: "6215" }
+  value: { volume: "346" }
+
+- citation: { doi: "10.1139/z04-190", volume: "83(1)" }
+  value: { volume: "83" }
+
+- citation: { doi: "10.1139/z04-190", volume: "1" }
+  value: { volume: "83" }
+
+- citation: { doi: "10.1186/1471-2148-9-39", pages: "1-39" }
+  value: { pages: "39" }
+
+- citation: { doi: "10.1371/journal.pone.0007062", pages: "1-14" }
+  value: { pages: "e7062" }
+
+- citation: { doi: "10.1371/journal.pone.0007062", volume: "9" }
+  value: { volume: "4" }
+
+- citation: { doi: "10.1371/journal.pone.0089165", volume: "2" }
+  value: { volume: "9" }
+
+- citation: { doi: "10.1371/journal.pone.0128183", volume: "7" }
+  value: { volume: "10" }
+
+- citation: { doi: "10.2307/2666224", pages: "162-212" }
+  value: { pages: "163-212" }
+
+- citation: { doi: "10.24866/1560-8425/2021-25/9-16", pages: "1-7" }
+  value: { pages: "9-16" }
+
+- citation: { doi: "10.3732/ajb.89.4.677", pages: "677-689" }
+  value: { pages: "677-687" }
+
+- citation: { doi: "10.5642/aliso.20062201.06", pages: "62-74" }
+  value: { pages: "63-75" }
+
+- citation: { doi: "10.7717/peerj.7551", pages: "1-72" }
+  value: { pages: "e7551" }
+
+- citation: { doi: "10.7717/peerj.9808", pages: "157" }
+  value: { pages: "e9808" }
+
+- citation: { doi: "10.11646/zootaxa.4990.3.1", pages: "4001-453" }
+  value: { pages: "401-453" }
+
+- citation: { doi: "10.1016/j.cub.2014.03.030", pages: "1011–106" }
+  value: { pages: "1011-1016" }
+
+- citation: { doi: "10.1146/annurev.ecolsys.35.112202.130124", pages: "229-56" }
+  value: { pages: "229-256" }
+
+# Citations with another work's DOI, or a DOI missing its ending, and other mixed details.
+
+- citation: { doi: "10.1080/02724634.2020.1801703" }
+  value: { journal: "Journal of Vertebrate Paleontology", volume: "41", issue: "sup1", pages: "203-217" }
+  note: "Cited as SVP Memoir 19 or 20, volume 19, 40 or 41, and some with the pages of the memoir's other chapter (46-202)."
+
+- citation: { title: "Untangling the dinosaur family tree" }
+  value: { doi: "10.1038/nature24011" }
+  note: "Langer et al.'s comment, not Baron et al.'s paper."
+
+- citation: { title: "Urochordates are monophyletic within the deuterostomes" }
+  value: { doi: "10.1080/10635150050207384" }
+  note: "Had the DOI of Doyle & Endress (2000)."
+
+- citation: { title: "A new phylogeny of ichthyosaurs (Reptilia: Diapsida)" }
+  value: { doi: "10.1080/14772019.2017.1394922" }
+  note: "Had the DOI of Motani (1999)."
+
+- citation: { title: "Amniote phylogeny and the importance of fossils" }
+  value: { doi: "10.1111/j.1096-0031.1988.tb00514.x", volume: "4", issue: "2" }
+
+- citation: { title: "Interrelationships of the ostariophysan fishes (Teleostei)" }
+  value: { doi: "10.1111/j.1096-3642.1981.tb01575.x" }
+
+- citation: { title: "A review of the lower actinopterygian phylogeny" }
+  value: { doi: "10.1111/j.1096-3642.2005.00181.x" }
+
+- citation: { title: "A review of the lower actinopterygian phylogeny", pages: "551-525" }
+  value: { pages: "511-525" }
+
+- citation: { doi: "10.1139/z04-190", pages: "173-179" }
+  value: { pages: "196-215" }
+
+- citation: { doi: "10.1186/1471-2148-9-61" }
+  value: { volume: "9", pages: "61" }
+
+- citation: { doi: "10.1666/0022-3360(2004)078<0989:dapftc>2.0.co;2", journal: "BMC Evolutionary Biology" }
+  value: { journal: "Journal of Paleontology", volume: "78", pages: "989-1013", date: "2004" }
+  note: "Had the journal, volume and year of a 2016 paper."
+
+- citation: { doi: "10.3732/ajb.1000404", volume: "133" }
+  value: { journal: "American Journal of Botany", volume: "98", pages: "704-730" }
+  note: "Had the volume and pages of Soltis et al. (2000)."
+
+- citation: { doi: "10.1002/tax.563001", pages: "822-646 and E1-E44" }
+  value: { pages: "822-846 and E1-E44" }
+
+- citation: { doi: "10.1002/tax.563001", pages: "822-846 and E-E44" }
+  value: { pages: "822-846 and E1-E44" }
+
+- citation: { doi: "10.1186/s12862-016-0762-5", pages: "238" }
+  value: { pages: "236" }
+
+# The volume and pages some citations of these works lacked, from Crossref.
+
+- citation: { doi: "10.1002/ajb2.16249" }
+  value: { volume: "110", issue: "11" }
+  fill: true
+
+- citation: { doi: "10.1016/j.cub.2014.03.030" }
+  value: { volume: "24", issue: "9", pages: "1011-1016" }
+  fill: true
+
+- citation: { doi: "10.1016/j.cub.2014.08.034" }
+  value: { volume: "24", issue: "20", pages: "2386-2392" }
+  fill: true
+
+- citation: { doi: "10.1016/j.ympev.2013.06.016" }
+  value: { volume: "69", issue: "3", pages: "884-894" }
+  fill: true
+
+- citation: { doi: "10.1038/s41559-022-01801-3" }
+  value: { volume: "6", issue: "8", pages: "1211-1220" }
+  fill: true
+
+- citation: { doi: "10.1038/s41586-021-04147-1" }
+  value: { volume: "600", issue: "7888", pages: "259-263" }
+  fill: true
+
+- citation: { doi: "10.1073/pnas.2012215118" }
+  value: { volume: "118", issue: "7" }
+  fill: true
+
+- citation: { doi: "10.1080/14772019.2021.1888815" }
+  value: { volume: "19", issue: "4", pages: "265-287" }
+  fill: true
+
+- citation: { doi: "10.1093/molbev/msaa191" }
+  value: { volume: "38", issue: "1", pages: "108-127" }
+  fill: true
+
+- citation: { doi: "10.1093/zoolinnean/zlag009" }
+  value: { volume: "206", issue: "2" }
+  fill: true
+
+- citation: { doi: "10.1111/j.1439-0469.2009.00552.x" }
+  value: { volume: "48", issue: "2", pages: "126-137" }
+  fill: true
+
+- citation: { doi: "10.11646/bpn.1.1.2" }
+  value: { volume: "1", issue: "1", pages: "8-28" }
+  fill: true
+
+- citation: { doi: "10.1590/0001-3765202120201591" }
+  value: { volume: "93", issue: "suppl 2" }
+  fill: true
+
+- citation: { doi: "10.24072/pcjournal.620" }
+  value: { volume: "5" }
+  fill: true
+
+- citation: { doi: "10.5642/aliso.20062201.06" }
+  value: { volume: "22", issue: "1", pages: "63-75" }
+  fill: true
+
+- citation: { doi: "10.7717/peerj.9808" }
+  value: { volume: "8", pages: "e9808" }
+  fill: true
+
+- citation: { doi: "10.1002/ajb2.16249" }
+  value: { pages: "e16249" }
+  fill: true
+
+- citation: { doi: "10.1073/pnas.2012215118" }
+  value: { pages: "e2012215118" }
+  fill: true
+
+- citation: { doi: "10.1093/zoolinnean/zlag009" }
+  value: { pages: "zlag009" }
+  fill: true
+
+- citation: { doi: "10.1590/0001-3765202120201591" }
+  value: { pages: "e20201591" }
+  fill: true
+
+- citation: { doi: "10.1002/tax.563001", pages: "822" }
+  value: { pages: "822-846 and E1-E44" }
+
+- citation: { doi: "10.5642/aliso.20062201.02", pages: "3-20" }
+  value: { pages: "3-21" }
+
+- citation: { doi: "10.5642/aliso.20062201.02" }
+  value: { volume: "22" }
+  fill: true
 
 # Governing codes recorded wrongly in the old database: animals under the botanical code (ICBN)
 # and plants, algae and fungi under the zoological code. Preexisting names' codes are corrected

@@ -73,8 +73,11 @@ interface ReferencePhylogenyCorrection {
  * phylogeny, decision), matched by DOI or else by title. A field set to null is removed.
  */
 interface CitationCorrection {
-  citation: { doi?: string; title?: string };
+  /** The work, by DOI or title, and any other fields a citation must have to be corrected. */
+  citation: { doi?: string; title?: string } & Record<string, unknown>;
   value: Record<string, unknown>;
+  /** Only sets the fields a citation lacks, keeping any it has. */
+  fill?: boolean;
   note?: string;
 }
 
@@ -461,15 +464,21 @@ export function correctCitations(
       result.skipped.push(`${where}: ${issues(parsed.error)}`);
       continue;
     }
+    const { doi, title, ...required } = c.citation;
     const matches = (p: Publication) =>
-      c.citation.doi
-        ? p.doi?.toLowerCase() === c.citation.doi.toLowerCase()
-        : titleKey(p.title) === titleKey(c.citation.title);
+      (doi ? p.doi?.toLowerCase() === doi.toLowerCase() : titleKey(p.title) === titleKey(title)) &&
+      Object.entries(required).every(
+        ([key, value]) => String((p as Record<string, unknown>)[key] ?? "") === String(value),
+      );
     let count = 0;
     for (const registration of registrations) {
       for (const p of citationsOf(registration)) {
         if (!matches(p)) continue;
-        Object.assign(p, parsed.data);
+        const fields = p as Record<string, unknown>;
+        for (const [key, value] of Object.entries(parsed.data)) {
+          if (c.fill && fields[key] !== undefined && fields[key] !== "") continue;
+          fields[key] = value;
+        }
         for (const key of removed) delete (p as Record<string, unknown>)[key];
         count++;
       }
