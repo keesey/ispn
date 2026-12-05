@@ -134,8 +134,8 @@ formats, so a mistyped one doesn't stop a draft from saving.
 provision behind each one: errors for what an Article or a mandatory field of Appendix A requires,
 warnings for Recommendations and for things a reviewer should look at. It checks:
 
-- spelling (Art. 17.1), and that a new _Pan-_ name has a crown-based total-clade definition
-  (Arts. 10.3, 10.5);
+- spelling (Art. 17.1), that a new _Pan-_ name has a crown-based total-clade definition
+  (Arts. 10.3, 10.5), and that no _Pan-_ name's definition has a qualifying clause (Art. 10.5);
 - the fields required for each kind of name, specifier, emendation and author;
 - that the specifiers suit the definition type (Arts. 9.5–9.7, 10.4, 11.1, 11.2);
 - non-extant internal specifiers of crown-clade definitions (Art. 9.11);

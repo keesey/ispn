@@ -78,6 +78,15 @@ function checkName(name: CladeName, definition: Definition): Issue[] {
       provision: "Arts. 10.3, 10.5",
     });
   }
+  if (isPan && definition.qualifyingClause?.trim()) {
+    issues.push({
+      severity: "error",
+      path: "definition.qualifyingClause",
+      message:
+        "The definition of a panclade name (Pan-) takes one of the forms of Art. 10.5, which have no qualifying clause.",
+      provision: "Art. 10.5",
+    });
+  }
   if (name.type === "converted") {
     const p = name.preexisting;
     if (!p.code) {

@@ -100,6 +100,7 @@ const SECTIONS = [
       "definition.type",
       "definition.typeDescription",
       "definition.text",
+      "definition.qualifyingClause",
       "definition.crownClade",
     ],
   },
@@ -589,13 +590,18 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
                 hint="As it will be published, in English or Latin (Art. 9.3). Put taxon names between underscores for italics."
               />
               {abbreviatedField}
-              <TextField
-                label="Qualifying clause"
-                optional
-                value={r.definition.qualifyingClause}
-                onChange={(qualifyingClause) => setDefinition({ qualifyingClause })}
-                hint="If the definition has one (Art. 11.12)."
-              />
+              {/* A panclade name's definition has none (Art. 10.5); the field stays while one is
+                  filled in, so it can be removed. */}
+              {(!pan || r.definition.qualifyingClause) && (
+                <TextField
+                  label="Qualifying clause"
+                  optional
+                  path="definition.qualifyingClause"
+                  value={r.definition.qualifyingClause}
+                  onChange={(qualifyingClause) => setDefinition({ qualifyingClause })}
+                  hint="If the definition has one (Art. 11.12)."
+                />
+              )}
               {crown && (
                 <TextField
                   label='What "extant" means'
