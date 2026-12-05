@@ -1,6 +1,7 @@
 import { db, EDITABLE_STATUSES, loadRegistration } from "@ispn/regnum-db";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
+import { isRegistrationId } from "@/lib/ids";
 import { requireSubmitter } from "@/lib/submitter";
 import { FormPage } from "../form/FormPage";
 import { PublicationPage } from "../form/PublicationPage";
@@ -14,8 +15,6 @@ export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ id: string }> };
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
 /**
  * The submitter's own draft, or a registration returned to them; or, once it is registered and
  * until it is published, its publication. Otherwise it can't be changed here, so it goes back to
@@ -24,7 +23,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export default async function EditSubmissionPage({ params }: Props) {
   const { id } = await params;
   const { submitterId } = await requireSubmitter(`/submit/${id}`);
-  if (!UUID.test(id)) notFound();
+  if (!isRegistrationId(id)) notFound();
   const r = await loadRegistration(db(), { id });
   if (!r || r.submitterId !== submitterId || r.kind !== "name") notFound();
   if (r.status === "registered") return <PublicationPage registration={r} />;

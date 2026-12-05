@@ -1,4 +1,4 @@
-import type { Publication } from "@ispn/regnum-schema";
+import { isWebUrl, type Publication } from "@ispn/regnum-schema";
 import { css } from "@ispn/ui/css";
 import { peopleNames, yearOf } from "@/lib/records";
 import { Inline } from "./Inline";
@@ -18,10 +18,7 @@ export function Citation({ publication: p }: { publication: Publication }) {
       <a href={`https://doi.org/${p.doi}`}>doi:{p.doi}</a>
     </>
   ) : p.url ? (
-    <>
-      {" "}
-      <a href={p.url}>{p.url}</a>
-    </>
+    <> {isWebUrl(p.url) ? <a href={p.url}>{p.url}</a> : p.url}</>
   ) : null;
 
   if (p.type === "other" && !p.authors.length) {

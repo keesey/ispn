@@ -1,4 +1,4 @@
-import type { PersonName, Publication } from "@ispn/regnum-schema";
+import { isWebUrl, type PersonName, type Publication } from "@ispn/regnum-schema";
 import { sites } from "@ispn/ui";
 import type {
   BreadcrumbList,
@@ -104,7 +104,11 @@ function creativeWork(p: Publication): CreativeWork {
     ...(p.authors.length ? { author: p.authors.map(person) } : {}),
     ...(p.date ? { datePublished: p.date } : {}),
     ...(p.bookTitle ? { isPartOf: { "@type": "Book", name: plainText(p.bookTitle) } } : {}),
-    ...(p.doi ? { sameAs: `https://doi.org/${p.doi}` } : p.url ? { url: p.url } : {}),
+    ...(p.doi
+      ? { sameAs: `https://doi.org/${p.doi}` }
+      : p.url && isWebUrl(p.url)
+        ? { url: p.url }
+        : {}),
   };
 }
 

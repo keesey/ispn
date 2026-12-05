@@ -16,6 +16,7 @@ import { Provisions } from "@/components/Provisions";
 import { RecordSections, recordSection } from "@/components/RecordSections";
 import { specifierList } from "@/components/Specifiers";
 import { formatDate } from "@/lib/dates";
+import { isRegistrationId } from "@/lib/ids";
 import { nameString, personName, recordPath } from "@/lib/records";
 import { requireReviewer } from "@/lib/reviewer";
 import { changeStatusAction } from "../actions";
@@ -177,7 +178,8 @@ function listOf(items: string[]): string {
 
 /** A registration by number, or by id for one without a number. */
 async function find(key: string): Promise<Registration | undefined> {
-  return loadRegistration(db(), /^\d+$/.test(key) ? { number: Number(key) } : { id: key });
+  if (/^\d+$/.test(key)) return loadRegistration(db(), { number: Number(key) });
+  return isRegistrationId(key) ? loadRegistration(db(), { id: key }) : undefined;
 }
 
 /** A registration as a reviewer sees it: the whole record, its problems, its history. */

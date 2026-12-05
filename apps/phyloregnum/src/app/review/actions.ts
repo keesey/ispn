@@ -4,6 +4,7 @@ import { changeStatus, db, loadRegistration, TransitionError } from "@ispn/regnu
 import { missingFromPublication, RegistrationStatus } from "@ispn/regnum-schema";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { isRegistrationId } from "@/lib/ids";
 import { forgetRecords } from "@/lib/records";
 import { actor, requireReviewer } from "@/lib/reviewer";
 
@@ -21,6 +22,8 @@ export async function changeStatusAction(formData: FormData) {
   const user = await requireReviewer(page);
 
   const id = String(formData.get("id") ?? "");
+  if (!isRegistrationId(id))
+    redirect(`${page}?error=${encodeURIComponent("No such registration")}`);
   const to = RegistrationStatus.safeParse(formData.get("to"));
   const comment = String(formData.get("comment") ?? "").trim();
   if (!to.success) redirect(`${page}?error=${encodeURIComponent("Unknown status")}`);

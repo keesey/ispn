@@ -364,6 +364,42 @@ function checkPublicationFormats(r: Registration): Issue[] {
 }
 
 /**
+ * Whether a web address can be linked: http or https only, so a stored address can't put a
+ * javascript: or data: URL into a page. Pages check it before linking; validateRegistration
+ * reports any other address.
+ */
+export function isWebUrl(url: string): boolean {
+  return /^https?:\/\/\S+$/i.test(url.trim());
+}
+
+/** Fields holding web addresses, wherever they appear in a registration. */
+const URL_FIELDS = new Set(["url", "homepage"]);
+
+/** Web addresses that aren't http or https; blank ones are left to the other checks. */
+function checkUrls(value: unknown, path: string, issues: Issue[]): Issue[] {
+  if (Array.isArray(value)) {
+    value.forEach((item, i) => checkUrls(item, `${path}[${i}]`, issues));
+  } else if (value && typeof value === "object") {
+    for (const [key, field] of Object.entries(value)) {
+      const at = path ? `${path}.${key}` : key;
+      if (URL_FIELDS.has(key) && typeof field === "string") {
+        if (field.trim() && !isWebUrl(field)) {
+          issues.push({
+            severity: "error",
+            path: at,
+            message: "Give the web address in full, starting with https:// or http://.",
+            provision: "Schema",
+          });
+        }
+      } else {
+        checkUrls(field, at, issues);
+      }
+    }
+  }
+  return issues;
+}
+
+/**
  * What a publication still lacks to be cited directly and unambiguously (Art. 9.16): its authors,
  * year, title, and where it appeared. Empty when it is filled out, as it must be before a
  * registration's publication is confirmed (Art. 8.1).
@@ -430,6 +466,7 @@ export function validateRegistration(r: Registration): Issue[] {
       );
   });
   issues.push(...checkPublicationFormats(r));
+  issues.push(...checkUrls(r, "", []));
   if (r.kind === "emendation" && r.emendationType === "restricted" && !r.cpnDecision) {
     issues.push(
       required(

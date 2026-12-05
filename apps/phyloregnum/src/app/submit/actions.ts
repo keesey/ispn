@@ -12,6 +12,7 @@ import {
 } from "@ispn/regnum-db";
 import { NameRegistration, Publication, type PersonName } from "@ispn/regnum-schema";
 import { revalidatePath } from "next/cache";
+import { isRegistrationId } from "@/lib/ids";
 import { forgetRecords } from "@/lib/records";
 import { requireSubmitter } from "@/lib/submitter";
 import { speciesSaved } from "./form/species";
@@ -94,6 +95,9 @@ async function save(input: unknown): Promise<SaveResult> {
       error: `The form couldn't be read${first ? ` (${first.path.join(".")}: ${first.message})` : ""}.`,
     };
   }
+  if (parsed.data.id && !isRegistrationId(parsed.data.id)) {
+    return { ok: false, error: "No such registration." };
+  }
   try {
     const id = await saveDraft(
       db(),
@@ -159,6 +163,7 @@ export async function savePublicationAction(
   input: unknown,
 ): Promise<PublicationResult> {
   const { submitterId } = await requireSubmitter(`/submit/${id}`);
+  if (!isRegistrationId(id)) return { ok: false, error: "No such registration." };
   const parsed = Publication.optional().safeParse(input);
   if (!parsed.success) return { ok: false, error: "The form couldn't be read." };
   try {

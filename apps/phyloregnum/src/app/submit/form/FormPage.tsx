@@ -12,6 +12,18 @@ const styles = {
   message: css({ marginTop: "6", maxWidth: "measure" }),
 };
 
+/**
+ * The registration as the form in the browser gets it: without who changed its status or
+ * annotated it (PRIVATE), as reviewers and administrators are not named to submitters.
+ */
+function forBrowser(r: NameRegistration): NameRegistration {
+  return {
+    ...r,
+    history: r.history.map((e) => ({ ...e, by: "" })),
+    annotations: r.annotations.map((a) => ({ ...a, by: "" })),
+  };
+}
+
 /** The submission form with its page around it, for a new registration or a saved one. */
 export function FormPage({ registration: r }: { registration: NameRegistration }) {
   const returned = r.status === "returned" ? r.history.at(-1) : undefined;
@@ -37,7 +49,7 @@ export function FormPage({ registration: r }: { registration: NameRegistration }
           <strong>Returned for changes.</strong> {returned.comment}
         </aside>
       )}
-      <SubmissionForm initial={r} />
+      <SubmissionForm initial={forBrowser(r)} />
     </div>
   );
 }

@@ -6,6 +6,7 @@ export {
   checkCrownClade,
   checkRegistration,
   checkSpelling,
+  isWebUrl,
   missingFromPublication,
   validateRegistration,
   type Issue,

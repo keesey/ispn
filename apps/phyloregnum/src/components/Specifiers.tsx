@@ -1,4 +1,4 @@
-import type { ExternalLink, Specifier as SpecifierData } from "@ispn/regnum-schema";
+import { isWebUrl, type ExternalLink, type Specifier as SpecifierData } from "@ispn/regnum-schema";
 import { css } from "@ispn/ui/css";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
@@ -72,7 +72,11 @@ function Links({ links }: { links: ExternalLink[] }) {
           <Fragment key={i}>
             {i > 0 && " · "}
             {/* uBio has shut down, so its identifiers are shown without links. */}
-            {link.url && link.source !== "ubio" ? <a href={link.url}>{label}</a> : label}
+            {link.url && link.source !== "ubio" && isWebUrl(link.url) ? (
+              <a href={link.url}>{label}</a>
+            ) : (
+              label
+            )}
           </Fragment>
         );
       })}
