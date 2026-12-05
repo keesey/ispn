@@ -48,7 +48,7 @@ export function abbreviate(d: Definition, crownName?: string): string | undefine
     case "maximum-total-clade":
       return all(a, z) ? `max total ∇ (${a} ~ ${z})` : undefined;
     case "crown-based-total-clade":
-      return crownName ? `total ∇ of ${crownName}` : undefined;
+      return crownName ? `total ∇ of _${crownName}_` : undefined;
     case "ad-hoc":
       return undefined;
   }

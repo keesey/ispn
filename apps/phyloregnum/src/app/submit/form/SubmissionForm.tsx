@@ -15,7 +15,7 @@ import { css, cx } from "@ispn/ui/css";
 import { button, note } from "@ispn/ui/recipes";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState, useTransition, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
 import { Inline } from "@/components/Inline";
 import { Provisions, withProvisions } from "@/components/Provisions";
 import { crownCladeName, saveDraftAction, submitAction, type SaveResult } from "../actions";
@@ -118,6 +118,38 @@ type SectionId = (typeof SECTIONS)[number]["id"];
 
 /** An issue with the id of its entry in its section's list, which its field points to. */
 type ListedIssue = Issue & { id: string };
+
+/** A panclade name's definition (Art. 10.5), with the crown clade's name in italics. */
+const panDefinition = (crown: string) => `The total clade of the crown clade _${crown}_`;
+/** Text that panDefinition wrote, for any crown clade: replaced when the crown clade changes. */
+const PAN_DEFINITION = /^the total clade of the crown clade _?[A-Za-z-]+_?\.?$/i;
+
+/**
+ * What the validator can't check without the database: that the crown clade's number is a
+ * registered name's (Arts. 10.4, 10.5), and that a Pan- name is formed from it (Art. 10.3).
+ */
+function crownIssues(r: NameRegistration, crown: { number: number; name?: string } | undefined) {
+  if (!crown) return [];
+  const issue = (message: string, provision: string): Issue => ({
+    severity: "error",
+    path: "definition.crownClade",
+    message,
+    provision,
+  });
+  if (!crown.name) {
+    return [issue(`No registered name has the number ${crown.number}.`, "Arts. 10.4, 10.5")];
+  }
+  const spelling = r.name.spelling;
+  if (spelling.startsWith("Pan-") && spelling.slice(4) !== crown.name) {
+    return [
+      issue(
+        `A panclade name is formed from the name of its crown clade: the crown clade registered as ${crown.number} is ${crown.name}, so the name should be Pan-${crown.name}.`,
+        "Art. 10.3",
+      ),
+    ];
+  }
+  return [];
+}
 
 function sectionOf(issue: Issue): SectionId | undefined {
   return SECTIONS.find((s) => s.paths.some((p: string) => issue.path.startsWith(p)))?.id;
@@ -234,9 +266,51 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
   const [dirty, setDirty] = useState(false);
   const [pending, startTransition] = useTransition();
 
+  // The crown clade's name, for a crown-based total-clade definition: looked up by its number,
+  // for the abbreviated form, a Pan- name's definition, and to check the Pan- name is formed from
+  // it. `crownClade` is the lookup for the number entered, once it is done; its `name` is
+  // undefined if no registered name has that number.
+  const crownNumber = r.definition.crownClade?.number;
+  const [crownLookup, setCrownLookup] = useState<{ number: number; name?: string }>();
+  useEffect(() => {
+    if (!crownNumber) return;
+    let current = true;
+    void crownCladeName(crownNumber).then((name) => {
+      if (current) setCrownLookup({ number: crownNumber, name });
+    });
+    return () => {
+      current = false;
+    };
+  }, [crownNumber]);
+  const crownClade =
+    r.definition.type === "crown-based-total-clade" && crownLookup?.number === crownNumber
+      ? crownLookup
+      : undefined;
+
+  // A panclade name designates a total clade, defined by reference to its crown (Arts. 10.3, 10.5).
+  // Its definition is "the total clade of the crown clade X" (Art. 10.5): filled in once the crown
+  // clade is known, unless the submitter has written something else.
+  const crownName = crownClade?.name;
+  const pan = r.name.spelling.startsWith("Pan-");
+  const latest = useRef(r);
+  useEffect(() => {
+    latest.current = r;
+  });
+  useEffect(() => {
+    const { definition } = latest.current;
+    const text = definition.text.trim();
+    if (!pan || !crownName || (text && !PAN_DEFINITION.test(text))) return;
+    if (text === panDefinition(crownName)) return;
+    setR((current) => ({
+      ...current,
+      definition: { ...current.definition, text: panDefinition(crownName) },
+    }));
+    setDirty(true);
+  }, [crownName, pan]);
+
   const issues = useMemo<ListedIssue[]>(
     () =>
-      validateRegistration(r).map((issue, i) => ({
+      [...validateRegistration(r), ...crownIssues(r, crownClade)].map((issue, i) => ({
         id: `issue-${i}`,
         ...// The name's authors are the publication's unless the submitter says otherwise, so
         // what's missing is the publication's.
@@ -248,7 +322,7 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
             }
           : issue),
       })),
-    [r, ownAuthors],
+    [r, ownAuthors, crownClade],
   );
   const errors = issues.filter((i) => i.severity === "error");
   const shown = checked
@@ -266,26 +340,10 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
   const setDefinition = (change: Partial<Definition>) =>
     update({ definition: { ...r.definition, ...change } });
 
-  // The crown clade's name, for a crown-based total-clade definition's abbreviated form.
-  const crownNumber = r.definition.crownClade?.number;
-  const [crownName, setCrownName] = useState<{ number: number; name?: string }>();
-  useEffect(() => {
-    if (!crownNumber) return;
-    let current = true;
-    void crownCladeName(crownNumber).then((name) => {
-      if (current) setCrownName({ number: crownNumber, name });
-    });
-    return () => {
-      current = false;
-    };
-  }, [crownNumber]);
-
   // Generated from the type and specifiers, except for an ad hoc definition, which its authors
   // write (Note 9.4.1, Rec. 9.4A).
   const adHoc = r.definition.type === "ad-hoc";
-  const abbreviated = adHoc
-    ? r.definition.abbreviated
-    : abbreviate(r.definition, crownName?.number === crownNumber ? crownName?.name : undefined);
+  const abbreviated = adHoc ? r.definition.abbreviated : abbreviate(r.definition, crownName);
   // Shown once it can be generated (every specifier it needs is filled in), or for "Other".
   const abbreviatedField = adHoc ? (
     <TextField
@@ -342,8 +400,6 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
   }
 
   const crown = CLADE_CATEGORY[r.definition.type] === "crown";
-  // A panclade name designates a total clade, defined by reference to its crown (Arts. 10.3, 10.5).
-  const pan = r.name.spelling.startsWith("Pan-");
 
   // What saving found: what is still needed, by section, or that it can be submitted.
   const neededIn = SECTIONS.filter((s) => errors.some((i) => sectionOf(i) === s.id)).map(
