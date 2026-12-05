@@ -1206,3 +1206,20 @@
     The definition names "the specimens of Microheliella maris ZI172 strain studied here", a
     specimen, not a species. The link went to NCBI Taxonomy with the GenBank accession
     MW054466.1 as its id; it now goes to that accession in NCBI Nucleotide.
+
+- number: 557 # Erebor
+  column: definition
+  expect: >-
+    the clade characterised by the apomorphy of the second helix of 15th hairpin of SSU rRNA
+    derived compared to other Microhelida in the same or more degree as in Microheliella maris
+    ZI172 strain (see Fig. 4; the same numeration as in Shɨshkin et al., 2018[19] (at
+    doi.org/10.1016/j.protis.2018.06.003) was used), as inherited by the specimens of
+    Microheliella maris ZI172 strain studied here.
+  value: >-
+    The clade is characterized by the apomorphy of the second helix of 15th hairpin of the SSU
+    rRNA molecule, which is derived compared to other Microhelida in the same or more degree as
+    in the _Microheliella maris_ ZI172 strain, as inherited by the specimens of _Microheliella
+    maris_ ZI172 strain (Fig. 4).
+  note: >-
+    As published. The old database's text was reworded and included a note on the numbering of
+    the hairpins, with the paper's reference number ("[19]").
