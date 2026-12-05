@@ -9,8 +9,10 @@ import type {
   ReferencePhylogeny,
   Specifier,
 } from "@ispn/regnum-schema";
-import { css } from "@ispn/ui/css";
+import { css, cx } from "@ispn/ui/css";
+import { useId, useState } from "react";
 import { Provisions } from "@/components/Provisions";
+import { parseCitation } from "./citation";
 import { speciesShown, speciesTyped } from "./species";
 import { Checkbox, fieldStyles, ListEditor, SelectField, TextField } from "./fields";
 import { IssueScope, useIssueProps } from "./issues";
@@ -200,6 +202,103 @@ const PUBLICATION_TYPES: readonly (readonly [Publication["type"], string])[] = [
 
 export const emptyPublication = (): Publication => ({ type: "article", authors: [], title: "" });
 
+const importStyles = {
+  details: css({ gridColumn: { md: "span 6" }, fontSize: "sm" }),
+  summary: css({ cursor: "pointer", color: "brand", fontWeight: "600" }),
+  body: css({ display: "grid", gap: "2", marginTop: "3" }),
+  buttons: css({ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2" }),
+  // A file input, hidden but focusable, inside a label styled as a button.
+  upload: css({
+    position: "relative",
+    _focusWithin: { outline: "2px solid {colors.brand}", outlineOffset: "1px" },
+    "& input": { position: "absolute", opacity: 0, width: "1px", height: "1px" },
+  }),
+  error: css({ color: "danger" }),
+};
+
+const CITATION_FILES = ".bib,.bibtex,.ris,.json,.enw,.nbib,.txt";
+
+/**
+ * Fills in a publication from a citation pasted or uploaded in a common format (see
+ * parseCitation). It replaces what was filled in, except the plate or figure cited.
+ */
+function CitationImport({
+  publication: p,
+  onChange,
+}: {
+  publication: Publication;
+  onChange: (publication: Publication) => void;
+}) {
+  const id = useId();
+  const [text, setText] = useState("");
+  const [message, setMessage] = useState<{ text: string; error?: boolean }>();
+  const [busy, setBusy] = useState(false);
+
+  async function fill(citation: string) {
+    if (busy) return;
+    setBusy(true);
+    const result = await parseCitation(citation);
+    setBusy(false);
+    if (!result.ok) {
+      setMessage({ text: result.error, error: true });
+      return;
+    }
+    onChange({ ...result.publication, ...(p.figure ? { figure: p.figure } : {}) });
+    setText("");
+    setMessage({
+      text: `Filled in from ${result.format}${
+        result.count > 1 ? ` (the first of ${result.count} citations)` : ""
+      }. Check the fields below.`,
+    });
+  }
+
+  return (
+    <details className={importStyles.details}>
+      <summary className={importStyles.summary}>Fill in from a citation</summary>
+      <div className={importStyles.body}>
+        <label htmlFor={id} className={fieldStyles.hint}>
+          Paste a citation in BibTeX, RIS, CSL JSON, EndNote (.enw) or NBIB (PubMed) format, or
+          upload a file. It replaces what is filled in below.
+        </label>
+        <textarea
+          id={id}
+          className={fieldStyles.control}
+          rows={4}
+          spellCheck={false}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+        />
+        <div className={importStyles.buttons}>
+          <button
+            type="button"
+            className={fieldStyles.small}
+            aria-disabled={busy || !text.trim() || undefined}
+            onClick={() => text.trim() && void fill(text)}
+          >
+            Fill in
+          </button>
+          <label className={cx(fieldStyles.small, importStyles.upload)}>
+            Upload a file
+            <input
+              type="file"
+              accept={CITATION_FILES}
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                e.target.value = "";
+                if (file) void file.text().then(fill);
+              }}
+            />
+          </label>
+          {/* Always present, so screen readers announce what filling in found. */}
+          <span role="status" className={cx(message?.error && importStyles.error)}>
+            {busy ? "Reading…" : message?.text}
+          </span>
+        </div>
+      </div>
+    </details>
+  );
+}
+
 /** A bibliographic reference, with the elements Art. 9.16 asks for. */
 export function PublicationEditor({
   publication: p,
@@ -217,6 +316,7 @@ export function PublicationEditor({
   const set = (change: Partial<Publication>) => onChange({ ...p, ...change });
   return (
     <div className={fieldStyles.grid}>
+      <CitationImport publication={p} onChange={onChange} />
       <SelectField
         label="Type"
         span={2}
