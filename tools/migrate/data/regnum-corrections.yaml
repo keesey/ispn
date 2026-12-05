@@ -3257,6 +3257,139 @@
   value: { volume: "22" }
   fill: true
 
+# Articles (2000 on) found on OpenAlex or on a second Crossref search, checked one by one
+# (2026-12-05): DOIs and missing details filled; author lists and journals corrected from the
+# publisher's record where ours were wrong.
+
+- citation: { title: "A higher-level phylogenetic classification of the Fungi." }
+  value: { doi: "10.1016/j.mycres.2007.03.004", volume: "111", issue: "5", pages: "509-547" }
+  fill: true
+
+- citation: { title: "A new pipoid frog from the Upper Cretaceous of Patagonia and evolution of crown-group Pipidae" }
+  value: { doi: "10.1016/j.cretres.2016.02.006", volume: "62", pages: "52-64" }
+  fill: true
+
+- citation: { title: "Constrictores Oppel, 1811 - the available name for the taxonomic group uniting boas and pythons" }
+  value: { doi: "10.26049/vz70-3-2020-03" }
+  fill: true
+
+- citation: { title: "Making Lantaneae (Verbenaceae) taxonomy useful: A phylogenetic classification" }
+  value:
+    authors:
+      - {"family": "O'Leary", "given": "Nataly"}
+      - {"family": "Lu-Irving", "given": "Patricia"}
+      - {"family": "Moroni", "given": "Pablo"}
+      - {"family": "Salimena", "given": "Fátima R.G."}
+      - {"family": "dos Santos Silva", "given": "Tânia R."}
+      - {"family": "Cardoso", "given": "Pedro H."}
+      - {"family": "Mirra", "given": "Fabiana"}
+      - {"family": "Schaefer", "given": "Juliana"}
+      - {"family": "Bedoya", "given": "Ana M."}
+      - {"family": "Viccini", "given": "Lyderson F."}
+      - {"family": "Bitencourt", "given": "Cássia"}
+      - {"family": "Thode", "given": "Verônica A."}
+      - {"family": "Olmstead", "given": "Richard G."}
+    journal: "Taxon"
+  note: "Authors as published; ours had Olmstrad, et al. as an author, or American Journal of Botany."
+
+- citation: { title: "Making Lantaneae (Verbenaceae) taxonomy useful: A phylogenetic classification" }
+  value: { doi: "10.1002/tax.12934", volume: "72", issue: "3", pages: "572-589" }
+  fill: true
+
+- citation: { title: "Making Lantaneae taxonomy useful: A phylogenetic classification" }
+  value:
+    authors:
+      - {"family": "O'Leary", "given": "Nataly"}
+      - {"family": "Lu-Irving", "given": "Patricia"}
+      - {"family": "Moroni", "given": "Pablo"}
+      - {"family": "Salimena", "given": "Fátima R.G."}
+      - {"family": "dos Santos Silva", "given": "Tânia R."}
+      - {"family": "Cardoso", "given": "Pedro H."}
+      - {"family": "Mirra", "given": "Fabiana"}
+      - {"family": "Schaefer", "given": "Juliana"}
+      - {"family": "Bedoya", "given": "Ana M."}
+      - {"family": "Viccini", "given": "Lyderson F."}
+      - {"family": "Bitencourt", "given": "Cássia"}
+      - {"family": "Thode", "given": "Verônica A."}
+      - {"family": "Olmstead", "given": "Richard G."}
+    journal: "Taxon"
+  note: "Authors as published; ours had Olmstrad, et al. as an author, or American Journal of Botany."
+
+- citation: { title: "Making Lantaneae taxonomy useful: A phylogenetic classification" }
+  value: { doi: "10.1002/tax.12934", volume: "72", issue: "3", pages: "572-589" }
+  fill: true
+
+- citation: { title: "Temporal range extension and evolution of the chasmosaurine ceratopsid ‘Vagaceratops’ irvinensis (Dinosauria: Ornithischia) in the Upper Cretaceous (Campanian) Dinosaur Park Formation of Alberta" }
+  value: { doi: "10.18435/vamp29356", volume: "7", pages: "83-100" }
+  fill: true
+
+- citation: { title: "True Black nightshades: Phylogeny and delimitation of the Morelloid clade of Solanum" }
+  value: { doi: "10.12705/645.5", volume: "64", issue: "5", pages: "945-958" }
+  fill: true
+
+- citation: { title: "A redescription of ‘Plesiochelys’ tatsuensis, a turtle from the Late Jurassic of China, and its bearing on the antiquity of the crown clade Cryptodira" }
+  value: { doi: "10.1671/0272-4634(2006)26[573:aroptf]2.0.co;2", volume: "26", issue: "3", pages: "573-580" }
+  fill: true
+
+- citation: { title: "Relationships among Petunia, Calibrachoa, and Fabiana (Solanaceae) and a new generic placement for Petunia patagonica" }
+  value: { doi: "10.3897/phytokeys.194.68404", volume: "194", pages: "75-93" }
+  fill: true
+
+- citation: { title: "A name for the clade formed by Procellariiformes, Sphenisciformes, Ciconiiformes, Suliformes and Pelecaniformes" }
+  value:
+    authors:
+      - {"family": "Sangster", "given": "George"}
+      - {"family": "Mayr", "given": "Gerald"}
+  note: "Authors as published; ours had Sanger & Mayer."
+
+- citation: { title: "A name for the clade formed by Procellariiformes, Sphenisciformes, Ciconiiformes, Suliformes and Pelecaniformes" }
+  value: { doi: "10.3897/vz.71.e61728", volume: "71", pages: "49-53" }
+  fill: true
+
+- citation: { title: "Shedding new light on the origin and spread of the brinjal eggplant (Solanum melongena L.) and its wild relatives." }
+  value:
+    authors:
+      - {"family": "Aubriot", "given": "Xavier"}
+      - {"family": "Knapp", "given": "Sandra"}
+      - {"family": "Syfert", "given": "Mindy M."}
+      - {"family": "Poczai", "given": "Péter"}
+      - {"family": "Buerki", "given": "Sven"}
+  note: "Authors as published; ours had Gagnon as first author."
+
+- citation: { title: "Shedding new light on the origin and spread of the brinjal eggplant (Solanum melongena L.) and its wild relatives." }
+  value: { doi: "10.1002/ajb2.1133", volume: "105", issue: "7", pages: "1175-1187" }
+  fill: true
+
+- citation: { title: "T-BAS: Tree-Based Alignment Selector toolkit for phylogenetic-based placement, alignment downloads and metadata visualization: an example with the Pezizomycotina tree of life." }
+  value:
+    authors:
+      - {"family": "Carbone", "given": "Ignazio"}
+      - {"family": "White", "given": "James B"}
+      - {"family": "Miadlikowska", "given": "Jolanta"}
+      - {"family": "Arnold", "given": "A Elizabeth"}
+      - {"family": "Miller", "given": "Mark A"}
+      - {"family": "Kauff", "given": "Frank"}
+      - {"family": "U'Ren", "given": "Jana M"}
+      - {"family": "May", "given": "Georgiana"}
+      - {"family": "Lutzoni", "given": "François"}
+  note: "Authors as published; ours had Carborne."
+
+- citation: { title: "T-BAS: Tree-Based Alignment Selector toolkit for phylogenetic-based placement, alignment downloads and metadata visualization: an example with the Pezizomycotina tree of life." }
+  value: { doi: "10.1093/bioinformatics/btw808", volume: "33", issue: "8", pages: "1160-1168" }
+  fill: true
+
+- citation: { title: "Salimenaea and Troncosoa (Lantaneae, Verbenaceae), two new monotypic genera from southern South America." }
+  value: { doi: "10.3417/2023817", volume: "31", pages: "95-107" }
+  fill: true
+
+- citation: { title: "A new leatherback marine turtle from the lower Oligocene of Alabama, USA" }
+  value: { title: "A new leatherback marine turtle from the lower Oligocene of Alabama, USA, and a phylogenetic nomenclature for Dermochelyidae", journal: "Palaeodiversity", volume: "18", issue: "1", pages: "127-149", doi: "10.18476/pale.v18.a6" }
+  note: "The title was cut off, with the rest of it in the journal field."
+
+- citation: { doi: "10.18476/pale.v18.a6" }
+  value: { journal: "Palaeodiversity", volume: "18", issue: "1", pages: "127-149" }
+  fill: true
+
 # Governing codes recorded wrongly in the old database: animals under the botanical code (ICBN)
 # and plants, algae and fungi under the zoological code. Preexisting names' codes are corrected
 # in the old column (ICBN is read as the ICNafp); specifiers' codes in the data model's terms.
