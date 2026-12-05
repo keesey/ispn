@@ -1,12 +1,34 @@
 import type { PersonName, Publication } from "@ispn/regnum-schema";
 import { sites } from "@ispn/ui";
+import type {
+  BreadcrumbList,
+  CreativeWork,
+  CreativeWorkLeaf,
+  Organization,
+  Person,
+  SearchAction,
+  Thing,
+  ThingLeaf,
+  WebSite,
+  WithActionConstraints,
+} from "schema-dts";
 import { personName, plainText, recordPath, type RegNumRecord } from "./records";
 
 /**
  * schema.org structured data (JSON-LD) for search engines; pages render it with <JsonLd>. Nodes
- * refer to each other by @id. The Society is the same node as on phylonames.org.
+ * refer to each other by @id. The Society is the same node as on phylonames.org. Nodes are typed
+ * with schema-dts.
  */
-export type Thing = Record<string, unknown>;
+
+/**
+ * schema.org's TaxonName, which is still pending, so schema-dts doesn't have it: a Thing, with
+ * the authorship and sources of a creative work.
+ */
+export type TaxonName = Omit<ThingLeaf, "@type"> &
+  Pick<CreativeWorkLeaf, "author" | "isBasedOn" | "isPartOf"> & { "@type": "TaxonName" };
+
+/** A node this site describes. */
+export type Node = Thing | TaxonName;
 
 export const ORIGIN = sites.phyloregnum.origin;
 const SOCIETY = sites.phylonames.origin;
@@ -18,7 +40,7 @@ export function absolute(path: string): string {
 export const ORGANIZATION_ID = `${SOCIETY}/#organization`;
 export const WEBSITE_ID = `${ORIGIN}/#website`;
 
-export const ORGANIZATION: Thing = {
+export const ORGANIZATION: Organization = {
   "@type": "Organization",
   "@id": ORGANIZATION_ID,
   name: sites.phylonames.fullName,
@@ -27,8 +49,14 @@ export const ORGANIZATION: Thing = {
   logo: `${SOCIETY}/logo.png`,
 };
 
+const SEARCH: WithActionConstraints<SearchAction> = {
+  "@type": "SearchAction",
+  target: { "@type": "EntryPoint", urlTemplate: `${ORIGIN}/search?q={search_term_string}` },
+  "query-input": "required name=search_term_string",
+};
+
 /** The site, with its search, so search engines can offer a search box for it. */
-export const WEBSITE: Thing = {
+export const WEBSITE: WebSite = {
   "@type": "WebSite",
   "@id": WEBSITE_ID,
   name: sites.phyloregnum.name,
@@ -37,15 +65,11 @@ export const WEBSITE: Thing = {
   image: absolute("/logo.png"),
   publisher: { "@id": ORGANIZATION_ID },
   inLanguage: "en",
-  potentialAction: {
-    "@type": "SearchAction",
-    target: { "@type": "EntryPoint", urlTemplate: `${ORIGIN}/search?q={search_term_string}` },
-    "query-input": "required name=search_term_string",
-  },
+  potentialAction: SEARCH,
 };
 
 /** A breadcrumb trail; every step but the last (the current page) has a path. */
-export function breadcrumbs(items: { name: string; path?: string }[]): Thing {
+export function breadcrumbs(items: { name: string; path?: string }[]): BreadcrumbList {
   return {
     "@type": "BreadcrumbList",
     itemListElement: items.map((item, i) => ({
@@ -57,23 +81,23 @@ export function breadcrumbs(items: { name: string; path?: string }[]): Thing {
   };
 }
 
-const person = (p: PersonName): Thing => ({
+const person = (p: PersonName): Person => ({
   "@type": "Person",
   name: personName(p),
   familyName: p.family,
   ...(p.given ? { givenName: p.given } : {}),
 });
 
-const WORK_TYPES: Record<Publication["type"], string> = {
+const WORK_TYPES = {
   article: "ScholarlyArticle",
   chapter: "Chapter",
   book: "Book",
   thesis: "Thesis",
   decision: "CreativeWork",
   other: "CreativeWork",
-};
+} as const satisfies Record<Publication["type"], string>;
 
-function creativeWork(p: Publication): Thing {
+function creativeWork(p: Publication): CreativeWork {
   return {
     "@type": WORK_TYPES[p.type],
     ...(p.title ? { name: plainText(p.title) } : {}),
@@ -85,7 +109,7 @@ function creativeWork(p: Publication): Thing {
 }
 
 /** A registered name as a schema.org TaxonName. */
-export function taxonName(record: RegNumRecord): Thing {
+export function taxonName(record: RegNumRecord): TaxonName {
   const url = absolute(recordPath(record));
   const { registration } = record;
   return {

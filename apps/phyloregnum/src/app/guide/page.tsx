@@ -7,6 +7,7 @@ import { CodeLink as C } from "@/components/CodeLink";
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { absolute, ORGANIZATION_ID } from "@/lib/structuredData";
+import type { Article } from "schema-dts";
 import { findRecord, recordPath } from "@/lib/records";
 
 /** Rebuilt in the background at most hourly, so changes in the database appear. */
@@ -31,7 +32,7 @@ export const metadata: Metadata = pageMetadata({
 
 const AUTHORS = ["Philip D. Cantino", "Kevin de Queiroz", "Nico Cellinese"];
 
-const STRUCTURED_DATA = {
+const STRUCTURED_DATA: Article = {
   "@type": "Article",
   headline: `${TITLE} under the International Code of Phylogenetic Nomenclature (PhyloCode)`,
   description: DESCRIPTION,

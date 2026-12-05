@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { formatDate, listNews, readNewsItem } from "@/lib/news";
 import { inlineMarkdown } from "@/lib/society";
 import { absolute, breadcrumbs, ORGANIZATION_ID, plainText } from "@/lib/structuredData";
+import type { NewsArticle } from "schema-dts";
 import { pageMetadata } from "@/lib/pageMetadata";
 
 type Props = { params: Promise<{ id: string }> };
@@ -66,7 +67,7 @@ export default async function NewsArticlePage({ params }: Props) {
       publisher: { "@id": ORGANIZATION_ID },
       author: { "@id": ORGANIZATION_ID },
       inLanguage: "en",
-    },
+    } satisfies NewsArticle,
     breadcrumbs([{ name: "News", path: "/news" }, { name: headline }]),
   ];
 

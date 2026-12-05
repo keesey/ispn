@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import type { Citation } from "@/lib/literature";
 import { readSocietyPage } from "@/lib/society";
 import { absolute, ORGANIZATION_ID } from "@/lib/structuredData";
+import type { Event } from "schema-dts";
 import { pageMetadata } from "@/lib/pageMetadata";
 
 interface SocietyEvent {
@@ -92,7 +93,7 @@ export default function EventsPage() {
   // Newest first.
   const events = [...data.events].sort((a, b) => String(b.start).localeCompare(String(a.start)));
 
-  const structuredData = events.map((event) => {
+  const structuredData = events.map((event): Event => {
     // "Dalhousie University, Halifax, Nova Scotia, Canada": the venue, then where it is.
     const [venue, ...place] = event.location.split(", ");
     return {

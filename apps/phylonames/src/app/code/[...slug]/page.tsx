@@ -9,6 +9,7 @@ import { codeText } from "@/components/code/codeText";
 import { JsonLd } from "@/components/JsonLd";
 import { codeHref, entryName, findPage, getToc, migratedPages, readPageHtml } from "@/lib/code";
 import { absolute, breadcrumbs, CODE_ID } from "@/lib/structuredData";
+import type { Chapter } from "schema-dts";
 import { pageMetadata } from "@/lib/pageMetadata";
 
 type Props = { params: Promise<{ slug: string[] }> };
@@ -45,7 +46,7 @@ export default async function CodePage({ params }: Props) {
       url: absolute(codeHref(entry.path)),
       isPartOf: { "@id": CODE_ID },
       inLanguage: "en",
-    },
+    } satisfies Chapter,
     breadcrumbs([
       { name: getToc().shortTitle, path: "/code" },
       ...ancestors.map((ancestor) => ({

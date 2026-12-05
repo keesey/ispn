@@ -7,6 +7,7 @@ import { PeopleList } from "@/components/PeopleList";
 import { getGovernance } from "@/lib/governance";
 import { readSocietyPage } from "@/lib/society";
 import { absolute, ORGANIZATION_ID } from "@/lib/structuredData";
+import type { AboutPage } from "schema-dts";
 import { pageMetadata } from "@/lib/pageMetadata";
 
 interface AboutData {
@@ -60,12 +61,14 @@ export default function AboutPage() {
   return (
     <div className={cx(container(), styles.page)}>
       <JsonLd
-        data={{
-          "@type": "AboutPage",
-          name: data.title,
-          url: absolute("/about"),
-          mainEntity: { "@id": ORGANIZATION_ID },
-        }}
+        data={
+          {
+            "@type": "AboutPage",
+            name: data.title,
+            url: absolute("/about"),
+            mainEntity: { "@id": ORGANIZATION_ID },
+          } satisfies AboutPage
+        }
       />
       <header className={styles.header}>
         <p className={styles.eyebrow}>About</p>

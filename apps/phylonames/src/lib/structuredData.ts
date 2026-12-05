@@ -1,11 +1,11 @@
 import { sites } from "@ispn/ui";
+import type { Book, BreadcrumbList, Organization, WebSite } from "schema-dts";
 
 /**
  * schema.org structured data (JSON-LD) for search engines. Pages render it with <JsonLd>.
  * Nodes refer to each other by @id, so the organization and the Code are described once and
- * pointed to elsewhere.
+ * pointed to elsewhere. Nodes are typed with schema-dts.
  */
-export type Thing = Record<string, unknown>;
 
 export const ORIGIN = sites.phylonames.origin;
 
@@ -27,7 +27,7 @@ export function plainText(source: string): string {
     .trim();
 }
 
-export const ORGANIZATION: Thing = {
+export const ORGANIZATION: Organization = {
   "@type": "Organization",
   "@id": ORGANIZATION_ID,
   name: sites.phylonames.fullName,
@@ -45,7 +45,7 @@ export const ORGANIZATION: Thing = {
   },
 };
 
-export const WEBSITE: Thing = {
+export const WEBSITE: WebSite = {
   "@type": "WebSite",
   "@id": WEBSITE_ID,
   name: sites.phylonames.fullName,
@@ -56,7 +56,7 @@ export const WEBSITE: Thing = {
 };
 
 /** The PhyloCode as a book */
-export const CODE_BOOK: Thing = {
+export const CODE_BOOK: Book = {
   "@type": "Book",
   "@id": CODE_ID,
   name: "International Code of Phylogenetic Nomenclature",
@@ -82,7 +82,7 @@ export const CODE_BOOK: Thing = {
  * A breadcrumb trail. Every item needs a URL except the last (the current page), so steps
  * without a page of their own (e.g. a chapter of the Code) are left out.
  */
-export function breadcrumbs(items: { name: string; path?: string }[]): Thing {
+export function breadcrumbs(items: { name: string; path?: string }[]): BreadcrumbList {
   const listed = items.filter((item, i) => item.path || i === items.length - 1);
   return {
     "@type": "BreadcrumbList",
