@@ -1,9 +1,9 @@
 "use server";
 
 import {
+  crownCladeName as findCrownCladeName,
   db,
   findSameSpelling,
-  loadRegistration,
   saveDraft,
   savePublication,
   submitRegistration,
@@ -140,15 +140,12 @@ export async function submitAction(input: unknown): Promise<SaveResult> {
 
 /**
  * The name of a registered crown clade, by its registration number, for a crown-based total-clade
- * definition's abbreviated form ("total ∇ of X"). Only names shown publicly.
+ * definition: its abbreviated form ("total ∇ of X"), a Pan- name's definition, and the checks of
+ * checkCrownClade, which submitting repeats. Only names shown publicly.
  */
 export async function crownCladeName(number: number): Promise<string | undefined> {
   await requireSubmitter("/submit");
-  if (!Number.isInteger(number) || number <= 0) return undefined;
-  const r = await loadRegistration(db(), { number });
-  return r?.kind === "name" && (r.status === "registered" || r.status === "published")
-    ? r.name.spelling
-    : undefined;
+  return findCrownCladeName(db(), number);
 }
 
 export type PublicationResult = { ok: true } | { ok: false; error: string };

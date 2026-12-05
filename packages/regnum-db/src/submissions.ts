@@ -1,4 +1,5 @@
 import {
+  checkCrownClade,
   validateRegistration,
   type NameRegistration,
   type Publication,
@@ -140,8 +141,13 @@ export async function saveDraft(db: Db, r: NameRegistration, submitterId: string
  */
 export async function submitRegistration(db: Db, id: string, submitterId: string): Promise<void> {
   const registration = await loadRegistration(db, { id });
+  const number = registration?.definition.crownClade?.number;
+  const crown = number ? { number, name: await crownCladeName(db, number) } : undefined;
   const errors = registration
-    ? validateRegistration(registration).filter((i) => i.severity === "error")
+    ? [
+        ...validateRegistration(registration),
+        ...(registration.kind === "name" ? checkCrownClade(registration, crown) : []),
+      ].filter((i) => i.severity === "error")
     : [];
   if (errors.length) {
     throw new SubmissionError(
@@ -162,6 +168,18 @@ export async function submitRegistration(db: Db, id: string, submitterId: string
       by: submitterId,
     });
   });
+}
+
+/**
+ * The name of the crown clade a crown-based total-clade definition cites, by its registration
+ * number: undefined unless a name with that number is registered or published (Arts. 10.4, 10.5).
+ */
+export async function crownCladeName(db: Db, number: number): Promise<string | undefined> {
+  if (!Number.isInteger(number) || number <= 0) return undefined;
+  const r = await loadRegistration(db, { number });
+  return r?.kind === "name" && (r.status === "registered" || r.status === "published")
+    ? r.name.spelling
+    : undefined;
 }
 
 /**

@@ -10,6 +10,7 @@ export {
   type PublicRegistration,
 } from "./registrations.ts";
 export {
+  crownCladeName,
   EDITABLE_STATUSES,
   findSameSpelling,
   loadSubmissions,

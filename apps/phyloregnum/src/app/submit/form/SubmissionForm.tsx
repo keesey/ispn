@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  checkCrownClade,
   CLADE_CATEGORY,
   validateRegistration,
   type CladeName,
@@ -123,33 +124,6 @@ type ListedIssue = Issue & { id: string };
 const panDefinition = (crown: string) => `The total clade of the crown clade _${crown}_`;
 /** Text that panDefinition wrote, for any crown clade: replaced when the crown clade changes. */
 const PAN_DEFINITION = /^the total clade of the crown clade _?[A-Za-z-]+_?\.?$/i;
-
-/**
- * What the validator can't check without the database: that the crown clade's number is a
- * registered name's (Arts. 10.4, 10.5), and that a Pan- name is formed from it (Art. 10.3).
- */
-function crownIssues(r: NameRegistration, crown: { number: number; name?: string } | undefined) {
-  if (!crown) return [];
-  const issue = (message: string, provision: string): Issue => ({
-    severity: "error",
-    path: "definition.crownClade",
-    message,
-    provision,
-  });
-  if (!crown.name) {
-    return [issue(`No registered name has the number ${crown.number}.`, "Arts. 10.4, 10.5")];
-  }
-  const spelling = r.name.spelling;
-  if (spelling.startsWith("Pan-") && spelling.slice(4) !== crown.name) {
-    return [
-      issue(
-        `A panclade name is formed from the name of its crown clade: the crown clade registered as ${crown.number} is ${crown.name}, so the name should be Pan-${crown.name}.`,
-        "Art. 10.3",
-      ),
-    ];
-  }
-  return [];
-}
 
 function sectionOf(issue: Issue): SectionId | undefined {
   return SECTIONS.find((s) => s.paths.some((p: string) => issue.path.startsWith(p)))?.id;
@@ -310,7 +284,7 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
 
   const issues = useMemo<ListedIssue[]>(
     () =>
-      [...validateRegistration(r), ...crownIssues(r, crownClade)].map((issue, i) => ({
+      [...validateRegistration(r), ...checkCrownClade(r, crownClade)].map((issue, i) => ({
         id: `issue-${i}`,
         ...// The name's authors are the publication's unless the submitter says otherwise, so
         // what's missing is the publication's.

@@ -3,6 +3,7 @@
 // Zod schemas and the types inferred from them share names, e.g. Registration.
 export * from "./model.ts";
 export {
+  checkCrownClade,
   checkRegistration,
   checkSpelling,
   missingFromPublication,

@@ -143,8 +143,11 @@ warnings for Recommendations and for things a reviewer should look at. It checks
 - a full publication reference and permanent number once published (Art. 8.1).
 
 Checks that need the whole database belong in the application: a warning when a spelling or
-definition matches an existing registration (App. A, Rec. 8.1B), and that a crown clade or
-replaced name refers to a real registration.
+definition matches an existing registration (App. A, Rec. 8.1B), and that a replaced name refers
+to a real registration. `checkCrownClade` checks the crown clade of a crown-based total-clade
+definition once the application has looked it up by number: that it is a registered name
+(Arts. 10.4, 10.5), and that a _Pan-_ name is formed from it (Art. 10.3). The submission form
+and `submitRegistration` both run it.
 
 ## Checked against the existing records
 

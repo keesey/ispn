@@ -3,6 +3,7 @@ import {
   Registration,
   type CladeName,
   type Definition,
+  type NameRegistration,
   type Publication,
   type Specifier,
 } from "./model.ts";
@@ -360,6 +361,38 @@ export function missingFromPublication(p: Publication | undefined): string[] {
   if (p.type === "book" && !p.publisher?.trim()) missing.push("publisher");
   if (p.type === "thesis" && !p.publisher?.trim()) missing.push("institution");
   return missing;
+}
+
+/**
+ * What validateRegistration can't check without the database, given the crown clade a
+ * crown-based total-clade definition cites, looked up by its number (`name` undefined if no
+ * registered name has it): that it is a registered name (Arts. 10.4, 10.5), and that a Pan- name
+ * is formed from it (Art. 10.3). Nothing for other definitions, or without a number.
+ */
+export function checkCrownClade(
+  r: Pick<NameRegistration, "name" | "definition">,
+  crown: { number: number; name?: string } | undefined,
+): Issue[] {
+  if (r.definition.type !== "crown-based-total-clade" || !crown) return [];
+  const issue = (message: string, provision: string): Issue => ({
+    severity: "error",
+    path: "definition.crownClade",
+    message,
+    provision,
+  });
+  if (!crown.name) {
+    return [issue(`No registered name has the number ${crown.number}.`, "Arts. 10.4, 10.5")];
+  }
+  const spelling = r.name.spelling;
+  if (spelling.startsWith("Pan-") && spelling.slice(4) !== crown.name) {
+    return [
+      issue(
+        `A panclade name is formed from the name of its crown clade: the crown clade registered as ${crown.number} is ${crown.name}, so the name should be Pan-${crown.name}.`,
+        "Art. 10.3",
+      ),
+    ];
+  }
+  return [];
 }
 
 /** All issues with a registration, in the order of the form. */
