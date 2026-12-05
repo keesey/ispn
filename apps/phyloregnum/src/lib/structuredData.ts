@@ -114,7 +114,7 @@ export function taxonName(record: RegNumRecord): TaxonName {
   const { registration } = record;
   return {
     "@type": "TaxonName",
-    "@id": `${url}#name`,
+    "@id": absolute(`/names/${record.number}`),
     name: record.name,
     url,
     identifier: [
