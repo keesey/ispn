@@ -52,7 +52,8 @@
 #   number:              the registration number
 #   referencePhylogeny:  its position in the record's list, 1 for the first
 #   expect:              optional, { figure, title } it has now; skipped and reported if not
-#   value:               fields to change, e.g. { figure: "3" }; a publication replaces the work
+#   value:               fields to change, e.g. { figure: "3" }; a publication replaces the work;
+#                        null removes it (list removals last first, as the positions shift)
 #
 # or corrects a cited work wherever any record cites it (protologue, preexisting name, reference
 # phylogeny), matched by DOI or else by title (ignoring case and a final period):
@@ -3389,6 +3390,239 @@
 - citation: { doi: "10.18476/pale.v18.a6" }
   value: { journal: "Palaeodiversity", volume: "18", issue: "1", pages: "127-149" }
   fill: true
+
+- citation: { doi: "10.1080/14772019.2023.2266428" }
+  value:
+    authors:
+      - { family: Lemierre, given: Alfred }
+      - { family: Bailon, given: Salvador }
+      - { family: Folie, given: Annelise }
+      - { family: Laurin, given: Michel }
+    title: >-
+      A new pipid from the Cretaceous of Africa (In Becetèn, Niger) and early evolution of the
+      Pipidae
+    journal: Journal of Systematic Palaeontology
+  note: >-
+    Its citations gave no authors, "Lemierre et al." or "Lamierre et al.", the place as
+    "Becetén" or "Becet en", and two the journal as Papers in Palaeontology.
+
+# Free copies on Zenodo (Biodiversity Literature Repository) of articles whose journals don't
+# issue DOIs, linked as the citation's URL: they aren't the publisher's DOI.
+- citation: { title: "Discovery of a new ornithopod dinosaur from the Portezuelo Formation (Upper Cretaceous), Neuquén, Patagonia, Argentina" }
+  value: { url: "https://doi.org/10.5281/zenodo.13461915" }
+  fill: true
+
+- citation: { title: "A new titanosaur sauropod from the Late Cretaceous of Neuquén, Patagonia, Argentina" }
+  value: { url: "https://doi.org/10.5281/zenodo.13412109" }
+  fill: true
+
+- citation: { title: "New albanerpetontid amphibians from the Early Cretaceous of Morocco and Middle Jurassic of England" }
+  value: { url: "https://doi.org/10.5281/zenodo.13345777" }
+  fill: true
+
+# Untitled citations, completed from the publications (2026-12-05). An empty title matches every
+# other empty title, so these are corrected record by record.
+
+- number: 67 # Monilophyta
+  add: preexisting
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Cantino, given: P. D. }
+        - { family: Doyle, given: J. A. }
+        - { family: Graham, given: S. W. }
+        - { family: Judd, given: W. S. }
+        - { family: Olmstead, given: R. G. }
+        - { family: Soltis, given: D. E. }
+        - { family: Soltis, given: P. S. }
+        - { family: Donoghue, given: M. J. }
+      date: "2007"
+      title: Towards a phylogenetic nomenclature of Tracheophyta
+      journal: Taxon
+      volume: "56"
+      issue: "3"
+      pages: 822–846 and E1–E44
+      doi: 10.1002/tax.563001
+  note: Untitled in the old database, with the pages "822-646".
+
+- number: 811 # Pipinomorpha
+  add: preexisting
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Báez, given: A. M. }
+        - { family: Púgener, given: L. A. }
+      date: "2003"
+      title: >-
+        Ontogeny of a new Palaeogene pipid frog from southern South America and xenopodinomorph
+        evolution
+      journal: Zoological Journal of the Linnean Society
+      volume: "139"
+      issue: "3"
+      pages: 439–476
+      doi: 10.1046/j.1096-3642.2003.00085.x
+  note: Untitled in the old database.
+
+- number: 814 # Shelaniinae
+  add: preexisting
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Aranciaga Rolando, given: A. M. }
+        - { family: Agnolin, given: F. L. }
+        - { family: Corsolini, given: J. }
+      date: "2019"
+      title: >-
+        A new pipoid frog (Anura, Pipimorpha) from the Paleogene of Patagonia.
+        Paleobiogeographical implications
+      journal: Comptes Rendus Palevol
+      volume: "18"
+      issue: "7"
+      pages: 725–734
+      doi: 10.1016/j.crpv.2019.04.003
+  note: >-
+    Untitled in the old database, which split "Aranciaga Rolando" and added "et al." to the
+    paper's three authors.
+
+- number: 1204 # Thalassodromidae
+  add: preexisting
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Witton, given: M. P. }
+      date: "2009"
+      title: >-
+        A new species of _Tupuxuara_ (Thalassodromidae, Azhdarchoidea) from the Lower Cretaceous
+        Santana Formation of Brazil, with a note on the nomenclature of Thalassodromidae
+      journal: Cretaceous Research
+      volume: "30"
+      issue: "5"
+      pages: 1293–1300
+      doi: 10.1016/j.cretres.2009.07.006
+  note: Untitled in the old database.
+
+- number: 1206 # Sinopterinae
+  add: preexisting
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Lü, given: Junchang }
+        - { family: Teng, given: Fangfang }
+        - { family: Sun, given: Deyu }
+        - { family: Shen, given: Caizhi }
+        - { family: Li, given: Guoqing }
+        - { family: Gao, given: Xia }
+        - { family: Liu, given: Hanfeng }
+      date: "2016"
+      title: The Toothless Pterosaurs from China
+      journal: Acta Geologica Sinica
+      volume: "90"
+      issue: "9"
+      pages: 2513–2525
+      url: http://www.geojournals.cn/dzxb/ch/reader/view_abstract.aspx?file_no=2016224&flag=1
+  note: Untitled in the old database; as another record cites it.
+
+- citation: { title: The Toothless Pterosaurs from China }
+  value: { issue: "9" }
+  fill: true
+
+- number: 1207 # Tapejarinae
+  add: preexisting
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Kellner, given: Alexander Wilhelm Armin }
+        - { family: Campos, given: Diógenes de Almeida }
+      date: "2007"
+      title: >-
+        Short note on the ingroup relationships of the Tapejaridae (Pterosauria,
+        Pterodactyloidea)
+      journal: Boletim do Museu Nacional, Nova Série, Geologia
+      volume: "75"
+      pages: 1–14
+  note: Untitled in the old database; as other records cite it.
+
+- number: 298 # Biota
+  referencePhylogeny: 7
+  expect: { figure: "1", title: "" }
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Hinchliff, given: Cody E. }
+        - { family: Smith, given: Stephen A. }
+        - { family: Allman, given: James F. }
+        - { family: Burleigh, given: J. Gordon }
+        - { family: Chaudhary, given: Ruchi }
+        - { family: Coghill, given: Lyndon M. }
+        - { family: Crandall, given: Keith A. }
+        - { family: Deng, given: Jiabin }
+        - { family: Drew, given: Bryan T. }
+        - { family: Gazis, given: Romina }
+        - { family: Gude, given: Karl }
+        - { family: Hibbett, given: David S. }
+        - { family: Katz, given: Laura A. }
+        - { family: Laughinghouse, given: H. Dail }
+        - { family: McTavish, given: Emily Jane }
+        - { family: Midford, given: Peter E. }
+        - { family: Owen, given: Christopher L. }
+        - { family: Ree, given: Richard H. }
+        - { family: Rees, given: Jonathan A. }
+        - { family: Soltis, given: Douglas E. }
+        - { family: Williams, given: Tiffani }
+        - { family: Cranston, given: Karen A. }
+      date: "2015"
+      title: Synthesis of phylogeny and taxonomy into a comprehensive tree of life
+      journal: Proceedings of the National Academy of Sciences of the United States of America
+      volume: "112"
+      issue: "41"
+      pages: 12764–12769
+      doi: 10.1073/pnas.1423041112
+  note: Untitled in the old database.
+
+- number: 117 # Pentapetalae
+  column: definition
+  expect: >-
+    The smallest crown clade containing Gunnera perpensa L. 1767 (Gunnerales), Viscum album L.
+    1753 (Santalales), Berberidopsis corallina Hook. f. 1862 (Berberidopsidales), Stellaria
+    media (L.) Cirillo 1784 (Caryophyllales), Dillenia indica L. 1753 (Dilleniaceae), Saxifraga
+    mertensiana Bong. 1835 (Saxifragales), Vitis aestivalis Michx. 1803 (Vitaceae), Photinia x
+    fraseri Dress 1961 (Rosidae), and Helianthus annuus L. 1753 (Asteridae).
+  value: >-
+    The smallest crown clade containing _Gunnera perpensa_ L. 1767 (_Gunnerales_), _Viscum
+    album_ L. 1753 (_Santalales_), _Berberidopsis corallina_ Hook. f. 1862
+    (_Berberidopsidales_), _Stellaria media_ (L.) Cirillo 1784 (_Caryophyllales_), _Dillenia
+    indica_ L. 1753 (_Dilleniaceae_), _Saxifraga mertensiana_ Bong. 1835 (_Saxifragales_),
+    _Vitis aestivalis_ Michx. 1803 (_Vitaceae_), _Photinia_ × _fraseri_ Dress 1961
+    (_Rosidae_), and _Helianthus annuus_ L. 1753 (_Asteridae_).
+  note: The multiplication sign of a hybrid's name, not "x".
+
+- number: 117 # Pentapetalae
+  add: specifier
+  value:
+    name: "_Photinia_ × _fraseri_"
+    authors: Dress
+    year: "1961"
+    code: ICNafp
+    role: internal
+    extant: true
+  note: >-
+    Read from the definition before its "x" became the multiplication sign of a hybrid's name,
+    which the reading doesn't recognize.
+
+- number: 117 # Pentapetalae
+  referencePhylogeny: 8
+  expect: { title: "" }
+  value: null
+  note: >-
+    An untitled second entry for Hilu et al. (2003), which the record already cites; not in the
+    printed protologue.
 
 # Governing codes recorded wrongly in the old database: animals under the botanical code (ICBN)
 # and plants, algae and fungi under the zoological code. Preexisting names' codes are corrected

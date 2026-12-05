@@ -63,7 +63,7 @@ interface ReferencePhylogenyCorrection {
   referencePhylogeny: number;
   /** What it has now, if given: skipped, and reported, if it no longer does. */
   expect?: { figure?: string; title?: string };
-  /** Fields to change; a publication given replaces the cited work. */
+  /** Fields to change; a publication given replaces the cited work. Null removes it. */
   value: unknown;
   note?: string;
 }
@@ -423,6 +423,10 @@ function correctReferencePhylogeny(
     titleKey(current.publication?.title) !== titleKey(c.expect.title)
   ) {
     return `it now cites ${JSON.stringify(current.publication?.title)}`;
+  }
+  if (c.value === null) {
+    list.splice(c.referencePhylogeny - 1, 1);
+    return undefined;
   }
   const parsed = ReferencePhylogeny.partial().safeParse(c.value);
   if (!parsed.success) return issues(parsed.error);
