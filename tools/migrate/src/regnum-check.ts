@@ -127,7 +127,9 @@ const missing: string[] = [];
 for (const { registration } of source.records) {
   if (registration.status !== "published" && registration.status !== "registered") continue;
   if (registration.kind !== "name") continue;
-  const plain = registration.definition.text.replace(/_/g, "");
+  // With the qualifying clause, which is part of the definition (Art. 11.12).
+  const { text, qualifyingClause } = registration.definition;
+  const plain = [text, qualifyingClause].filter(Boolean).join(" ").replace(/_/g, "");
   const specified = new Set(
     registration.definition.specifiers.flatMap((s) =>
       s.kind === "species" ? [speciesName(s.name).toLowerCase()] : [],

@@ -1024,6 +1024,30 @@
   note: Named in the definition; missing from the old database.
 
 - number: 292 # Ungulata
+  column: definition
+  expect: >-
+    The least inclusive crown clade containing of Bos primigenius Bojanus 1827 (= Bos taurus
+    Linnaeus 1758; Artiodactyla) and Equus ferus Boddaert 1785 (= Equus caballus Linnaeus 1758;
+    Perissodactyla), provided that this clade does not include Felis silvestris Schreber 1777 (=
+    Felis catus Linnaeus 1758; Carnivora), Manis pentadactyla Linnaeus 1758 (Pholidota),
+    Vespertilio murinus Linnaeus 1758 (Chiroptera), or Erinaceus europaeus Linnaeus 1758
+    (Lipotyphla).
+  value: >-
+    The least inclusive crown clade containing _Bos primigenius_ Bojanus 1827 (= _Bos taurus_
+    Linnaeus 1758; _Artiodactyla_) and _Equus ferus_ Boddaert 1785 (= _Equus caballus_ Linnaeus
+    1758; _Perissodactyla_)
+  note: Italics; no "of" after "containing"; the qualifying clause, from "provided", in its own
+    column.
+
+- number: 292 # Ungulata
+  column: qualifying_clause
+  value: >-
+    provided that this clade does not include _Felis silvestris_ Schreber 1777 (= _Felis catus_
+    Linnaeus 1758; _Carnivora_), _Manis pentadactyla_ Linnaeus 1758 (_Pholidota_), _Vespertilio
+    murinus_ Linnaeus 1758 (_Chiroptera_), or _Erinaceus europaeus_ Linnaeus 1758 (_Lipotyphla_).
+  note: Part of the definition in the old database.
+
+- number: 292 # Ungulata
   add: specifier
   value:
     name: Vespertilio murinus
@@ -1312,17 +1336,17 @@
 - number: 292 # Ungulata
   specifier: Felis silvestris
   value: { role: external }
-  note: The definition excludes it ("provided that this clade does not include …").
+  note: The qualifying clause excludes it ("provided that this clade does not include …").
 
 - number: 292 # Ungulata
   specifier: Manis pentadactyla
   value: { role: external }
-  note: The definition excludes it ("provided that this clade does not include …").
+  note: The qualifying clause excludes it ("provided that this clade does not include …").
 
 - number: 292 # Ungulata
   specifier: Erinaceus europaeus
   value: { role: external }
-  note: The definition excludes it ("provided that this clade does not include …").
+  note: The qualifying clause excludes it ("provided that this clade does not include …").
 
 - number: 441 # Ankylopoda
   specifier: Lacerta agilis
@@ -1333,6 +1357,22 @@
   specifier: Crocodylus niloticus
   value: { code: ICZN }
   note: Missing from the old database.
+
+- number: 1057 # Anhangueroidea
+  add: specifier
+  value:
+    name: Ornithocheirus simus
+    authors: Owen
+    year: "1861"
+    code: ICZN
+    role: external
+    extant: false
+  note: Named in the qualifying clause; missing from the old database.
+
+- number: 1057 # Anhangueroidea
+  specifier: Anhanguera blittersdorffi
+  value: { code: ICZN, extant: false }
+  note: The code was missing from the old database; extinct.
 
 # Governing codes recorded wrongly in the old database: animals under the botanical code (ICBN)
 # and plants, algae and fungi under the zoological code. Preexisting names' codes are corrected

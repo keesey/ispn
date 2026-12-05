@@ -271,7 +271,9 @@ function add(registration: Registration, c: Addition): string | undefined {
       }
       // In the definition's order: after the last specifier the definition names before it, or
       // first if it names none (or at the end if it doesn't name this one).
-      const text = registration.definition.text;
+      // The qualifying clause is part of the definition (Art. 11.12).
+      const { text: definition, qualifyingClause } = registration.definition;
+      const text = qualifyingClause ? `${definition} ${qualifyingClause}` : definition;
       const at = whereNamed(text, specifier.name);
       const after = list.findLastIndex((s) => {
         const where = s.kind === "species" ? whereNamed(text, s.name) : -1;

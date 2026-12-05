@@ -821,8 +821,12 @@ export function toRegistration(row: Row, changes: Row[]): Converted {
   const recorded = withoutRepeats(
     legacySpecifiers.filter((s) => s.specifier_type !== "crown").flatMap(specifiers),
   );
-  // Read without italics: corrected definitions may already have them.
-  const plainDefinition = definitionText.replace(/_/g, "");
+  // Read without italics: corrected definitions may already have them. With the qualifying
+  // clause, which is part of the definition (Art. 11.12) and may name specifiers.
+  const plainDefinition = [definitionText, text(row.qualifying_clause)]
+    .filter(Boolean)
+    .join(" ")
+    .replace(/_/g, "");
   // The old fields never recorded parentheses in authorities; the definition shows them.
   for (const s of recorded) {
     if (s.kind !== "species") continue;
