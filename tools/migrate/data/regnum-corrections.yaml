@@ -1175,3 +1175,18 @@
   expect: The smallest crown clade containing Homo sapiens Linnaeus 1758 (Placentalia), Didelphis marsupialis Linnaeus 1758 (Marsupialia), and Tachyglossus aculeatus (Shaw 1792) (Monotremata).
   value: The smallest crown clade containing Homo sapiens Linnaeus 1758 (_Placentalia_), Didelphis marsupialis Linnaeus 1758 (_Marsupialia_), and Tachyglossus aculeatus (Shaw 1792) (Monotremata).
   note: Placentalia and Marsupialia are clade names, so they are italic as in the other definitions.
+
+- citation:
+    title: >-
+      The smallest known heliozoans are the Erebor lineage (nom. clad. n.) inside Microheliella
+      maris (Eukaryota, Diaphoretickes), with the amendation of M. maris diagnosis and
+      description of Berkeleyaesol magnus gen. n., comb. n. (Eukaryota, insertae sedis)
+  value:
+    title: >-
+      The smallest known heliozoans are the _Erebor_ lineage (nom. clad. n.) inside
+      _Microheliella maris_ (Eukaryota, Diaphoretickes), with the amendation of _M. maris_
+      diagnosis and description of _Berkeleyaesol magnus_ gen. nov., comb. nov. (Eukaryota,
+      _incertae sedis_)
+  note: >-
+    Erebor (557). Italics as published; also "gen. nov., comb. nov." and "incertae sedis", for
+    "gen. n., comb. n." and "insertae sedis".
