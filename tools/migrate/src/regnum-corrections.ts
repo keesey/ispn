@@ -428,7 +428,7 @@ function correctReferencePhylogeny(
 }
 
 /** Every citation in a record, to correct in place. */
-function citationsOf(r: Registration): Publication[] {
+export function citationsOf(r: Registration): Publication[] {
   const found: (Publication | undefined)[] = [
     r.publication,
     ...r.definition.referencePhylogenies.map((p) => p.publication),

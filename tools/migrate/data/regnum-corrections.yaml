@@ -1374,6 +1374,18 @@
   value: { code: ICZN, extant: false }
   note: The code was missing from the old database; extinct.
 
+- citation:
+    title: >-
+      On the systematics and phylogenetic nomenclature of the Ornithocheiriformes (Pterosauria,
+      Pteranodontoidea)
+  value:
+    authors: [{ family: Pêgas, given: R. V. }]
+    volume: "28"
+    issue: "2"
+    pages: a25
+    doi: 10.26879/20
+  note: The author's initials, volume, issue, article number and DOI.
+
 # Governing codes recorded wrongly in the old database: animals under the botanical code (ICBN)
 # and plants, algae and fungi under the zoological code. Preexisting names' codes are corrected
 # in the old column (ICBN is read as the ICNafp); specifiers' codes in the data model's terms.

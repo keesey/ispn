@@ -12,6 +12,7 @@ import type { Registration } from "../../../packages/regnum-schema/src/model.ts"
 import type { SnapshotFile } from "../../../packages/regnum-schema/src/snapshot.ts";
 import {
   addToRecords,
+  citationsOf,
   correctCitations,
   correctColumns,
   loadCorrections,
@@ -67,6 +68,17 @@ export function completePhylonymsChapter(r: Registration): void {
   }
 }
 
+/**
+ * Italicizes the titles of _Phylonyms_ chapters, each of which is the clade name it establishes
+ * ("_Acrodonta_", "_Pan-Gekkota_"), wherever a record cites one.
+ */
+export function italicizePhylonymsChapters(r: Registration): void {
+  for (const p of citationsOf(r)) {
+    if (p.type !== "chapter" || !/^Phylonyms\b/.test(p.bookTitle ?? "")) continue;
+    if (/^[A-Z][a-z]+(-[A-Z][a-z]+)*$/.test(p.title)) p.title = `_${p.title}_`;
+  }
+}
+
 /** Who imported records from the snapshot, in place of a submitter's account. */
 const IMPORTER = "import:phyloregnum.org";
 
@@ -97,6 +109,7 @@ export function loadSource(dump = process.argv[2] ?? process.env.REGNUM_DUMP): S
       applied,
     );
     for (const skipped of applied.skipped) console.warn(`Correction skipped: ${skipped}`);
+    for (const { registration } of records) italicizePhylonymsChapters(registration);
     // Clade names are italic too: every name submitted to the old database.
     const clades = new Set(
       records.flatMap(({ registration: r }) =>
@@ -141,6 +154,7 @@ export function loadSource(dump = process.argv[2] ?? process.env.REGNUM_DUMP): S
     records: snapshot.records.map((record) => {
       const registration: Registration = { ...fromSnapshot(record), submitterId: IMPORTER };
       completePhylonymsChapter(registration);
+      italicizePhylonymsChapters(registration);
       return { registration };
     }),
   };
