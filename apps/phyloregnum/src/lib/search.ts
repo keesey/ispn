@@ -13,8 +13,17 @@ import {
  * Search over the published records. Every word of the query must appear somewhere in a record;
  * records rank by where: the name itself first, then its authors, then the definition and
  * specifiers, then the citations. Case, accents and punctuation are ignored, so "pan aves"
- * finds Pan-Aves. A query that is only a number looks up that registration number.
+ * finds Pan-Aves. A query that is only a number looks up that registration number. A query
+ * shorter than {@link MIN_QUERY_LENGTH} characters, once trimmed, isn't searched.
  */
+
+/** The fewest characters, after trimming, that a query needs before it is searched. */
+export const MIN_QUERY_LENGTH = 2;
+
+/** Whether a query is long enough to search: at least {@link MIN_QUERY_LENGTH} characters, trimmed. */
+export function isSearchable(query: string): boolean {
+  return [...query.trim()].length >= MIN_QUERY_LENGTH;
+}
 
 export interface SearchResult {
   record: RegNumRecord;
@@ -104,6 +113,7 @@ function hasAll(text: string, words: string[]): boolean {
 }
 
 export async function search(query: string): Promise<SearchResult[]> {
+  if (!isSearchable(query)) return [];
   const q = normalize(query);
   if (!q) return [];
   if (/^\d+$/.test(q)) {

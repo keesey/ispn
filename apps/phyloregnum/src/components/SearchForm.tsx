@@ -1,5 +1,6 @@
 import { css, cx } from "@ispn/ui/css";
 import { button } from "@ispn/ui/recipes";
+import { MIN_QUERY_LENGTH } from "@/lib/search";
 
 const styles = {
   form: css({ display: "flex", gap: "2", maxWidth: "measure" }),
@@ -30,6 +31,7 @@ export function SearchForm({ query, className }: { query?: string; className?: s
         type="search"
         name="q"
         defaultValue={query}
+        minLength={MIN_QUERY_LENGTH}
         placeholder="Clade name, author, specifier, or registration number"
         autoComplete="off"
         spellCheck={false}

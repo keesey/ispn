@@ -6,7 +6,7 @@ import { Inline } from "@/components/Inline";
 import { SearchForm } from "@/components/SearchForm";
 import { UnpublishedBadge } from "@/components/UnpublishedBadge";
 import { definitionTypeLabel, isUnpublished, nameString, recordPath } from "@/lib/records";
-import { search, type SearchResult } from "@/lib/search";
+import { isSearchable, MIN_QUERY_LENGTH, search, type SearchResult } from "@/lib/search";
 
 type Param = string | string[] | undefined;
 type Props = { searchParams: Promise<{ q?: Param; term?: Param }> };
@@ -59,13 +59,19 @@ function excerpt(text: string, length = 220): string {
 
 export default async function SearchPage({ searchParams }: Props) {
   const query = await queryOf(searchParams);
-  const results = query ? await search(query) : [];
+  const searchable = isSearchable(query);
+  const results = searchable ? await search(query) : [];
 
   return (
     <div className={cx(container(), styles.page)}>
       <h1 className={styles.title}>Search</h1>
       <SearchForm query={query} />
-      {query && (
+      {query && !searchable && (
+        <p className={styles.summary} role="status">
+          Enter at least {MIN_QUERY_LENGTH} characters to search.
+        </p>
+      )}
+      {searchable && (
         <p className={styles.summary} role="status">
           {results.length === 0
             ? `No registered names match “${query}”.`
