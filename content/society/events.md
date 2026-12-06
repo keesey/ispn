@@ -15,6 +15,7 @@ events:
       title: "Third meeting of the International Society for Phylogenetic Nomenclature: a report."
       journal: Zool. Scr.
       volume: "38"
+      issue: "3"
       pages: 333–337
       doi: 10.1111/j.1463-6409.2008.00379.x
   - id: ipnm2
@@ -26,9 +27,10 @@ events:
     report:
       authors: Laurin, M., & P. D. Cantino
       year: 2007
-      title: "Second meeting of the International Society for Phylogenetic Nomenclature: a report."
+      title: "Second Meeting of the International Society for Phylogenetic Nomenclature: a Report."
       journal: Zool. Scr.
       volume: "36"
+      issue: "1"
       pages: 109–117
       doi: 10.1111/j.1463-6409.2006.00268.x
   - id: ipnm1
@@ -43,6 +45,7 @@ events:
       title: "First International Phylogenetic Nomenclature Meeting: a report."
       journal: Zool. Scr.
       volume: "33"
+      issue: "5"
       pages: 475–479
       doi: 10.1111/j.0300-3256.2004.00176.x
 ---
