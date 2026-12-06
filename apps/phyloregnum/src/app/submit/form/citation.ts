@@ -116,6 +116,12 @@ function doi(value: string | undefined): string | undefined {
   return d && /^10\./.test(d) ? d : undefined;
 }
 
+/** ISBNs or ISSNs, as one value: "1175-5326, 1175-5334". */
+function standardNumbers(values: string[]): string | undefined {
+  const numbers = [...new Set(values.flatMap((v) => v.split(/[,;]/)).map((v) => v.trim()))];
+  return numbers.filter(Boolean).join(", ") || undefined;
+}
+
 /** Drops empty strings, empty lists and undefined values. */
 function clean<T extends object>(o: T): T {
   return Object.fromEntries(
@@ -146,6 +152,11 @@ function publication(p: Partial<Publication> & Pick<Publication, "type">): Publi
     delete result.editors;
   }
   if (result.type !== "book") delete result.edition;
+  if (result.type !== "article") delete result.issn;
+  if (result.type !== "book" && result.type !== "chapter") {
+    delete result.isbn;
+    delete result.seriesEditors;
+  }
   return result;
 }
 
@@ -214,6 +225,9 @@ function parseNBIB(text: string): Parsed | undefined {
       publisher: type === "article" ? undefined : one("PB"),
       place: type === "article" ? undefined : one("PL"),
       doi: doi(ids.find((id) => id.endsWith("[doi]"))),
+      // "1095-9203 (Electronic)", "0036-8075 (Linking)": the print and online ISSNs.
+      issn: standardNumbers(all("IS").filter((n) => !/\(Linking\)/.test(n))),
+      isbn: standardNumbers(all("ISBN")),
     }),
   };
 }
@@ -241,6 +255,9 @@ interface CslItem {
   publisher?: string;
   "publisher-place"?: string;
   edition?: string | number;
+  "collection-editor"?: CslName[];
+  ISBN?: string | string[];
+  ISSN?: string | string[];
   DOI?: string;
   URL?: string;
 }
@@ -298,6 +315,9 @@ function fromCSL(data: unknown[]): Parsed | undefined {
       publisher: item.publisher,
       place: item["publisher-place"],
       edition: str(item.edition),
+      seriesEditors: names(item["collection-editor"]),
+      isbn: standardNumbers([item.ISBN ?? []].flat()),
+      issn: standardNumbers([item.ISSN ?? []].flat()),
       doi: doi(item.DOI),
       url: item.URL,
     }),

@@ -79,6 +79,8 @@ interface LegacyCitation {
   pages?: string;
   doi?: string;
   url?: string;
+  /** ISBN or ISSN. */
+  isbn?: string;
 }
 
 interface LegacyCitations {
@@ -196,6 +198,28 @@ function filled(c: LegacyCitation | undefined | null): c is LegacyCitation {
   );
 }
 
+const ISSN = /\b\d{4}[-–]?\d{3}[\dXx]\b/g;
+
+/**
+ * The old `isbn` field, which held ISSNs as well (in fact only ISSNs): an ISSN if it has one,
+ * hyphenated ("16156102" is 1615-6102); otherwise an ISBN. Several ISSNs, with their labels
+ * ("1175-5326 (Print Edition) & 1175-5334 (Online Edition)"), stay as entered.
+ */
+function standardNumber(value: string | undefined): { isbn?: string; issn?: string } {
+  const entered = text(value);
+  if (!entered) return {};
+  const issns = entered.match(ISSN);
+  if (!issns) return { isbn: entered };
+  const hyphenated = (issn: string) =>
+    issn
+      .replace(/[-–]/, "")
+      .replace(/^(\d{4})(\d{3}[\dX])$/i, "$1-$2")
+      .toUpperCase();
+  return {
+    issn: issns.length === 1 ? hyphenated(issns[0]!) : entered.replace(ISSN, hyphenated),
+  };
+}
+
 function publication(c: LegacyCitation): Publication {
   const chapter = c.citation_type === "book_section";
   // A chapter without its own title is cited by the book's title alone.
@@ -215,14 +239,17 @@ function publication(c: LegacyCitation): Publication {
       ?.replace(/^(doi:\s*)?(https?:\/\/)?(dx\.)?doi\.org\//i, "")
       .replace(/\.$/, ""),
     url: text(c.url),
+    ...standardNumber(c.isbn),
   };
   const editors = people(c.editors);
+  const seriesEditors = people(c.series_editors);
   return {
     type: c.citation_type === "journal" ? "article" : chapter ? "chapter" : "book",
     authors: people(c.authors),
     ...dateOf(c.year),
     title: title ?? "",
     ...(editors.length ? { editors } : {}),
+    ...(seriesEditors.length ? { seriesEditors } : {}),
     ...Object.fromEntries(Object.entries(optional).filter(([, v]) => v !== undefined)),
   };
 }

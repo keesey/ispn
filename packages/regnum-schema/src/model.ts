@@ -78,12 +78,21 @@ export const Publication = z.object({
   issue: z.string().optional(),
   bookTitle: z.string().optional().describe("For a chapter."),
   editors: z.array(PersonName).optional().describe("For a chapter."),
+  seriesEditors: z
+    .array(PersonName)
+    .optional()
+    .describe("Editors of the series the book or volume belongs to."),
   edition: z.string().optional(),
   publisher: z.string().optional(),
   place: z.string().optional(),
   pages: z.string().optional().describe("Pages of an article or chapter, or the page(s) cited."),
   figure: z.string().optional().describe("Plate or figure cited (Art. 9.16)."),
   doi: z.string().optional(),
+  isbn: z.string().optional().describe("For a book or chapter: the book's ISBN."),
+  issn: z
+    .string()
+    .optional()
+    .describe('For an article: the journal\'s ISSN, e.g. "0738-9388", or print and online ISSNs.'),
   url: z.string().optional(),
 });
 export type Publication = z.infer<typeof Publication>;

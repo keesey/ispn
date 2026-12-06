@@ -389,6 +389,14 @@ export function PublicationEditor({
             value={p.pages}
             onChange={(pages) => set({ pages })}
           />
+          <TextField
+            label="ISSN"
+            optional
+            span={2}
+            placeholder="0000-0000"
+            value={p.issn}
+            onChange={(issn) => set({ issn })}
+          />
         </>
       )}
       {p.type === "chapter" && (
@@ -441,6 +449,26 @@ export function PublicationEditor({
           value={p.edition}
           onChange={(edition) => set({ edition })}
         />
+      )}
+      {(p.type === "book" || p.type === "chapter") && (
+        <>
+          <PeopleEditor
+            label="Series editors"
+            noun="Series editor"
+            stacked={stackedPeople}
+            people={p.seriesEditors ?? []}
+            onChange={(seriesEditors) =>
+              set({ seriesEditors: seriesEditors.length ? seriesEditors : undefined })
+            }
+          />
+          <TextField
+            label="ISBN"
+            optional
+            span={2}
+            value={p.isbn}
+            onChange={(isbn) => set({ isbn })}
+          />
+        </>
       )}
       <TextField
         label="DOI"

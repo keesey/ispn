@@ -71,6 +71,7 @@ function publication(c: SnapshotCitation): Publication {
     title: (chapter ? (c.sectionTitle ?? c.title) : (c.title ?? c.sectionTitle))!,
     ...(chapter && c.title ? { bookTitle: c.title } : {}),
     ...(c.editors?.length ? { editors: c.editors.map(personName) } : {}),
+    ...(c.seriesEditors?.length ? { seriesEditors: c.seriesEditors.map(personName) } : {}),
     ...(c.journal ? { journal: c.journal } : {}),
     ...(c.volume ? { volume: c.volume } : {}),
     ...(c.issue ? { issue: c.issue } : {}),

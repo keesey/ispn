@@ -33,7 +33,7 @@ const orUndefined = <T>(value: T | null): T | undefined => (value === null ? und
 async function insertPublication(w: Writer, p: Publication): Promise<string> {
   const [row] = await w
     .insert(t.publications)
-    .values({ ...p, editors: p.editors ?? null })
+    .values({ ...p, editors: p.editors ?? null, seriesEditors: p.seriesEditors ?? null })
     .returning({ id: t.publications.id });
   return row!.id;
 }
@@ -259,12 +259,15 @@ function toPublication(row: typeof t.publications.$inferSelect): Publication {
     issue: orUndefined(row.issue),
     bookTitle: orUndefined(row.bookTitle),
     editors: orUndefined(row.editors),
+    seriesEditors: orUndefined(row.seriesEditors),
     edition: orUndefined(row.edition),
     publisher: orUndefined(row.publisher),
     place: orUndefined(row.place),
     pages: orUndefined(row.pages),
     figure: orUndefined(row.figure),
     doi: orUndefined(row.doi),
+    isbn: orUndefined(row.isbn),
+    issn: orUndefined(row.issn),
     url: orUndefined(row.url),
   });
 }

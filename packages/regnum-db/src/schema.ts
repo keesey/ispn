@@ -67,12 +67,15 @@ export const publications = pgTable("publications", {
   issue: text("issue"),
   bookTitle: text("book_title"),
   editors: jsonb("editors").$type<z.infer<typeof PersonName>[]>(),
+  seriesEditors: jsonb("series_editors").$type<z.infer<typeof PersonName>[]>(),
   edition: text("edition"),
   publisher: text("publisher"),
   place: text("place"),
   pages: text("pages"),
   figure: text("figure"),
   doi: text("doi"),
+  isbn: text("isbn"),
+  issn: text("issn"),
   url: text("url"),
 });
 

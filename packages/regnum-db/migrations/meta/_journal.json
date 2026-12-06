@@ -15,6 +15,13 @@
       "when": 1796332833389,
       "tag": "0001_species_parenthetical",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796597535163,
+      "tag": "0002_publication_isbn_issn_series_editors",
+      "breakpoints": true
     }
   ]
 }
