@@ -14433,3 +14433,3221 @@
       - { family: Gagnaison, given: C. }
     issue: "10"
   note: "As the DOI's record: authors (Barrier, Pascal to P.; Gagnaison, Cyril to C.; Marek, Hugo to H.; de Lapparent de Broin to France de Lapparent); issue."
+
+# DOIs for cited works that lacked them, found on Crossref: every chapter of _Phylonyms_, and
+# articles and books back to the 18th century (many digitized by the Biodiversity Heritage
+# Library or JSTOR). Matched by title and year (and book), and only filled where missing.
+
+- citation:
+    { title: _Pan-Biota_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-2 }
+  fill: true
+
+- citation: { title: _Biota_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-3 }
+  fill: true
+
+- citation: { title: _Eukarya_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-4 }
+  fill: true
+
+- citation:
+    { title: _Metamonada_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-5 }
+  fill: true
+
+- citation: { title: _Discoba_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-6 }
+  fill: true
+
+- citation:
+    { title: _Discicristata_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-7 }
+  fill: true
+
+- citation:
+    { title: _Euglenozoa_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-8 }
+  fill: true
+
+- citation: { title: _Sar_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-9 }
+  fill: true
+
+- citation:
+    { title: _Stramenopila_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-10 }
+  fill: true
+
+- citation:
+    { title: _Rhizaria_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-11 }
+  fill: true
+
+- citation:
+    { title: _Foraminifera_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-12 }
+  fill: true
+
+- citation:
+    { title: _Alveolata_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-13 }
+  fill: true
+
+- citation:
+    { title: _Ciliophora_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-14 }
+  fill: true
+
+- citation:
+    {
+      title: _Postciliodesmatophora_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-15 }
+  fill: true
+
+- citation:
+    {
+      title: _Intramacronucleata_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-16 }
+  fill: true
+
+- citation:
+    { title: _Amorphea_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-17 }
+  fill: true
+
+- citation:
+    { title: _Opisthokonta_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-18 }
+  fill: true
+
+- citation: { title: _Fungi_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-19 }
+  fill: true
+
+- citation: { title: _Dikarya_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-20 }
+  fill: true
+
+- citation:
+    { title: _Basidiomycota_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-21 }
+  fill: true
+
+- citation:
+    { title: _Ascomycota_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-22 }
+  fill: true
+
+- citation:
+    { title: _Archaeplastida_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-24 }
+  fill: true
+
+- citation:
+    { title: _Rhodoplantae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-25 }
+  fill: true
+
+- citation:
+    { title: _Cyanidiales_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-26 }
+  fill: true
+
+- citation:
+    { title: _Rhodophyta_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-27 }
+  fill: true
+
+- citation:
+    {
+      title: _Proteorhodophytina_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-28 }
+  fill: true
+
+- citation:
+    {
+      title: _Compsopogonophyceae_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-29 }
+  fill: true
+
+- citation:
+    {
+      title: _Porphyridiophyceae_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-30 }
+  fill: true
+
+- citation:
+    { title: _Rhodellophyceae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-31 }
+  fill: true
+
+- citation:
+    { title: _Stylonematales_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-32 }
+  fill: true
+
+- citation:
+    { title: _Eurhodophytina_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-33 }
+  fill: true
+
+- citation:
+    { title: _Bangiales_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-34 }
+  fill: true
+
+- citation:
+    { title: _Florideophyceae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-35 }
+  fill: true
+
+- citation:
+    {
+      title: _Hildenbrandiales_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-36 }
+  fill: true
+
+- citation:
+    { title: _Nemaliophycidae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-37 }
+  fill: true
+
+- citation:
+    {
+      title: _Corallinophycidae_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-38 }
+  fill: true
+
+- citation:
+    {
+      title: _Ahnfeltiophycidae_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-39 }
+  fill: true
+
+- citation:
+    {
+      title: _Rhodymeniophycidae_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-40 }
+  fill: true
+
+- citation:
+    { title: _Viridiplantae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-41 }
+  fill: true
+
+- citation:
+    { title: _Chlorophyta_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-42 }
+  fill: true
+
+- citation:
+    { title: _Charophyta_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-43 }
+  fill: true
+
+- citation:
+    {
+      title: _Klebsormidiophyceae_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-44 }
+  fill: true
+
+- citation:
+    {
+      title: _Phragmoplastophyta_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-45 }
+  fill: true
+
+- citation:
+    {
+      title: _Zygnematophyceae_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-46 }
+  fill: true
+
+- citation:
+    {
+      title: _Coleochaetophyceae_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-47 }
+  fill: true
+
+- citation:
+    { title: _Charophyceae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-48 }
+  fill: true
+
+- citation:
+    { title: _Embryophyta_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-50 }
+  fill: true
+
+- citation: { title: _Musci_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-52 }
+  fill: true
+
+- citation:
+    { title: _Anthocerotae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-53 }
+  fill: true
+
+- citation:
+    {
+      title: _Pan-Tracheophyta_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-54 }
+  fill: true
+
+- citation:
+    {
+      title: _Apo-Tracheophyta_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-55 }
+  fill: true
+
+- citation:
+    { title: _Tracheophyta_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-56 }
+  fill: true
+
+- citation:
+    {
+      title: _Pan-Lycopodiophyta_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-57 }
+  fill: true
+
+- citation:
+    { title: _Lycopodiophyta_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-58 }
+  fill: true
+
+- citation:
+    {
+      title: _Pan-Euphyllophyta_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-59 }
+  fill: true
+
+- citation:
+    { title: _Euphyllophyta_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-60 }
+  fill: true
+
+- citation:
+    { title: _Monilophyta_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-61 }
+  fill: true
+
+- citation:
+    {
+      title: _Pan-Spermatophyta_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-62 }
+  fill: true
+
+- citation:
+    {
+      title: _Apo-Spermatophyta_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-63 }
+  fill: true
+
+- citation:
+    { title: _Spermatophyta_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-64 }
+  fill: true
+
+- citation:
+    { title: _Pan-Gnetophyta_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-65 }
+  fill: true
+
+- citation:
+    { title: _Gnetophyta_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-66 }
+  fill: true
+
+- citation:
+    { title: _Pan-Coniferae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-67 }
+  fill: true
+
+- citation:
+    { title: _Coniferae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-68 }
+  fill: true
+
+- citation:
+    { title: _Cupressophyta_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-69 }
+  fill: true
+
+- citation:
+    {
+      title: _Pan-Angiospermae_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-70 }
+  fill: true
+
+- citation:
+    { title: _Angiospermae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-72 }
+  fill: true
+
+- citation:
+    { title: _Mesangiospermae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-73 }
+  fill: true
+
+- citation:
+    { title: _Magnoliidae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-74 }
+  fill: true
+
+- citation:
+    {
+      title: _Monocotyledoneae_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-75 }
+  fill: true
+
+- citation:
+    { title: _Petrosaviidae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-76 }
+  fill: true
+
+- citation:
+    { title: _Commelinidae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-77 }
+  fill: true
+
+- citation: { title: _Poineae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-78 }
+  fill: true
+
+- citation:
+    { title: _Tricolpatae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-79 }
+  fill: true
+
+- citation:
+    {
+      title: _Eudicotyledoneae_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-80 }
+  fill: true
+
+- citation:
+    { title: _Gunneridae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-81 }
+  fill: true
+
+- citation:
+    { title: _Pentapetalae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-82 }
+  fill: true
+
+- citation:
+    { title: _Superrosidae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-83 }
+  fill: true
+
+- citation: { title: _Rosidae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-84 }
+  fill: true
+
+- citation:
+    { title: _Malvidae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-85 }
+  fill: true
+
+- citation:
+    { title: _Myrtales_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-86 }
+  fill: true
+
+- citation: { title: _Fabidae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-87 }
+  fill: true
+
+- citation:
+    { title: _Leguminosae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-88 }
+  fill: true
+
+- citation:
+    { title: _Superasteridae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-89 }
+  fill: true
+
+- citation:
+    { title: _Caryophyllales_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-90 }
+  fill: true
+
+- citation:
+    { title: _Asteridae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-91 }
+  fill: true
+
+- citation:
+    { title: _Ericales_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-92 }
+  fill: true
+
+- citation:
+    { title: _Ericaceae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-93 }
+  fill: true
+
+- citation:
+    { title: _Gentianidae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-94 }
+  fill: true
+
+- citation:
+    { title: _Campanulidae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-95 }
+  fill: true
+
+- citation: { title: _Apiidae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-96 }
+  fill: true
+
+- citation:
+    { title: _Campanulaceae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-97 }
+  fill: true
+
+- citation:
+    { title: _Campanuloideae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-98 }
+  fill: true
+
+- citation:
+    { title: _Lobelioideae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-99 }
+  fill: true
+
+- citation:
+    { title: _Lamiidae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-100 }
+  fill: true
+
+- citation:
+    { title: _Lamianae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-101 }
+  fill: true
+
+- citation:
+    { title: _Gentianales_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-102 }
+  fill: true
+
+- citation:
+    { title: _Rubiaceae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-103 }
+  fill: true
+
+- citation:
+    { title: _Solanales_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-104 }
+  fill: true
+
+- citation:
+    { title: _Solanaceae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-105 }
+  fill: true
+
+- citation:
+    { title: _Convolvulaceae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-106 }
+  fill: true
+
+- citation:
+    { title: _Lamiales_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-107 }
+  fill: true
+
+- citation:
+    { title: _Bignoniaceae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-108 }
+  fill: true
+
+- citation:
+    { title: _Orobanchaceae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-109 }
+  fill: true
+
+- citation:
+    { title: _Labiatae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-110 }
+  fill: true
+
+- citation:
+    { title: _Nepetoideae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-111 }
+  fill: true
+
+- citation: { title: _Metazoa_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-113 }
+  fill: true
+
+- citation:
+    { title: _Porifera_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-114 }
+  fill: true
+
+- citation:
+    { title: _Demospongiae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-115 }
+  fill: true
+
+- citation:
+    { title: _Hexactinellida_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-116 }
+  fill: true
+
+- citation:
+    {
+      title: _Homoscleromorpha_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-117 }
+  fill: true
+
+- citation:
+    { title: _Calcispongia_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-118 }
+  fill: true
+
+- citation:
+    { title: _Cnidaria_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-119 }
+  fill: true
+
+- citation:
+    { title: _Anthozoa_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-120 }
+  fill: true
+
+- citation:
+    { title: _Hexacorallia_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-121 }
+  fill: true
+
+- citation:
+    { title: _Octocorallia_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-122 }
+  fill: true
+
+- citation:
+    { title: _Medusozoa_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-123 }
+  fill: true
+
+- citation: { title: _Cubozoa_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-124 }
+  fill: true
+
+- citation:
+    { title: _Hydrozoa_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-125 }
+  fill: true
+
+- citation:
+    { title: _Trachylina_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-126 }
+  fill: true
+
+- citation:
+    { title: _Hydroidolina_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-127 }
+  fill: true
+
+- citation:
+    { title: _Siphonophora_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-128 }
+  fill: true
+
+- citation:
+    { title: _Bilateria_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-129 }
+  fill: true
+
+- citation:
+    { title: _Protostomia_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-130 }
+  fill: true
+
+- citation:
+    { title: _Lophotrochozoa_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-131 }
+  fill: true
+
+- citation:
+    { title: _Annelida_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-132 }
+  fill: true
+
+- citation:
+    { title: _Rhabdocoela_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-133 }
+  fill: true
+
+- citation:
+    {
+      title: _Dalytyphloplanida_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-134 }
+  fill: true
+
+- citation:
+    { title: _Kalyptorhynchia_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-135 }
+  fill: true
+
+- citation:
+    { title: _Schizorhynchia_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-136 }
+  fill: true
+
+- citation:
+    { title: _Pan-Brachiopoda_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-137 }
+  fill: true
+
+- citation:
+    { title: _Brachiopoda_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-138 }
+  fill: true
+
+- citation:
+    {
+      title: _Pan-Neoarticulata_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-139 }
+  fill: true
+
+- citation:
+    { title: _Neoarticulata_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-140 }
+  fill: true
+
+- citation:
+    { title: _Cephalopoda_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-141 }
+  fill: true
+
+- citation:
+    { title: _Nautilus_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-142 }
+  fill: true
+
+- citation:
+    { title: _Neocoleoidea_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-143 }
+  fill: true
+
+- citation:
+    { title: _Decapodiformes_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-144 }
+  fill: true
+
+- citation:
+    { title: _Vampyroteuthis_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-145 }
+  fill: true
+
+- citation:
+    { title: _Octopoda_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-146 }
+  fill: true
+
+- citation:
+    { title: _Ecdysozoa_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-147 }
+  fill: true
+
+- citation:
+    { title: _Nematomorpha_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-148 }
+  fill: true
+
+- citation:
+    { title: _Pan-Nematoda_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-149 }
+  fill: true
+
+- citation:
+    { title: _Nematoda_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-150 }
+  fill: true
+
+- citation:
+    { title: _Branchiopoda_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-151 }
+  fill: true
+
+- citation: { title: _Insecta_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-152 }
+  fill: true
+
+- citation:
+    { title: _Trichoptera_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-153 }
+  fill: true
+
+- citation:
+    { title: _Polycarpidea_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-154 }
+  fill: true
+
+- citation:
+    { title: _Prochelata_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-155 }
+  fill: true
+
+- citation: { title: _Araneae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-156 }
+  fill: true
+
+- citation:
+    { title: _Mesothelae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-157 }
+  fill: true
+
+- citation:
+    { title: _Opisthothelae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-158 }
+  fill: true
+
+- citation:
+    { title: _Mygalomorphae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-159 }
+  fill: true
+
+- citation:
+    { title: _Araneomorphae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-160 }
+  fill: true
+
+- citation:
+    { title: _Deuterostomia_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-161 }
+  fill: true
+
+- citation:
+    { title: _Ambulacraria_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-162 }
+  fill: true
+
+- citation:
+    { title: _Hemichordata_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-163 }
+  fill: true
+
+- citation:
+    { title: _Enteropneusta_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-164 }
+  fill: true
+
+- citation:
+    { title: _Pterobranchia_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-165 }
+  fill: true
+
+- citation:
+    {
+      title: _Pan-Echinodermata_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-166 }
+  fill: true
+
+- citation:
+    { title: _Echinodermata_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-167 }
+  fill: true
+
+- citation:
+    { title: _Edrioasterida_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-168 }
+  fill: true
+
+- citation:
+    { title: _Isorophida_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-169 }
+  fill: true
+
+- citation:
+    { title: _Isorophina_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-170 }
+  fill: true
+
+- citation:
+    { title: _Agelacrinitidae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-171 }
+  fill: true
+
+- citation:
+    { title: _Lepidodiscina_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-172 }
+  fill: true
+
+- citation:
+    { title: _Discocystinae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-173 }
+  fill: true
+
+- citation:
+    { title: _Chordata_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-174 }
+  fill: true
+
+- citation:
+    { title: _Cephalochordata_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-175 }
+  fill: true
+
+- citation:
+    { title: _Tunicata_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-176 }
+  fill: true
+
+- citation:
+    {
+      title: _Pan-Gnathostomata_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-178 }
+  fill: true
+
+- citation:
+    {
+      title: _Apo-Gnathostomata_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-179 }
+  fill: true
+
+- citation:
+    { title: _Gnathostomata_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-180 }
+  fill: true
+
+- citation:
+    {
+      title: _Pan-Osteichthyes_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-181 }
+  fill: true
+
+- citation:
+    { title: _Osteichthyes_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-182 }
+  fill: true
+
+- citation:
+    {
+      title: _Pan-Actinopterygii_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-183 }
+  fill: true
+
+- citation:
+    { title: _Actinopterygii_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-184 }
+  fill: true
+
+- citation:
+    { title: _Pan-Actinopteri_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-185 }
+  fill: true
+
+- citation:
+    { title: _Actinopteri_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-186 }
+  fill: true
+
+- citation:
+    { title: _Pan-Neopterygii_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-187 }
+  fill: true
+
+- citation:
+    { title: _Neopterygii_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-188 }
+  fill: true
+
+- citation:
+    { title: _Pan-Teleostei_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-189 }
+  fill: true
+
+- citation:
+    { title: _Teleostei_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-190 }
+  fill: true
+
+- citation:
+    { title: _Ostariophysi_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-191 }
+  fill: true
+
+- citation:
+    { title: _Otophysi_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-192 }
+  fill: true
+
+- citation:
+    {
+      title: _Pan-Siluriformes_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-193 }
+  fill: true
+
+- citation:
+    { title: _Siluriformes_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-194 }
+  fill: true
+
+- citation:
+    { title: _Stegocephali_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-195 }
+  fill: true
+
+- citation:
+    {
+      title: _Labyrinthodontia_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-196 }
+  fill: true
+
+- citation:
+    { title: _Anthracosauria_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-197 }
+  fill: true
+
+- citation:
+    { title: _Seymouriamorpha_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-198 }
+  fill: true
+
+- citation:
+    { title: _Tetrapoda_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-199 }
+  fill: true
+
+- citation:
+    { title: _Amphibia_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-200 }
+  fill: true
+
+- citation:
+    { title: _Lissamphibia_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-201 }
+  fill: true
+
+- citation:
+    { title: _Gymnophiona_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-202 }
+  fill: true
+
+- citation: { title: _Caudata_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-203 }
+  fill: true
+
+- citation:
+    { title: _Pan-Amniota_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-204 }
+  fill: true
+
+- citation: { title: _Amniota_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-205 }
+  fill: true
+
+- citation:
+    { title: _Pan-Mammalia_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-207 }
+  fill: true
+
+- citation:
+    { title: _Synapsida_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-208 }
+  fill: true
+
+- citation:
+    { title: _Therapsida_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-209 }
+  fill: true
+
+- citation:
+    { title: _Cynodontia_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-210 }
+  fill: true
+
+- citation:
+    { title: _Mammaliamorpha_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-211 }
+  fill: true
+
+- citation:
+    { title: _Mammaliaformes_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-212 }
+  fill: true
+
+- citation:
+    { title: _Mammalia_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-213 }
+  fill: true
+
+- citation:
+    { title: _Pan-Monotremata_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-214 }
+  fill: true
+
+- citation:
+    { title: _Monotremata_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-215 }
+  fill: true
+
+- citation:
+    { title: _Pan-Xenarthra_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-216 }
+  fill: true
+
+- citation:
+    { title: _Xenarthra_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-217 }
+  fill: true
+
+- citation:
+    { title: _Scandentia_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-218 }
+  fill: true
+
+- citation:
+    { title: _Pan-Primates_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-219 }
+  fill: true
+
+- citation:
+    { title: _Primates_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-220 }
+  fill: true
+
+- citation:
+    { title: _Apo-Chiroptera_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-221 }
+  fill: true
+
+- citation:
+    { title: _Chiroptera_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-222 }
+  fill: true
+
+- citation:
+    {
+      title: _Yinpterochiroptera_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-223 }
+  fill: true
+
+- citation:
+    { title: _Yangochiroptera_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-224 }
+  fill: true
+
+- citation:
+    { title: _Ungulata_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-225 }
+  fill: true
+
+- citation:
+    { title: _Artiodactyla_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-226 }
+  fill: true
+
+- citation:
+    { title: _Pan-Cetacea_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-227 }
+  fill: true
+
+- citation: { title: _Cetacea_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-228 }
+  fill: true
+
+- citation:
+    { title: _Pan-Bovidae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-229 }
+  fill: true
+
+- citation:
+    { title: _Cavicornia_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-230 }
+  fill: true
+
+- citation: { title: _Bovidae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-231 }
+  fill: true
+
+- citation: { title: _Bovinae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-232 }
+  fill: true
+
+- citation:
+    { title: _Antilopinae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-233 }
+  fill: true
+
+- citation:
+    { title: _Pan-Carnivora_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-234 }
+  fill: true
+
+- citation:
+    { title: _Carnivora_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-235 }
+  fill: true
+
+- citation: { title: Carnivora, date: "2005" }
+  value: { doi: 10.1201/9780429446276-235 }
+  fill: true
+
+- citation:
+    { title: _Pan-Feliformia_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-236 }
+  fill: true
+
+- citation:
+    { title: _Feliformia_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-237 }
+  fill: true
+
+- citation:
+    { title: _Pan-Caniformia_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-238 }
+  fill: true
+
+- citation:
+    { title: _Caniformia_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-239 }
+  fill: true
+
+- citation:
+    { title: _Pan-Arctoidea_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-240 }
+  fill: true
+
+- citation:
+    { title: _Arctoidea_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-241 }
+  fill: true
+
+- citation:
+    { title: _Pan-Pinnipedia_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-242 }
+  fill: true
+
+- citation:
+    { title: _Pinnipedia_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-243 }
+  fill: true
+
+- citation:
+    { title: _Reptilia_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-245 }
+  fill: true
+
+- citation:
+    { title: _Diapsida_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-246 }
+  fill: true
+
+- citation:
+    { title: _Pan-Testudines_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-247 }
+  fill: true
+
+- citation:
+    { title: _Testudinata_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-248 }
+  fill: true
+
+- citation:
+    { title: _Testudines_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-249 }
+  fill: true
+
+- citation:
+    { title: _Pan-Pleurodira_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-250 }
+  fill: true
+
+- citation:
+    { title: _Pleurodira_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-251 }
+  fill: true
+
+- citation:
+    { title: _Pan-Cryptodira_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-252 }
+  fill: true
+
+- citation:
+    { title: _Cryptodira_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-253 }
+  fill: true
+
+- citation: { title: _Sauria_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-254 }
+  fill: true
+
+- citation:
+    {
+      title: _Pan-Lepidosauria_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-255 }
+  fill: true
+
+- citation:
+    { title: _Lepidosauria_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-256 }
+  fill: true
+
+- citation:
+    { title: _Pan-Squamata_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-257 }
+  fill: true
+
+- citation:
+    { title: _Squamata_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-258 }
+  fill: true
+
+- citation:
+    { title: _Mosasauridae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-259 }
+  fill: true
+
+- citation:
+    { title: _Pan-Gekkota_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-260 }
+  fill: true
+
+- citation: { title: _Gekkota_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-261 }
+  fill: true
+
+- citation:
+    {
+      title: _Pan-Amphisbaenia_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-262 }
+  fill: true
+
+- citation:
+    { title: _Amphisbaenia_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-263 }
+  fill: true
+
+- citation:
+    { title: _Pan-Serpentes_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-264 }
+  fill: true
+
+- citation:
+    { title: _Serpentes_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-265 }
+  fill: true
+
+- citation:
+    { title: _Pan-Iguania_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-266 }
+  fill: true
+
+- citation: { title: _Iguania_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-267 }
+  fill: true
+
+- citation:
+    { title: _Pan-Iguanidae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-268 }
+  fill: true
+
+- citation:
+    { title: _Iguanidae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-269 }
+  fill: true
+
+- citation:
+    { title: _Pan-Acrodonta_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-270 }
+  fill: true
+
+- citation:
+    { title: _Acrodonta_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-271 }
+  fill: true
+
+- citation:
+    { title: _Pan-Archosauria_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-272 }
+  fill: true
+
+- citation:
+    {
+      title: _Archosauromorpha_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-273 }
+  fill: true
+
+- citation:
+    {
+      title: _Archosauriformes_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-274 }
+  fill: true
+
+- citation:
+    { title: _Archosauria_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-275 }
+  fill: true
+
+- citation:
+    {
+      title: _Pterosauromorpha_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-276 }
+  fill: true
+
+- citation:
+    { title: _Pterosauria_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-277 }
+  fill: true
+
+- citation: { title: Pterosauria, date: "1978" }
+  value: { doi: 10.1201/9780429446276-277 }
+  fill: true
+
+- citation:
+    {
+      title: _Pterodactyloidea_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-278 }
+  fill: true
+
+- citation:
+    { title: _Dinosauria_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-279 }
+  fill: true
+
+- citation:
+    { title: _Saurischia_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-280 }
+  fill: true
+
+- citation:
+    { title: _Sauropodomorpha_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-281 }
+  fill: true
+
+- citation: { title: Sauropodomorpha, date: "2007" }
+  value: { doi: 10.1201/9780429446276-281 }
+  fill: true
+
+- citation:
+    { title: _Theropoda_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-282 }
+  fill: true
+
+- citation: { title: _Aves_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-283 }
+  fill: true
+
+- citation:
+    { title: _Galloanserae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-284 }
+  fill: true
+
+- citation:
+    { title: _Cuculidae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-285 }
+  fill: true
+
+- citation:
+    { title: _Mirandornithes_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-286 }
+  fill: true
+
+- citation:
+    { title: _Charadriiformes_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-287 }
+  fill: true
+
+- citation:
+    {
+      title: _Procellariiformes_,
+      bookTitle: "Phylonyms: A Companion to the PhyloCode",
+      date: "2020",
+    }
+  value: { doi: 10.1201/9780429446276-288 }
+  fill: true
+
+- citation:
+    { title: _Strigiformes_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-289 }
+  fill: true
+
+- citation: { title: _Picidae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-290 }
+  fill: true
+
+- citation:
+    { title: _Psittaciformes_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-291 }
+  fill: true
+
+- citation:
+    { title: _Daedalornithes_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-292 }
+  fill: true
+
+- citation:
+    { title: _Apodiformes_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-293 }
+  fill: true
+
+- citation: { title: Relationships of lower euteleostean fishes }
+  value: { doi: 10.1016/b978-012670950-6/50013-8 }
+  fill: true
+
+- citation: { title: Relationships of lower euteleostean fishes, date: "1996" }
+  value: { doi: 10.1016/b978-012670950-6/50013-8 }
+  fill: true
+
+- citation:
+    {
+      title: The phylogeny of Mediterranean tortoises and their close relatives based on complete mitochondrial genome sequences from museum specimens,
+      date: "1006",
+    }
+  value: { doi: 10.1016/j.ympev.2005.07.015 }
+  fill: true
+
+- citation:
+    {
+      title: "Ordre naturel des oursins de mer et fossiles, avec des observations sur les piquants des oursins de mer et quelques remarques sur les bélemnites.",
+      date: "1754",
+    }
+  value: { doi: 10.5962/bhl.title.11561 }
+  fill: true
+
+- citation: { title: Familles des plantes. Part 2., date: "1763" }
+  value: { doi: 10.5962/bhl.title.271 }
+  fill: true
+
+- citation:
+    {
+      title: "Systema Naturae per Regna tria Naturae, secundum Classes, Ordines, Genera, Species, cum Charcateribus, Differentiis, Synonymis, Locis",
+      date: "1766",
+    }
+  value: { doi: 10.5962/bhl.title.156765 }
+  fill: true
+
+- citation:
+    {
+      title: "Introductio ad historiam naturelam, sistens genera lapidum, planarum, edt animalium hactenus detecta, caracteribus essentialibus donate, in tribus divisa, subinde ad leges naturae.",
+      date: "1777",
+    }
+  value: { doi: 10.5962/bhl.title.10827 }
+  fill: true
+
+- citation:
+    {
+      title: "Die Ordnungen, Familien, und Gattungen der Reptilien, als Prodrom einer Naturgeschichte derselben.",
+      date: "1811",
+    }
+  value: { doi: 10.5962/bhl.title.4911 }
+  fill: true
+
+- citation:
+    {
+      title: "Prodromus systematis mammalium et avium additis terminis zoographicis utriusque classis, eorumque versione germanica.",
+      date: "1811",
+    }
+  value: { doi: 10.5962/bhl.title.106965 }
+  fill: true
+
+- citation:
+    {
+      title: "Strepsiptera, a new order of insects proposed; and the characters of the order, with those of its genera, laid down.",
+      date: "1813",
+    }
+  value: { doi: 10.1111/j.1096-3642.1813.tb00040.x }
+  fill: true
+
+- citation:
+    { title: "Analyse de la nature, ou tableau de l'univers et des corps organisés", date: "1815" }
+  value: { doi: 10.5962/bhl.title.106607 }
+  fill: true
+
+- citation: { title: "Essai d'un Nouveau Système des Habitations des vers Testacés", date: "1817" }
+  value: { doi: 10.5962/bhl.title.35863 }
+  fill: true
+
+- citation:
+    {
+      title: "Neue Classification der Reptilien, nach ihren Natürlichen Verwandtschaften nebst einer Verwandtschafts–Tafel und einem Verzeichnisse der Reptilien–Sammlung des k.k. Zoologischen Museum zu Wien",
+      date: "1826",
+    }
+  value: { doi: 10.5962/bhl.title.4683 }
+  fill: true
+
+- citation:
+    {
+      title: A description of the Australian birds in the collection of the Linnean Society; with an attempt at arranging them according to their natural affinities,
+      date: "1827",
+    }
+  value: { doi: 10.1111/j.1095-8339.1826.tb00115.x }
+  fill: true
+
+- citation:
+    {
+      title: "Zoologia specialis quam expositus animalibus tum vivis, tum fossilibus potissimum Rossiae in universum et Poloniae in species",
+      date: "1830",
+    }
+  value: { doi: 10.5962/bhl.title.51803 }
+  fill: true
+
+- citation: { title: Saggio di una distribuzione metodica degli animali vertebrati, date: "1831" }
+  value: { doi: 10.5962/bhl.title.48624 }
+  fill: true
+
+- citation:
+    {
+      title: Classification der Batrachier (mit Berucksichtigung der fossilen Thiere dieser Abtheilung der Reptilien),
+      date: "1838",
+    }
+  value: { doi: 10.5962/bhl.title.59545 }
+  fill: true
+
+- citation: { title: Genera plantarum secundum ordines naturales deposita, date: "1839" }
+  value: { doi: 10.5962/bhl.title.118772 }
+  fill: true
+
+- citation:
+    {
+      title: "Lectures in comparative anatomy and physiology of the invertebrate animals, delivered at the Royal College of Surgeons, in 1843.",
+      date: "1843",
+    }
+  value: { doi: 10.5962/bhl.title.6788 }
+  fill: true
+
+- citation:
+    {
+      title: "Catalogue of the tortoises, crocodiles, and amphisbaenians in the collection of the British Museum.",
+      date: "1844",
+    }
+  value: { doi: 10.5962/bhl.title.5501 }
+  fill: true
+
+- citation:
+    {
+      title: Die neuern Algensysteme und Versuch zur Begründung eines eigenen Systems der Algae und Florideen.,
+      date: "1847",
+    }
+  value: { doi: 10.5962/bhl.title.6482 }
+  fill: true
+
+- citation:
+    {
+      title: Characteres essentiales familiarum ac tribuum regni vegetabilis et amphorganici ad leges tetractydis naturae conscripti accedit enumeratio generum magis notorum et organographiae supplementum,
+      date: "1847",
+    }
+  value: { doi: 10.5962/bhl.title.7697 }
+  fill: true
+
+- citation:
+    {
+      title: "Description of teeth and portions of jaws of two extinct anthracotherioid quadrupeds (Hyopotamus vectianus and Hyop. bovinus) discovered by the Marchioness of Hastings in the Eocene deposits on the NW coast of the Isle of Wight: with an attempt to develope Cuvier's idea of the classification of pachyderms by the number of their toes.",
+      date: "1848",
+    }
+  value: { doi: 10.1144/gsl.jgs.1848.004.01-02.21 }
+  fill: true
+
+- citation:
+    {
+      title: "Observations upon several genera hitherto placed in Solanaceae, and upon others intermediate between that family and the Scrophulariaceae",
+      date: "1849",
+    }
+  value: { doi: 10.1080/03745485909494619 }
+  fill: true
+
+- citation:
+    {
+      title: Geology and fossils of the Tertiary and Cretaceous Formations of Sussex.,
+      date: "1850",
+    }
+  value: { doi: 10.5962/bhl.title.31159 }
+  fill: true
+
+- citation:
+    {
+      title: "The later stages in the development of Balanoglossus kowalevskii, with a suggestion as to the affinities of the Enteropneusta.",
+      date: "1855",
+    }
+  value: { doi: 10.1242/jcs.s2-25.s1.81 }
+  fill: true
+
+- citation:
+    {
+      title: Musci indiae orientalis; an enumeration of the mosses of the East Indies,
+      date: "1859",
+    }
+  value: { doi: 10.5962/bhl.title.156377 }
+  fill: true
+
+- citation:
+    {
+      title: "Atlas ichthyologique des Indes orientales néêrlandaises : publié sous les auspices du gouvernement colonial néêrlandais, Tome IV",
+      date: "1864",
+    }
+  value: { doi: 10.5962/bhl.title.67474 }
+  fill: true
+
+- citation: { title: Generelle Morphologie der Organismen., date: "1866" }
+  value: { doi: 10.1515/9783110848281 }
+  fill: true
+
+- citation:
+    {
+      title: "Generelle Morphologie der Organismen. Allgemeine Grundzüge der organischen Formen-Wissenschaft, mechanisch begründet durch die von Charles Darwin reformirte Descendenz-Theorie.",
+      date: "1866",
+    }
+  value: { doi: 10.5962/bhl.title.101747 }
+  fill: true
+
+- citation:
+    { title: Catalogue of reptiles in the museum of the Asiatic Society of Bengal, date: "1868" }
+  value: { doi: 10.5962/bhl.title.5477 }
+  fill: true
+
+- citation:
+    {
+      title: "On the value of the characters of the base of the cranium in the classification of the order Carnivora, and on the systematic position of Bassaris and other disputed forms.",
+      date: "1869",
+    }
+  value: { doi: 10.1111/j.1469-7998.1869.tb07286.x }
+  fill: true
+
+- citation:
+    { title: "Synopsis of the extinct Batrachia, Reptilia and Aves of North America", date: "1869" }
+  value: { doi: 10.5962/bhl.title.60482 }
+  fill: true
+
+- citation:
+    { title: "Synopsis of the Extinct Batrachia, Reptilia and Aves of North America", date: "1869" }
+  value: { doi: 10.5962/bhl.title.60482 }
+  fill: true
+
+- citation:
+    {
+      title: "Notes on the families and genera of tortoises (Testudinata), and on the characters afforded by the study of their skulls",
+      date: "1869",
+    }
+  value: { doi: 10.1111/j.1469-7998.1869.tb07312.x }
+  fill: true
+
+- citation:
+    {
+      title: "Synopsis of the extinct Batrachia, Reptilia and Aves of North America. Part I",
+      date: "1869",
+    }
+  value: { doi: 10.5962/bhl.title.60482 }
+  fill: true
+
+- citation: { title: Observations on the systematic relations of the fishes., date: "1871" }
+  value: { doi: 10.1086/270831 }
+  fill: true
+
+- citation:
+    {
+      title: "The gastraea-theory, the phylogenetic classification of the animal kingdom and the homology of the germ-lamellae.",
+      date: "1874",
+    }
+  value: { doi: 10.1242/jcs.s2-14.55.223 }
+  fill: true
+
+- citation: { title: Grundriss der Vergleichenden Anatomie, date: "1874" }
+  value: { doi: 10.5962/bhl.title.110774 }
+  fill: true
+
+- citation:
+    {
+      title: On certain muscles of birds and their value in the classification. Part II.,
+      date: "1874",
+    }
+  value: { doi: 10.1111/j.1096-3642.1874.tb02459.x }
+  fill: true
+
+- citation:
+    {
+      title: A new order of extinct Reptilia (Stegosauria) from the Jurassic of the Rocky Mountains,
+      date: "1877",
+    }
+  value: { doi: 10.2475/ajs.s3-14.84.513 }
+  fill: true
+
+- citation: { title: On the organization of the Ornithosauria, date: "1878" }
+  value: { doi: 10.1111/j.1096-3642.1876.tb00212.x }
+  fill: true
+
+- citation:
+    {
+      title: "History of North American Pinnipeds, a monograph of the walruses, sea-lions, sea-bears and seals of North America.",
+      date: "1880",
+    }
+  value: { doi: 10.5962/bhl.title.1921 }
+  fill: true
+
+- citation: { title: Remarks on the present state of the Systema Avium, date: "1880" }
+  value: { doi: 10.1111/j.1474-919x.1880.tb07012.x }
+  fill: true
+
+- citation: { title: Principal characters of American Jurassic dinosaurs. Part III, date: "1880" }
+  value: { doi: 10.2475/ajs.s3-19.111.253 }
+  fill: true
+
+- citation: { title: An introduction to the study of fishes, date: "1880" }
+  value: { doi: 10.5962/bhl.title.16294 }
+  fill: true
+
+- citation: { title: Principal characters of American Jurassic dinosaurs. Part. V., date: "1881" }
+  value: { doi: 10.2475/ajs.s3-21.125.417 }
+  fill: true
+
+- citation: { title: Principal characters of American Jurassic dinosaurs. Part V, date: "1881" }
+  value: { doi: 10.2475/ajs.s3-21.125.417 }
+  fill: true
+
+- citation: { title: A revised catalog of the birds ascertained to occur in Illinois, date: "1881" }
+  value: { doi: 10.21900/j.inhs.v1i4.108 }
+  fill: true
+
+- citation: { title: "Title: Elemente der Palaeontologie (Palaeozoologie)", date: "1884" }
+  value: { doi: 10.1515/9783112399729 }
+  fill: true
+
+- citation: { title: A Classification of the Sponges., date: "1885" }
+  value: { doi: 10.1080/00222938509459901 }
+  fill: true
+
+- citation:
+    { title: "Catalogue of the Lizards in the British Museum (Natural History), II.", date: "1885" }
+  value: { doi: 10.5962/bhl.title.53974 }
+  fill: true
+
+- citation:
+    {
+      title: "On the systematic position of the genus Miolania, Owen (Ceratochelys, Huxley).",
+      date: "1887",
+    }
+  value: { doi: 10.1111/j.1096-3642.1887.tb03018.x }
+  fill: true
+
+- citation:
+    { title: On the classification of the fossil animals commonly named Dinosauria., date: "1888" }
+  value: { doi: 10.1098/rspl.1887.0117 }
+  fill: true
+
+- citation:
+    { title: On the classification of the fossil animals commonly named Dinosauria, date: "1888" }
+  value: { doi: 10.1098/rspl.1887.0117 }
+  fill: true
+
+- citation:
+    {
+      title: Untersuchungen zur Morphologie und Systematik der Vögel zugleich ein Beitrag zur Anatomie der Stütz- und Bewegungsorgane,
+      date: "1888",
+    }
+  value: { doi: 10.5962/bhl.title.51998 }
+  fill: true
+
+- citation: { title: "A new family of horned Dinosauria, from the Cretaceous", date: "1888" }
+  value: { doi: 10.2475/ajs.s3-36.216.477 }
+  fill: true
+
+- citation: { title: On the classification of the mail-cheeked fishes, date: "1888" }
+  value: { doi: 10.5479/si.00963801.11-756.567 }
+  fill: true
+
+- citation: { title: The Edentata of North America., date: "1889" }
+  value: { doi: 10.1086/274985 }
+  fill: true
+
+- citation:
+    {
+      title: "Additional characters of the Ceratopsidae, with notice of new Cretaceous dinosaurs",
+      date: "1890",
+    }
+  value: { doi: 10.2475/ajs.s3-39.233.418 }
+  fill: true
+
+- citation: { title: "On the relations of Carettochelys, Ramsay", date: "1891" }
+  value: { doi: 10.1086/275363 }
+  fill: true
+
+- citation: { title: Remarks on the reptiles generally called Dinosauria, date: "1891" }
+  value: { doi: 10.1086/275329 }
+  fill: true
+
+- citation: { title: Liphistius and its bearing upon the classification of spiders., date: "1892" }
+  value: { doi: 10.1080/00222939208677416 }
+  fill: true
+
+- citation: { title: The batrachians and reptiles of the State of Indiana, date: "1892" }
+  value: { doi: 10.5962/bhl.title.11856 }
+  fill: true
+
+- citation: { title: Families and subfamiles of fishes, date: "1893" }
+  value: { doi: 10.5962/bhl.part.6303 }
+  fill: true
+
+- citation:
+    {
+      title: Énumération synoptique des espèces de mammifères fossiles des formations éocènes de Patagonie,
+      date: "1894",
+    }
+  value: { doi: 10.5962/bhl.title.77348 }
+  fill: true
+
+- citation: { title: Elementarcus der Zootomie in fünfzen Vorlesungen., date: "1896" }
+  value: { doi: 10.5962/bhl.title.1177 }
+  fill: true
+
+- citation:
+    {
+      title: On the morphology and phylogeny of the Palaeognathae (Ratitae and Crypturi) and Neognathae (Carinatae).,
+      date: "1900",
+    }
+  value: { doi: 10.1111/j.1096-3642.1900.tb00023.x }
+  fill: true
+
+- citation:
+    {
+      title: Die Protozoen als Parasiten und Krankheitserreger nach biologischen Gesichtspunkten dargestellt.,
+      date: "1901",
+    }
+  value: { doi: 10.5962/bhl.title.1043 }
+  fill: true
+
+- citation:
+    { title: Biography and catalogue of the fossil vertebrata of North America, date: "1902" }
+  value: { doi: 10.5962/bhl.title.20094 }
+  fill: true
+
+- citation:
+    { title: Bibliography and catalogue of the Fossil Vertebrata of North America, date: "1902" }
+  value: { doi: 10.5962/bhl.title.20094 }
+  fill: true
+
+- citation:
+    {
+      title: "On the primary division of the Reptilia into two sub-classes, Synapsida and Diapsida.",
+      date: "1903",
+    }
+  value: { doi: 10.1126/science.17.424.275.c }
+  fill: true
+
+- citation: { title: "Some remarks on the fossil fishes of Mount Lebanon, Syria", date: "1903" }
+  value: { doi: 10.1086/278354 }
+  fill: true
+
+- citation: { title: An arrangement of the families and the higher groups of birds, date: "1904" }
+  value: { doi: 10.1086/278463 }
+  fill: true
+
+- citation:
+    {
+      title: Praenunciae Bahamenses. - I. Contributions to a flora of the Bahamian archipelago,
+      date: "1906",
+    }
+  value: { doi: 10.5962/bhl.title.2309 }
+  fill: true
+
+- citation: { title: "Vertebrata Craniata. (First fascicle: cyclostomes and fishes)", date: "1909" }
+  value: { doi: 10.5962/bhl.title.13773 }
+  fill: true
+
+- citation: { title: "Vertebrata Craniata. (First fascicle: cyclostomes and fishes)" }
+  value: { doi: 10.5962/bhl.title.13773 }
+  fill: true
+
+- citation:
+    {
+      title: "On the ornithosaurian Ornithocheirus, with a review of the specimens from the Cambridge Greensand in the Sedgwick Museum, Cambridge",
+      date: "1914",
+    }
+  value: { doi: 10.1080/00222931408693521 }
+  fill: true
+
+- citation:
+    {
+      title: "On Eoceratops canadensis, gen. nov., with remarks on other genera of Cretaceous horned dinosaurs",
+      date: "1915",
+    }
+  value: { doi: 10.4095/104968 }
+  fill: true
+
+- citation:
+    { title: A sketch classification of the pre-Jurassic tetrapod vertebrates., date: "1917" }
+  value: { doi: 10.1111/j.1096-3642.1917.tb02055.x }
+  fill: true
+
+- citation: { title: Die stämme der wirbeltiere, date: "1919" }
+  value: { doi: 10.5962/bhl.title.2114 }
+  fill: true
+
+- citation: { title: Molluscan nomenclatural problems and solutions., date: "1921" }
+  value: { doi: 10.1093/oxfordjournals.mollus.a063752 }
+  fill: true
+
+- citation: { title: A Manual of the Birds of Australia, date: "1921" }
+  value: { doi: 10.5962/bhl.title.14116 }
+  fill: true
+
+- citation:
+    {
+      title: "The skeleton of Lepidosteus, with remarks on the origin and evolution of the lower neopterygian fishes.",
+      date: "1923",
+    }
+  value: { doi: 10.1111/j.1096-3642.1923.tb02191.x }
+  fill: true
+
+- citation:
+    {
+      title: A classification of fishes including families and genera as far as known,
+      date: "1923",
+    }
+  value: { doi: 10.5962/bhl.title.161386 }
+  fill: true
+
+- citation: { title: The natural orders of the true mosses, date: "1938" }
+  value: { doi: "10.1639/0007-2745(1938)41[57:tnoott]2.0.co;2" }
+  fill: true
+
+- citation: { title: Prolacerta and the protorosaurian reptiles. Part 1, date: "1945" }
+  value: { doi: 10.2475/ajs.243.1.17 }
+  fill: true
+
+- citation:
+    { title: Redescription of _Taphrosphys olssoni_ a fossil turtle from Peru, date: "1947" }
+  value: { doi: 10.5962/bhl.title.3426 }
+  fill: true
+
+- citation: { title: Bibliography of Fossil Vertebrates 1939-1943, date: "1949" }
+  value: { doi: 10.1130/mem37-p1 }
+  fill: true
+
+- citation: { title: . The divisions and classes of plants., date: "1960" }
+  value: { doi: 10.1007/bf02940572 }
+  fill: true
+
+- citation: { title: "Observations on the Heteromi, an order of telstost fishes", date: "1962" }
+  value: { doi: 10.5962/bhl.part.16342 }
+  fill: true
+
+- citation:
+    {
+      title: The swimbladder in African Notopteridae (Pisces) and its bearing on the taxonomy of the family,
+      date: "1963",
+    }
+  value: { doi: 10.5962/bhl.part.4720 }
+  fill: true
+
+- citation: { title: On the higher taxa of Embryobionta., date: "1966" }
+  value: { doi: 10.2307/1217531 }
+  fill: true
+
+- citation:
+    {
+      title: "Protosuchus, Proterochampsa, and the origin of phytosaurs and crocodiles",
+      date: "1968",
+    }
+  value: { doi: 10.1017/s0016756800046434 }
+  fill: true
+
+- citation:
+    {
+      title: New investigations on systematics and evolution of the class Scyphozoa and the phylum Cnidaria.,
+      date: "1973",
+    }
+  value: { doi: 10.5134/175791 }
+  fill: true
+
+- citation:
+    { title: "Les crocodiliens paléogènes du Tilemsi (Mali): un aperçu systématique", date: "1980" }
+  value: { doi: 10.18563/pv.9.ext.15-35 }
+  fill: true
+
+- citation: { title: A diapsid reptile form the Pennsylvanian of Kansas., date: "1981" }
+  value: { doi: 10.5962/bhl.title.8440 }
+  fill: true
+
+- citation: { title: "Kingdoms, codes and classification.", date: "1982" }
+  value: { doi: 10.2307/4110040 }
+  fill: true
+
+- citation:
+    {
+      title: "Taxonomic studies in Solanum L. 1. Section Nemorense Child, sectio nova.",
+      date: "1983",
+    }
+  value: { doi: 10.1002/fedr.19830940104 }
+  fill: true
+
+- citation: { title: The classification of the Lepidosauria., date: "1984" }
+  value: { doi: 10.1111/j.1096-3642.1984.tb00537.x }
+  fill: true
+
+- citation: { title: Classification and phylogeny of the diapsid reptiles, date: "1985" }
+  value: { doi: 10.1111/j.1096-3642.1985.tb01796.x }
+  fill: true
+
+- citation: { title: A taxonomic note on two pterodactyloid families, date: "1986" }
+  value: { doi: 10.1080/02724634.1986.10011624 }
+  fill: true
+
+- citation: { title: Eukaryotes with no mitochondria, date: "1987" }
+  value: { doi: 10.1038/326332a0 }
+  fill: true
+
+- citation: { title: "Definition, diagnosis and origin of Mammalia.", date: "1988" }
+  value: { doi: 10.1080/02724634.1988.10011708 }
+  fill: true
+
+- citation:
+    {
+      title: A classification of the living birds of the world based on DNA-DNA hybridization studies.,
+      date: "1988",
+    }
+  value: { doi: 10.1093/auk/105.3.409 }
+  fill: true
+
+- citation:
+    {
+      title: A classification of the living birds of the world based on DNA-DNA hybridization studies,
+      date: "1988",
+    }
+  value: { doi: 10.1093/auk/105.3.409 }
+  fill: true
+
+- citation:
+    {
+      title: "Nucleotide sequence of a DNA region comprising the gene for elongation factor l (EF-l) from the ultrathermophilic archaeote Pyrococcus woesei: phylogenetic implications.",
+      date: "1991",
+    }
+  value: { doi: 10.1007/bf02102864 }
+  fill: true
+
+- citation:
+    {
+      title: "A chloroplast DNA phylogeny of the Solanaceae: subfamilial relationships and character evolution",
+      date: "1992",
+    }
+  value: { doi: 10.2307/2399773 }
+  fill: true
+
+- citation:
+    {
+      title: "Chloroplast DNA evidence for the interrelationships of tomatoes, potatoes, and pepinos (Solanaceae)",
+      date: "1993",
+    }
+  value: { doi: 10.1002/j.1537-2197.1993.tb15238.x }
+  fill: true
+
+- citation:
+    { title: Phylogenetic relationships in the Campanulales based on rbcL sequences., date: "1994" }
+  value: { doi: 10.1007/bf00937860 }
+  fill: true
+
+- citation:
+    {
+      title: "Lignophyte phylogeny and the evolution of spermatophytes: a numerical cladistic analysis.",
+      date: "1994",
+    }
+  value: { doi: 10.2307/2419767 }
+  fill: true
+
+- citation: { title: The diversification of the amniotes., date: "1994" }
+  value: { doi: 10.1017/s247526300000129x }
+  fill: true
+
+- citation: { title: The diversification of the amniotes, date: "1994" }
+  value: { doi: 10.1017/s247526300000129x }
+  fill: true
+
+- citation: { title: Bony fishes, date: "1994" }
+  value: { doi: 10.1017/s2475263000001264 }
+  fill: true
+
+- citation:
+    {
+      title: Revised phylogeny and functional interpretation of the Edrioasteroidea based on new taxa from the Early and Middle Ordovician of western Utah.,
+      date: "1994",
+    }
+  value: { doi: 10.5962/bhl.title.3313 }
+  fill: true
+
+- citation:
+    {
+      title: "Morphology and phylogenetic interrelationships of the Asteraceae, Calyceraceae, Campanulaceae, Goodeniaceae, and related families (Asterales).",
+      date: "1995",
+    }
+  value: { doi: 10.1002/j.1537-2197.1995.tb11493.x }
+  fill: true
+
+- citation: { title: A reevaluation of early amniote phylogeny., date: "1995" }
+  value: { doi: 10.1111/j.1096-3642.1995.tb00932.x }
+  fill: true
+
+- citation:
+    {
+      title: Evidence from 18S ribosomal DNA that the lophophorates are protostome animals.,
+      date: "1995",
+    }
+  value: { doi: 10.1126/science.7886451 }
+  fill: true
+
+- citation:
+    { title: Evolution et extinction des reptiles marins au cours du Mésozoïque, date: "1995" }
+  value: { doi: 10.18563/pv.24.3-4.177-283 }
+  fill: true
+
+- citation:
+    {
+      title: Phylogeny of the Asterales sensu lato based on rbcL sequences with particular reference to the Goodeniaceae.,
+      date: "1996",
+    }
+  value: { doi: 10.1007/bf00984906 }
+  fill: true
+
+- citation: { title: My journey in ciliate systematics., date: "1996" }
+  value: { doi: 10.1111/j.1550-7408.1996.tb03988.x }
+  fill: true
+
+- citation:
+    {
+      title: "18S rRNA suggests that Entoprocta are protostomes, unrelated to Ectoprocta.",
+      date: "1996",
+    }
+  value: { doi: 10.1007/bf02352285 }
+  fill: true
+
+- citation: { title: Early vertebrates, date: "1996" }
+  value: { doi: 10.1093/oso/9780198540472.001.0001 }
+  fill: true
+
+- citation: { title: Early vertebrates., date: "1996" }
+  value: { doi: 10.1093/oso/9780198540472.001.0001 }
+  fill: true
+
+- citation: { title: Teleostean monophyly, date: "1996" }
+  value: { doi: 10.1016/b978-012670950-6/50008-4 }
+  fill: true
+
+- citation:
+    { title: Late Paleozoic edrioasteroids from the North American mid-continent., date: "1996" }
+  value: { doi: 10.1017/s0022336000038671 }
+  fill: true
+
+- citation:
+    {
+      title: "A basal iguanodontian (Ornithischia: Ornithopoda) from the Late Cretaceous of South America",
+      date: "1996",
+    }
+  value: { doi: 10.1080/02724634.1996.10011333 }
+  fill: true
+
+- citation:
+    { title: "Phylogenetic Taxonomy of the Coelurosauria (Dinosauria: Theropoda)", date: "1996" }
+  value: { doi: 10.1017/s0022336000038506 }
+  fill: true
+
+- citation: { title: East Gondwana ancestry of the sunflower alliance of families., date: "1997" }
+  value: { doi: 10.1073/pnas.94.17.9188 }
+  fill: true
+
+- citation: { title: Reptile phylogeny and the interrelationships of turtles., date: "1997" }
+  value: { doi: 10.1111/j.1096-3642.1997.tb01280.x }
+  fill: true
+
+- citation:
+    {
+      title: "Phylogenesis of pit-plug-associated features in the Rhodophyta: inferences from molecular systematic data.",
+      date: "1997",
+    }
+  value: { doi: 10.1139/b97-858 }
+  fill: true
+
+- citation:
+    { title: "The evolutionary history of the Decabrachia (Cephalopoda, Coleoidea).", date: "1997" }
+  value: { doi: 10.1127/pala/245/1997/63 }
+  fill: true
+
+- citation:
+    {
+      title: "Evidence for a clade of nematodes, arthropods and other moulting animals.",
+      date: "1997",
+    }
+  value: { doi: 10.1038/387489a0 }
+  fill: true
+
+- citation: { title: The origin and evolution of dinosaurs, date: "1997" }
+  value: { doi: 10.1146/annurev.earth.25.1.435 }
+  fill: true
+
+- citation: { title: A revised six-kingdom system of life., date: "1998" }
+  value: { doi: 10.1017/s0006323198005167 }
+  fill: true
+
+- citation:
+    {
+      title: The evolution of coleoid cephalopods and their present biodiversity and ecology.,
+      date: "1998",
+    }
+  value: { doi: 10.2989/025776198784126287 }
+  fill: true
+
+- citation:
+    { title: Early evolution and higher-level phylogeny of sauropod dinosaurs, date: "1998" }
+  value: { doi: 10.2307/3889325 }
+  fill: true
+
+- citation:
+    {
+      title: "A phylogeny for side-necked turtles (Chelonia: Pleurodira) based on mitochondrial and nuclear gene sequence variation",
+      date: "1998",
+    }
+  value: { doi: 10.1111/j.1095-8312.1999.tb01862.x }
+  fill: true
+
+- citation: { title: Paleocene turtle remains from South Carolina, date: "1998" }
+  value: { doi: 10.2307/1006673 }
+  fill: true
+
+- citation:
+    {
+      title: "A rationale for phylogenetic definitions, with application to the higher-level taxonomy of Dinosauria",
+      date: "1998",
+    }
+  value: { doi: 10.1127/njgpa/210/1998/41 }
+  fill: true
+
+- citation: { title: The origin and early evolution of turtles., date: "1999" }
+  value: { doi: 10.1146/annurev.ecolsys.30.1.1 }
+  fill: true
+
+- citation:
+    {
+      title: "The earliest ceratopsian from the Tuchengzi Formation of Liaoning, China",
+      date: "1999",
+    }
+  value: { doi: 10.1080/02724634.1999.10011181 }
+  fill: true
+
+- citation: { title: The evolution of dinosaurs, date: "1999" }
+  value: { doi: 10.1126/science.284.5423.2137 }
+  fill: true
+
+- citation: { title: The Evolution of Dinosaurs, date: "1999" }
+  value: { doi: 10.1126/science.284.5423.2137 }
+  fill: true
+
+- citation:
+    {
+      title: "Systematics, character evolution, and biogeography of Gentianaceae, including a new tribal and subtribal classification.",
+      date: "2002",
+    }
+  value: { doi: 10.1017/cbo9780511541865.003 }
+  fill: true
+
+- citation: { title: Chordate phylogeny and development., date: "2004" }
+  value: { doi: 10.1093/oso/9780195172348.003.0024 }
+  fill: true
+
+- citation: { title: Chordate phylogeny and development, date: "2004" }
+  value: { doi: 10.1093/oso/9780195172348.003.0024 }
+  fill: true
+
+- citation: { title: Gnathostome fishes, date: "2004" }
+  value: { doi: 10.1093/oso/9780195172348.003.0025 }
+  fill: true
+
+- citation: { title: Gnathostome fishes., date: "2004" }
+  value: { doi: 10.1093/oso/9780195172348.003.0025 }
+  fill: true
+
+- citation: { title: Sauropoda, date: "2004" }
+  value: { doi: 10.1525/california/9780520242098.003.0015 }
+  fill: true
+
+- citation: { title: Stegosauria, date: "2004" }
+  value: { doi: 10.1525/california/9780520242098.003.0019 }
+  fill: true
+
+- citation: { title: Caecilian phylogeny and classification, date: "2006" }
+  value: { doi: 10.1201/9781482280142-8 }
+  fill: true
+
+- citation: { title: Molecular evolution of Foraminifera., date: "2006" }
+  value: { doi: 10.1093/oso/9780198569749.003.0006 }
+  fill: true
+
+- citation: { title: The origin of higher clades., date: "2007" }
+  value: { doi: 10.1201/9780429063978 }
+  fill: true
+
+- citation:
+    {
+      title: "Anurans from the Candeleros Formation (?Cenomanian-Turonian) of west-central Argentina: new evidence for pipoid evolution",
+      date: "2007",
+    }
+  value: { doi: 10.1016/j.cretres.2007.01.004 }
+  fill: true
+
+- citation:
+    { title: "A summary of molecular systematic research in Solanaceae: 1982–2006.", date: "2007" }
+  value: { doi: 10.17660/actahortic.2007.745.11 }
+  fill: true
+
+- citation:
+    {
+      title: "Morphology and relationships of Brachyopsemys tingitana gen. et sp. nov. from the Early Paleocene of Morocco and recognition of the new eucryptodiran turtle family: Sandownidae",
+      date: "2013",
+    }
+  value: { doi: 10.1007/978-94-007-4309-0_13 }
+  fill: true
+
+# The works above, checked against the records their new DOIs resolve to, as before. The
+# Biodiversity Heritage Library's catalog records are kept out, except for a few titles.
+
+- citation: { doi: 10.1007/bf00937860 }
+  value:
+    title: Phylogenetic relationships in the _Campanulales_ based on _rbcL_ sequences
+    issue: 1-2
+  note: "As the DOI's record: title's punctuation; issue."
+
+- citation: { doi: 10.1007/bf00984906 }
+  value:
+    title: Phylogeny of the _Asterales_ sensu lato based on _rbcL_ sequences with particular reference to the _Goodeniaceae_
+    authors:
+      - { family: Gustafsson, given: M. H. G. }
+      - { family: Backlund, given: A. }
+      - { family: Bremer, given: B. }
+    issue: 3-4
+  note: "As the DOI's record: title's punctuation; authors (Gustafsson, M. H. to M. H. G.); issue."
+
+- citation: { doi: 10.1002/j.1537-2197.1995.tb11493.x }
+  value:
+    authors:
+      - { family: Gustafsson, given: M. H. G. }
+      - { family: Bremer, given: K. }
+    issue: "2"
+  note: "As the DOI's record: authors (Bremmer to Bremer; Gustafsson, M. H. to M. H. G.); issue."
+
+- citation: { doi: 10.1073/pnas.94.17.9188 }
+  value:
+    authors:
+      - { family: Bremer, given: K. }
+      - { family: Gustafsson, given: M. H. G. }
+    journal: Proceedings of the National Academy of Sciences
+    issue: "17"
+  note: "As the DOI's record: authors (Gustafsson, M. H. to M. H. G.); journal (was Proceedings of the National Academy of Sciences USA); issue."
+
+- citation: { doi: 10.1017/s0006323198005167 }
+  value:
+    journal: Biological Reviews of the Cambridge Philosophical Society
+    issue: "3"
+  note: "As the DOI's record: journal (was Biol. Rev.; Biological Reviews); issue."
+
+- citation: { doi: 10.1007/bf02102864 }
+  value:
+    title: "Nucleotide sequence of a DNA region comprising the gene for elongation factor 1α (EF-1α) from the ultrathermophilic archaeotePyrococcus woesei: Phylogenetic implications"
+    authors:
+      - { family: Creti, given: R. }
+      - { family: Citarella, given: F. }
+      - { family: Tiboni, given: O. }
+      - { family: Sanangelantoni, given: A. }
+      - { family: Palm, given: P. }
+      - { family: Cammarano, given: P. }
+    journal: Journal of Molecular Evolution
+    issue: "4"
+  note: "As the DOI's record: title's wording; authors (1 to 6 authors); journal (was J. Mol. Evol.); issue."
+
+- citation: { doi: 10.1017/cbo9780511541865.003 }
+  value:
+    authors:
+      - { family: Struwe, given: L. }
+      - { family: Kadereit, given: J. W. }
+      - { family: Klackenberg, given: J. }
+      - { family: Nilsson, given: S. }
+      - { family: Thiv, given: M. }
+      - { family: von Hagen, given: K. B. }
+      - { family: Albert, given: V. A. }
+    type: chapter
+    bookTitle: "Gentianaceae: Systematics and Natural History"
+  note: "As the DOI's record: authors (Kadereit, J. to J. W.); type."
+
+- citation: { doi: 10.1242/jcs.s2-25.s1.81 }
+  value:
+    issue: S1
+    pages: 81–121
+    journal: Journal of Cell Science
+    date: "1885"
+  note: "As the DOI's record: title's capitalization; issue; pages (was 81-122); year (was 1855); journal."
+
+- citation: { doi: 10.1111/j.1550-7408.1996.tb03988.x }
+  value:
+    title: My Journey in Ciliate Systematics
+    journal: Journal of Eukaryotic Microbiology
+    issue: "4"
+  note: "As the DOI's record: title's capitalization; journal (was J. Eukaryot. Microbiol.); issue."
+
+- citation: { doi: 10.1111/j.1096-3642.1984.tb00537.x }
+  value:
+    journal: Zoological Journal of the Linnean Society
+    issue: 1-2
+  note: "As the DOI's record: journal (was Zool. Jo. Linn. Soc.; Zoological Journal of Linnaen Society); issue."
+
+- citation: { doi: 10.1038/326332a0 }
+  value:
+    authors:
+      - { family: Cavalier-Smith, given: T. }
+    issue: "6111"
+  note: "As the DOI's record: authors (Cavalier-Smith, T to T.); issue."
+
+- citation: { doi: 10.1093/oso/9780195172348.003.0024 }
+  value:
+    title: Chordate Phylogeny and Development
+    authors:
+      - { family: Rowe, given: T. B. }
+  note: "As the DOI's record: title's capitalization; authors (Rowe, T. to T. B.)."
+
+- citation: { doi: 10.1111/j.1096-3642.1995.tb00932.x }
+  value:
+    journal: Zoological Journal of the Linnean Society
+    issue: "2"
+  note: "As the DOI's record: journal (was Zoological Journal of Linnaen Society); issue."
+
+- citation: { doi: 10.1017/s247526300000129x }
+  value:
+    title: The Diversification of the Amniotes
+    authors:
+      - { family: Gauthier, given: J. A. }
+  note: "As the DOI's record: title's capitalization; authors (Gauthier, J. to J. A.)."
+
+- citation: { doi: 10.1111/j.1096-3642.1917.tb02055.x }
+  value:
+    title: A Sketch Classification of the Pre-Jurassic Tetrapod Vertebrates
+    journal: Proceedings of the Zoological Society of London
+    volume: "87"
+    issue: "1"
+    pages: 167–186
+  note: "As the DOI's record: title's wording; journal (was Proc. zool. Soc. Lond.); volume; issue; pages (was 17-186)."
+
+- citation: { doi: 10.1111/j.1096-3642.1997.tb01280.x }
+  value:
+    authors:
+      - { family: deBraga, given: M. }
+      - { family: Rieppel, given: O. }
+    volume: "120"
+    issue: "3"
+  note: "As the DOI's record: authors (Rieppel, R. R. to O.); volume (was 3); issue."
+
+- citation: { doi: 10.1126/science.17.424.275.c }
+  value:
+    title: On the Primary Division of the Reptilia into Two Sub-Classes, _Synapsida_ and _Diapsida_
+    volume: "17"
+    issue: "424"
+  note: "As the DOI's record: title's capitalization and italics; volume (was 242); issue."
+
+- citation: { doi: 10.1007/bf02940572 }
+  value:
+    title: The divisions and classes of plants
+    journal: The Botanical Review
+    issue: "4"
+    type: article
+    publisher: null
+  note: "As the DOI's record: title's punctuation; journal (was None); issue; type."
+
+- citation: { doi: 10.2989/025776198784126287 }
+  value:
+    issue: "1"
+    journal: South African Journal of Marine Science
+  note: "As the DOI's record: issue; journal."
+
+- citation: { doi: 10.1127/pala/245/1997/63 }
+  value:
+    issue: 1-6
+  note: "As the DOI's record: issue."
+
+- citation: { doi: 10.2307/4110040 }
+  value:
+    title: Kingdoms, Codes and Classification
+    journal: Kew Bulletin
+    volume: "37"
+    issue: "3"
+  note: "As the DOI's record: title's capitalization; journal (was None); volume (was 370); issue."
+
+- citation: { doi: 10.2307/1217531 }
+  value:
+    issue: "4"
+    pages: 129–135
+  note: "As the DOI's record: issue; pages (was 129-168)."
+
+- citation: { doi: 10.5134/175791 }
+  value:
+    journal: Publications of the Seto Marine Biological Laboratory
+    type: article
+    publisher: null
+  note: "As the DOI's record: journal (was None); type."
+
+- citation: { doi: 10.1111/j.1096-3642.1813.tb00040.x }
+  value:
+    title: Strepsiptera, a new Order of Insects proposed; and the Characters of the Order, with those of its Genera, laid down.
+    journal: Transactions of the Linnean Society of London
+    issue: "1"
+  note: "As the DOI's record: title's punctuation; journal (was Trans. Linn. Soc.); issue."
+
+- citation: { doi: 10.1080/00222939208677416 }
+  value:
+    title: _Liphistius_ and its bearing upon the classification of spiders
+    journal: Annals and Magazine of Natural History
+    volume: "10"
+    issue: "58"
+    pages: 306–314
+  note: "As the DOI's record: title's italics; journal (was Ann. Mag. Nat. Hist.); volume (was 10; 6); issue; pages (was 30-314)."
+
+- citation: { doi: 10.1038/387489a0 }
+  value:
+    authors:
+      - { family: Aguinaldo, given: A. M. A. }
+      - { family: Turbeville, given: J. M. }
+      - { family: Linford, given: L. S. }
+      - { family: Rivera, given: M. C. }
+      - { family: Garey, given: J. R. }
+      - { family: Raff, given: R. A. }
+      - { family: Lake, given: J. A. }
+    issue: "6632"
+  note: "As the DOI's record: authors (Garey, J. A. to J. R.; Tuberville to Turbeville); issue."
+
+- citation: { doi: 10.1126/science.7886451 }
+  value:
+    title: Evidence from 18S Ribosomal DNA that the Lophophorates Are Protostome Animals
+    issue: "5204"
+  note: "As the DOI's record: title's punctuation; issue."
+
+- citation: { doi: 10.1007/bf02352285 }
+  value:
+    authors:
+      - { family: Mackey, given: L. Y. }
+      - { family: Winnepenninckx, given: B. }
+      - { family: De Wachter, given: R. }
+      - { family: Backeljau, given: T. }
+      - { family: Emschermann, given: P. }
+      - { family: Garey, given: J. R. }
+    issue: "5"
+  note: "As the DOI's record: authors (De Watcher to De Wachter; Winnepennickx to Winnepenninckx); issue."
+
+- citation: { doi: 10.1242/jcs.s2-14.55.223 }
+  value:
+    title: The Gastraea-Theory, the Phylogenetic Classification of the Animal Kingdom and the Homology of the Germ-Lamellæ
+    issue: "55"
+    journal: Journal of Cell Science
+  note: "As the DOI's record: title's wording; issue; journal."
+
+- citation: { doi: 10.1098/rspl.1887.0117 }
+  value:
+    journal: Proceedings of the Royal Society of London
+    issue: 258-265
+    type: article
+    publisher: null
+  note: "As the DOI's record: journal (was None); issue; type."
+
+- citation: { doi: 10.1080/00222938509459901 }
+  value:
+    title: A classification of the sponges
+    journal: Annals and Magazine of Natural History
+    volume: "16"
+    issue: "95"
+    pages: 395–395
+  note: "As the DOI's record: title's capitalization; journal (was Ann. Mag. Nat. Hist.); volume (was 95); issue; pages (was 395)."
+
+- citation: { doi: 10.1201/9780429063978 }
+  value:
+    title: "The Origin of Higher Clades: Osteology, Myology, Phylogeny and Evolution of Bony Fishes and the Rise of Tetrapods"
+  note: "As the DOI's record: title's wording."
+
+- citation: { doi: 10.1017/s2475263000001264 }
+  value:
+    title: Bony Fishes
+    pages: 57–84
+  note: "As the DOI's record: title's capitalization; pages."
+
+- citation: { doi: 10.1093/oso/9780198540472.001.0001 }
+  value:
+    title: Early Vertebrates
+  note: "As the DOI's record: title's capitalization."
+
+- citation: { doi: 10.1093/oso/9780195172348.003.0025 }
+  value:
+    title: Gnathostome Fishes
+    authors:
+      - { family: Stiassny, given: M. L. J. }
+      - { family: Wiley, given: E. O. }
+      - { family: Johnson, given: G. D. }
+      - { family: de Carvalho, given: M. R. D. }
+  note: "As the DOI's record: title's capitalization; authors (de Carvalho, M. R. to M. R. D.)."
+
+- citation: { doi: 10.1086/270831 }
+  value:
+    title: Observations on the Systematic Relations of the Fishes
+    journal: The American Naturalist
+    issue: 8/9
+  note: "As the DOI's record: title's capitalization; journal (was Amer. Nat.); issue."
+
+- citation: { doi: 10.1111/j.1096-3642.1923.tb02191.x }
+  value:
+    title: The Skeleton of _Lepidosteus_, with remarks on the origin and evolution of the lower Neopterygian Fishes
+    journal: Proceedings of the Zoological Society of London
+    volume: "93"
+    issue: "2"
+  note: "As the DOI's record: title's capitalization and italics; journal (was Proc. Zool. Soc.); volume (was 1923); issue."
+
+- citation: { doi: 10.1016/b978-012670950-6/50008-4 }
+  value:
+    title: Teleostean Monophyly
+  note: "As the DOI's record: title's capitalization."
+
+- citation: { doi: 10.2475/ajs.s3-21.125.417 }
+  value:
+    title: Principal characters of American Jurassic dinosaurs, Part V
+    issue: "125"
+    journal: American Journal of Science
+  note: "As the DOI's record: title's punctuation; issue; journal."
+
+- citation: { doi: 10.1017/s0022336000038671 }
+  value:
+    title: Late Paleozoic edrioasteroids (Echinodermata) from the North American Midcontinent
+    journal: Journal of Paleontology
+    issue: "6"
+  note: "As the DOI's record: title's wording; journal (was J. Paleo.); issue."
+
+- citation: { doi: 10.1201/9781482280142-8 }
+  value:
+    title: Caecilian Phylogeny and Classification
+  note: "As the DOI's record: title's capitalization."
+
+- citation: { doi: 10.5962/bhl.title.110774 }
+  value:
+    title: Grundriss der vergleichenden Anatomie
+  note: "As the DOI's record: title's capitalization."
+
+- citation: { doi: 10.1086/274985 }
+  value:
+    journal: The American Naturalist
+    issue: "272"
+    type: article
+    publisher: null
+  note: "As the DOI's record: journal (was None); issue; type."
+
+- citation: { doi: 10.1093/auk/105.3.409 }
+  value:
+    title: A Classification of the Living Birds of the World Based on DNA-DNA Hybridization Studies
+    authors:
+      - { family: Sibley, given: C. G. }
+      - { family: Ahlquist, given: J. E. }
+      - { family: Monroe, given: B. L. }
+    journal: The Auk
+    issue: "3"
+  note: "As the DOI's record: title's capitalization; authors (Ahlquist, J E to J. E.; Monroe, B L to B. L.; Sibley, C G to C. G.; Sibley, C. to C. G.); journal (was Auk); issue."
+
+- citation: { doi: 10.1144/gsl.jgs.1848.004.01-02.21 }
+  value:
+    title: "Description of Teeth and portions of Jaws of two extinct Anthracotheroid Quadrupeds (_Hyopotamus vectianus_ and _Hyop. bovinus_) discovered by the Marchioness of Hastings in the Eocene Deposits on the N. W. coast of the Isle of Wight: with an attempt to develope Cuvier's idea of the Classification of Pachyderms by the Number of their Toes"
+    journal: Quarterly Journal of the Geological Society of London
+    volume: "4"
+    issue: 1-2
+    pages: 103–141
+    type: article
+    publisher: null
+    place: null
+  note: "As the DOI's record: title's wording; journal (was Quarter. J. Geol. Soc.); volume; issue; pages (was 201-234); type."
+
+- citation: { doi: 10.1111/j.1469-7998.1869.tb07286.x }
+  value:
+    title: On the Value of the Characters of the Base of the Cranium in the Classification of the Order Carnivora, and on the Systematic Position of _Bassaris_ and other disputed Forms
+    journal: Proceedings of the Zoological Society of London
+    issue: "1"
+    type: article
+    publisher: null
+  note: "As the DOI's record: title's capitalization and italics; journal (was None); issue; type."
+
+- citation: { doi: 10.1515/9783112399729 }
+  value:
+    title: Elemente der Palaeontologie (Palaeozoologie)
+    authors:
+      - { family: Hoernes, given: R. }
+  note: "As the DOI's record: title's wording; authors (Hoernes, Rudolf to R.)."
+
+- citation: { doi: 10.1080/00222931408693521 }
+  value:
+    title: On the Ornithosaurian genus _Ornithocheirus_, with a review of the specimens from the Cambridge Greensand in the Sedgwick Museum, Cambridge
+    volume: "13"
+    issue: "78"
+  note: "As the DOI's record: title's wording; volume (was Series 8); issue."
+
+- citation: { doi: 10.1080/02724634.1986.10011624 }
+  value:
+    authors:
+      - { family: Padian, given: K. }
+    volume: "6"
+    issue: "3"
+    pages: 289–289
+  note: "As the DOI's record: authors (Padian, Kevin to K.); volume (was 6; None); issue; pages (was 289); pages."
+
+- citation: { doi: 10.21900/j.inhs.v1i4.108 }
+  value:
+    title: A Revised Catalogue of the Birds Ascertained to Occur in Illinois
+    authors:
+      - { family: Ridgway, given: R. L. }
+    volume: "1"
+    issue: "4"
+    journal: Illinois Natural History Survey Bulletin
+  note: "As the DOI's record: title's wording; authors (Ridgway, Robert to R. L.); volume (was 4); issue; journal."
+
+- citation: { doi: 10.1086/278463 }
+  value:
+    title: An Arrangement of the Families and the Higher Groups of Birds
+    authors:
+      - { family: Shufeldt, given: R. W. }
+    issue: 455/456
+  note: "As the DOI's record: title's capitalization; authors (Shufeldt, Robert Wilson to R. W.); issue."
+
+- citation: { doi: 10.1111/j.1474-919x.1880.tb07012.x }
+  value:
+    title: Remarks on the present State of the Systema Avium
+    authors:
+      - { family: Sclater, given: P. L. }
+    volume: "22"
+    issue: "4"
+    pages: 399–411
+  note: "As the DOI's record: title's capitalization and italics; authors (Sclater, Philip Lutley to P. L.); volume; issue; pages."
+
+- citation: { doi: 10.1111/j.1095-8339.1826.tb00115.x }
+  value:
+    title: A Description of the Australian Birds in the Collection of the Linnean Society; with an Attempt at arranging them according to their natural Affinities.
+    authors:
+      - { family: Vigors, given: N. A. }
+      - { family: Horsfield, given: T. }
+    issue: "1"
+  note: "As the DOI's record: title's punctuation; authors (Horsfield, Thomas to T.; Vigors, Nicholas Aylward to N. A.); issue."
+
+- citation: { doi: 10.1017/s0016756800046434 }
+  value:
+    title: _Protosuchus, Proterochampsa_, and the origin of phytosaurs and crocodiles
+    authors:
+      - { family: Walker, given: A. D. }
+    volume: "105"
+    issue: "1"
+  note: "As the DOI's record: title's italics; authors (Walker, Alick to A. D.); volume; issue."
+
+- citation: { doi: 10.2307/3889325 }
+  value:
+    title: Early Evolution and Higher-Level Phylogeny of Sauropod Dinosaurs
+    authors:
+      - { family: Wilson, given: J. A. }
+      - { family: Sereno, given: P. C. }
+    journal: Memoir. Society of Vertebrate Paleontology
+  note: "As the DOI's record: title's capitalization; authors (Sereno, Paul to P. C.; Wilson, Jeffrey to J. A.); journal."
+
+- citation: { doi: 10.1146/annurev.ecolsys.30.1.1 }
+  value:
+    title: The Origin and Early Evolution of Turtles
+    issue: "1"
+  note: "As the DOI's record: title's capitalization; issue."
+
+- citation: { doi: 10.1111/j.1096-3642.1887.tb03018.x }
+  value:
+    title: On the Systematic Position of the Genus _Miolania_, Owen (_Ceratochelys_, Huxley).
+    authors:
+      - { family: Boulenger, given: G. A. }
+    volume: "55"
+    issue: "3"
+  note: "As the DOI's record: title's wording; authors (Boulenger, G A to G. A.); volume (was 1887); issue."
+
+- citation: { doi: 10.1007/978-94-007-4309-0_13 }
+  value:
+    title: "Morphology and Relationships of Brachyopsemys tingitana gen. et sp. nov. from the Early Paleocene of Morocco and Recognition of the New Eucryptodiran Turtle Family: Sandownidae"
+    authors:
+      - { family: Tong, given: H. }
+      - { family: Meylan, given: P. A. }
+  note: "As the DOI's record: title's capitalization; authors (Meylan, P A to P. A.; Tong, H to H.)."
+
+- citation: { doi: 10.1111/j.1095-8312.1999.tb01862.x }
+  value:
+    authors:
+      - { family: Georges, given: A. }
+      - { family: Birrell, given: J. }
+      - { family: Saint, given: K. M. }
+      - { family: McCord, given: W. }
+      - { family: Donnellan, given: S. C. }
+    issue: "2"
+    date: "1999"
+  note: "As the DOI's record: authors (Birrell, J to J.; Donnellan, S C to S. C.; Georges, A to A.; McCord, W to W.; Staint to Saint); issue; year (was 1998)."
+
+- citation: { doi: 10.1086/275363 }
+  value:
+    title: On the Relations of Carettochelys, Ramsay
+    authors:
+      - { family: Baur, given: G. }
+    journal: The American Naturalist
+    issue: "295"
+  note: "As the DOI's record: title's capitalization; authors (Baur, G to G.); journal (was American Naturalist); issue."
+
+- citation: { doi: 10.5962/bhl.title.20094 }
+  value:
+    title: Bibliography and catalogue of the fossil Vertebrata of North America
+  note: "As the DOI's record: title's capitalization and wording."
+
+- citation: { doi: 10.1016/j.ympev.2005.07.015 }
+  value:
+    authors:
+      - { family: Parham, given: J. F. }
+      - { family: Macey, given: J. R. }
+      - { family: Papenfuss, given: T. J. }
+      - { family: Feldman, given: C. R. }
+      - { family: Türkozan, given: O. }
+      - { family: Polymeni, given: R. }
+      - { family: Boore, given: J. L. }
+    issue: "1"
+    date: "2006"
+  note: "As the DOI's record: authors (Boore, J L to J. L.; Feldman, C R to C. R.; Macey, J R to J. R.; Papenfuss, T J to T. J.; Parham, J F to J. F.; Polymeni, R to R.; Türkozan, O to O.); issue; year (was 1006)."
+
+- citation: { doi: 10.1111/j.1469-7998.1869.tb07312.x }
+  value:
+    title: Notes on the Families and Genera of Tortoises (_Testudinata_), and on the Characters afforded by the study of their Skulls
+    authors:
+      - { family: Gray, given: D. J. E. }
+    volume: "37"
+    issue: "1"
+  note: "As the DOI's record: title's capitalization and italics; authors (Gray, J E to D. J. E.); volume (was 1869); issue."
+
+- citation: { doi: 10.2307/1006673 }
+  value:
+    title: Paleocene Turtle Remains from South Carolina
+    authors:
+      - { family: Hutchison, given: J. H. }
+      - { family: Weems, given: R. E. }
+    issue: "4"
+  note: "As the DOI's record: title's capitalization; authors (Hutchhison to Hutchison; Weems, R E to R. E.); issue."
+
+- citation: { doi: 10.1127/njgpa/210/1998/41 }
+  value:
+    authors:
+      - { family: Sereno, given: P. C. }
+    volume: "210"
+    issue: "1"
+  note: "As the DOI's record: title's wording; authors (Sereno, Paul C. to P. C.); volume (was 201; 210); issue."
+
+- citation: { doi: 10.4095/104968 }
+  value:
+    title: On Eoceratops canadensis, gen. nov, with remarks on other genera of Cretaceous horned dinosaurs
+  note: "As the DOI's record: title's punctuation."
+
+- citation: { doi: 10.2475/ajs.s3-39.233.418 }
+  value:
+    volume: s3-39
+    issue: "233"
+  note: "As the DOI's record: volume (was 39); issue."
+
+- citation: { doi: 10.2475/ajs.s3-36.216.477 }
+  value:
+    issue: "216"
+    journal: American Journal of Science
+  note: "As the DOI's record: issue; journal."
+
+- citation: { doi: 10.1080/02724634.1999.10011181 }
+  value:
+    issue: "4"
+  note: "As the DOI's record: issue."
+
+- citation: { doi: 10.1080/02724634.1996.10011333 }
+  value:
+    issue: "3"
+  note: "As the DOI's record: issue."
+
+- citation: { doi: 10.1126/science.284.5423.2137 }
+  value:
+    title: The Evolution of Dinosaurs
+    authors:
+      - { family: Sereno, given: P. C. }
+    volume: "284"
+    issue: "5423"
+  note: "As the DOI's record: title's capitalization; authors (Sereno, Paul to P. C.); volume (was 284; None); issue."
+
+- citation: { doi: 10.1146/annurev.earth.25.1.435 }
+  value:
+    issue: "1"
+  note: "As the DOI's record: issue."
+
+- citation: { doi: 10.1086/275329 }
+  value:
+    title: Remarks on the Reptiles Generally Called Dinosauria
+    journal: The American Naturalist
+    issue: "293"
+  note: "As the DOI's record: title's capitalization; journal (was American Naturalist); issue."
+
+- citation: { doi: 10.2475/ajs.s3-14.84.513 }
+  value:
+    journal: American Journal of Science
+    volume: s3-14
+    issue: "84"
+  note: "As the DOI's record: journal (was American Journal of Science and Arts); volume (was 14); issue."
+
+- citation: { doi: 10.1093/oxfordjournals.mollus.a063752 }
+  value:
+    journal: Journal of Molluscan Studies
+  note: "As the DOI's record: journal."
+
+- citation: { doi: 10.1111/j.1096-3642.1900.tb00023.x }
+  value:
+    title: On the Morphology and Phylogeny of the Palæognathæ (Ratitæ and Crypturi) and Neognathæ (Carinatæ)
+    authors:
+      - { family: Pycraft, given: W. P. }
+    journal: The Transactions of the Zoological Society of London
+    issue: "5"
+  note: "As the DOI's record: title's wording; authors (Pycraft, W P to W. P.); journal (was Trans Zool Soc London); issue."
+
+- citation: { doi: 10.1525/california/9780520242098.003.0015 }
+  value:
+    authors:
+      - { family: Upchurch, given: P. }
+      - { family: Barrett, given: P. M. }
+      - { family: Dodson, given: P. }
+  note: "As the DOI's record: authors (Barrett, Paul M. to P. M.; Dodson, Peter to P.; Upchurch, Paul to P.)."
+
+- citation: { doi: 10.18563/pv.24.3-4.177-283 }
+  value:
+    title: Evolution et extinction des reptiles marins au cours du Mésozoïque.
+    authors:
+      - { family: Bardet, given: N. }
+    issue: 3-4
+  note: "As the DOI's record: title's punctuation; authors (Bardet, Nathalie to N.); issue."
+
+- citation: { doi: 10.1016/j.cretres.2007.01.004 }
+  value:
+    authors:
+      - { family: Báez, given: A. M. }
+      - { family: Muzzopappa, given: P. }
+      - { family: Nicoli, given: L. }
+    issue: "6"
+  note: "As the DOI's record: authors (Baez to Báez; Muzzopappa, Paula to P.; Nicoli, Laura to L.); issue."
+
+- citation: { doi: 10.1016/b978-012670950-6/50013-8 }
+  value:
+    title: Relationships of Lower Euteleostean Fishes
+    date: "1996"
+  note: "As the DOI's record: title's capitalization; year."
+
+- citation: { doi: 10.5962/bhl.part.16342 }
+  value:
+    title: Observations on the Heteromi, an order of teleost fishes
+    journal: Bulletin of the British Museum (Natural History).
+  note: "As the DOI's record: title's wording; journal (was Bulletin of the British Museum (Natural History) Zoology)."
+
+- citation: { doi: 10.1086/278354 }
+  value:
+    title: Some Remarks on the Fossil Fishes of Mount Lebanon, Syria
+    journal: The American Naturalist
+    issue: "442"
+  note: "As the DOI's record: title's capitalization; journal (was American Naturalist); issue."
+
+- citation: { doi: 10.5479/si.00963801.11-756.567 }
+  value:
+    issue: "756"
+  note: "As the DOI's record: title's wording; issue."
+
+- citation: { doi: 10.2475/ajs.243.1.17 }
+  value:
+    title: Prolacerta and the protorosaurian reptiles; Part I
+    authors:
+      - { family: Camp, given: C. L. }
+    volume: "243"
+    issue: "1"
+  note: "As the DOI's record: title's wording; authors (Camp, C L to C. L.); volume; issue."
+
+- citation: { doi: 10.1525/california/9780520242098.003.0019 }
+  value:
+    authors:
+      - { family: Galton, given: P. M. }
+      - { family: Upchurch, given: P. }
+  note: "As the DOI's record: authors (Galton, P M to P. M.; Upchurch, P to P.)."
+
+- citation: { doi: 10.5962/bhl.title.118772 }
+  value:
+    title: Genera plantarum secundum ordines naturales disposita
+  note: "As the DOI's record: title's wording."
+
+- citation: { doi: 10.17660/actahortic.2007.745.11 }
+  value:
+    authors:
+      - { family: Olmstead, given: R. G. }
+      - { family: Bohs, given: L. }
+    issue: "745"
+  note: "As the DOI's record: authors (Bohs, Lynn to L.; Olmstead, Richard G to R. G.); issue."
+
+- citation: { doi: 10.1080/03745485909494619 }
+  value:
+    authors:
+      - { family: Miers, given: J. }
+    issue: "15"
+    journal: Annals and Magazine of Natural History
+  note: "As the DOI's record: title's wording; authors (Miers, J to J.); issue; journal."
+
+- citation: { doi: 10.1002/j.1537-2197.1993.tb15238.x }
+  value:
+    journal: American Journal of Botany
+    issue: "6"
+  note: "As the DOI's record: journal (was America Journal of Botany); issue."
+
+- citation: { doi: 10.1002/fedr.19830940104 }
+  value:
+    title: Taxonomic Studies in _Solanum_ L. 1. Section _Nemorense_ Child, sectio nova
+    authors:
+      - { family: Child, given: A. }
+    issue: 1-2
+  note: "As the DOI's record: title's capitalization and italics; authors (Child, A to A.); issue."
+
+- citation: { doi: 10.5962/bhl.part.6303 }
+  value:
+    title: Families and subfamilies of fishes
+    pages: "125"
+  note: "As the DOI's record: title's wording; pages (was 127-138); pages (was 127–138)."
+
+- citation: { doi: 10.1017/s0022336000038506 }
+  value:
+    title: "Phylogenetic taxonomy of the Coelurosauria (Dinosauria: Theropoda)"
+    authors:
+      - { family: Holtz, given: T. R. }
+    issue: "3"
+  note: "As the DOI's record: title's capitalization; authors (Holtz, Thomas to T. R.); issue."
+
+- citation: { doi: 10.1111/j.1096-3642.1876.tb00212.x }
+  value:
+    title: On the Organization of the Ornithosauria.
+    journal: Journal of the Linnean Society of London, Zoology
+    issue: "66"
+  note: "As the DOI's record: title's punctuation; journal (was Journal of the Linnaean Society of London: Zoology); issue."
+
+- citation: { doi: 10.18563/pv.9.ext.15-35 }
+  value:
+    authors:
+      - { family: Buffetaut, given: E. }
+    volume: "9"
+    issue: ext
+  note: "As the DOI's record: title's capitalization; authors (Buffetaut, Eric to E.); volume (was 1980); issue."
+
+- citation: { doi: "10.1639/0007-2745(1938)41[57:tnoott]2.0.co;2" }
+  value:
+    title: The Natural Orders of the True Mosses
+    issue: "3"
+  note: "As the DOI's record: title's capitalization; issue."
