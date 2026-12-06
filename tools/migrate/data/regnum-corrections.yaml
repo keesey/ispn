@@ -1314,11 +1314,13 @@
   add: specifier
   value:
     name: Lippia rubella
-    authors: (Moldenke) T. Silva
+    authors: (Moldenke) T.R.S.Silva
     year: "2002"
     code: ICNafp
     role: external
-  note: Named in the definition; missing from the old database.
+  note: >-
+    Named in the definition; missing from the old database. Its authority as printed (Taxon,
+    Appendix 2, no. 15).
 
 - number: 292 # Ungulata
   specifier: Felis silvestris
@@ -4203,7 +4205,9 @@
 
 # (2026-12-05).
 
-# Supraocotea's qualifying clause is a comment (2026-12-05).
+# Supraocotea's comments in paragraphs. Its qualifying clause, which reads more like a comment on
+# the choice of specifiers, stays a qualifying clause for now, as the publication labels it
+# (2026-12-06).
 
 - number: 425 # Supraocotea
   column: qualifying_clause
@@ -4212,8 +4216,12 @@
     are allowing these lineages to be included in Supraocotea, as they presently are under our
     definition. This also allows a less inclusive Supraocotea clade in the event that either or
     both of these lineages are discovered to be more distantly related.
-  value: ""
-  note: A comment on the choice of specifiers, not a qualifying clause; moved to the comments.
+  value: >-
+    By not using Umbellularia californica or any of the Old World _Ocotea_ species as specifiers,
+    we are allowing these lineages to be included in Supraocotea, as they presently are under our
+    definition. This also allows a less inclusive Supraocotea clade in the event that either or
+    both of these lineages are discovered to be more distantly related.
+  note: The genus in italics.
 
 - number: 425 # Supraocotea
   column: comments
@@ -4251,8 +4259,6 @@
     emphasis on the Old World taxa and description of the new genus Kuloa. Botanical Journal of
     the Linnean Society1–26
   value: |-
-    By not using Umbellularia californica or any of the Old World Ocotea species as specifiers, we are allowing these lineages to be included in Supraocotea, as they presently are under our definition. This also allows a less inclusive Supraocotea clade in the event that either or both of these lineages are discovered to be more distantly related.
-
     Etymology: The Latin prefix Supra means “above” and is used here for the clade that includes all species in the crown clade containing Ocotea and its relatives regardless of the precise relationships among the crown-clade lineages. Synonyms: This lineage has been recognized as the Ocotea complex since the early molecular work on Lauraceae (Chanderbali et al., 2001). Composition: This clade currently includes the following genera: Ocotea, Endlicheria, Rhodostemonodaphne, Pleurothyrium, Nectandra, Damburneya, Umbellularia, Licaria, Phyllostemonodaphne, Dicypellium, Urbanodendron, Aniba, Paraia, Kubitzkia, Gamanthera, and Mesphilodaphne, as well as a few species of Aiouea sensu lato (Rohde et al., 2017). Synapomorphies: No morphological synapomorphies are known. Morphological description: Species in this group have hermaphroditic or unisexual flowers (most species are hermaphroditic, followed by dioecious and gynodioecious). The flowers have six tepals, mostly equal in length, and nine, six, or three stamens, with two or four-locular anthers. Fruits are always subtended by a shallow to deep cupule. Cupules are commonly fleshy but sometimes woody. Comments: This clade, with some 950 species, accounts for most of the species of Lauraceae in the Neotropics. Ocotea, as circumscribed by Mez (1889), is well known to be non-monophyletic (Chanderbali et al., 2001; Trofimov et al., 2019, Trofimov and Rohwer, 2020; Penagos et. al., 2020, Fig. 2 and Fig. 3).
 
     REFERENCES:
@@ -4267,7 +4273,7 @@
     TROFIMOV, D., P.L. DE MORAES, AND J.G. ROHWER. 2019. Towards a phylogenetic classification of the Ocotea complex (Lauraceae): Classification principles and reinstatement of Mespilodaphne. Botanical Journal of the Linnean Society 190: 25–50.
 
     TROFIMOV, D., AND J.G. ROHWER. 2020. Towards a phylogenetic classification of the Ocotea complex (Lauraceae): an analysis with emphasis on the Old World taxa and description of the new genus Kuloa. Botanical Journal of the Linnean Society1–26
-  note: With the comment entered as a qualifying clause, as its first paragraph.
+  note: In paragraphs, with each reference on its own.
 
 - number: 432 # Diocotea
   column: qualifying_clause
@@ -19287,3 +19293,688 @@
   expect: Spratelloides gracilis & Clupea harengus & Engaulis encrasicolus ~ Denticeps clupeoides
   value: Spratelloides gracilis & Clupea harengus & Engraulis encrasicolus ~ Denticeps clupeoides
   note: Misspelled "Engaulis"; the specifier is restored from it.
+
+# The Lantaneae names, as O'Leary et al. (2023, Taxon, Appendix 2) print their definitions and
+# specifiers' authorities (2026-12-06). Dioicolippia (874) is left for now.
+
+- number: 850 # Lantaneae
+  column: definition
+  expect: >-
+    The minimum crown clade containing Lantana camara L. 1753, Aloysia citrodora Paláu 1784, and
+    Aloysia salsoloides (Griseb.) Lu-Irving & N. O’Leary 2014.
+  value: >-
+    The minimum crown clade containing Lantana camara L. 1753, Aloysia citrodora Paláu 1784, and
+    Aloysia salsoloides (Griseb.) Lu-Irving & N.O’Leary 2014.
+  note: As printed (Taxon, Appendix 2, no. 1).
+
+- number: 850 # Lantaneae
+  specifier: Lantana camara
+  value: { authors: "L." }
+  note: As printed in the definition; the old database had "Linneaus".
+
+- number: 850 # Lantaneae
+  specifier: Aloysia citrodora
+  value: { authors: "Paláu" }
+  note: As printed in the definition; the old database had "Palau".
+
+- number: 850 # Lantaneae
+  specifier: Aloysia salsoloides
+  value: { authors: "(Griseb.) Lu-Irving & N.O’Leary" }
+  note: As printed in the definition; the old database had "(Griseb.) Lu-Irving & O'Leary".
+
+- number: 852 # Aloysia
+  column: definition
+  expect: >-
+    The maximum crown clade containing Aloysia citrodora Paláu 1784, but not Lantana camara L. 1753
+  value: >-
+    The maximum crown clade containing Aloysia citrodora Paláu 1784, but not Lantana camara L. 1753.
+  note: As printed (Taxon, Appendix 2, no. 2).
+
+- number: 852 # Aloysia
+  specifier: Aloysia citrodora
+  value: { authors: "Paláu" }
+  note: As printed in the definition; the old database had "Palau".
+
+- number: 852 # Aloysia
+  specifier: Lantana camara
+  value: { authors: "L." }
+  note: As printed in the definition; the old database had "Linnaeus".
+
+- number: 853 # Gratissimae
+  column: definition
+  expect: >-
+    The maximum clade containing Aloysia gratissima (Gillies & Hook.) Tronc. 1962, but not Aloysia
+    polystachya (Griseb.) Moldenke 1940 and Aloysia citrodora Paláu 1784 and Aloysia salsoloides
+    (Griseb.) Lu-Irving & N. O’Leary 2014
+  value: >-
+    The maximum clade containing Aloysia gratissima (Gillies & Hook.) Tronc. 1962, but not Aloysia
+    citrodora Paláu 1784 and Aloysia polystachya (Griseb.) Moldenke 1940 and Aloysia salsoloides
+    (Griseb.) Lu-Irving & N.O’Leary 2014 and Aloysia trifida (Gay) Lu-Irving & N.O’Leary 2014.
+  note: As printed (Taxon, Appendix 2, no. 3).
+
+- number: 853 # Gratissimae
+  add: specifier
+  value:
+    name: Aloysia trifida
+    authors: "(Gay) Lu-Irving & N.O’Leary"
+    year: "2014"
+    code: ICNafp
+    role: external
+  note: Named in the definition as printed (Taxon, Appendix 2, no. 3); missing from the old database.
+
+- number: 853 # Gratissimae
+  specifier: Aloysia gratissima
+  value: { authors: "(Gillies & Hook.) Tronc." }
+  note: As printed in the definition; the old database had "Troncoso".
+
+- number: 853 # Gratissimae
+  specifier: Aloysia citrodora
+  value: { authors: "Paláu" }
+  note: As printed in the definition; the old database had "Palau".
+
+- number: 853 # Gratissimae
+  specifier: Aloysia salsoloides
+  value: { authors: "(Griseb.) Lu-Irving & N.O’Leary" }
+  note: As printed in the definition; the old database had "(Griseb.) Lu-Irving & O'Leary".
+
+- number: 854 # Citrodorae
+  column: definition
+  expect: >-
+    The maximum crown clade containing Aloysia citrodora Paláu 1784, but not Aloysia trifida (Gay)
+    Lu-Irving & N. O’Leary 2014 and Aloysia gratissima (Gillies & Hook.) Tronc. 1962 and Aloysia
+    polystachya (Griseb.) Moldenke 1940, and Aloysia salsoloides (Griseb.) Lu-Irving & N. O’Leary
+    2014
+  value: >-
+    The maximum crown clade containing Aloysia citrodora Paláu 1784, but not Aloysia gratissima
+    (Gillies & Hook.) Tronc. 1962 and Aloysia polystachya (Griseb.) Moldenke 1940 and Aloysia
+    salsoloides (Griseb.) Lu-Irving & N.O’Leary 2014 and Aloysia trifida (Gay) Lu-Irving & N.O’Leary
+    2014.
+  note: As printed (Taxon, Appendix 2, no. 4).
+
+- number: 854 # Citrodorae
+  specifier: Aloysia citrodora
+  value: { authors: "Paláu" }
+  note: As printed in the definition; the old database had "Palau".
+
+- number: 854 # Citrodorae
+  specifier: Aloysia trifida
+  value: { authors: "(Gay) Lu-Irving & N.O’Leary" }
+  note: As printed in the definition; the old database had "(Gay) Lu-Irving & O'Leary".
+
+- number: 854 # Citrodorae
+  specifier: Aloysia gratissima
+  value: { authors: "(Gillies & Hook.) Tronc." }
+  note: As printed in the definition; the old database had "Troncoso".
+
+- number: 854 # Citrodorae
+  specifier: Aloysia salsoloides
+  value: { authors: "(Griseb.) Lu-Irving & N.O’Leary" }
+  note: As printed in the definition; the old database had "(Griseb.) Lu-Irving & O'Leary".
+
+- number: 855 # Microstachya
+  column: definition
+  expect: >-
+    The maximum crown clade containing Aloysia polystachya (Griseb.) Moldenke 1940, but not Aloysia
+    gratissima (Gillies & Hook.) Tronc. 1962 and Aloysia citrodora Paláu 1784 and Aloysia trifida
+    (Gay) Lu-Irving & N. O’Leary 2014 and Aloysia salsoloides (Griseb.) Lu-Irving & N. O’Leary 2014.
+  value: >-
+    The maximum crown clade containing Aloysia polystachya (Griseb.) Moldenke 1940, but not Aloysia
+    citrodora Paláu 1784 and Aloysia gratissima (Gillies & Hook.) Tronc. 1962 and Aloysia
+    salsoloides (Griseb.) Lu-Irving & N.O’Leary 2014 and Aloysia trifida (Gay) Lu-Irving & N.O’Leary
+    2014.
+  note: As printed (Taxon, Appendix 2, no. 5).
+
+- number: 855 # Microstachya
+  specifier: Aloysia gratissima
+  value: { authors: "(Gillies & Hook.) Tronc." }
+  note: As printed in the definition; the old database had "Troncoso".
+
+- number: 855 # Microstachya
+  specifier: Aloysia citrodora
+  value: { authors: "Paláu" }
+  note: As printed in the definition; the old database had "Palau".
+
+- number: 855 # Microstachya
+  specifier: Aloysia trifida
+  value: { authors: "(Gay) Lu-Irving & N.O’Leary" }
+  note: As printed in the definition; the old database had "(Gay) Lu-Irving & O'Leary".
+
+- number: 855 # Microstachya
+  specifier: Aloysia salsoloides
+  value: { authors: "(Griseb.) Lu-Irving & N.O’Leary" }
+  note: As printed in the definition; the old database had "(Griseb.) Lu-Irving & O'Leary".
+
+- number: 856 # Acantholippia
+  column: definition
+  expect: >-
+    The maximum crown clade containing Aloysia salsoloides (Griseb.) Lu-Irving & N. O’Leary 2014,
+    but not Aloysia polystachya (Griseb.) Moldenke 1940 and Aloysia citrodora Paláu 1784 and Aloysia
+    gratissima (Gillies & Hook.) Tronc. 1962
+  value: >-
+    The maximum crown clade containing Aloysia salsoloides (Griseb.) Lu-Irving & N.O’Leary 2014, but
+    not Aloysia citrodora Paláu 1784 and Aloysia gratissima (Gillies & Hook.) Tronc. 1962 and
+    Aloysia polystachya (Griseb.) Moldenke 1940.
+  note: As printed (Taxon, Appendix 2, no. 6).
+
+- number: 856 # Acantholippia
+  specifier: Aloysia salsoloides
+  value: { authors: "(Griseb.) Lu-Irving & N.O’Leary" }
+  note: As printed in the definition; the old database had "(Griseb.) Lu-Irving & O'Leary".
+
+- number: 856 # Acantholippia
+  specifier: Aloysia citrodora
+  value: { authors: "Paláu" }
+  note: As printed in the definition; the old database had "Palau".
+
+- number: 856 # Acantholippia
+  specifier: Aloysia gratissima
+  value: { authors: "(Gillies & Hook.) Tronc." }
+  note: As printed in the definition; the old database had "Troncoso".
+
+- number: 857 # Corlantaneae
+  column: definition
+  expect: >-
+    The minimum clade containing Lantana camara L., 1753 and Troncosoa seriphioides (A. Gray) N.
+    O’Leary & P. Moroni 2023.
+  value: >-
+    The minimum clade containing Lantana camara L. 1753 and Troncosoa seriphioides (A.Gray)
+    N.O’Leary & P.Moroni 2023.
+  note: As printed (Taxon, Appendix 2, no. 7).
+
+- number: 857 # Corlantaneae
+  specifier: Lantana camara
+  value: { authors: "L." }
+  note: As printed in the definition; the old database had "Linneaus".
+
+- number: 857 # Corlantaneae
+  specifier: Troncosoa seriphioides
+  value: { authors: "(A.Gray) N.O’Leary & P.Moroni" }
+  note: As printed in the definition; the old database had "(A. Gray) O'Leary & Moroni".
+
+- number: 858 # Troncosoa
+  column: definition
+  expect: >-
+    The maximum crown clade containing Troncosoa seriphioides (A. Gray) N. O’Leary & P. Moroni 2023,
+    but not Salimenaea integrifolia (Griseb.) N. O’Leary & P. Moroni 2023 and Lippia dulcis Trevir.
+    1826 and Burroughsia fastigiata (Brandegee) Moldenke 1940 and Lantana camara L. 1753
+  value: >-
+    The maximum crown clade containing Troncosoa seriphioides (A.Gray) N.O’Leary & P.Moroni 2023,
+    but not Burroughsia fastigiata (Brandegee) Moldenke 1940 and Lantana camara L. 1753 and Lippia
+    dulcis Trevir. 1826 and Salimenaea integrifolia (Griseb.) N.O’Leary & P.Moroni 2023.
+  note: As printed (Taxon, Appendix 2, no. 8).
+
+- number: 858 # Troncosoa
+  specifier: Troncosoa seriphioides
+  value: { authors: "(A.Gray) N.O’Leary & P.Moroni" }
+  note: As printed in the definition; the old database had "(A. Gray) Gray, O'Leary & Moroni".
+
+- number: 858 # Troncosoa
+  specifier: Salimenaea integrifolia
+  value: { authors: "(Griseb.) N.O’Leary & P.Moroni" }
+  note: As printed in the definition; the old database had "(Griseb.) O'Leary & Moroni".
+
+- number: 858 # Troncosoa
+  specifier: Lantana camara
+  value: { authors: "L." }
+  note: As printed in the definition; the old database had "Linnaeus".
+
+- number: 858 # Troncosoa
+  specifier: Lippia dulcis
+  value: { authors: "Trevir.", year: "1826" }
+  note: As printed in the definition; the old database had "Treviranus" 1828.
+
+- number: 859 # Hololippia
+  column: definition
+  expect: >-
+    The maximum crown clade containing Lantana camara L., 1753, but not Troncosoa seriphioides (A.
+    Gray) N. O’Leary & P. Moroni 2023
+  value: >-
+    The maximum crown clade containing Lantana camara L. 1753, but not Troncosoa seriphioides
+    (A.Gray) N.O’Leary & P.Moroni 2023.
+  note: As printed (Taxon, Appendix 2, no. 9).
+
+- number: 859 # Hololippia
+  specifier: Troncosoa seriphioides
+  value: { authors: "(A.Gray) N.O’Leary & P.Moroni" }
+  note: As printed in the definition; the old database had "(A. Gray) Gray, O'Leary & Moroni".
+
+- number: 859 # Hololippia
+  specifier: Lantana camara
+  value: { authors: "L." }
+  note: As printed in the definition; the old database had "Linnaeus".
+
+- number: 860 # Salimenaea
+  column: definition
+  expect: >-
+    The maximum crown clade containing Salimenaea integrifolia (Griseb.) N. O’Leary & P. Moroni
+    2023, but not Lippia dulcis Trevir. 1826 and Burroughsia fastigiata (Brandegee) Moldenke 1940
+    and Phyla nodiflora (L.) Greene 1899 and Lantana camara L. 1753.
+  value: >-
+    The maximum crown clade containing Salimenaea integrifolia (Griseb.) N.O’Leary & P.Moroni 2023,
+    but not Burroughsia fastigiata (Brandegee) Moldenke 1940 and Lantana camara L. 1753 and Lippia
+    dulcis Trevir. 1826 and Phyla nodiflora (L.) Greene 1899.
+  note: As printed (Taxon, Appendix 2, no. 10).
+
+- number: 860 # Salimenaea
+  specifier: Salimenaea integrifolia
+  value: { authors: "(Griseb.) N.O’Leary & P.Moroni" }
+  note: As printed in the definition; the old database had "(Griseb.) Grisebach, O'Leary & Moroni".
+
+- number: 860 # Salimenaea
+  specifier: Lantana camara
+  value: { authors: "L." }
+  note: As printed in the definition; the old database had "Linnaeus".
+
+- number: 860 # Salimenaea
+  specifier: Lippia dulcis
+  value: { authors: "Trevir." }
+  note: As printed in the definition; the old database had "Treviranus".
+
+- number: 861 # Burroughsia
+  specifier: Salimenaea integrifolia
+  value: { authors: "(Griseb.) N.O’Leary & P.Moroni" }
+  note: As printed in the definition; the old database had "(Griseb.) O'Leary & Moroni".
+
+- number: 861 # Burroughsia
+  specifier: Lantana camara
+  value: { authors: "L." }
+  note: As printed in the definition; the old database had "Linnaeus".
+
+- number: 862 # Phyla
+  column: definition
+  expect: >-
+    The maximum crown clade including Phyla nodiflora (L.) Greene 1899, but not Burroughsia
+    fastigiata (Brandegee) Moldenke 1940 and Lippia dulcis Trevir.1826 and Salimenaea integrifolia
+    (Griseb.) N. O’Leary & P. Moroni 2023 and Lantana camara L. 1753.
+  value: >-
+    The maximum crown clade including Phyla nodiflora (L.) Greene 1899, but not Burroughsia
+    fastigiata (Brandegee) Moldenke 1940 and Lantana camara L. 1753 and Lippia dulcis Trevir. 1826
+    and Salimenaea integrifolia (Griseb.) N.O’Leary & P.Moroni 2023.
+  note: As printed (Taxon, Appendix 2, no. 12).
+
+- number: 862 # Phyla
+  specifier: Phyla nodiflora
+  value: { authors: "(L.) Greene" }
+  note: As printed in the definition; the old database had "(L.) Linnaeus & Greene".
+
+- number: 862 # Phyla
+  specifier: Lippia dulcis
+  value: { authors: "Trevir." }
+  note: As printed in the definition; the old database had "Treviranus".
+
+- number: 862 # Phyla
+  specifier: Salimenaea integrifolia
+  value: { authors: "(Griseb.) N.O’Leary & P.Moroni" }
+  note: As printed in the definition; the old database had "(Griseb.) O'Leary & Moroni".
+
+- number: 862 # Phyla
+  specifier: Lantana camara
+  value: { authors: "L." }
+  note: As printed in the definition; the old database had "Linnaeus".
+
+- number: 863 # Lippia
+  column: definition
+  expect: >-
+    The minimum clade containing Lippia americana L. 1753, Lippia rubella (Moldenke) T. Silva 2002,
+    and Lippia thymoides Mart. & Schauer 1847.
+  value: >-
+    The minimum clade containing Lippia americana L. 1753, Lippia rubella (Moldenke) T.R.S. Silva
+    2002, and Lippia thymoides Mart. & Schauer 1847.
+  note: As printed (Taxon, Appendix 2, no. 13).
+
+- number: 863 # Lippia
+  specifier: Lippia americana
+  value: { authors: "L." }
+  note: As printed in the definition; the old database had "Linnaeus".
+
+- number: 863 # Lippia
+  specifier: Lippia rubella
+  value: { authors: "(Moldenke) T.R.S. Silva" }
+  note: As printed in the definition; the old database had "(Moldenke) Silva".
+
+- number: 863 # Lippia
+  specifier: Lippia thymoides
+  value: { authors: "Mart. & Schauer" }
+  note: As printed in the definition; the old database had "Martius & Schauer".
+
+- number: 865 # Appendolippia
+  column: definition
+  expect: >-
+    The maximum crown clade containing Lippia thymoides Mart. & Schauer 1847, but not Phyla
+    nodiflora (L.) Greene 1899 and Lippia rubella (Moldenke) T. Silva 2002 and Lantana camara L.
+    1753.
+  value: >-
+    The maximum crown clade containing Lippia thymoides Mart. & Schauer 1847, but not Lantana camara
+    L. 1753 and Phyla nodiflora (L.) Greene 1899 and Lippia rubella (Moldenke) T.R.S.Silva 2002.
+  note: As printed (Taxon, Appendix 2, no. 15).
+
+- number: 865 # Appendolippia
+  specifier: Lippia thymoides
+  value: { authors: "Mart. & Schauer" }
+  note: As printed in the definition; the old database had "Martiius & Schauer".
+
+- number: 865 # Appendolippia
+  specifier: Lantana camara
+  value: { authors: "L." }
+  note: As printed in the definition; the old database had "Linnaeus".
+
+- number: 866 # Centrolantaneae
+  column: definition
+  expect: >-
+    The maximum crown clade containing Lantana camara L., 1753, but not Lippia thymoides Mart. &
+    Schauer 1847 and Lippia rubella (Moldenke) T.R.S. Silva 2002 and Phyla nodiflora (L.) Greene
+    1899.
+  value: >-
+    The maximum crown clade containing Lantana camara L. 1753, but not Phyla nodiflora (L.) Greene
+    1899 and Lippia rubella (Moldenke) T.R.S.Silva 2002 and Lippia thymoides Mart. & Schauer 1847.
+  note: As printed (Taxon, Appendix 2, no. 16).
+
+- number: 866 # Centrolantaneae
+  specifier: Lantana camara
+  value: { authors: "L." }
+  note: As printed in the definition; the old database had "Linnaeus".
+
+- number: 866 # Centrolantaneae
+  specifier: Lippia thymoides
+  value: { authors: "Mart. & Schauer" }
+  note: As printed in the definition; the old database had "Martiius & Schauer".
+
+- number: 866 # Centrolantaneae
+  specifier: Lippia rubella
+  value: { authors: "(Moldenke) T.R.S.Silva" }
+  note: As printed in the definition; the old database had "(Moldenke) Silva".
+
+- number: 867 # Pseudoaloysia
+  column: definition
+  expect: >-
+    The maximum clade containing Lippia lasiocalycina Cham. 1832, but not Lippia thymoides Mart. &
+    Schauer 1847 and Lippia rubella (Moldenke) T.R.S. Silva 2002 and Lippia macrophylla Cham. 1832
+    and Lantana trifolia L. 1753 and Lantana camara L. 1753.
+  value: >-
+    The maximum clade containing Lippia lasiocalycina Cham. 1832, but not Lantana camara L. 1753 and
+    Lippia macrophylla Cham. 1832 and Lippia rubella (Moldenke) T.R.S.Silva 2002 and Lippia
+    thymoides Mart. & Schauer 1847 and Lantana trifolia L. 1753.
+  note: As printed (Taxon, Appendix 2, no. 17).
+
+- number: 867 # Pseudoaloysia
+  specifier: Lippia lasiocalycina
+  value: { authors: "Cham." }
+  note: As printed in the definition; the old database had "Chamisso".
+
+- number: 867 # Pseudoaloysia
+  specifier: Lippia thymoides
+  value: { authors: "Mart. & Schauer" }
+  note: As printed in the definition; the old database had "Martius & Schauer".
+
+- number: 867 # Pseudoaloysia
+  specifier: Lippia rubella
+  value: { authors: "(Moldenke) T.R.S.Silva" }
+  note: As printed in the definition; the old database had "(Moldenke) Silva".
+
+- number: 867 # Pseudoaloysia
+  specifier: Lippia macrophylla
+  value: { authors: "Cham." }
+  note: As printed in the definition; the old database had "Chamisso".
+
+- number: 867 # Pseudoaloysia
+  specifier: Lantana trifolia
+  value: { authors: "L." }
+  note: As printed in the definition; the old database had "Linnaeus".
+
+- number: 867 # Pseudoaloysia
+  specifier: Lantana camara
+  value: { authors: "L." }
+  note: As printed in the definition; the old database had "Linnaeus".
+
+- number: 868 # Sarcolippia
+  column: definition
+  expect: >-
+    The maximum crown clade containing Lippia macrophylla Cham. 1832, but not Lantana trifolia L.
+    1753 Lantana camara L. 1753 and Lippia aristata Schauer 1847 and Lippia lasiocalycina Cham.
+    1832.
+  value: >-
+    The maximum crown clade containing Lippia macrophylla Cham. 1832, but not Lippia aristata
+    Schauer 1847 and Lantana camara L. 1753 and Lippia lasiocalycina Cham. 1832 and Lantana trifolia
+    L. 1753.
+  note: As printed (Taxon, Appendix 2, no. 18).
+
+- number: 868 # Sarcolippia
+  specifier: Lippia macrophylla
+  value: { authors: "Cham." }
+  note: As printed in the definition; the old database had "Chamisso".
+
+- number: 868 # Sarcolippia
+  specifier: Lantana trifolia
+  value: { authors: "L." }
+  note: As printed in the definition; the old database had "Linnaeus".
+
+- number: 868 # Sarcolippia
+  specifier: Lantana camara
+  value: { authors: "L." }
+  note: As printed in the definition; the old database had "Linnaeus".
+
+- number: 868 # Sarcolippia
+  specifier: Lippia lasiocalycina
+  value: { authors: "Cham." }
+  note: As printed in the definition; the old database had "Chamisso".
+
+- number: 869 # Callioreas
+  column: definition
+  expect: >-
+    The maximum crown clade containing Lantana trifolia L. 1753, but not Lippia aristata Schauer
+    1847 and Lippia macrophylla Cham. 1832 and Lippia lasiocalycina Cham. 1832 and Lantana camara L.
+    1753.
+  value: >-
+    The maximum crown clade containing Lantana trifolia L. 1753, but not Lippia aristata Schauer
+    1847 and Lantana camara L. 1753 and Lippia lasiocalycina Cham. 1832 and Lippia macrophylla Cham.
+    1832.
+  note: As printed (Taxon, Appendix 2, no. 19).
+
+- number: 869 # Callioreas
+  specifier: Lantana trifolia
+  value: { authors: "L." }
+  note: As printed in the definition; the old database had "Linnaeus".
+
+- number: 869 # Callioreas
+  specifier: Lippia macrophylla
+  value: { authors: "Cham." }
+  note: As printed in the definition; the old database had "Chamisso".
+
+- number: 869 # Callioreas
+  specifier: Lippia lasiocalycina
+  value: { authors: "Cham." }
+  note: As printed in the definition; the old database had "Chamisso".
+
+- number: 869 # Callioreas
+  specifier: Lantana camara
+  value: { authors: "L." }
+  note: As printed in the definition; the old database had "Linnaeus".
+
+- number: 870 # Afrolantana
+  column: definition
+  expect: >-
+    The clade characterized by distribution in Africa, the Arabian Peninsula, and Himalayan region
+    as inherited by Lantana viburnoides (Forssk.) Vahl 1790. This is an apomorphy-based definition.
+  value: >-
+    The clade is characterized by its distribution in Africa, the Arabian Peninsula and Himalayan
+    region as inherited by Lantana viburnoides (Forssk.) Vahl 1790. This is an apomorphy-based
+    definition.
+  note: As printed (Taxon, Appendix 2, no. 20).
+
+- number: 870 # Afrolantana
+  specifier: Lantana viburnoides
+  value: { authors: "(Forssk.) Vahl" }
+  note: As printed in the definition; the old database had "(Forssk.) Forsskål & Vahl".
+
+- number: 871 # Angustilantaneae
+  column: definition
+  expect: >-
+    The maximum crown clade containing Lantana camara L. 1753, but not Lantana trifolia L. 1753 and
+    Lippia macrophylla Cham. 1832 and Lippia lasiocalycina Cham. 1832 and Lippia thymoides Mart. &
+    Schauer 1847.
+  value: >-
+    The maximum crown clade containing Lantana camara L. 1753, but not Lippia lasiocalycina Cham.
+    1832 and Lippia macrophylla Cham. 1832 and Lippia thymoides Mart. & Schauer 1847 and Lantana
+    trifolia L. 1753.
+  note: As printed (Taxon, Appendix 2, no. 21).
+
+- number: 871 # Angustilantaneae
+  specifier: Lantana camara
+  value: { authors: "L." }
+  note: As printed in the definition; the old database had "Linnaeus".
+
+- number: 871 # Angustilantaneae
+  specifier: Lippia lasiocalycina
+  value: { authors: "Cham." }
+  note: As printed in the definition; the old database had "Chamisso".
+
+- number: 871 # Angustilantaneae
+  specifier: Lippia macrophylla
+  value: { authors: "Cham." }
+  note: As printed in the definition; the old database had "Chamisso".
+
+- number: 871 # Angustilantaneae
+  specifier: Lippia thymoides
+  value: { authors: "Mart. & Schauer" }
+  note: As printed in the definition; the old database had "Martiius & Schauer".
+
+- number: 871 # Angustilantaneae
+  specifier: Lantana trifolia
+  value: { authors: "L." }
+  note: As printed in the definition; the old database had "Linnaeus".
+
+- number: 872 # Lantana
+  column: definition
+  expect: >-
+    The maximum crown clade containing Lantana camara L. 1753, but not Lippia americana L. 1753 and
+    Lippia umbellata Cav. 1793 and Lippia asperrima Cham. 1832 and Aloysia barbata (Brandegee)
+    Moldenke 1940.
+  value: >-
+    The maximum crown clade containing Lantana camara L. 1753, but not Aloysia barbata (Brandegee)
+    Moldenke 1940 and Lippia americana L. 1753 and Lippia asperrima Cham. 1832 and Lippia umbellata
+    Cav. 1793.
+  note: As printed (Taxon, Appendix 2, no. 22).
+
+- number: 872 # Lantana
+  specifier: Lantana camara
+  value: { authors: "L." }
+  note: As printed in the definition; the old database had "Linnaeus".
+
+- number: 872 # Lantana
+  specifier: Lippia americana
+  value: { authors: "L." }
+  note: As printed in the definition; the old database had "Linnaeus".
+
+- number: 872 # Lantana
+  specifier: Lippia umbellata
+  value: { authors: "Cav." }
+  note: As printed in the definition; the old database had "Cavanilles".
+
+- number: 872 # Lantana
+  specifier: Lippia asperrima
+  value: { authors: "Cham." }
+  note: As printed in the definition; the old database had "Chamisso".
+
+- number: 873 # Mexicanae
+  column: definition
+  expect: >-
+    The maximum crown clade containing Lippia umbellata Cav. 1793, but not Lantana camara L. 1753
+    and Lippia asperrima Cham. 1832 and Lippia rehmannii H. Pearson 1901
+  value: >-
+    The maximum crown clade containing Lippia umbellata Cav. 1793, but not Lantana camara L. 1753
+    and Lippia asperrima Cham. 1832 and Lippia rehmannii H.Pearson 1901.
+  note: As printed (Taxon, Appendix 2, no. 23).
+
+- number: 873 # Mexicanae
+  specifier: Lippia umbellata
+  value: { authors: "Cav." }
+  note: As printed in the definition; the old database had "Cavanilles".
+
+- number: 873 # Mexicanae
+  specifier: Lantana camara
+  value: { authors: "L." }
+  note: As printed in the definition; the old database had "Linnaeus".
+
+- number: 873 # Mexicanae
+  specifier: Lippia asperrima
+  value: { authors: "Cham." }
+  note: As printed in the definition; the old database had "Chamisso".
+
+- number: 873 # Mexicanae
+  specifier: Lippia rehmannii
+  value: { authors: "H.Pearson" }
+  note: As printed in the definition; the old database had "Pearson".
+
+- number: 875 # Afrolippia
+  column: definition
+  expect: >-
+    The clade characterized by distribution in Africa and India as inherited by Lippia rehmannii H.
+    Pearson 1901. This is an apomorphy-based definition.
+  value: >-
+    The clade characterized by distribution in Africa and India as inherited by Lippia rehmannii
+    H.Pearson 1901. This is an apomorphy-based definition.
+  note: As printed (Taxon, Appendix 2, no. 25).
+
+- number: 875 # Afrolippia
+  specifier: Lippia rehmannii
+  value: { authors: "H.Pearson" }
+  note: As printed in the definition; the old database had "Pearson".
+
+- number: 876 # Pseudolippia
+  specifier: Aloysia barbata
+  value: { authors: "(Brandegee) Moldenke" }
+  note: As printed in the definition; the old database had "(Brandegee) Brandegee & Moldenke".
+
+- number: 878 # Nashia
+  column: definition
+  expect: >-
+    The maximum crown clade containing Nashia inaguensis Millsp. 1906, but not Lippia dominguensis
+    Moldenke 1947 and Lippia turbinata Griseb. 1847 and Lippia hermannioides Cham.1832 and Lippia
+    rhodocnemis Mart. & Schauer 1847 and Lippia raoniana P.H. Cardoso & Salimena 2021 and Lippia
+    origanoides Kunth 1817 and Lippia rehmannii H. Pearson 1901 and Lantana camara L. 1753.
+  value: >-
+    The maximum crown clade containing Nashia inaguensis Millsp. 1906, but not Lantana camara L.
+    1753 and Lippia domingensis Moldenke 1947 and Lippia hermannioides Cham. 1832 and Lippia
+    origanoides Kunth 1817 and Lippia turbinata Griseb. 1847 and Lippia raoniana P.H.Cardoso &
+    Salimena 2021 and Lippia rehmannii H.Pearson 1901 and Lippia rhodocnemis Mart. & Schauer 1847.
+  note: As printed (Taxon, Appendix 2, no. 28).
+
+- number: 878 # Nashia
+  specifier: Nashia inaguensis
+  value: { authors: "Millsp." }
+  note: As printed in the definition; the old database had "Millspaugh".
+
+- number: 878 # Nashia
+  specifier: Lippia dominguensis
+  value: { name: "Lippia domingensis" }
+  note: Misspelled "dominguensis"; Lippia domingensis Moldenke, as printed.
+
+- number: 878 # Nashia
+  specifier: Lippia turbinata
+  value: { authors: "Griseb." }
+  note: As printed in the definition; the old database had "Grisebach".
+
+- number: 878 # Nashia
+  specifier: Lippia hermannioides
+  value: { authors: "Cham." }
+  note: As printed in the definition; the old database had "Chamisso".
+
+- number: 878 # Nashia
+  specifier: Lippia rhodocnemis
+  value: { authors: "Mart. & Schauer" }
+  note: As printed in the definition; the old database had "Martius & Schauer".
+
+- number: 878 # Nashia
+  specifier: Lippia raoniana
+  value: { authors: "P.H.Cardoso & Salimena" }
+  note: As printed in the definition; the old database had "Cardoso & Salimena".
+
+- number: 878 # Nashia
+  specifier: Lippia rehmannii
+  value: { authors: "H.Pearson" }
+  note: As printed in the definition; the old database had "Pearson".
+
+- number: 878 # Nashia
+  specifier: Lantana camara
+  value: { authors: "L." }
+  note: As printed in the definition; the old database had "Linnaeus".
