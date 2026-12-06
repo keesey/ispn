@@ -66,12 +66,8 @@
           "name": "annotations_registration_id_registrations_id_fk",
           "tableFrom": "annotations",
           "tableTo": "registrations",
-          "columnsFrom": [
-            "registration_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["registration_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -79,12 +75,8 @@
           "name": "annotations_source_id_publications_id_fk",
           "tableFrom": "annotations",
           "tableTo": "publications",
-          "columnsFrom": [
-            "source_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["source_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -163,12 +155,8 @@
           "name": "attachments_registration_id_registrations_id_fk",
           "tableFrom": "attachments",
           "tableTo": "registrations",
-          "columnsFrom": [
-            "registration_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["registration_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -215,12 +203,8 @@
           "name": "conservation_registration_id_registrations_id_fk",
           "tableFrom": "conservation",
           "tableTo": "registrations",
-          "columnsFrom": [
-            "registration_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["registration_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -228,12 +212,8 @@
           "name": "conservation_decision_id_publications_id_fk",
           "tableFrom": "conservation",
           "tableTo": "publications",
-          "columnsFrom": [
-            "decision_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["decision_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -267,12 +247,8 @@
           "name": "conservation_relative_registration_id_registrations_id_fk",
           "tableFrom": "conservation_relative",
           "tableTo": "registrations",
-          "columnsFrom": [
-            "registration_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["registration_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -280,12 +256,8 @@
           "name": "conservation_relative_other_id_registrations_id_fk",
           "tableFrom": "conservation_relative",
           "tableTo": "registrations",
-          "columnsFrom": [
-            "other_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["other_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -293,10 +265,7 @@
       "compositePrimaryKeys": {
         "conservation_relative_registration_id_other_id_pk": {
           "name": "conservation_relative_registration_id_other_id_pk",
-          "columns": [
-            "registration_id",
-            "other_id"
-          ]
+          "columns": ["registration_id", "other_id"]
         }
       },
       "uniqueConstraints": {},
@@ -376,12 +345,8 @@
           "name": "definitions_registration_id_registrations_id_fk",
           "tableFrom": "definitions",
           "tableTo": "registrations",
-          "columnsFrom": [
-            "registration_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["registration_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -567,12 +532,8 @@
           "name": "legacy_claim_tokens_account_id_legacy_accounts_id_fk",
           "tableFrom": "legacy_claim_tokens",
           "tableTo": "legacy_accounts",
-          "columnsFrom": [
-            "account_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["account_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -683,12 +644,8 @@
           "name": "names_registration_id_registrations_id_fk",
           "tableFrom": "names",
           "tableTo": "registrations",
-          "columnsFrom": [
-            "registration_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["registration_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -696,12 +653,8 @@
           "name": "names_preexisting_publication_id_publications_id_fk",
           "tableFrom": "names",
           "tableTo": "publications",
-          "columnsFrom": [
-            "preexisting_publication_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["preexisting_publication_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -709,12 +662,8 @@
           "name": "names_replaced_publication_id_publications_id_fk",
           "tableFrom": "names",
           "tableTo": "publications",
-          "columnsFrom": [
-            "replaced_publication_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["replaced_publication_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -949,12 +898,8 @@
           "name": "reference_phylogenies_registration_id_registrations_id_fk",
           "tableFrom": "reference_phylogenies",
           "tableTo": "registrations",
-          "columnsFrom": [
-            "registration_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["registration_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -962,12 +907,8 @@
           "name": "reference_phylogenies_publication_id_publications_id_fk",
           "tableFrom": "reference_phylogenies",
           "tableTo": "publications",
-          "columnsFrom": [
-            "publication_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["publication_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -1105,12 +1046,8 @@
           "name": "registration_authors_registration_id_registrations_id_fk",
           "tableFrom": "registration_authors",
           "tableTo": "registrations",
-          "columnsFrom": [
-            "registration_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["registration_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -1261,12 +1198,8 @@
           "name": "registrations_publication_id_publications_id_fk",
           "tableFrom": "registrations",
           "tableTo": "publications",
-          "columnsFrom": [
-            "publication_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["publication_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -1274,12 +1207,8 @@
           "name": "registrations_cpn_decision_id_publications_id_fk",
           "tableFrom": "registrations",
           "tableTo": "publications",
-          "columnsFrom": [
-            "cpn_decision_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["cpn_decision_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -1485,12 +1414,8 @@
           "name": "specifiers_registration_id_registrations_id_fk",
           "tableFrom": "specifiers",
           "tableTo": "registrations",
-          "columnsFrom": [
-            "registration_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["registration_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -1498,12 +1423,8 @@
           "name": "specifiers_published_image_id_publications_id_fk",
           "tableFrom": "specifiers",
           "tableTo": "publications",
-          "columnsFrom": [
-            "published_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["published_image_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -1592,12 +1513,8 @@
           "name": "status_events_registration_id_registrations_id_fk",
           "tableFrom": "status_events",
           "tableTo": "registrations",
-          "columnsFrom": [
-            "registration_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["registration_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -1624,27 +1541,17 @@
     "public.attachment_purpose": {
       "name": "attachment_purpose",
       "schema": "public",
-      "values": [
-        "specimen-image",
-        "apomorphy-image",
-        "publication-copy"
-      ]
+      "values": ["specimen-image", "apomorphy-image", "publication-copy"]
     },
     "public.author_role": {
       "name": "author_role",
       "schema": "public",
-      "values": [
-        "definitional",
-        "nominal"
-      ]
+      "values": ["definitional", "nominal"]
     },
     "public.conservation_status": {
       "name": "conservation_status",
       "schema": "public",
-      "values": [
-        "conserved",
-        "suppressed"
-      ]
+      "values": ["conserved", "suppressed"]
     },
     "public.definition_type": {
       "name": "definition_type",
@@ -1665,58 +1572,32 @@
     "public.emendation_type": {
       "name": "emendation_type",
       "schema": "public",
-      "values": [
-        "restricted",
-        "unrestricted"
-      ]
+      "values": ["restricted", "unrestricted"]
     },
     "public.legacy_claim_method": {
       "name": "legacy_claim_method",
       "schema": "public",
-      "values": [
-        "email",
-        "admin"
-      ]
+      "values": ["email", "admin"]
     },
     "public.name_type": {
       "name": "name_type",
       "schema": "public",
-      "values": [
-        "new",
-        "converted",
-        "replacement"
-      ]
+      "values": ["new", "converted", "replacement"]
     },
     "public.publication_type": {
       "name": "publication_type",
       "schema": "public",
-      "values": [
-        "article",
-        "chapter",
-        "book",
-        "thesis",
-        "decision",
-        "other"
-      ]
+      "values": ["article", "chapter", "book", "thesis", "decision", "other"]
     },
     "public.rank_based_code": {
       "name": "rank_based_code",
       "schema": "public",
-      "values": [
-        "ICZN",
-        "ICNafp",
-        "ICNP",
-        "ICVCN",
-        "ICNCP"
-      ]
+      "values": ["ICZN", "ICNafp", "ICNP", "ICVCN", "ICNCP"]
     },
     "public.registration_kind": {
       "name": "registration_kind",
       "schema": "public",
-      "values": [
-        "name",
-        "emendation"
-      ]
+      "values": ["name", "emendation"]
     },
     "public.registration_status": {
       "name": "registration_status",
@@ -1734,19 +1615,12 @@
     "public.specifier_kind": {
       "name": "specifier_kind",
       "schema": "public",
-      "values": [
-        "species",
-        "specimen",
-        "apomorphy"
-      ]
+      "values": ["species", "specimen", "apomorphy"]
     },
     "public.specifier_role": {
       "name": "specifier_role",
       "schema": "public",
-      "values": [
-        "internal",
-        "external"
-      ]
+      "values": ["internal", "external"]
     }
   },
   "schemas": {},

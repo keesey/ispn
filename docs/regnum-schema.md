@@ -327,11 +327,11 @@ _Open. RegNum records these definitions as registered until the Council decides.
 definitions that refer to their crown clades. Should their definitions be emended to the form
 of Art. 10.5? If so, how?
 
-| No. | Name | Registered definition | Crown clade in RegNum |
-| --- | --- | --- | --- |
-| 74 | _Pan-Amniota_ | "The largest total clade containing _Homo sapiens_ Linnaeus 1758 (_Amniota_) but not _Pipa pipa_ Linnaeus 1758 (_Pipidae_), _Caecilia tentaculata_ Linnaeus 1758, and _Siren lacertina_ Österdam 1766 (_Sirenidae_)." | _Amniota_ (7) |
-| 399 | _Pan-Apodiformes_ | "The total clade containing _Apus apus_ (Linnaeus, 1758) (_Apodiformes_) but not _Caprimulgus europaeus_ Linnaeus, 1758, _Steatornis caripensis_ Humboldt, 1817, _Nyctibius grandis_ (Gmelin, 1789), _Podargus strigoides_ (Latham, 1801), and _Aegotheles cristatus_ (Shaw, 1790)." (families omitted here) | _Apodiformes_ (288) |
-| 404 | _Pan-Aves_ | "The most inclusive clade containing _Vultur gryphus_ Linnaeus, 1758 (_Aves_), but not _Crocodylus niloticus_ Laurenti, 1768 (_Crocodylia_)" | _Aves_ (113) |
+| No. | Name              | Registered definition                                                                                                                                                                                                                                                                                        | Crown clade in RegNum |
+| --- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- |
+| 74  | _Pan-Amniota_     | "The largest total clade containing _Homo sapiens_ Linnaeus 1758 (_Amniota_) but not _Pipa pipa_ Linnaeus 1758 (_Pipidae_), _Caecilia tentaculata_ Linnaeus 1758, and _Siren lacertina_ Österdam 1766 (_Sirenidae_)."                                                                                        | _Amniota_ (7)         |
+| 399 | _Pan-Apodiformes_ | "The total clade containing _Apus apus_ (Linnaeus, 1758) (_Apodiformes_) but not _Caprimulgus europaeus_ Linnaeus, 1758, _Steatornis caripensis_ Humboldt, 1817, _Nyctibius grandis_ (Gmelin, 1789), _Podargus strigoides_ (Latham, 1801), and _Aegotheles cristatus_ (Shaw, 1790)." (families omitted here) | _Apodiformes_ (288)   |
+| 404 | _Pan-Aves_        | "The most inclusive clade containing _Vultur gryphus_ Linnaeus, 1758 (_Aves_), but not _Crocodylus niloticus_ Laurenti, 1768 (_Crocodylia_)"                                                                                                                                                                 | _Aves_ (113)          |
 
 **Why they may be incorrect.**
 
