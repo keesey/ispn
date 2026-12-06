@@ -20,5 +20,20 @@ export async function requireReviewer(returnTo: string) {
   return session.user;
 }
 
+/** The signed-in administrator, for what only administrators may do; as requireReviewer. */
+export async function requireAdmin(returnTo: string) {
+  const user = await requireReviewer(returnTo);
+  if (user.role !== "admin") notFound();
+  return user;
+}
+
+/** An ORCID iD as typed or pasted, bare or as its URL; undefined if it isn't one. */
+export function parseOrcid(value: string): string | undefined {
+  const match = value
+    .trim()
+    .match(/^(?:https?:\/\/(?:sandbox\.)?orcid\.org\/)?(\d{4}-\d{4}-\d{4}-\d{3}[\dX])$/i);
+  return match?.[1]!.toUpperCase();
+}
+
 /** Who made a change, in a status event: the reviewer's ORCID iD, until accounts are stored. */
 export const actor = (user: { orcid: string }) => `orcid:${user.orcid}`;

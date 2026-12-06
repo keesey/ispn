@@ -86,7 +86,7 @@ export type SaveResult =
   { ok: true; id: string; sameSpelling: SameSpelling[] } | { ok: false; error: string };
 
 async function save(input: unknown): Promise<SaveResult> {
-  const { submitterId } = await requireSubmitter("/submit");
+  const { submitter } = await requireSubmitter("/submit");
   const parsed = Content.safeParse(input);
   if (!parsed.success) {
     const first = parsed.error.issues[0];
@@ -106,11 +106,11 @@ async function save(input: unknown): Promise<SaveResult> {
         kind: "name",
         status: "draft",
         history: [],
-        submitterId,
+        submitterId: submitter.id,
         annotations: [],
         attachments: [],
       },
-      submitterId,
+      submitter,
     );
     const sameSpelling = await findSameSpelling(db(), parsed.data.name.spelling, id);
     revalidatePath("/submit");
@@ -130,9 +130,9 @@ export async function saveDraftAction(input: unknown): Promise<SaveResult> {
 export async function submitAction(input: unknown): Promise<SaveResult> {
   const saved = await save(input);
   if (!saved.ok) return saved;
-  const { submitterId } = await requireSubmitter("/submit");
+  const { submitter } = await requireSubmitter("/submit");
   try {
-    await submitRegistration(db(), saved.id, submitterId);
+    await submitRegistration(db(), saved.id, submitter);
   } catch (e) {
     if (e instanceof SubmissionError) return { ok: false, error: e.message };
     throw e;
@@ -162,12 +162,12 @@ export async function savePublicationAction(
   id: string,
   input: unknown,
 ): Promise<PublicationResult> {
-  const { submitterId } = await requireSubmitter(`/submit/${id}`);
+  const { submitter } = await requireSubmitter(`/submit/${id}`);
   if (!isRegistrationId(id)) return { ok: false, error: "No such registration." };
   const parsed = Publication.optional().safeParse(input);
   if (!parsed.success) return { ok: false, error: "The form couldn't be read." };
   try {
-    await savePublication(db(), id, submitterId, withoutBlanks(parsed.data));
+    await savePublication(db(), id, submitter, withoutBlanks(parsed.data));
   } catch (e) {
     if (e instanceof SubmissionError) return { ok: false, error: e.message };
     throw e;

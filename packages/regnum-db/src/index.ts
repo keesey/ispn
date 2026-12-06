@@ -19,7 +19,24 @@ export {
   submitRegistration,
   SubmissionError,
   type SameSpelling,
+  type Submitter,
 } from "./submissions.ts";
+export {
+  CLAIM_LINK_LIFETIME_MS,
+  legacyAccountsOf,
+  LegacyClaimError,
+  legacySubmitterId,
+  linkLegacyAccount,
+  loadLegacyAccounts,
+  MAX_CLAIM_REQUESTS_PER_DAY,
+  redeemLegacyClaim,
+  requestLegacyClaim,
+  submitterIds,
+  upsertLegacyAccounts,
+  type LegacyAccount,
+  type LegacyAccountImport,
+  type LegacyClaimErrorCode,
+} from "./legacy.ts";
 export {
   changeStatus,
   countByStatus,

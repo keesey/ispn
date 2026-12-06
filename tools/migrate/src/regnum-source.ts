@@ -8,6 +8,7 @@
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import type { LegacyAccountImport } from "@ispn/regnum-db";
 import type { Registration } from "../../../packages/regnum-schema/src/model.ts";
 import type { SnapshotFile } from "../../../packages/regnum-schema/src/snapshot.ts";
 import {
@@ -42,6 +43,36 @@ if (!process.env.DATABASE_URL || !process.env.REGNUM_DUMP) {
 export interface Source {
   description: string;
   records: { registration: Registration; backfill?: Backfill }[];
+  /** The old database's accounts, which own its submissions: from the dump only. */
+  legacyAccounts?: LegacyAccountImport[];
+}
+
+/**
+ * The old database's accounts, without their passwords (docs/REBUILD_PLAN.md, Migration), and a
+ * bare one for each submitter it has no account for (deleted ones), so that an administrator can
+ * still link their submissions to someone.
+ */
+function legacyAccounts(users: Row[], submissions: Row[]): LegacyAccountImport[] {
+  const text = (value: string | null | undefined) => value?.trim() || undefined;
+  const accounts = new Map<number, LegacyAccountImport>();
+  for (const user of users) {
+    const id = Number(user.id);
+    accounts.set(id, {
+      id,
+      email: text(user.email),
+      given: text(user.first_name),
+      family: text(user.last_name),
+      institution: text(user.institution),
+      ...(user.last_login
+        ? { lastSignInAt: new Date(`${user.last_login.replace(" ", "T")}Z`) }
+        : {}),
+    });
+  }
+  for (const { submitted_by } of submissions) {
+    const id = Number(submitted_by);
+    if (submitted_by && !accounts.has(id)) accounts.set(id, { id });
+  }
+  return [...accounts.values()].sort((a, b) => a.id - b.id);
 }
 
 /**
@@ -150,6 +181,7 @@ export function loadSource(dump = process.argv[2] ?? process.env.REGNUM_DUMP): S
     return {
       description: `the old database's dump (${tables.submissions.length} submissions, ${applied.applied} ${applied.applied === 1 ? "correction" : "corrections"})`,
       records,
+      legacyAccounts: legacyAccounts(tables.users, tables.submissions),
     };
   }
   const snapshot: SnapshotFile = JSON.parse(

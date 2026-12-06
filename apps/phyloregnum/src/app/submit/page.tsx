@@ -57,9 +57,9 @@ type Props = { searchParams: Promise<{ submitted?: string }> };
 
 /** The signed-in person's registrations: drafts to finish, and what became of the rest. */
 export default async function SubmissionsPage({ searchParams }: Props) {
-  const { submitterId } = await requireSubmitter("/submit");
+  const { submitter } = await requireSubmitter("/submit");
   const { submitted } = await searchParams;
-  const registrations = await loadSubmissions(db(), submitterId);
+  const registrations = await loadSubmissions(db(), submitter);
 
   return (
     <div className={cx(container(), styles.page)}>

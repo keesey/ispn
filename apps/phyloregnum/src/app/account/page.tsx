@@ -1,10 +1,15 @@
+import { db, legacyAccountsOf } from "@ispn/regnum-db";
 import { css, cx } from "@ispn/ui/css";
 import { button, container, note } from "@ispn/ui/recipes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth, orcidUrl, signIn, signInAvailable, signOut, type Role } from "@/auth";
-import { canReview } from "@/lib/reviewer";
+import { formatDate } from "@/lib/dates";
+import { legacyErrorMessage } from "@/lib/legacy-messages";
+import { mailAvailable } from "@/lib/mail";
+import { actor, canReview } from "@/lib/reviewer";
+import { requestClaimAction } from "./actions";
 
 export const metadata: Metadata = {
   title: "Account",
@@ -32,9 +37,24 @@ const styles = {
   }),
   form: css({ marginTop: "8" }),
   actions: css({ display: "flex", flexWrap: "wrap", gap: "3", marginTop: "8" }),
+  section: css({ marginTop: "12", "& > * + *": { marginTop: "3" } }),
+  heading: css({ fontFamily: "serif", fontSize: "xl", fontWeight: "600", color: "heading" }),
+  list: css({ paddingInlineStart: "5", listStyle: "disc" }),
+  muted: css({ color: "text.muted" }),
+  claim: css({ display: "flex", flexWrap: "wrap", gap: "2", alignItems: "end" }),
+  label: css({ display: "grid", gap: "1", fontSize: "sm", fontWeight: "600" }),
+  input: css({
+    width: "20rem",
+    maxWidth: "100%",
+    paddingInline: "2",
+    paddingBlock: "1.5",
+    border: "1px solid {colors.border}",
+    borderRadius: "sm",
+    fontWeight: "400",
+  }),
 };
 
-type Props = { searchParams: Promise<{ callbackUrl?: string }> };
+type Props = { searchParams: Promise<{ callbackUrl?: string; claim?: string; error?: string }> };
 
 /** Only paths on this site, so the page can't be used to send people elsewhere after sign-in. */
 function safeReturn(path: string | undefined): string | undefined {
@@ -46,7 +66,8 @@ function safeReturn(path: string | undefined): string | undefined {
  * ORCID. Pages that need sign-in send people here with ?callbackUrl= to come back to afterwards.
  */
 export default async function AccountPage({ searchParams }: Props) {
-  const returnTo = safeReturn((await searchParams).callbackUrl);
+  const query = await searchParams;
+  const returnTo = safeReturn(query.callbackUrl);
   // Only ask for the session where sign-in is set up; Auth.js needs its secret to read one.
   const session = signInAvailable ? await auth() : null;
 
@@ -86,6 +107,8 @@ export default async function AccountPage({ searchParams }: Props) {
   if (returnTo) redirect(returnTo);
 
   const { name, orcid, role } = session.user;
+  const oldAccounts = await legacyAccountsOf(db(), actor(session.user));
+  const error = legacyErrorMessage(query.error);
   return (
     <div className={cx(container(), styles.page)}>
       <h1 className={styles.title}>{name ?? "Your account"}</h1>
@@ -106,6 +129,11 @@ export default async function AccountPage({ searchParams }: Props) {
         <Link href="/submit" className={button()}>
           Your registrations
         </Link>
+        {role === "admin" && (
+          <Link href="/review/accounts" className={button({ variant: "secondary" })}>
+            Old accounts
+          </Link>
+        )}
         <form
           action={async () => {
             "use server";
@@ -117,6 +145,75 @@ export default async function AccountPage({ searchParams }: Props) {
           </button>
         </form>
       </div>
+      <section className={styles.section} aria-labelledby="old-accounts">
+        <h2 id="old-accounts" className={styles.heading}>
+          Old RegNum accounts
+        </h2>
+        {oldAccounts.length ? (
+          <>
+            <p>The registrations these accounts submitted are yours:</p>
+            <ul className={styles.list}>
+              {oldAccounts.map((a) => (
+                <li key={a.id}>
+                  {a.email ?? `Account ${a.id}`}
+                  {a.claimedAt && (
+                    <span className={styles.muted}>
+                      {" "}
+                      ({a.claimMethod === "admin" ? "linked" : "claimed"}{" "}
+                      {formatDate(a.claimedAt.toISOString().slice(0, 10))})
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <p>
+            If you had an account on the old RegNum, claim it to see and finish what you submitted
+            there.
+          </p>
+        )}
+        {query.claim === "sent" && (
+          <aside role="status" className={note()}>
+            <p>
+              If an unclaimed account has that address, we&rsquo;ve sent it a link. Open it while
+              signed in with this ORCID iD.
+            </p>
+          </aside>
+        )}
+        {query.claim === "done" && (
+          <aside role="status" className={note()}>
+            <p>Claimed. Its registrations are listed with yours.</p>
+          </aside>
+        )}
+        {error && (
+          <aside role="alert" className={note()}>
+            <p>{error}</p>
+          </aside>
+        )}
+        {mailAvailable ? (
+          <form action={requestClaimAction} className={styles.claim}>
+            <label className={styles.label}>
+              Email address you used on the old RegNum
+              <input
+                type="email"
+                name="email"
+                required
+                autoComplete="email"
+                className={styles.input}
+              />
+            </label>
+            <button type="submit" className={button({ variant: "secondary" })}>
+              Send a link
+            </button>
+          </form>
+        ) : (
+          <p className={styles.muted}>
+            Claiming by email isn&rsquo;t available yet. Write to the RegNum administrators to have
+            your old account linked.
+          </p>
+        )}
+      </section>
     </div>
   );
 }

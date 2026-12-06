@@ -29,9 +29,24 @@ export const EDITABLE_STATUSES: readonly RegistrationStatus[] = ["draft", "retur
 
 export class SubmissionError extends Error {}
 
+/**
+ * Who is submitting: their own submitter id ("orcid:<iD>"), which new drafts and status changes
+ * record, and every submitter id whose registrations are theirs: their own and those of the old
+ * accounts they hold (legacy.ts, submitterIds).
+ */
+export interface Submitter {
+  id: string;
+  ids: readonly string[];
+}
+
+const owns = (submitter: Submitter, submitterId: string) => submitter.ids.includes(submitterId);
+
 /** A submitter's registrations, whatever their status, most recently changed first. */
-export async function loadSubmissions(db: Db, submitterId: string): Promise<Registration[]> {
-  const registrations = await loadRegistrations(db, eq(t.registrations.submitterId, submitterId));
+export async function loadSubmissions(db: Db, submitter: Submitter): Promise<Registration[]> {
+  const registrations = await loadRegistrations(
+    db,
+    inArray(t.registrations.submitterId, [...submitter.ids]),
+  );
   const lastChange = (r: Registration) => r.history.at(-1)?.at ?? "";
   return registrations.sort((a, b) => lastChange(b).localeCompare(lastChange(a)));
 }
@@ -40,7 +55,7 @@ export async function loadSubmissions(db: Db, submitterId: string): Promise<Regi
  * The submitter's registration, if it is theirs and they may change it; otherwise a
  * SubmissionError. Locks the row until the transaction ends.
  */
-async function lockEditable(tx: Tx, id: string, submitterId: string) {
+async function lockEditable(tx: Tx, id: string, submitter: Submitter) {
   const [row] = await tx
     .select({
       status: t.registrations.status,
@@ -50,7 +65,7 @@ async function lockEditable(tx: Tx, id: string, submitterId: string) {
     .from(t.registrations)
     .where(eq(t.registrations.id, id))
     .for("update");
-  if (!row || row.submitterId !== submitterId) throw new SubmissionError("No such registration.");
+  if (!row || !owns(submitter, row.submitterId)) throw new SubmissionError("No such registration.");
   if (!EDITABLE_STATUSES.includes(row.status)) {
     throw new SubmissionError(`A ${row.status} registration can't be changed.`);
   }
@@ -69,7 +84,12 @@ export const MAX_DRAFTS = 50;
  * number and history. What the submitter doesn't control (status, number, annotations,
  * attachments, conservation) is never taken from `r`. Returns the registration's id.
  */
-export async function saveDraft(db: Db, r: NameRegistration, submitterId: string): Promise<string> {
+export async function saveDraft(
+  db: Db,
+  r: NameRegistration,
+  submitter: Submitter,
+): Promise<string> {
+  const submitterId = submitter.id;
   const content: NameRegistration = {
     ...r,
     name: { ...r.name, conservation: undefined },
@@ -101,7 +121,7 @@ export async function saveDraft(db: Db, r: NameRegistration, submitterId: string
   }
 
   return db.transaction(async (tx) => {
-    const current = await lockEditable(tx, r.id, submitterId);
+    const current = await lockEditable(tx, r.id, submitter);
 
     // Publications belong to one registration each: collect the old ones to delete once
     // nothing refers to them.
@@ -156,7 +176,7 @@ export async function saveDraft(db: Db, r: NameRegistration, submitterId: string
  * Submits a submitter's draft or returned registration for review, if it meets the Code's
  * requirements (validateRegistration finds no errors). Otherwise a SubmissionError.
  */
-export async function submitRegistration(db: Db, id: string, submitterId: string): Promise<void> {
+export async function submitRegistration(db: Db, id: string, submitter: Submitter): Promise<void> {
   const registration = await loadRegistration(db, { id });
   const number = registration?.definition.crownClade?.number;
   const crown = number ? { number, name: await crownCladeName(db, number) } : undefined;
@@ -172,7 +192,7 @@ export async function submitRegistration(db: Db, id: string, submitterId: string
     );
   }
   await db.transaction(async (tx) => {
-    const current = await lockEditable(tx, id, submitterId);
+    const current = await lockEditable(tx, id, submitter);
     await tx
       .update(t.registrations)
       .set({ status: "submitted", updatedAt: new Date() })
@@ -182,7 +202,7 @@ export async function submitRegistration(db: Db, id: string, submitterId: string
       at: new Date(),
       from: current.status,
       to: "submitted",
-      by: submitterId,
+      by: submitter.id,
     });
   });
 }
@@ -207,7 +227,7 @@ export async function crownCladeName(db: Db, number: number): Promise<string | u
 export async function savePublication(
   db: Db,
   id: string,
-  submitterId: string,
+  submitter: Submitter,
   publication: Publication | undefined,
 ): Promise<void> {
   await db.transaction(async (tx) => {
@@ -220,7 +240,8 @@ export async function savePublication(
       .from(t.registrations)
       .where(eq(t.registrations.id, id))
       .for("update");
-    if (!row || row.submitterId !== submitterId) throw new SubmissionError("No such registration.");
+    if (!row || !owns(submitter, row.submitterId))
+      throw new SubmissionError("No such registration.");
     if (row.status !== "registered") {
       throw new SubmissionError(`A ${row.status} registration's publication can't be changed.`);
     }

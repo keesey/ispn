@@ -314,3 +314,59 @@ export const attachments = pgTable("attachments", {
   public: boolean("public").notNull(),
   createdAt: created(),
 });
+
+// ── Old RegNum accounts ────────────────────────────────────────────────────────────────────
+
+export const legacyClaimMethod = pgEnum("legacy_claim_method", ["email", "admin"]);
+
+/**
+ * Accounts in the old RegNum, which owned its submissions (`legacy-user:<id>` as their
+ * submitter). Someone signed in with ORCID claims one by proving the email address on file, or
+ * an administrator links it; the account's submissions are then theirs (legacy.ts). Not
+ * referenced by registrations, so re-importing them leaves claims in place. PRIVATE: none of it
+ * is public, and passwords were never carried over.
+ */
+export const legacyAccounts = pgTable(
+  "legacy_accounts",
+  {
+    /** The old database's user id. */
+    id: integer("id").primaryKey(),
+    /** Lowercased. Null for a submitter the old database had no account for. */
+    email: text("email"),
+    given: text("given"),
+    family: text("family"),
+    institution: text("institution"),
+    lastSignInAt: timestamp("last_sign_in_at", { withTimezone: true }),
+    /** The signed-in person it belongs to now: "orcid:<iD>". */
+    claimedBy: text("claimed_by"),
+    claimedAt: timestamp("claimed_at", { withTimezone: true }),
+    claimMethod: legacyClaimMethod("claim_method"),
+    /** For a link an administrator made: who. */
+    linkedBy: text("linked_by"),
+  },
+  (t) => [
+    uniqueIndex("legacy_accounts_email").on(t.email),
+    index("legacy_accounts_claimed_by").on(t.claimedBy),
+  ],
+);
+
+/**
+ * One-time links for claiming an old account by email: the link goes to the address on file, and
+ * only the person who asked for it, signed in, can use it. Only the token's hash is kept.
+ */
+export const legacyClaimTokens = pgTable(
+  "legacy_claim_tokens",
+  {
+    /** SHA-256 of the token, hex. */
+    tokenHash: text("token_hash").primaryKey(),
+    accountId: integer("account_id")
+      .notNull()
+      .references(() => legacyAccounts.id, { onDelete: "cascade" }),
+    /** Who asked: "orcid:<iD>". */
+    requestedBy: text("requested_by").notNull(),
+    createdAt: created(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+  },
+  (t) => [index("legacy_claim_tokens_requested_by").on(t.requestedBy, t.createdAt)],
+);

@@ -5,10 +5,11 @@
  *   yarn workspace @ispn/regnum-db db:migrate        # once, and after schema changes
  *   yarn workspace @ispn/migrate regnum:import [path/to/dump.sql.gz]
  *
- * Replaces everything in the RegNum tables, so it can be rerun. Records are imported as they are,
+ * Replaces everything in the RegNum tables, so it can be rerun, except old accounts and who has
+ * claimed them (packages/regnum-db/src/legacy.ts), which are updated. Records are imported as they are,
  * whatever the validator finds (regnum:check lists that).
  */
-import { createDb, insertRegistration } from "@ispn/regnum-db";
+import { createDb, insertRegistration, upsertLegacyAccounts } from "@ispn/regnum-db";
 import { sql } from "drizzle-orm";
 import { loadSource } from "./regnum-source.ts";
 
@@ -38,6 +39,12 @@ async function main() {
          WHERE d.crown_clade_number = r.number AND d.crown_clade_id IS NULL`,
   );
   console.log(`Linked ${linked.rowCount ?? 0} crown clades.`);
+
+  // The old accounts, which own the submissions above. Kept between imports, with any claims.
+  if (source.legacyAccounts) {
+    const accounts = await upsertLegacyAccounts(db, source.legacyAccounts);
+    console.log(`Imported ${accounts} old accounts.`);
+  }
   await db.$client.end();
 }
 

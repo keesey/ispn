@@ -22,10 +22,10 @@ type Props = { params: Promise<{ id: string }> };
  */
 export default async function EditSubmissionPage({ params }: Props) {
   const { id } = await params;
-  const { submitterId } = await requireSubmitter(`/submit/${id}`);
+  const { submitter } = await requireSubmitter(`/submit/${id}`);
   if (!isRegistrationId(id)) notFound();
   const r = await loadRegistration(db(), { id });
-  if (!r || r.submitterId !== submitterId || r.kind !== "name") notFound();
+  if (!r || !submitter.ids.includes(r.submitterId) || r.kind !== "name") notFound();
   if (r.status === "registered") return <PublicationPage registration={r} />;
   if (!EDITABLE_STATUSES.includes(r.status)) redirect("/submit");
   return <FormPage registration={r} />;
