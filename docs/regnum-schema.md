@@ -256,8 +256,11 @@ and that author's email address is required\*."
 
 - The data model marks one author as the corresponding author.
 - The validator requires that author's email, and the others' becomes optional.
-- At the cutover, a registration's corresponding author can be given the submitter's email from
-  the old database's user accounts. Registrations older than those accounts would have none.
+- At the cutover, where a registration's submitter is one of its authors, that author can be made
+  the corresponding author, with the email from the submitter's account in the old database.
+  Matching by surname, this covers 443 of the 752 registrations. In the other 309, the submitter
+  is not one of the authors (305) or has no email on file (4), so the corresponding author's
+  address must be obtained.
 
 ## Question for the Council: specifiers in qualifying clauses
 
