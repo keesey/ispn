@@ -83,7 +83,7 @@ export default async function HomePage() {
               RegNum is the official repository of phylogenetically-defined clade names governed by
               the rules of the{" "}
               <a href={phylonames("/code")}>
-                <cite>PhyloCode</cite>
+                <cite>International Code of Phylogenetic Nomenclature</cite>
               </a>
               .
             </p>
@@ -106,7 +106,7 @@ export default async function HomePage() {
               encourages the development and use of phylogenetic nomenclature and oversees the
               implementation of the{" "}
               <a href={phylonames("/code")}>
-                <cite>PhyloCode</cite>
+                <cite>International Code of Phylogenetic Nomenclature</cite>
               </a>
               .
             </p>
@@ -118,7 +118,7 @@ export default async function HomePage() {
             <p>
               {count.toLocaleString("en")} clade names registered under the{" "}
               <a href={phylonames("/code")}>
-                <cite>PhyloCode</cite>
+                <cite>International Code of Phylogenetic Nomenclature</cite>
               </a>
               , each with its definition, specifiers, and reference phylogenies.
             </p>
