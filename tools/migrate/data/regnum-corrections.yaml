@@ -20015,3 +20015,18 @@
   note: >-
     Named in the definition, which misprints it "Caenorhabiditis" (marked [sic] there); the old
     database had the misprint.
+
+# Therapsida: the preexisting name's citation is a journal article, not a book (2026-12-06).
+
+- citation: { title: On the use of the term Anomodontia }
+  value:
+    type: article
+    title: On the use of the term _Anomodontia_
+    journal: Records of the Albany Museum
+    volume: "1"
+    pages: 266–269
+    publisher: null
+    place: Grahamstown, South Africa
+  note: >-
+    An article in the Records of the Albany Museum, not a book with the journal as its
+    publisher; "Grahmstown" misspelled.
