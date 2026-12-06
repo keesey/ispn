@@ -458,3 +458,31 @@ have the same clause; their abbreviations leave it out.
 **Question.** How should such a definition be abbreviated? One possibility is "max ∇ (A) |
 extinct". Is a maximum-clade definition with no external specifiers, bounded only by excluding
 extant taxa, a maximum-clade definition at all (Art. 9.6)?
+
+## Note for the Council: Lantaneae names published while still awaiting review
+
+_Open. RegNum leaves these registrations as submitted until the Registration Committee acts._
+
+O'Leary et al. (2023, _Taxon_, doi:10.1002/tax.12934, Appendix 2) published 28 clade names with
+their RegNum numbers, 850 and 852–878. The old database approved 18 of them. The other 10 are
+still awaiting review there, so RegNum imports them as submitted, which keeps them private:
+
+- 858 _Troncosoa_
+- 860 _Salimenaea_
+- 862 _Phyla_
+- 863 _Lippia_
+- 867 _Pseudoaloysia_
+- 872 _Lantana_
+- 873 _Mexicanae_
+- 876 _Pseudolippia_
+- 877 _Goniostachyum_
+- 878 _Nashia_
+
+Their definitions and specifiers have been corrected to the printed text, as for the other 18.
+
+**Question.** Were these names established when the article was published? Art. 8.1 makes a
+registration number permanent once the work is published and the registered definition is
+confirmed to match. These names were never accepted for registration, though, and their
+protologues cite numbers that were never confirmed. If the Committee accepts them, should they
+be registered and then marked published as of the article's date? Or are they established only
+from the date of acceptance, or not until they are published again?
