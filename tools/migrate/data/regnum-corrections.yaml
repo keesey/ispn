@@ -17,7 +17,8 @@
 #              Skipped, and reported, if the record has the same reference (by DOI, or title).
 #            preexisting: a converted name's preexisting name, { authors, publication }, the
 #              authors defaulting to the publication's. Skipped, and reported, if the record
-#              has a preexisting publication.
+#              has a preexisting publication. With { authors } only, corrects the authors of
+#              the preexisting name the record has.
 #            apomorphyStatement: the protologue's statement of the apomorphies supporting the
 #              clade, instead of a reference phylogeny (Art. 9.13). Skipped, and reported, if
 #              the record has one.
@@ -269,10 +270,10 @@
   value: >-
     The least inclusive clade containing Ornithocheirus simus (Owen, 1861), Anhanguera
     blittersdorffi Campos & Kellner, 1985, Pteranodon longiceps Marsh, 1876, Dsungaripterus weii
-    C. C. Young, 1964, and Quetzalcoatlus northopi Lawson, 1975b.
+    C. C. Young, 1964, and Quetzalcoatlus northopi [sic] Lawson, 1975b.
   note: >-
     As published (Thomas & McDavid 2025: 12): the old database mistyped "blittersdorffi" and
-    left out "C. C.". The publication spells "northopi" here.
+    left out "C. C.". The publication spells "northopi" here, marked [sic].
 
 - number: 551 # Colossosauria
   column: definition
@@ -874,25 +875,6 @@
   specifier: Cypseloides fumigatus
   value: { parenthetical: true }
   note: Originally in Hemiprocne.
-
-- number: 566 # Strombidae
-  column: definition
-  expect: >-
-    The clade is nested within Neostromboidae, with the characteristics outlined in the diagnosis,
-    and contains taxa more closely related to Aliger gigas (Linné, 1758) (Neoaligerinae n. subfam.)
-    and Strombus urceus (Linné, 1758) (Neostrombinae n. subfam.) than to Terebellum terebellum
-    (Linné, 1758) (Seraphsidae) and Tibia fusus (Linné, 1758)(Rostellariidae).
-  value: >-
-    The clade is nested within _Neostromboidae_, with the characteristics outlined in the diagnosis,
-    and contains taxa more closely related to _Aliger gigas_ (Linné, 1758) (_Neoaligerinae_ n.
-    subfam.) and _Strombus urceus_ (Linné, 1758) (_Neostrombinae_ n. subfam.) than to _Terebellum
-    terebellum_ (Linné, 1758) (_Seraphsidae_) and _Tibia fusus_ (Linné, 1758)(_Rostellariidae_).
-  note: Italics.
-
-- number: 566 # Strombidae
-  specifier: Strombus gigas
-  value: { name: Aliger gigas, authors: Linné, parenthetical: true }
-  note: As the definition and the publication give it.
 
 - number: 807 # Hoplocercinae
   column: definition
@@ -4179,7 +4161,7 @@
   value: { extant: true }
   note: Extant; left unmarked in the old database.
 
-# Neostrombini, from the protologue (2026-12-05).
+# The Festivus 53(1) articles of Liverani et al. and Maxwell & Rymer (2026-12-05).
 
 - citation: { doi: 10.54173/f531026 }
   value:
@@ -4196,100 +4178,6 @@
     From the article (The Festivus 53(1): 26–43): its authors were run together as one, and the
     title had lost a space.
 
-- number: 559 # Neostrombini
-  column: definition
-  expect: >-
-    The clade has the characteristics outlined in the diagnosis, and contains Canarium
-    Schumacher, 1817, Maculastrombus n. gen., Neostrombus n. gen., Tridentarius Kronenberg and
-    Vermeij, 2002 and Terestrombus Kronenberg and Vermeij, 2002 and taxa more closely related to
-    them than other membersofStrombidaeRafinesque,1815.
-  value: >-
-    The clade has the characteristics outlined in the diagnosis, and contains _Canarium_
-    Schumacher, 1817, _Maculastrombus_ n. gen., _Neostrombus_ n. gen., _Tridentarius_ Kronenberg
-    and Vermeij, 2002 and _Terestrombus_ Kronenberg and Vermeij, 2002 and taxa more closely
-    related to them than other members of _Strombidae_ Rafinesque, 1815.
-  note: The spaces were lost; italics. From the protologue (p. 28).
-
-- number: 559 # Neostrombini
-  add: apomorphyStatement
-  value: >-
-    Shells are small without a flaring lip, and a basal peg on the lateral teeth of the radula.
-  note: >-
-    The protologue's diagnosis (p. 28), in place of a reference phylogeny, which the old database
-    lacks (Art. 9.13).
-
-- number: 559 # Neostrombini
-  add: specifier
-  value:
-    name: Canarium urceus
-    authors: Linnaeus
-    year: "1758"
-    parenthetical: true
-    code: ICZN
-    role: internal
-    extant: true
-  note: >-
-    The type species of _Canarium_, which the definition cites, in its combination with that
-    genus (a question for the Council: docs/regnum-schema.md).
-
-- number: 559 # Neostrombini
-  add: specifier
-  value:
-    name: Maculastrombus maculatus
-    authors: Sowerby II
-    year: "1842"
-    parenthetical: true
-    code: ICZN
-    role: internal
-    extant: true
-  note: >-
-    The type species of _Maculastrombus_, which the definition cites, in its combination with that
-    genus (a question for the Council: docs/regnum-schema.md).
-
-- number: 559 # Neostrombini
-  add: specifier
-  value:
-    name: Neostrombus fusiformis
-    authors: Sowerby II
-    year: "1842"
-    parenthetical: true
-    code: ICZN
-    role: internal
-    extant: true
-  note: >-
-    The type species of _Neostrombus_, which the definition cites, in its combination with that
-    genus (a question for the Council: docs/regnum-schema.md).
-
-- number: 559 # Neostrombini
-  add: specifier
-  value:
-    name: Tridentarius dentatus
-    authors: Linnaeus
-    year: "1758"
-    parenthetical: true
-    code: ICZN
-    role: internal
-    extant: true
-  note: >-
-    The type species of _Tridentarius_, which the definition cites, in its combination with that
-    genus (a question for the Council: docs/regnum-schema.md).
-
-- number: 559 # Neostrombini
-  add: specifier
-  value:
-    name: Terestrombus fragilis
-    authors: Röding
-    year: "1798"
-    parenthetical: true
-    code: ICZN
-    role: internal
-    extant: true
-  note: >-
-    The type species of _Terestrombus_, which the definition cites, in its combination with that
-    genus (a question for the Council: docs/regnum-schema.md).
-
-# Neostrombinae and Neoaligerinae, from the protologue (2026-12-05).
-
 - citation: { doi: 10.54173/f531044 }
   value:
     authors:
@@ -4299,374 +4187,7 @@
     issue: "1"
   note: "From the article (The Festivus 53(1): 44–51): one citation had only its first author."
 
-- number: 567 # Neostrombinae
-  column: definition
-  expect: >-
-    Contains all recent and ancestors of Dolominini Dekkers and Maxwell, 2020 and Neostrombini
-    Liverani, Dekkers and Maxwell, 2021 and does not include those ancestors more closely related
-    to members of Neoaligerinae n. subfam.(
-  value: >-
-    Contains all recent and ancestors of Dolominini Dekkers and Maxwell, 2020 and Neostrombini
-    Liverani, Dekkers and Maxwell, 2021 and does not include those ancestors more closely related
-    to members of Neoaligerinae n. subfam. (Figure 3)
-  note: Cut short in the old database; from the protologue (p. 47). "Dolominini" as printed.
-
-- number: 568 # Neoaligerinae
-  column: definition
-  expect: >-
-    Contains all recent taxa of the most common ancestors of Aligerini Maxwell, Dekkers, Rymer and
-    Congdon, 2020 and Persististrombini Maxwell, Dekkers, Rymer and Congdon, 2020 and does not
-    include those ancestors more closely related to members of Neostrombinae n. subfam
-  value: >-
-    Contains all recent taxa of the most common ancestors of Aligerini Maxwell, Dekkers, Rymer and
-    Congdon, 2020 and Persististrombini Maxwell, Dekkers, Rymer and Congdon, 2020 and does not
-    include those ancestors more closely related to members of Neostrombinae n. subfam. (Figure 4).
-  note: Cut short in the old database; from the protologue (p. 47).
-
-# Diagnoses entered as qualifying clauses (2026-12-05): moved to the apomorphy statement, as for
-# Neostrombini (559).
-
-- number: 561 # Maculastrombus
-  column: qualifying_clause
-  expect: >-
-    Shells with a cuneate outer lip and smooth body whorl, the later teleoconch with distinctive
-    tubercules
-  value: ""
-  note: The protologue's diagnosis, not a qualifying clause; see its apomorphy statement.
-
-- number: 561 # Maculastrombus
-  add: apomorphyStatement
-  value: >-
-    Shells with a cuneate outer lip and smooth body whorl, the later teleoconch with distinctive
-    tubercules
-  note: The protologue's diagnosis, entered as a qualifying clause (Art. 9.13).
-
-- number: 562 # Neostrombus
-  column: qualifying_clause
-  expect: >-
-    The shell is fusiform with a columella that is diminished posteriorly, with a cuneate cross
-    section of the labrum and lacking a fine ridge at the edge.
-  value: ""
-  note: The protologue's diagnosis, not a qualifying clause; see its apomorphy statement.
-
-- number: 562 # Neostrombus
-  add: apomorphyStatement
-  value: >-
-    The shell is fusiform with a columella that is diminished posteriorly, with a cuneate cross
-    section of the labrum and lacking a fine ridge at the edge.
-  note: The protologue's diagnosis, entered as a qualifying clause (Art. 9.13).
-
-- number: 563 # Terestrombus
-  column: qualifying_clause
-  expect: >-
-    The teleoconch is approximately 1/5 of the axial height of shell. The shells are thin and
-    fragile. The cross-section of the labrum is falcate and there are no teeth or formed fine
-    ridge on the edge. The columella is weakly formed. The liration of the inner aperture is
-    typically diminished. The shell is smooth and lacking in distinctive sculpture.
-  value: ""
-  note: The protologue's diagnosis, not a qualifying clause; see its apomorphy statement.
-
-- number: 563 # Terestrombus
-  add: apomorphyStatement
-  value: >-
-    The teleoconch is approximately 1/5 of the axial height of shell. The shells are thin and
-    fragile. The cross-section of the labrum is falcate and there are no teeth or formed fine
-    ridge on the edge. The columella is weakly formed. The liration of the inner aperture is
-    typically diminished. The shell is smooth and lacking in distinctive sculpture.
-  note: The protologue's diagnosis, entered as a qualifying clause (Art. 9.13).
-
-- number: 564 # Tridentarius
-  column: qualifying_clause
-  expect: >-
-    The teleoconch is approximately 1/5 of the axial height of shell. The shells are solid. The
-    cross-section of the labrum is falcate and distinctive teeth anteriorly. The columella is well
-    formed the length of the aperture and lirate at both ends. The liration of the inner aperture
-    is well formed. The shell is smooth and lacking in distinctive sculpture.
-  value: ""
-  note: The protologue's diagnosis, not a qualifying clause; see its apomorphy statement.
-
-- number: 564 # Tridentarius
-  add: apomorphyStatement
-  value: >-
-    The teleoconch is approximately 1/5 of the axial height of shell. The shells are solid. The
-    cross-section of the labrum is falcate and distinctive teeth anteriorly. The columella is well
-    formed the length of the aperture and lirate at both ends. The liration of the inner aperture
-    is well formed. The shell is smooth and lacking in distinctive sculpture.
-  note: The protologue's diagnosis, entered as a qualifying clause (Art. 9.13).
-
-- number: 565 # Neostromboidae
-  column: qualifying_clause
-  expect: >-
-    Eyes positioned distally on peduncles that also have the cephalic tentacle attached.
-  value: ""
-  note: The protologue's diagnosis, not a qualifying clause; see its apomorphy statement.
-
-- number: 565 # Neostromboidae
-  add: apomorphyStatement
-  value: >-
-    Eyes positioned distally on peduncles that also have the cephalic tentacle attached.
-  note: The protologue's diagnosis, entered as a qualifying clause (Art. 9.13).
-
-- number: 566 # Strombidae
-  column: qualifying_clause
-  expect: >-
-    Shell with a body whorl that is longer than the combined teleoconch, stromboidal notch well
-    formed, and body whorl sculpture may vary significantly from that of the teleoconch.
-  value: ""
-  note: The protologue's diagnosis, not a qualifying clause; see its apomorphy statement.
-
-- number: 566 # Strombidae
-  add: apomorphyStatement
-  value: >-
-    Shell with a body whorl that is longer than the combined teleoconch, stromboidal notch well
-    formed, and body whorl sculpture may vary significantly from that of the teleoconch.
-  note: The protologue's diagnosis, entered as a qualifying clause (Art. 9.13).
-
-- number: 567 # Neostrombinae
-  column: qualifying_clause
-  expect: >-
-    There is a basal peg on the radula first lateral tooth.
-  value: ""
-  note: The protologue's diagnosis, not a qualifying clause; see its apomorphy statement.
-
-- number: 567 # Neostrombinae
-  add: apomorphyStatement
-  value: >-
-    There is a basal peg on the radula first lateral tooth.
-  note: The protologue's diagnosis, entered as a qualifying clause (Art. 9.13).
-
-- number: 568 # Neoaligerinae
-  column: qualifying_clause
-  expect: >-
-    There are no basal pegs on the radula first lateral teeth.
-  value: ""
-  note: The protologue's diagnosis, not a qualifying clause; see its apomorphy statement.
-
-- number: 568 # Neoaligerinae
-  add: apomorphyStatement
-  value: >-
-    There are no basal pegs on the radula first lateral teeth.
-  note: The protologue's diagnosis, entered as a qualifying clause (Art. 9.13).
-
-# Neostrombinae and Neoaligerinae name only clades. Their specifiers are those of the tribes
-# they cite, and, for the clade each excludes, those of the submitter's abbreviation for
-# Neostrombinae: "Strombus pulchellus & Strombus fusiformis ~ Strombus gallus".
-
-- number: 567 # Neostrombinae
-  specifier: Strombus pulchellus
-  value: { name: Dolomena pulchella, parenthetical: true }
-  note: In its combination in Dolomenini (580), which the definition cites.
-
-- number: 567 # Neostrombinae
-  add: specifier
-  value:
-    name: Doxander vittatus
-    authors: Linné
-    year: "1758"
-    parenthetical: true
-    code: ICZN
-    role: internal
-    extant: true
-  note: >-
-    An internal specifier of Dolomenini (580), which the definition cites.
-
-- number: 567 # Neostrombinae
-  add: specifier
-  value:
-    name: Neodilatilabrum marginatum
-    authors: Linné
-    year: "1758"
-    parenthetical: true
-    code: ICZN
-    role: internal
-  note: >-
-    An internal specifier of Dolomenini (580), which the definition cites.
-
-- number: 567 # Neostrombinae
-  add: specifier
-  value:
-    name: Ministrombus minimus
-    authors: Linné
-    year: "1771"
-    parenthetical: true
-    code: ICZN
-    role: internal
-  note: >-
-    An internal specifier of Dolomenini (580), which the definition cites.
-
-- number: 567 # Neostrombinae
-  add: specifier
-  value:
-    name: Canarium urceus
-    authors: Linnaeus
-    year: "1758"
-    parenthetical: true
-    code: ICZN
-    role: internal
-    extant: true
-  note: >-
-    An internal specifier of Neostrombini (559), which the definition cites.
-
-- number: 567 # Neostrombinae
-  add: specifier
-  value:
-    name: Maculastrombus maculatus
-    authors: Sowerby II
-    year: "1842"
-    parenthetical: true
-    code: ICZN
-    role: internal
-    extant: true
-  note: >-
-    An internal specifier of Neostrombini (559), which the definition cites.
-
-- number: 567 # Neostrombinae
-  add: specifier
-  value:
-    name: Neostrombus fusiformis
-    authors: Sowerby II
-    year: "1842"
-    parenthetical: true
-    code: ICZN
-    role: internal
-    extant: true
-  note: >-
-    An internal specifier of Neostrombini (559), which the definition cites.
-
-- number: 567 # Neostrombinae
-  add: specifier
-  value:
-    name: Tridentarius dentatus
-    authors: Linnaeus
-    year: "1758"
-    parenthetical: true
-    code: ICZN
-    role: internal
-    extant: true
-  note: >-
-    An internal specifier of Neostrombini (559), which the definition cites.
-
-- number: 567 # Neostrombinae
-  add: specifier
-  value:
-    name: Terestrombus fragilis
-    authors: Röding
-    year: "1798"
-    parenthetical: true
-    code: ICZN
-    role: internal
-    extant: true
-  note: >-
-    An internal specifier of Neostrombini (559), which the definition cites.
-
-- number: 567 # Neostrombinae
-  add: specifier
-  value:
-    name: Aliger gallus
-    authors: Linné
-    year: "1758"
-    parenthetical: true
-    code: ICZN
-    role: external
-  note: >-
-    For Neoaligerinae, which the definition excludes: "~ Strombus gallus" in the submitter's abbreviation.
-
-- number: 568 # Neoaligerinae
-  add: specifier
-  value:
-    name: Antestrombus chipolanus
-    authors: Dall
-    year: "1890"
-    parenthetical: true
-    code: ICZN
-    role: internal
-    extant: false
-  note: >-
-    An internal specifier of Aligerini (665), which the definition cites.
-
-- number: 568 # Neoaligerinae
-  add: specifier
-  value:
-    name: Edpetuchistrombus aldrichi
-    authors: Dall
-    year: "1890"
-    parenthetical: true
-    code: ICZN
-    role: internal
-  note: >-
-    An internal specifier of Aligerini (665), which the definition cites.
-
-- number: 568 # Neoaligerinae
-  add: specifier
-  value:
-    name: Strombus pugilis
-    authors: Linné
-    year: "1758"
-    code: ICZN
-    role: internal
-  note: >-
-    An internal specifier of Aligerini (665), which the definition cites.
-
-- number: 568 # Neoaligerinae
-  add: specifier
-  value:
-    name: Aliger gallus
-    authors: Linné
-    year: "1758"
-    parenthetical: true
-    code: ICZN
-    role: internal
-  note: >-
-    An internal specifier of Aligerini (665), which the definition cites.
-
-- number: 568 # Neoaligerinae
-  add: specifier
-  value:
-    name: Persististrombus granulatus
-    authors: Swainson
-    year: "1822"
-    parenthetical: true
-    code: ICZN
-    role: internal
-    extant: true
-  note: >-
-    An internal specifier of Persististrombini (662), which the definition cites.
-
-- number: 568 # Neoaligerinae
-  add: specifier
-  value:
-    name: Thetystrombus latus
-    authors: Gmelin
-    year: "1791"
-    parenthetical: true
-    code: ICZN
-    role: internal
-  note: >-
-    An internal specifier of Persististrombini (662), which the definition cites.
-
-- number: 568 # Neoaligerinae
-  add: specifier
-  value:
-    name: Dolomena pulchella
-    authors: Reeve
-    year: "1851"
-    parenthetical: true
-    code: ICZN
-    role: external
-  note: >-
-    For Neostrombinae, which the definition excludes: from the submitter's abbreviation for Neostrombinae (567).
-
-- number: 568 # Neoaligerinae
-  add: specifier
-  value:
-    name: Neostrombus fusiformis
-    authors: Sowerby II
-    year: "1842"
-    parenthetical: true
-    code: ICZN
-    role: external
-  note: >-
-    For Neostrombinae, which the definition excludes: from the submitter's abbreviation for Neostrombinae (567).
+# Dolomenini (2026-12-05).
 
 - number: 580 # Dolomenini
   add: specifier
@@ -4680,327 +4201,7 @@
   note: >-
     Named in the definition ("Reeve,1851", without its space); missing from the old database.
 
-# The Neostrombini genera exclude "other members of the Neostrombini": the type species of the
-# other genera, as the submitters' abbreviations give them, in the combinations the definitions use
 # (2026-12-05).
-
-- number: 561 # Maculastrombus
-  specifier: Strombus maculatus
-  value: { authors: Sowerby II }
-  note: As the definition gives it.
-
-- number: 562 # Neostrombus
-  specifier: Strombus fusiformis
-  value: { authors: Sowerby II }
-  note: As the definition gives it.
-
-- number: 563 # Terestrombus
-  specifier: Lambis fragilis
-  value: { authors: Röding }
-  note: As the definition gives it.
-
-- number: 561 # Maculastrombus
-  add: specifier
-  value:
-    name: Strombus urceus
-    authors: Linnaeus
-    year: "1758"
-    code: ICZN
-    role: external
-    extant: true
-  note: >-
-    The type species of _Canarium_, another member of _Neostrombini_, which the definition excludes;
-    from the submitter's abbreviation.
-
-- number: 561 # Maculastrombus
-  add: specifier
-  value:
-    name: Strombus fusiformis
-    authors: Sowerby II
-    year: "1842"
-    code: ICZN
-    role: external
-    extant: true
-  note: >-
-    The type species of _Neostrombus_, another member of _Neostrombini_, which the definition excludes;
-    from the submitter's abbreviation.
-
-- number: 561 # Maculastrombus
-  add: specifier
-  value:
-    name: Strombus dentatus
-    authors: Linnaeus
-    year: "1758"
-    code: ICZN
-    role: external
-    extant: true
-  note: >-
-    The type species of _Tridentarius_, another member of _Neostrombini_, which the definition excludes;
-    from the submitter's abbreviation.
-
-- number: 561 # Maculastrombus
-  add: specifier
-  value:
-    name: Lambis fragilis
-    authors: Röding
-    year: "1798"
-    code: ICZN
-    role: external
-    extant: true
-  note: >-
-    The type species of _Terestrombus_, another member of _Neostrombini_, which the definition excludes;
-    from the submitter's abbreviation.
-
-- number: 562 # Neostrombus
-  add: specifier
-  value:
-    name: Strombus urceus
-    authors: Linnaeus
-    year: "1758"
-    code: ICZN
-    role: external
-    extant: true
-  note: >-
-    The type species of _Canarium_, another member of _Neostrombini_, which the definition excludes;
-    from the submitter's abbreviation.
-
-- number: 562 # Neostrombus
-  add: specifier
-  value:
-    name: Strombus maculatus
-    authors: Sowerby II
-    year: "1842"
-    code: ICZN
-    role: external
-    extant: true
-  note: >-
-    The type species of _Maculastrombus_, another member of _Neostrombini_, which the definition excludes;
-    from the submitter's abbreviation.
-
-- number: 562 # Neostrombus
-  add: specifier
-  value:
-    name: Strombus dentatus
-    authors: Linnaeus
-    year: "1758"
-    code: ICZN
-    role: external
-    extant: true
-  note: >-
-    The type species of _Tridentarius_, another member of _Neostrombini_, which the definition excludes;
-    from the submitter's abbreviation.
-
-- number: 562 # Neostrombus
-  add: specifier
-  value:
-    name: Lambis fragilis
-    authors: Röding
-    year: "1798"
-    code: ICZN
-    role: external
-    extant: true
-  note: >-
-    The type species of _Terestrombus_, another member of _Neostrombini_, which the definition excludes;
-    from the submitter's abbreviation.
-
-- number: 563 # Terestrombus
-  add: specifier
-  value:
-    name: Strombus urceus
-    authors: Linnaeus
-    year: "1758"
-    code: ICZN
-    role: external
-    extant: true
-  note: >-
-    The type species of _Canarium_, another member of _Neostrombini_, which the definition excludes;
-    from the submitter's abbreviation.
-
-- number: 563 # Terestrombus
-  add: specifier
-  value:
-    name: Strombus maculatus
-    authors: Sowerby II
-    year: "1842"
-    code: ICZN
-    role: external
-    extant: true
-  note: >-
-    The type species of _Maculastrombus_, another member of _Neostrombini_, which the definition excludes;
-    from the submitter's abbreviation.
-
-- number: 563 # Terestrombus
-  add: specifier
-  value:
-    name: Strombus fusiformis
-    authors: Sowerby II
-    year: "1842"
-    code: ICZN
-    role: external
-    extant: true
-  note: >-
-    The type species of _Neostrombus_, another member of _Neostrombini_, which the definition excludes;
-    from the submitter's abbreviation.
-
-- number: 563 # Terestrombus
-  add: specifier
-  value:
-    name: Strombus dentatus
-    authors: Linnaeus
-    year: "1758"
-    code: ICZN
-    role: external
-    extant: true
-  note: >-
-    The type species of _Tridentarius_, another member of _Neostrombini_, which the definition excludes;
-    from the submitter's abbreviation.
-
-- number: 564 # Tridentarius
-  add: specifier
-  value:
-    name: Strombus urceus
-    authors: Linnaeus
-    year: "1758"
-    code: ICZN
-    role: external
-    extant: true
-  note: >-
-    The type species of _Canarium_, another member of _Neostrombini_, which the definition excludes;
-    from the submitter's abbreviation.
-
-- number: 564 # Tridentarius
-  add: specifier
-  value:
-    name: Strombus maculatus
-    authors: Sowerby II
-    year: "1842"
-    code: ICZN
-    role: external
-    extant: true
-  note: >-
-    The type species of _Maculastrombus_, another member of _Neostrombini_, which the definition excludes;
-    from the submitter's abbreviation.
-
-- number: 564 # Tridentarius
-  add: specifier
-  value:
-    name: Strombus fusiformis
-    authors: Sowerby II
-    year: "1842"
-    code: ICZN
-    role: external
-    extant: true
-  note: >-
-    The type species of _Neostrombus_, another member of _Neostrombini_, which the definition excludes;
-    from the submitter's abbreviation.
-
-- number: 564 # Tridentarius
-  add: specifier
-  value:
-    name: Lambis fragilis
-    authors: Röding
-    year: "1798"
-    code: ICZN
-    role: external
-    extant: true
-  note: >-
-    The type species of _Terestrombus_, another member of _Neostrombini_, which the definition excludes;
-    from the submitter's abbreviation.
-
-- number: 561 # Maculastrombus
-  column: clade_type
-  expect: minimum-crown-clade
-  value: maximum-crown-clade
-  note: >-
-    Provisionally, as for Neoaligerinae (568): its wording excludes taxa closer to others (a
-    question for the Council: docs/regnum-schema.md).
-
-- number: 562 # Neostrombus
-  column: clade_type
-  expect: minimum-crown-clade
-  value: maximum-crown-clade
-  note: >-
-    Provisionally, as for Neoaligerinae (568): its wording excludes taxa closer to others (a
-    question for the Council: docs/regnum-schema.md).
-
-- number: 563 # Terestrombus
-  column: clade_type
-  expect: minimum-crown-clade
-  value: maximum-crown-clade
-  note: >-
-    Provisionally, as for Neoaligerinae (568): its wording excludes taxa closer to others (a
-    question for the Council: docs/regnum-schema.md).
-
-- number: 564 # Tridentarius
-  column: clade_type
-  expect: minimum-crown-clade
-  value: maximum-crown-clade
-  note: >-
-    Provisionally, as for Neoaligerinae (568): its wording excludes taxa closer to others (a
-    question for the Council: docs/regnum-schema.md).
-
-- number: 567 # Neostrombinae
-  column: clade_type
-  expect: minimum-crown-clade
-  value: maximum-crown-clade
-  note: >-
-    Provisionally, as for Neoaligerinae (568): its wording excludes taxa closer to others (a
-    question for the Council: docs/regnum-schema.md).
-
-- number: 565 # Neostromboidae
-  column: clade_type
-  expect: minimum-crown-clade
-  value: maximum-crown-clade
-  note: >-
-    Provisionally, as for Neoaligerinae (568): its wording excludes taxa closer to others (a
-    question for the Council: docs/regnum-schema.md).
-
-- number: 566 # Strombidae
-  column: clade_type
-  expect: minimum-crown-clade
-  value: maximum-crown-clade
-  note: >-
-    Provisionally, as for Neoaligerinae (568): its wording excludes taxa closer to others (a
-    question for the Council: docs/regnum-schema.md).
-
-- number: 565 # Neostromboidae
-  specifier: Strombus pugilis
-  value: { authors: Linné }
-  note: As the definition gives it, with its other specifiers.
-
-- number: 565 # Neostromboidae
-  add: specifier
-  value:
-    name: Struthiolaria nodulosa
-    authors: Lamarck
-    year: "1816"
-    code: ICZN
-    role: external
-    extant: true
-  note: >-
-    For _Struthiolariidae_, which the definition excludes: the type species of its type genus,
-    _Struthiolaria_, provisionally (a question for the Council: docs/regnum-schema.md).
-
-- number: 565 # Neostromboidae
-  add: specifier
-  value:
-    name: Aporrhais quadrifidus
-    authors: da Costa
-    year: "1778"
-    code: ICZN
-    role: external
-    extant: true
-  note: >-
-    For _Aporrhaidae_, which the definition excludes: the type species of its type genus,
-    _Aporrhais_, provisionally (a question for the Council: docs/regnum-schema.md).
-
-- number: 568 # Neoaligerinae
-  column: clade_type
-  expect: minimum-crown-clade
-  value: maximum-crown-clade
-  note: >-
-    Provisionally: its wording could be a maximum-crown-clade definition or a minimum-crown-clade
-    definition with a qualifying clause (a question for the Council: docs/regnum-schema.md).
 
 # Supraocotea's qualifying clause is a comment (2026-12-05).
 
@@ -5128,6 +4329,2006 @@
     code: ICZN
     role: internal
   note: Named in the definition ("artinii Griffini, 1913 (currently assigned to Homogryllacris"); missing from the old database.
+
+# Winkworth et al. 2008 and Spatafora et al. 2006 (2026-12-05).
+
+- citation: { title: "Toward a resolution of campanulid phylogeny, with special reference to the placement of Dipsacales." }
+  value:
+    authors:
+      - { family: Winkworth, given: Richard C. }
+      - { family: Lundberg, given: Johannes }
+      - { family: Donoghue, given: Michael J. }
+    title: Toward a resolution of Campanulid phylogeny, with special reference to the placement of Dipsacales
+    issue: "1"
+    pages: 53-65
+  note: >-
+    Its citations disagreed: one left out Lundberg, two gave pages 1-13. Authors and title from
+    OpenAlex and ResearchGate; Taxon 57(1): 53–65.
+
+- citation: { title: "A five-gene phylogenetic analysis of the Pezizomycotina." }
+  value:
+    authors:
+      - { family: "Spatafora", given: "Joseph W." }
+      - { family: "Sung", given: "Gi-Ho" }
+      - { family: "Johnson", given: "Desiree" }
+      - { family: "Hesse", given: "Cedar" }
+      - { family: "O’Rourke", given: "Benjamin" }
+      - { family: "Serdani", given: "Maryna" }
+      - { family: "Spotts", given: "Robert" }
+      - { family: "Lutzoni", given: "François" }
+      - { family: "Hofstetter", given: "Valérie" }
+      - { family: "Miadlikowska", given: "Jolanta" }
+      - { family: "Reeb", given: "Valérie" }
+      - { family: "Gueidan", given: "Cécile" }
+      - { family: "Fraker", given: "Emily" }
+      - { family: "Lumbsch", given: "Thorsten" }
+      - { family: "Lücking", given: "Robert" }
+      - { family: "Schmitt", given: "Imke" }
+      - { family: "Hosaka", given: "Kentaro" }
+      - { family: "Aptroot", given: "André" }
+      - { family: "Roux", given: "Claude" }
+      - { family: "Miller", given: "Andrew N." }
+      - { family: "Geiser", given: "David M." }
+      - { family: "Hafellner", given: "Josef" }
+      - { family: "Hestmark", given: "Geir" }
+      - { family: "Arnold", given: "A. Elizabeth" }
+      - { family: "Büdel", given: "Burkhard" }
+      - { family: "Rauhut", given: "Alexandra" }
+      - { family: "Hewitt", given: "David" }
+      - { family: "Untereiner", given: "Wendy A." }
+      - { family: "Cole", given: "Mariette S." }
+      - { family: "Scheidegger", given: "Christoph" }
+      - { family: "Schultz", given: "Matthias" }
+      - { family: "Sipman", given: "Harrie" }
+      - { family: "Schoch", given: "Conrad L." }
+    title: A five-gene phylogeny of Pezizomycotina
+    issue: "6"
+    doi: 10.1080/15572536.2006.11832630
+  note: The title was wrong, and only five authors were given; from the article (Mycologia 98(6)).
+
+# Neostromboidae: re-recorded from the work that registered them, Maxwell 2021, "Registration of
+# Neostromboidae Clades in the RegNum of the PhyloCode, and Errata" (The Festivus 53(3):
+# 192–209), which converts each name with a revised definition (2026-12-05).
+
+- number: 559 # Neostrombini
+  column: preexisting
+  value: "1"
+  note: A converted name (nomen cladi conversum).
+
+- number: 559 # Neostrombini
+  column: preexisting_code
+  expect: "None"
+  value: ICZN
+  note: Its preexisting name is a rank-based name under the ICZN.
+
+- number: 559 # Neostrombini
+  column: authors
+  expect: |
+    ---
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Virgilio
+        middle_name: ''
+        last_name: Liverani
+      ivars:
+        :@permitted: false
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Aart
+        middle_name: M
+        last_name: Dekkers
+      ivars:
+        :@permitted: false
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Stephen
+        middle_name: J
+        last_name: Maxwell
+      ivars:
+        :@permitted: false
+
+  value: |
+    ---
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Stephen
+        middle_name: J.
+        last_name: Maxwell
+      ivars:
+        :@permitted: false
+  note: "As in Maxwell 2021 (The Festivus 53(3): 192–209)."
+
+- number: 559 # Neostrombini
+  column: definition
+  expect: >-
+    The clade has the characteristics outlined in the diagnosis, and contains Canarium Schumacher,
+    1817, Maculastrombus n. gen., Neostrombus n. gen., Tridentarius Kronenberg and Vermeij, 2002
+    and Terestrombus Kronenberg and Vermeij, 2002 and taxa more closely related to them than other
+    membersofStrombidaeRafinesque,1815.
+  value: >-
+    The maximum clade consisting of _Canarium urceus_ (Linné, 1758), _Maculastrombus maculatus_
+    (Sowerby II, 1842), _Neostrombus fusiformis_ (Sowerby II, 1842), _Terestrombus fragilis_
+    (Röding, 1798) and _Tridentarius denatus_ [sic] (Linné, 1758) and all species that share a more
+    recent common ancestor with them than with _Dolomena pulchellus_ [sic] (Reeve, 1851), _Conomurex
+    luhuanus_ (Linné, 1758) or _Laevistrombus canarium_ (Linné, 1758).
+  note: "As revised in Maxwell 2021 (The Festivus 53(3): 192–209), p. 193–194."
+
+- number: 559 # Neostrombini
+  column: clade_type
+  expect: minimum-clade_standard
+  value: maximum-clade_standard
+  note: As revised.
+
+- number: 559 # Neostrombini
+  protologue:
+    type: article
+    authors:
+      - { family: Maxwell, given: S. J. }
+    date: "2021"
+    title: Registration of Neostromboidae Clades in the RegNum of the PhyloCode, and Errata
+    journal: The Festivus
+    volume: "53"
+    issue: "3"
+    pages: 192-209
+    doi: 10.54173/F533192
+  note: The work that registered it and converted it.
+
+- number: 559 # Neostrombini
+  add: preexisting
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Liverani, given: V. }
+        - { family: Dekkers, given: A. M. }
+        - { family: Maxwell, given: S. J. }
+      date: "2021"
+      title: >-
+        Resolving phylogenetic and classical nomenclature: A Revision of _Canarium_ Schumacher,
+        1817 (Mollusca, Neostromboidae, Strombidae)
+      journal: The Festivus
+      volume: "53"
+      issue: "1"
+      pages: 26-43
+      doi: 10.54173/f531026
+  note: The publication of the preexisting name.
+
+- number: 559 # Neostrombini
+  add: referencePhylogeny
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Maxwell, given: S. J. }
+        - { family: Rymer, given: T. L. }
+      date: "2021"
+      title: >-
+        Are the ICZN and PhyloCode that incompatible? A summary of the shifts in Stromboidean
+        taxonomy and the definition of two new subfamilies in Stromboidae (Mollusca, Neostromboidae)
+      journal: The Festivus
+      volume: "53"
+      issue: "1"
+      pages: 44-51
+      doi: 10.54173/f531044
+    figure: "3"
+  note: "As Maxwell 2021 (The Festivus 53(3): 192–209) designates it."
+
+- number: 559 # Neostrombini
+  add: apomorphyStatement
+  value: >-
+    Shells small with a narrow aperture that is posteriorly constricted forming a narrow sinus
+    with the body whorl. The radula has a central tooth with five cusps the central being the
+    largest, and lateral teeth with a basal peg (Liverani et al. 2021, p. 28).
+  note: "The diagnostic apomorphies in Maxwell 2021 (The Festivus 53(3): 192–209)."
+
+- number: 561 # Maculastrombus
+  column: preexisting
+  value: "1"
+  note: A converted name (nomen cladi conversum).
+
+- number: 561 # Maculastrombus
+  column: preexisting_code
+  expect: "None"
+  value: ICZN
+  note: Its preexisting name is a rank-based name under the ICZN.
+
+- number: 561 # Maculastrombus
+  column: authors
+  expect: |
+    ---
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Virgilio
+        middle_name: ''
+        last_name: Liverani
+      ivars:
+        :@permitted: false
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Aart
+        middle_name: M
+        last_name: Dekkers
+      ivars:
+        :@permitted: false
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Stephen
+        middle_name: J
+        last_name: Maxwell
+      ivars:
+        :@permitted: false
+
+  value: |
+    ---
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Stephen
+        middle_name: J.
+        last_name: Maxwell
+      ivars:
+        :@permitted: false
+  note: "As in Maxwell 2021 (The Festivus 53(3): 192–209)."
+
+- number: 561 # Maculastrombus
+  column: definition
+  expect: >-
+    The clade has the characteristics outlined in the diagnosis, and contains Strombus maculatus
+    Sowerby II, 1842 and taxa more closely related to it than to other members of the Neostrombini
+    n. tribe.
+  value: >-
+    The maximum clade consisting of _Maculastrombus maculatus_ (Sowerby II, 1842) and
+    _Maculastrombus depauperatus_ (Dautzenberg & Bouge, 1933), and all species that share a more
+    recent common ancestor with them than with _Canarium urceus_ (Linné, 1758), _Terestrombus
+    fragilis_ (Röding, 1798), _Tridentatarius dentatus_ [sic] (Linné, 1758) or _Neostrombus fusiformis_
+    (Sowerby II, 1842).
+  note: "As revised in Maxwell 2021 (The Festivus 53(3): 192–209), p. 194–195."
+
+- number: 561 # Maculastrombus
+  column: clade_type
+  expect: minimum-crown-clade
+  value: maximum-clade_standard
+  note: As revised.
+
+- number: 561 # Maculastrombus
+  column: qualifying_clause
+  expect: >-
+    Shells with a cuneate outer lip and smooth body whorl, the later teleoconch with distinctive
+    tubercules
+  value: ""
+  note: The earlier protologue's diagnosis, not a qualifying clause.
+
+- number: 561 # Maculastrombus
+  protologue:
+    type: article
+    authors:
+      - { family: Maxwell, given: S. J. }
+    date: "2021"
+    title: Registration of Neostromboidae Clades in the RegNum of the PhyloCode, and Errata
+    journal: The Festivus
+    volume: "53"
+    issue: "3"
+    pages: 192-209
+    doi: 10.54173/F533192
+  note: The work that registered it and converted it.
+
+- number: 561 # Maculastrombus
+  add: preexisting
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Liverani, given: V. }
+        - { family: Dekkers, given: A. M. }
+        - { family: Maxwell, given: S. J. }
+      date: "2021"
+      title: >-
+        Resolving phylogenetic and classical nomenclature: A Revision of _Canarium_ Schumacher,
+        1817 (Mollusca, Neostromboidae, Strombidae)
+      journal: The Festivus
+      volume: "53"
+      issue: "1"
+      pages: 26-43
+      doi: 10.54173/f531026
+  note: The publication of the preexisting name.
+
+- number: 561 # Maculastrombus
+  add: referencePhylogeny
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Liverani, given: V. }
+        - { family: Dekkers, given: A. M. }
+        - { family: Maxwell, given: S. J. }
+      date: "2021"
+      title: >-
+        Resolving phylogenetic and classical nomenclature: A Revision of _Canarium_ Schumacher,
+        1817 (Mollusca, Neostromboidae, Strombidae)
+      journal: The Festivus
+      volume: "53"
+      issue: "1"
+      pages: 26-43
+      doi: 10.54173/f531026
+    figure: "1"
+  note: "As Maxwell 2021 (The Festivus 53(3): 192–209) designates it."
+
+- number: 561 # Maculastrombus
+  add: apomorphyStatement
+  value: >-
+    Shells with a cuneate outer lip and smooth body whorl, the later teleoconch with distinctive
+    tubercules (Liverani et al. 2021, p. 33).
+  note: "The diagnostic apomorphies in Maxwell 2021 (The Festivus 53(3): 192–209)."
+
+- number: 562 # Neostrombus
+  column: preexisting
+  value: "1"
+  note: A converted name (nomen cladi conversum).
+
+- number: 562 # Neostrombus
+  column: preexisting_code
+  expect: "None"
+  value: ICZN
+  note: Its preexisting name is a rank-based name under the ICZN.
+
+- number: 562 # Neostrombus
+  column: authors
+  expect: |
+    ---
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Virgilio
+        middle_name: ''
+        last_name: Liverani
+      ivars:
+        :@permitted: false
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Aart
+        middle_name: M
+        last_name: Dekkers
+      ivars:
+        :@permitted: false
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Stephen
+        middle_name: J
+        last_name: Maxwell
+      ivars:
+        :@permitted: false
+
+  value: |
+    ---
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Stephen
+        middle_name: J.
+        last_name: Maxwell
+      ivars:
+        :@permitted: false
+  note: "As in Maxwell 2021 (The Festivus 53(3): 192–209)."
+
+- number: 562 # Neostrombus
+  column: definition
+  expect: >-
+    The clade has the characteristics outlined in the diagnosis, and contains Strombus fusiformis
+    Sowerby II, 1842 and taxa more closely related to it than to other members of the Neostrombini
+    n. tribe.
+  value: >-
+    The maximum clade consisting of _Neostrombus fusiformis_ (Sowerby II, 1842) and all species
+    that share a more recent common ancestor with them than with _Canarium urceus_ (Linné, 1758),
+    _Terestrombus fragilis_ (Röding,1798), _Tridentatarius dentatus_ [sic] (Linné, 1758) or
+    _Maculastrombus maculatus_ (Sowerby II, 1842).
+  note: "As revised in Maxwell 2021 (The Festivus 53(3): 192–209), p. 195."
+
+- number: 562 # Neostrombus
+  column: clade_type
+  expect: minimum-crown-clade
+  value: maximum-clade_standard
+  note: As revised.
+
+- number: 562 # Neostrombus
+  column: qualifying_clause
+  expect: >-
+    The shell is fusiform with a columella that is diminished posteriorly, with a cuneate cross
+    section of the labrum and lacking a fine ridge at the edge.
+  value: ""
+  note: The earlier protologue's diagnosis, not a qualifying clause.
+
+- number: 562 # Neostrombus
+  protologue:
+    type: article
+    authors:
+      - { family: Maxwell, given: S. J. }
+    date: "2021"
+    title: Registration of Neostromboidae Clades in the RegNum of the PhyloCode, and Errata
+    journal: The Festivus
+    volume: "53"
+    issue: "3"
+    pages: 192-209
+    doi: 10.54173/F533192
+  note: The work that registered it and converted it.
+
+- number: 562 # Neostrombus
+  add: preexisting
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Liverani, given: V. }
+        - { family: Dekkers, given: A. M. }
+        - { family: Maxwell, given: S. J. }
+      date: "2021"
+      title: >-
+        Resolving phylogenetic and classical nomenclature: A Revision of _Canarium_ Schumacher,
+        1817 (Mollusca, Neostromboidae, Strombidae)
+      journal: The Festivus
+      volume: "53"
+      issue: "1"
+      pages: 26-43
+      doi: 10.54173/f531026
+  note: The publication of the preexisting name.
+
+- number: 562 # Neostrombus
+  add: referencePhylogeny
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Liverani, given: V. }
+        - { family: Dekkers, given: A. M. }
+        - { family: Maxwell, given: S. J. }
+      date: "2021"
+      title: >-
+        Resolving phylogenetic and classical nomenclature: A Revision of _Canarium_ Schumacher,
+        1817 (Mollusca, Neostromboidae, Strombidae)
+      journal: The Festivus
+      volume: "53"
+      issue: "1"
+      pages: 26-43
+      doi: 10.54173/f531026
+    figure: "1"
+  note: "As Maxwell 2021 (The Festivus 53(3): 192–209) designates it."
+
+- number: 562 # Neostrombus
+  add: apomorphyStatement
+  value: >-
+    The shell is fusiform with a columella that is diminished posteriorly, with a cuneate cross
+    section of the labrum and lacking a fine ridge at the edge. (Liverani et al. 2021, p. 34).
+  note: "The diagnostic apomorphies in Maxwell 2021 (The Festivus 53(3): 192–209)."
+
+- number: 563 # Terestrombus
+  column: authors
+  expect: |
+    ---
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Virgilio
+        middle_name: ''
+        last_name: Liverani
+      ivars:
+        :@permitted: false
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Aart
+        middle_name: M
+        last_name: Dekkers
+      ivars:
+        :@permitted: false
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Stephen
+        middle_name: J
+        last_name: Maxwell
+      ivars:
+        :@permitted: false
+
+  value: |
+    ---
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Stephen
+        middle_name: J.
+        last_name: Maxwell
+      ivars:
+        :@permitted: false
+  note: "As in Maxwell 2021 (The Festivus 53(3): 192–209)."
+
+- number: 563 # Terestrombus
+  column: definition
+  expect: >-
+    The clade has the characteristics outlined in the diagnosis, and contains Lambis fragilis
+    Röding, 1798 and taxa more closely related to it than to other members of the Neostrombini n.
+    tribe.
+  value: >-
+    The maximum clade consisting of _Terestrombus fragilis_ (Röding,1798) and all species that
+    share a more recent common ancestor with them than with _Canarium urceus_ (Linné, 1758),
+    _Tridentatarius dentatus_ [sic] (Linné, 1758), _Maculastrombus maculatus_ (Sowerby II, 1842) or
+    _Neostrombus fusiformis_ (Sowerby II, 1842).
+  note: "As revised in Maxwell 2021 (The Festivus 53(3): 192–209), p. 195."
+
+- number: 563 # Terestrombus
+  column: clade_type
+  expect: minimum-crown-clade
+  value: maximum-clade_standard
+  note: As revised.
+
+- number: 563 # Terestrombus
+  column: qualifying_clause
+  expect: >-
+    The teleoconch is approximately 1/5 of the axial height of shell. The shells are thin and
+    fragile. The cross-section of the labrum is falcate and there are no teeth or formed fine
+    ridge on the edge. The columella is weakly formed. The liration of the inner aperture is
+    typically diminished. The shell is smooth and lacking in distinctive sculpture.
+  value: ""
+  note: The earlier protologue's diagnosis, not a qualifying clause.
+
+- number: 563 # Terestrombus
+  protologue:
+    type: article
+    authors:
+      - { family: Maxwell, given: S. J. }
+    date: "2021"
+    title: Registration of Neostromboidae Clades in the RegNum of the PhyloCode, and Errata
+    journal: The Festivus
+    volume: "53"
+    issue: "3"
+    pages: 192-209
+    doi: 10.54173/F533192
+  note: The work that registered it and converted it.
+
+- number: 563 # Terestrombus
+  add: referencePhylogeny
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Liverani, given: V. }
+        - { family: Dekkers, given: A. M. }
+        - { family: Maxwell, given: S. J. }
+      date: "2021"
+      title: >-
+        Resolving phylogenetic and classical nomenclature: A Revision of _Canarium_ Schumacher,
+        1817 (Mollusca, Neostromboidae, Strombidae)
+      journal: The Festivus
+      volume: "53"
+      issue: "1"
+      pages: 26-43
+      doi: 10.54173/f531026
+    figure: "1"
+  note: "As Maxwell 2021 (The Festivus 53(3): 192–209) designates it."
+
+- number: 563 # Terestrombus
+  add: apomorphyStatement
+  value: >-
+    Shell small, thin-shelled, spirally and axially almost smooth strombids with rounded, basally
+    unconstricted whorls, thin, determinate, unglazed outerlip, indistinct stromboid notch, and
+    thin columellar callus (Kronenberg and Vermeij 2002, p. 49).
+  note: "The diagnostic apomorphies in Maxwell 2021 (The Festivus 53(3): 192–209)."
+
+- number: 564 # Tridentarius
+  column: authors
+  expect: |
+    ---
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Virgilio
+        middle_name: ''
+        last_name: Liverani
+      ivars:
+        :@permitted: false
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Aart
+        middle_name: M
+        last_name: Dekkers
+      ivars:
+        :@permitted: false
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Stephen
+        middle_name: J
+        last_name: Maxwell
+      ivars:
+        :@permitted: false
+
+  value: |
+    ---
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Stephen
+        middle_name: J.
+        last_name: Maxwell
+      ivars:
+        :@permitted: false
+  note: "As in Maxwell 2021 (The Festivus 53(3): 192–209)."
+
+- number: 564 # Tridentarius
+  column: definition
+  expect: >-
+    The clade has the characteristics outlined in the diagnosis, and contains Strombus dentatus
+    Linnaeus, 1758 and taxa more closely related to it than to other members of the Neostrombini n
+    tribe.
+  value: >-
+    The maximum clade consisting of _Tridentatarius dentatus_ [sic] (Linné, 1758) and all species that
+    share a more recent common ancestor with them than with _Canarium urceus_ (Linné, 1758),
+    _Terestrombus fragilis_ (Röding,1798), _Maculastrombus maculatus_ (Sowerby II, 1842) or
+    _Neostrombus fusiformis_ (Sowerby II, 1842).
+  note: "As revised in Maxwell 2021 (The Festivus 53(3): 192–209), p. 195–196."
+
+- number: 564 # Tridentarius
+  column: clade_type
+  expect: minimum-crown-clade
+  value: maximum-clade_standard
+  note: As revised.
+
+- number: 564 # Tridentarius
+  column: qualifying_clause
+  expect: >-
+    The teleoconch is approximately 1/5 of the axial height of shell. The shells are solid. The
+    cross-section of the labrum is falcate and distinctive teeth anteriorly. The columella is well
+    formed the length of the aperture and lirate at both ends. The liration of the inner aperture
+    is well formed. The shell is smooth and lacking in distinctive sculpture.
+  value: ""
+  note: The earlier protologue's diagnosis, not a qualifying clause.
+
+- number: 564 # Tridentarius
+  protologue:
+    type: article
+    authors:
+      - { family: Maxwell, given: S. J. }
+    date: "2021"
+    title: Registration of Neostromboidae Clades in the RegNum of the PhyloCode, and Errata
+    journal: The Festivus
+    volume: "53"
+    issue: "3"
+    pages: 192-209
+    doi: 10.54173/F533192
+  note: The work that registered it and converted it.
+
+- number: 564 # Tridentarius
+  add: referencePhylogeny
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Liverani, given: V. }
+        - { family: Dekkers, given: A. M. }
+        - { family: Maxwell, given: S. J. }
+      date: "2021"
+      title: >-
+        Resolving phylogenetic and classical nomenclature: A Revision of _Canarium_ Schumacher,
+        1817 (Mollusca, Neostromboidae, Strombidae)
+      journal: The Festivus
+      volume: "53"
+      issue: "1"
+      pages: 26-43
+      doi: 10.54173/f531026
+    figure: "1"
+  note: "As Maxwell 2021 (The Festivus 53(3): 192–209) designates it."
+
+- number: 564 # Tridentarius
+  add: apomorphyStatement
+  value: >-
+    Small, high-spired strombids with strongly reduced spiral sculpture, determinate outerlip with
+    glazed adult edge and three sharp basal projections. An indistinct stromboid notch separates
+    the two abapical most projections. A thick, narrow columellar callus is present, and along
+    adapical apertural channel (Kronenberg and Vermeij 2002, p. 51).
+  note: "The diagnostic apomorphies in Maxwell 2021 (The Festivus 53(3): 192–209)."
+
+- number: 565 # Neostromboidae
+  column: preexisting_code
+  expect: "None"
+  value: ICZN
+  note: Its preexisting name is a rank-based name under the ICZN.
+
+- number: 565 # Neostromboidae
+  column: authors
+  expect: |
+    ---
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Stephen
+        middle_name: J
+        last_name: Maxwell
+      ivars:
+        :@permitted: false
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Tasmin
+        middle_name: L
+        last_name: Rymer
+      ivars:
+        :@permitted: false
+
+  value: |
+    ---
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Stephen
+        middle_name: J.
+        last_name: Maxwell
+      ivars:
+        :@permitted: false
+  note: "As in Maxwell 2021 (The Festivus 53(3): 192–209)."
+
+- number: 565 # Neostromboidae
+  column: definition
+  expect: >-
+    The clade is nested within Stromboidea, with the characteristics outlined in the diagnosis,
+    and contains taxa more closely related to Strombus pugilis Linné, 1758 (Strombidae),
+    Terebellum terebellum (Linné, 1758) (Seraphsidae) and Tibia fusus (Linné, 1758)
+    (Rostellariidae) than Struthiolariidae Gabb, 1868 and Aporrhaidae Gray, 1850
+  value: >-
+    The total clade of the largest crown clade containing _Strombus pugilis_ Linné, 1758,
+    _Terebellum terebellum_ (Linné, 1758) and _Tibia fusus_ (Linné, 1758) but not _Struthiolaria
+    papulosa_ (Martyn, 1784) or _Aporrhais pespelecani_ (Linnaeus, 1758).
+  note: "As revised in Maxwell 2021 (The Festivus 53(3): 192–209), p. 192–193."
+
+- number: 565 # Neostromboidae
+  column: clade_type
+  expect: minimum-crown-clade
+  value: crown-based_total_clade
+  note: As revised.
+
+- number: 565 # Neostromboidae
+  column: qualifying_clause
+  expect: >-
+    Eyes positioned distally on peduncles that also have the cephalic tentacle attached.
+  value: ""
+  note: The earlier protologue's diagnosis, not a qualifying clause.
+
+- number: 565 # Neostromboidae
+  protologue:
+    type: article
+    authors:
+      - { family: Maxwell, given: S. J. }
+    date: "2021"
+    title: Registration of Neostromboidae Clades in the RegNum of the PhyloCode, and Errata
+    journal: The Festivus
+    volume: "53"
+    issue: "3"
+    pages: 192-209
+    doi: 10.54173/F533192
+  note: The work that registered it and converted it.
+
+- number: 565 # Neostromboidae
+  add: referencePhylogeny
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Maxwell, given: S. J. }
+        - { family: Dekkers, given: A. M. }
+        - { family: Rymer, given: T. L. }
+        - { family: Congdon, given: B. C. }
+      date: "2019"
+      title: Recognising and defining a new crown clade within Stromboidea Rafinesque, 1815 (Mollusca, Gastropoda)
+      journal: ZooKeys
+      volume: "867"
+      pages: 1-7
+      doi: 10.3897/zookeys.867.34381
+    figure: "2A"
+  note: "As Maxwell 2021 (The Festivus 53(3): 192–209) designates it."
+
+- number: 565 # Neostromboidae
+  add: apomorphyStatement
+  value: >-
+    The animal possesses eyes on the end of the peduncles. The cephalic tentacle is also located
+    on the peduncle towards the distal end. The radula has a central rachidian tooth with three
+    lateral teeth either side. The foot is laterally compressed, with a defined propodium and a
+    metapodium. The shell form changes upon maturation with the development of an outer lip
+    structure (Maxwell et al. 2019, p. 3).
+  note: "The diagnostic apomorphies in Maxwell 2021 (The Festivus 53(3): 192–209)."
+
+- number: 566 # Strombidae
+  column: authors
+  expect: |
+    ---
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Stephen
+        middle_name: J
+        last_name: Maxwell
+      ivars:
+        :@permitted: false
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Tasmin
+        middle_name: L
+        last_name: Rymer
+      ivars:
+        :@permitted: false
+
+  value: |
+    ---
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Stephen
+        middle_name: J.
+        last_name: Maxwell
+      ivars:
+        :@permitted: false
+  note: "As in Maxwell 2021 (The Festivus 53(3): 192–209)."
+
+- number: 566 # Strombidae
+  column: definition
+  expect: >-
+    The clade is nested within Neostromboidae, with the characteristics outlined in the diagnosis,
+    and contains taxa more closely related to Aliger gigas (Linné, 1758) (Neoaligerinae n.
+    subfam.) and Strombus urceus (Linné, 1758) (Neostrombinae n. subfam.) than to Terebellum
+    terebellum (Linné, 1758) (Seraphsidae) and Tibia fusus (Linné, 1758)(Rostellariidae).
+  value: >-
+    The maximum clade consisting of _Aliger gallus_ (Linné, 1758) and _Canarium urceus_ (Linné,
+    1758) and all species that share a more recent common ancestor with them than with _Terebellum
+    terebellum_ (Linné, 1758) or _Tibia fusus_ (Linné, 1758).
+  note: "As revised in Maxwell 2021 (The Festivus 53(3): 192–209), p. 193."
+
+- number: 566 # Strombidae
+  column: clade_type
+  expect: minimum-crown-clade
+  value: maximum-clade_standard
+  note: As revised.
+
+- number: 566 # Strombidae
+  column: qualifying_clause
+  expect: >-
+    Shell with a body whorl that is longer than the combined teleoconch, stromboidal notch well
+    formed, and body whorl sculpture may vary significantly from that of the teleoconch.
+  value: ""
+  note: The earlier protologue's diagnosis, not a qualifying clause.
+
+- number: 566 # Strombidae
+  protologue:
+    type: article
+    authors:
+      - { family: Maxwell, given: S. J. }
+    date: "2021"
+    title: Registration of Neostromboidae Clades in the RegNum of the PhyloCode, and Errata
+    journal: The Festivus
+    volume: "53"
+    issue: "3"
+    pages: 192-209
+    doi: 10.54173/F533192
+  note: The work that registered it and converted it.
+
+- number: 566 # Strombidae
+  add: preexisting
+  value:
+    publication:
+      type: book
+      authors:
+        - { family: Rafinesque, given: C. S. }
+      date: "1815"
+      title: Analyse de la nature ou tableau de l'univers et des corps organisés
+      publisher: Palerme
+  note: The publication of the preexisting name.
+
+- number: 566 # Strombidae
+  add: referencePhylogeny
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Maxwell, given: S. J. }
+        - { family: Rymer, given: T. L. }
+      date: "2021"
+      title: >-
+        Are the ICZN and PhyloCode that incompatible? A summary of the shifts in Stromboidean
+        taxonomy and the definition of two new subfamilies in Stromboidae (Mollusca, Neostromboidae)
+      journal: The Festivus
+      volume: "53"
+      issue: "1"
+      pages: 44-51
+      doi: 10.54173/f531044
+    figure: "1"
+  note: "As Maxwell 2021 (The Festivus 53(3): 192–209) designates it."
+
+- number: 566 # Strombidae
+  add: apomorphyStatement
+  value: >-
+    Shell with a body whorl that is longer than the combined teleoconch, stromboidal notch well
+    formed, and body whorls sculpture may vary significantly from that of the teleoconch (Maxwell
+    & Rymer, 2021, p. 46).
+  note: "The diagnostic apomorphies in Maxwell 2021 (The Festivus 53(3): 192–209)."
+
+- number: 567 # Neostrombinae
+  column: preexisting
+  value: "1"
+  note: A converted name (nomen cladi conversum).
+
+- number: 567 # Neostrombinae
+  column: preexisting_code
+  expect: "None"
+  value: ICZN
+  note: Its preexisting name is a rank-based name under the ICZN.
+
+- number: 567 # Neostrombinae
+  column: authors
+  expect: |
+    ---
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Stephen
+        middle_name: J
+        last_name: Maxwell
+      ivars:
+        :@permitted: false
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Tasmin
+        middle_name: L
+        last_name: Rymer
+      ivars:
+        :@permitted: false
+
+  value: |
+    ---
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Stephen
+        middle_name: J.
+        last_name: Maxwell
+      ivars:
+        :@permitted: false
+  note: "As in Maxwell 2021 (The Festivus 53(3): 192–209)."
+
+- number: 567 # Neostrombinae
+  column: definition
+  expect: >-
+    Contains all recent and ancestors of Dolominini Dekkers and Maxwell, 2020 and Neostrombini
+    Liverani, Dekkers and Maxwell, 2021 and does not include those ancestors more closely related
+    to members of Neoaligerinae n. subfam.(
+  value: >-
+    The maximum clade consisting of _Dolomena pulchellus_ [sic] (Reeve, 1851) _Conomurex luhuanus_
+    (Linné, 1758), _Laevistrombus canarium_ (Linné, 1758), and _Neostrombus fusiformis_ (Sowerby
+    II, 1842) and all species that share a more recent common ancestor with them than with _Aliger
+    gallus_ (Linné, 1758), _Euprotomus aurisdiane_ (Linné, 1758), _Lambis lambis_ (Linné, 1758),
+    _Gibberulus gibberulus_ (Linné, 1758) or _Persististrombus granulatus_ (Swainson, 1822).
+  note: "As revised in Maxwell 2021 (The Festivus 53(3): 192–209), p. 193."
+
+- number: 567 # Neostrombinae
+  column: clade_type
+  expect: minimum-crown-clade
+  value: maximum-clade_standard
+  note: As revised.
+
+- number: 567 # Neostrombinae
+  column: qualifying_clause
+  expect: >-
+    There is a basal peg on the radula first lateral tooth.
+  value: ""
+  note: The earlier protologue's diagnosis, not a qualifying clause.
+
+- number: 567 # Neostrombinae
+  protologue:
+    type: article
+    authors:
+      - { family: Maxwell, given: S. J. }
+    date: "2021"
+    title: Registration of Neostromboidae Clades in the RegNum of the PhyloCode, and Errata
+    journal: The Festivus
+    volume: "53"
+    issue: "3"
+    pages: 192-209
+    doi: 10.54173/F533192
+  note: The work that registered it and converted it.
+
+- number: 567 # Neostrombinae
+  add: preexisting
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Maxwell, given: S. J. }
+        - { family: Rymer, given: T. L. }
+      date: "2021"
+      title: >-
+        Are the ICZN and PhyloCode that incompatible? A summary of the shifts in Stromboidean
+        taxonomy and the definition of two new subfamilies in Stromboidae (Mollusca, Neostromboidae)
+      journal: The Festivus
+      volume: "53"
+      issue: "1"
+      pages: 44-51
+      doi: 10.54173/f531044
+  note: The publication of the preexisting name.
+
+- number: 567 # Neostrombinae
+  add: referencePhylogeny
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Maxwell, given: S. J. }
+        - { family: Rymer, given: T. L. }
+      date: "2021"
+      title: >-
+        Are the ICZN and PhyloCode that incompatible? A summary of the shifts in Stromboidean
+        taxonomy and the definition of two new subfamilies in Stromboidae (Mollusca, Neostromboidae)
+      journal: The Festivus
+      volume: "53"
+      issue: "1"
+      pages: 44-51
+      doi: 10.54173/f531044
+    figure: "3"
+  note: "As Maxwell 2021 (The Festivus 53(3): 192–209) designates it."
+
+- number: 567 # Neostrombinae
+  add: apomorphyStatement
+  value: >-
+    There is a basal peg on the radula first lateral tooth. The shells are small to medium in
+    size. The posterior canal is straight and extended. Dorsum of the body whorl often smooth or
+    with limited shoulder ornamentation. (Maxwell & Rymer, 2021, p. 47).
+  note: "The diagnostic apomorphies in Maxwell 2021 (The Festivus 53(3): 192–209)."
+
+- number: 568 # Neoaligerinae
+  column: preexisting
+  value: "1"
+  note: A converted name (nomen cladi conversum).
+
+- number: 568 # Neoaligerinae
+  column: preexisting_code
+  expect: "None"
+  value: ICZN
+  note: Its preexisting name is a rank-based name under the ICZN.
+
+- number: 568 # Neoaligerinae
+  column: authors
+  expect: |
+    ---
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Stephen
+        middle_name: J
+        last_name: Maxwell
+      ivars:
+        :@permitted: false
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Tasmin
+        middle_name: L
+        last_name: Rymer
+      ivars:
+        :@permitted: false
+
+  value: |
+    ---
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: Stephen
+        middle_name: J.
+        last_name: Maxwell
+      ivars:
+        :@permitted: false
+  note: "As in Maxwell 2021 (The Festivus 53(3): 192–209)."
+
+- number: 568 # Neoaligerinae
+  column: definition
+  expect: >-
+    Contains all recent taxa of the most common ancestors of Aligerini Maxwell, Dekkers, Rymer and
+    Congdon, 2020 and Persististrombini Maxwell, Dekkers, Rymer and Congdon, 2020 and does not
+    include those ancestors more closely related to members of Neostrombinae n. subfam
+  value: >-
+    The maximum clade consisting of _Aliger gallus_ (Linné, 1758), _Euprotomus aurisdiane_ (Linné,
+    1758), _Lambis lambis_ (Linné, 1758), _Gibberulus gibberulus_ (Linné, 1758), and
+    _Persististrombus granulatus_ (Swainson, 1822), and all species that share a more recent
+    common ancestor with them than with _Dolomena pulchellus_ [sic] (Reeve, 1851), _Conomurex luhuanus_
+    (Linné, 1758), _Laevistrombus canarium_ (Linné, 1758) or _Neostrombus fusiformis_ (Sowerby II,
+    1842).
+  note: "As revised in Maxwell 2021 (The Festivus 53(3): 192–209), p. 202."
+
+- number: 568 # Neoaligerinae
+  column: clade_type
+  expect: minimum-crown-clade
+  value: maximum-clade_standard
+  note: As revised.
+
+- number: 568 # Neoaligerinae
+  column: qualifying_clause
+  expect: >-
+    There are no basal pegs on the radula first lateral teeth.
+  value: ""
+  note: The earlier protologue's diagnosis, not a qualifying clause.
+
+- number: 568 # Neoaligerinae
+  protologue:
+    type: article
+    authors:
+      - { family: Maxwell, given: S. J. }
+    date: "2021"
+    title: Registration of Neostromboidae Clades in the RegNum of the PhyloCode, and Errata
+    journal: The Festivus
+    volume: "53"
+    issue: "3"
+    pages: 192-209
+    doi: 10.54173/F533192
+  note: The work that registered it and converted it.
+
+- number: 568 # Neoaligerinae
+  add: preexisting
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Maxwell, given: S. J. }
+        - { family: Rymer, given: T. L. }
+      date: "2021"
+      title: >-
+        Are the ICZN and PhyloCode that incompatible? A summary of the shifts in Stromboidean
+        taxonomy and the definition of two new subfamilies in Stromboidae (Mollusca, Neostromboidae)
+      journal: The Festivus
+      volume: "53"
+      issue: "1"
+      pages: 44-51
+      doi: 10.54173/f531044
+  note: The publication of the preexisting name.
+
+- number: 568 # Neoaligerinae
+  add: referencePhylogeny
+  value:
+    publication:
+      type: article
+      authors:
+        - { family: Maxwell, given: S. J. }
+        - { family: Rymer, given: T. L. }
+      date: "2021"
+      title: >-
+        Are the ICZN and PhyloCode that incompatible? A summary of the shifts in Stromboidean
+        taxonomy and the definition of two new subfamilies in Stromboidae (Mollusca, Neostromboidae)
+      journal: The Festivus
+      volume: "53"
+      issue: "1"
+      pages: 44-51
+      doi: 10.54173/f531044
+    figure: "4"
+  note: "As Maxwell 2021 (The Festivus 53(3): 192–209) designates it."
+
+- number: 568 # Neoaligerinae
+  add: apomorphyStatement
+  value: >-
+    There are no basal pegs on the radula first latera teeth. Body whorl dorsum often well
+    ornamented with axial chords, knobs or plaits, flaring or ornamented outer lips. The shells
+    are medium to large in size. The posterior canal maybe extended (Maxwell & Rymer, 2021, p.
+    47).
+  note: "The diagnostic apomorphies in Maxwell 2021 (The Festivus 53(3): 192–209)."
+
+# Their specifiers, as the revised definitions name them, all extant. Misprints in the definitions
+# are corrected here (2026-12-05).
+
+- number: 559 # Neostrombini
+  add: specifier
+  value:
+    name: Canarium urceus
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 559 # Neostrombini
+  add: specifier
+  value:
+    name: Maculastrombus maculatus
+    authors: Sowerby II
+    year: "1842"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 559 # Neostrombini
+  add: specifier
+  value:
+    name: Neostrombus fusiformis
+    authors: Sowerby II
+    year: "1842"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 559 # Neostrombini
+  add: specifier
+  value:
+    name: Terestrombus fragilis
+    authors: Röding
+    year: "1798"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 559 # Neostrombini
+  add: specifier
+  value:
+    name: Tridentarius dentatus
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: >-
+    Named in the revised definition, which misprints it (marked [sic] there).
+
+- number: 559 # Neostrombini
+  add: specifier
+  value:
+    name: Dolomena pulchella
+    authors: Reeve
+    year: "1851"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition, which misprints it (marked [sic] there).
+
+- number: 559 # Neostrombini
+  add: specifier
+  value:
+    name: Conomurex luhuanus
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 559 # Neostrombini
+  add: specifier
+  value:
+    name: Laevistrombus canarium
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 561 # Maculastrombus
+  specifier: Strombus maculatus
+  value: null
+  note: From the earlier definition; replaced by the revised one's specifiers.
+
+- number: 561 # Maculastrombus
+  add: specifier
+  value:
+    name: Maculastrombus maculatus
+    authors: Sowerby II
+    year: "1842"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 561 # Maculastrombus
+  add: specifier
+  value:
+    name: Maculastrombus depauperatus
+    authors: Dautzenberg & Bouge
+    year: "1933"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 561 # Maculastrombus
+  add: specifier
+  value:
+    name: Canarium urceus
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 561 # Maculastrombus
+  add: specifier
+  value:
+    name: Terestrombus fragilis
+    authors: Röding
+    year: "1798"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 561 # Maculastrombus
+  add: specifier
+  value:
+    name: Tridentarius dentatus
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition, which misprints it (marked [sic] there).
+
+- number: 561 # Maculastrombus
+  add: specifier
+  value:
+    name: Neostrombus fusiformis
+    authors: Sowerby II
+    year: "1842"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 562 # Neostrombus
+  specifier: Strombus fusiformis
+  value: null
+  note: From the earlier definition; replaced by the revised one's specifiers.
+
+- number: 562 # Neostrombus
+  add: specifier
+  value:
+    name: Neostrombus fusiformis
+    authors: Sowerby II
+    year: "1842"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 562 # Neostrombus
+  add: specifier
+  value:
+    name: Canarium urceus
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 562 # Neostrombus
+  add: specifier
+  value:
+    name: Terestrombus fragilis
+    authors: Röding
+    year: "1798"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 562 # Neostrombus
+  add: specifier
+  value:
+    name: Tridentarius dentatus
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition, which misprints it (marked [sic] there).
+
+- number: 562 # Neostrombus
+  add: specifier
+  value:
+    name: Maculastrombus maculatus
+    authors: Sowerby II
+    year: "1842"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 563 # Terestrombus
+  specifier: Lambis fragilis
+  value: null
+  note: From the earlier definition; replaced by the revised one's specifiers.
+
+- number: 563 # Terestrombus
+  add: specifier
+  value:
+    name: Terestrombus fragilis
+    authors: Röding
+    year: "1798"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 563 # Terestrombus
+  add: specifier
+  value:
+    name: Canarium urceus
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 563 # Terestrombus
+  add: specifier
+  value:
+    name: Tridentarius dentatus
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition, which misprints it (marked [sic] there).
+
+- number: 563 # Terestrombus
+  add: specifier
+  value:
+    name: Maculastrombus maculatus
+    authors: Sowerby II
+    year: "1842"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 563 # Terestrombus
+  add: specifier
+  value:
+    name: Neostrombus fusiformis
+    authors: Sowerby II
+    year: "1842"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 564 # Tridentarius
+  specifier: Strombus dentatus
+  value: null
+  note: From the earlier definition; replaced by the revised one's specifiers.
+
+- number: 564 # Tridentarius
+  add: specifier
+  value:
+    name: Tridentarius dentatus
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: >-
+    Named in the revised definition, which misprints it (marked [sic] there).
+
+- number: 564 # Tridentarius
+  add: specifier
+  value:
+    name: Canarium urceus
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 564 # Tridentarius
+  add: specifier
+  value:
+    name: Terestrombus fragilis
+    authors: Röding
+    year: "1798"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 564 # Tridentarius
+  add: specifier
+  value:
+    name: Maculastrombus maculatus
+    authors: Sowerby II
+    year: "1842"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 564 # Tridentarius
+  add: specifier
+  value:
+    name: Neostrombus fusiformis
+    authors: Sowerby II
+    year: "1842"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 565 # Neostromboidae
+  specifier: Strombus pugilis
+  value: null
+  note: From the earlier definition; replaced by the revised one's specifiers.
+
+- number: 565 # Neostromboidae
+  specifier: Terebellum terebellum
+  value: null
+  note: From the earlier definition; replaced by the revised one's specifiers.
+
+- number: 565 # Neostromboidae
+  specifier: Tibia fusus
+  value: null
+  note: From the earlier definition; replaced by the revised one's specifiers.
+
+- number: 565 # Neostromboidae
+  add: specifier
+  value:
+    name: Strombus pugilis
+    authors: Linné
+    year: "1758"
+    code: ICZN
+    role: internal
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 565 # Neostromboidae
+  add: specifier
+  value:
+    name: Terebellum terebellum
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 565 # Neostromboidae
+  add: specifier
+  value:
+    name: Tibia fusus
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 565 # Neostromboidae
+  add: specifier
+  value:
+    name: Struthiolaria papulosa
+    authors: Martyn
+    year: "1784"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 565 # Neostromboidae
+  add: specifier
+  value:
+    name: Aporrhais pespelecani
+    authors: Linnaeus
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 566 # Strombidae
+  specifier: Strombus gigas
+  value: null
+  note: From the earlier definition; replaced by the revised one's specifiers.
+
+- number: 566 # Strombidae
+  specifier: Terebellum terebellum
+  value: null
+  note: From the earlier definition; replaced by the revised one's specifiers.
+
+- number: 566 # Strombidae
+  specifier: Tibia fusus
+  value: null
+  note: From the earlier definition; replaced by the revised one's specifiers.
+
+- number: 566 # Strombidae
+  add: specifier
+  value:
+    name: Aliger gallus
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 566 # Strombidae
+  add: specifier
+  value:
+    name: Canarium urceus
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 566 # Strombidae
+  add: specifier
+  value:
+    name: Terebellum terebellum
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 566 # Strombidae
+  add: specifier
+  value:
+    name: Tibia fusus
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 567 # Neostrombinae
+  specifier: Strombus pulchellus
+  value: null
+  note: From the earlier definition; replaced by the revised one's specifiers.
+
+- number: 567 # Neostrombinae
+  add: specifier
+  value:
+    name: Dolomena pulchella
+    authors: Reeve
+    year: "1851"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: >-
+    Named in the revised definition, which misprints it (marked [sic] there).
+
+- number: 567 # Neostrombinae
+  add: specifier
+  value:
+    name: Conomurex luhuanus
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 567 # Neostrombinae
+  add: specifier
+  value:
+    name: Laevistrombus canarium
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 567 # Neostrombinae
+  add: specifier
+  value:
+    name: Neostrombus fusiformis
+    authors: Sowerby II
+    year: "1842"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 567 # Neostrombinae
+  add: specifier
+  value:
+    name: Aliger gallus
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 567 # Neostrombinae
+  add: specifier
+  value:
+    name: Euprotomus aurisdiane
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 567 # Neostrombinae
+  add: specifier
+  value:
+    name: Lambis lambis
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 567 # Neostrombinae
+  add: specifier
+  value:
+    name: Gibberulus gibberulus
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 567 # Neostrombinae
+  add: specifier
+  value:
+    name: Persististrombus granulatus
+    authors: Swainson
+    year: "1822"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 568 # Neoaligerinae
+  add: specifier
+  value:
+    name: Aliger gallus
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 568 # Neoaligerinae
+  add: specifier
+  value:
+    name: Euprotomus aurisdiane
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 568 # Neoaligerinae
+  add: specifier
+  value:
+    name: Lambis lambis
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 568 # Neoaligerinae
+  add: specifier
+  value:
+    name: Gibberulus gibberulus
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 568 # Neoaligerinae
+  add: specifier
+  value:
+    name: Persististrombus granulatus
+    authors: Swainson
+    year: "1822"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 568 # Neoaligerinae
+  add: specifier
+  value:
+    name: Dolomena pulchella
+    authors: Reeve
+    year: "1851"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition, which misprints it (marked [sic] there).
+
+- number: 568 # Neoaligerinae
+  add: specifier
+  value:
+    name: Conomurex luhuanus
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 568 # Neoaligerinae
+  add: specifier
+  value:
+    name: Laevistrombus canarium
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 568 # Neoaligerinae
+  add: specifier
+  value:
+    name: Neostrombus fusiformis
+    authors: Sowerby II
+    year: "1842"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the revised definition.
+
+- number: 564 # Tridentarius
+  add: preexisting
+  value:
+    authors:
+      - { family: Kronenberg, given: G. C. }
+      - { family: Vermeij, given: G. J. }
+  note: The preexisting name's first author was misspelled ("Kronendberg").
+
+- number: 565 # Neostromboidae
+  add: preexisting
+  value:
+    authors:
+      - { family: Maxwell, given: S. J. }
+      - { family: Dekkers, given: A. M. }
+      - { family: Rymer, given: T. L. }
+      - { family: Congdon, given: B. C. }
+  note: The preexisting name's authors, as Maxwell 2021 gives them; the old database had only the first.
+
+- number: 569 # Canarium
+  column: definition
+  expect: >-
+    The maximum clade consisting of Canarium urceus (Linné, 1758) and all species that share a
+    more recent common ancestor with them than with Tridentatarius dentatus (Linné, 1758),
+    Terestrombus fragilis (Röding,1798), Maculastrombus maculatus (Sowerby II, 1842) or
+    Neostrombus fusiformis (Sowerby II, 1842).
+  value: >-
+    The maximum clade consisting of Canarium urceus (Linné, 1758) and all species that share a
+    more recent common ancestor with them than with Tridentatarius dentatus [sic] (Linné, 1758),
+    Terestrombus fragilis (Röding,1798), Maculastrombus maculatus (Sowerby II, 1842) or
+    Neostrombus fusiformis (Sowerby II, 1842).
+  note: The misprinted species marked [sic].
+
+- number: 569 # Canarium
+  add: specifier
+  value:
+    name: Tridentarius dentatus
+    authors: Linné
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: external
+  note: Named in the definition, which misprints it (marked [sic] there).
+
+- number: 569 # Canarium
+  add: specifier
+  value:
+    name: Terestrombus fragilis
+    authors: Röding
+    year: "1798"
+    parenthetical: true
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
 
 # Pan-Serpentes, from the printed protologue (2026-12-05).
 
@@ -17651,3 +18852,438 @@
     title: The Natural Orders of the True Mosses
     issue: "3"
   note: "As the DOI's record: title's capitalization; issue."
+
+# Specifiers the old import missed where a definition's spacing or punctuation threw it off
+# ("Röding,1798", "?1811", "1837–1844", ", (Miller and Gurley 1894)", "E. laticeps") (2026-12-05).
+
+- number: 170 # Siphonophora
+  add: specifier
+  value:
+    name: Apolemia uvaria
+    authors: Lesueur
+    year: "?1811"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: Named in the definition; missing from the old database.
+
+- number: 232 # Lepidodiscina
+  add: specifier
+  value:
+    name: Ulrichidiscus pulaskiensis
+    authors: Miller & Gurley
+    year: "1894"
+    parenthetical: true
+    code: ICZN
+    role: internal
+  note: Named in the definition; missing from the old database.
+
+- number: 309 # Constrictores
+  add: specifier
+  value:
+    name: Leptotyphlops nigricans
+    authors: Schlegel
+    year: "1837–1844"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: Named in the definition; missing from the old database.
+
+- number: 581 # Doxanderina
+  add: specifier
+  value:
+    name: Dolomena pulchella
+    authors: Reeve
+    year: "1851"
+    parenthetical: true
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 581 # Doxanderina
+  add: specifier
+  value:
+    name: Amabiliplicatus plicatus
+    authors: Röding
+    year: "1798"
+    parenthetical: true
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 582 # Doxander
+  add: specifier
+  value:
+    name: Dolomena pulchella
+    authors: Reeve
+    year: "1851"
+    parenthetical: true
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 583 # Neodilatilabrum
+  add: specifier
+  value:
+    name: Dolomena pulchella
+    authors: Reeve
+    year: "1851"
+    parenthetical: true
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 600 # Labiostrombus
+  add: specifier
+  value:
+    name: Amabiliplicatus plicatus
+    authors: Röding
+    year: "1798"
+    parenthetical: true
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 621 # Ministrombus
+  add: specifier
+  value:
+    name: Dolomena pulchella
+    authors: Reeve
+    year: "1851"
+    parenthetical: true
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 621 # Ministrombus
+  add: specifier
+  value:
+    name: Amabiliplicatus plicatus
+    authors: Röding
+    year: "1798"
+    parenthetical: true
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 584 # Dolomenina
+  add: specifier
+  value:
+    name: Amabiliplicatus plicatus
+    authors: Röding
+    year: "1798"
+    parenthetical: true
+    code: ICZN
+    role: internal
+  note: Named in the definition; missing from the old database.
+
+- number: 584 # Dolomenina
+  specifier: Dolomena pulchella
+  value: { parenthetical: true }
+  note: The definition cites it "(Reeve, 1851)".
+
+- number: 587 # Dolomena
+  specifier: Dolomena pulchella
+  value: { parenthetical: true }
+  note: The definition cites it "(Reeve, 1851)".
+
+- number: 675 # Seraphsidae
+  add: specifier
+  value:
+    name: Tibia fusus
+    authors: Linnaeus
+    year: "1758"
+    parenthetical: true
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 681 # Pseudoterebellinae
+  add: specifier
+  value:
+    name: Mauryna plicata
+    authors: d’Archiac & Haime
+    year: "1853"
+    parenthetical: true
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 682 # Paraseraphs
+  add: specifier
+  value:
+    name: Mauryna plicata
+    authors: d’Archiac & Haime
+    year: "1853"
+    parenthetical: true
+    code: ICZN
+    role: external
+  note: Named in the definition; missing from the old database.
+
+- number: 804 # Enyalioides
+  add: specifier
+  value:
+    name: Enyalioides laticeps
+    authors: Guichenot
+    year: "1855"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: Named in the definition, with the genus abbreviated ("E.").
+
+- number: 804 # Enyalioides
+  add: specifier
+  value:
+    name: Enyalioides oshaughnessyi
+    authors: Boulenger
+    year: "1881"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: Named in the definition, with the genus abbreviated ("E.").
+
+- number: 804 # Enyalioides
+  add: specifier
+  value:
+    name: Enyalioides praestabilis
+    authors: O’Shaughnessy
+    year: "1881"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: Named in the definition, with the genus abbreviated ("E.").
+
+- number: 804 # Enyalioides
+  add: specifier
+  value:
+    name: Enyalioides palpebralis
+    authors: Boulenger
+    year: "1883"
+    parenthetical: true
+    code: ICZN
+    role: internal
+    extant: true
+  note: Named in the definition, with the genus abbreviated ("E.").
+
+- number: 587 # Dolomena
+  column: definition
+  expect: >-
+    The maximum clade consisting of Dolomena pulchella (Reeve,1851) and all species that share a
+    more recent common ancestor with them than with Labiostrombus epidromis (Linné, 1758),
+    Ministrombu s minimus (Linné, 1771), Amabiliplicatus plicatus (Röding,1798), Dominus labiosus
+    (Wood, 1828), Pacificus dilatatus (Swainson, 1821), Doxander vittatus (Linné, 1758),
+    Neodilatilabrum marginatum (Linné, 1758), Mirabilistrombus listeri (Gray, 1852), Neostrombus
+    fusiformis (Sowerby II, 1842) or Laevistrombus vanikorensis (Quoy & Gaimard, 1834).
+  value: >-
+    The maximum clade consisting of Dolomena pulchella (Reeve, 1851) and all species that share a
+    more recent common ancestor with them than with Labiostrombus epidromis (Linné, 1758),
+    Ministrombus minimus (Linné, 1771), Amabiliplicatus plicatus (Röding, 1798), Dominus labiosus
+    (Wood, 1828), Pacificus dilatatus (Swainson, 1821), Doxander vittatus (Linné, 1758),
+    Neodilatilabrum marginatum (Linné, 1758), Mirabilistrombus listeri (Gray, 1852), Neostrombus
+    fusiformis (Sowerby II, 1842) or Laevistrombus vanikorensis (Quoy & Gaimard, 1834).
+  note: "As printed (The Festivus 53(3): 199); the old database split \"Ministrombus\" and dropped two spaces."
+
+- number: 661 # Pacificus
+  column: definition
+  expect: >-
+    The maximum clade consisting of Dolomena pulchella (Reeve,1851) and all species that share a
+    more recent common ancestor with them than with Labiostrombus epidromis (Linné, 1758),
+    Ministrombus minimus (Linné, 1771), Amabiliplicatus plicatus (Röding,1798), Dominus labiosus
+    (Wood, 1828), Pacificus dilatatus (Swainson, 1821), Doxander vittatus (Linné, 1758),
+    Neodilatilabrum marginatum (Linné, 1758), Mirabilistrombus listeri (Gray, 1852), Neostrombus
+    fusiformis (Sowerby II, 1842) or Laevistrombus vanikorensis (Quoy & Gaimard, 1834).
+  value: >-
+    The maximum clade consisting of Pacificus dilatatus (Swainson, 1821) and all species that share
+    a more recent common ancestor with them than with Ministrombus minimus (Linné, 1771), Dolomena
+    pulchella (Reeve, 1851), Labiostrombus epidromis (Linné, 1758), Amabiliplicatus plicatus
+    (Röding, 1798), Dominus labiosus (Wood, 1828), Doxander vittatus (Linné, 1758), Neodilatilabrum
+    marginatum (Linné, 1758), Mirabilistrombus listeri (Gray, 1852), Neostrombus fusiformis
+    (Sowerby II, 1842) or Laevistrombus vanikorensis (Quoy & Gaimard, 1834).
+  note: "As printed (The Festivus 53(3): 201); the old database had Dolomena's definition in its place."
+
+# Kajita et al. 2001 and Santiago-Valentin & Olmstead 2003, from the articles (2026-12-05).
+# Santiago-Valentin & Olmstead has no DOI. Kajita et al.'s DOI is recorded as printed on the
+# article, although it no longer resolves.
+
+- citation: { title: "RbcL and legume phylogeny, with particular reference to Phaseoleae, Millettieae, and allies" }
+  value:
+    title: _rbcL_ and Legume Phylogeny, with Particular Reference to Phaseoleae, Millettieae, and Allies
+    authors:
+      - { family: Kajita, given: T. }
+      - { family: Ohashi, given: H. }
+      - { family: Tateishi, given: Y. }
+      - { family: Bailey, given: C. D. }
+      - { family: Doyle, given: J. J. }
+    issue: "3"
+    pages: 515–536
+    doi: 10.1043/0363-6445-26.3.515
+  note: >-
+    From the article (Systematic Botany 26(3): 515–536): the title as printed, two authors' middle
+    initials, and the DOI as printed, although it no longer resolves.
+
+- citation: { title: "Phylogenetics of the Antillean Goetzeoideae (Solanaceae) and their relationships within the Solanaceae based on chloroplast and ITS DNA sequence data" }
+  value:
+    title: Phylogenetics of the Antillean Goetzeoideae (Solanaceae) and Their Relationships within the Solanaceae based on Chloroplast and ITS DNA Sequence Data
+    issue: "2"
+  note: "From the article (Systematic Botany 28(2): 452–460): the title as printed, and the issue."
+
+# From the publications (2026-12-06): Penagos Zuluaga et al. 2021 (American Journal of Botany 108(4):
+# 664–679), Joyce et al. 2020 (Swiss Journal of Palaeontology 139: 5) and O'Leary et al. 2023 (Taxon).
+
+- number: 131 # Ahnfeltiophycidae
+  column: definition
+  expect: >-
+    The largest crown clade containing Ahnfeltia plicata (Hudson) Fries 1836 but not Chondrus
+    crispus Stackhouse 179, Corallina officinalis Linnaeus 1758, Hildenbrandia rubra (Sommerfelt)
+    Meneghini 1841, and Palmaria palmata (Linnaeus) Kuntze 1891.
+  value: >-
+    The largest crown clade containing Ahnfeltia plicata (Hudson) Fries 1836 but not Chondrus
+    crispus Stackhouse 1797, Corallina officinalis Linnaeus 1758, Hildenbrandia rubra (Sommerfelt)
+    Meneghini 1841, and Palmaria palmata (Linnaeus) Kuntze 1891.
+  note: The published text says "Stackhouse 1797"; the old database dropped the last digit.
+
+- number: 427 # Palaeocotea
+  specifier: Aiouea saligna
+  value: { authors: Meisn. }
+  note: As the definition gives the authority; the old database had only ".".
+
+- number: 428 # Praelicaria
+  specifier: Aniba cinnamomiflora
+  value: { authors: C.K. Allen }
+  note: As the definition gives the authority.
+
+- number: 431 # Praeocotea
+  column: definition
+  expect: >-
+    The maximum crown clade containing Ocotea tomentella Sandwith, 1935, and Ocotea leptobotra (Ruiz
+    & Pav.) Mez, 1889 and Nectandra amazonum Nees, 1836, and Pleurothyrium cordatum van der Werff,
+    2009, but not Damburneya coriacea (Sw.) Trofimov & Rohwer, 2016, 1818, not Ocotea arenaria van
+    der Werff, 2003, not Ocotea tenera Mez & Donn. Sm., 1903, not Aniba cinnamomiflora C.K. Allen,
+    1964, not Licaria multinervis H.W. Kurz, 2000, and not Aiouea saligna Meisn., 1864.
+  value: >-
+    The maximum crown clade containing Ocotea tomentella Sandwith, 1935, and Ocotea leptobotra (Ruiz
+    & Pav.) Mez, 1889 and Nectandra amazonum Nees, 1836, and Pleurothyrium cordatum van der Werff,
+    2009, but not Damburneya coriacea (Sw.) Trofimov & Rohwer, 2016, not Ocotea macrophylla Kunth,
+    1818, not Ocotea arenaria van der Werff, 2003, not Ocotea tenera Mez & Donn. Sm., 1903, not Aniba
+    cinnamomiflora C.K. Allen, 1964, not Licaria multinervis H.W. Kurz, 2000, and not Aiouea saligna
+    Meisn., 1864.
+  note: >-
+    As printed (American Journal of Botany 108(4): 675); the old database dropped "not Ocotea
+    macrophylla Kunth,".
+
+- number: 441 # Ankylopoda
+  column: clade_type
+  expect: maximum-crown-clade
+  value: minimum-crown-clade
+  note: >-
+    "The smallest crown clade containing …" (Swiss Journal of Palaeontology 139: 5, p. 7): a
+    minimum-crown-clade definition, with an external specifier.
+
+- number: 813 # Gondwanamorpha
+  add: specifier
+  value:
+    name: Silurana tropicalis
+    authors: Gray
+    year: "1864"
+    code: ICZN
+    role: internal
+    extant: true
+  note: Named in the definition; missing from the old database.
+
+- number: 861 # Burroughsia
+  specifier: Burroughsia appendiculata
+  value: { authors: (B.L.Rob. & Greenm.) Moldenke }
+  note: As printed (Taxon, Appendix 2, no. 11); the old database had "(B. L. Rob. & Greenm.) Robinson, Greenmail & Moldenke".
+
+- number: 864 # Dipterocalyx
+  column: definition
+  expect: >-
+    The maximum crown clade containing Lippia hirta (Cham.) Meisn. ex. Walp. 1845 (the species
+    Lippia rubella ((Moldenke) T. Silva 2002 included in the primary reference phylogeny is
+    considered to be the most closely related to L. hirta [Troncoso, 1974; Múlgura & al., 1998]),
+    but not Lippia thymoides Mart. & Schauer 1847 and Lantana camara L. 1753 and Phyla nodiflora
+    (L.) Greene 1899.
+  value: >-
+    The maximum crown clade containing Lippia hirta (Cham.) Meisn. ex. Walp. 1845 (Lippia rubella
+    (Moldenke) T.R.S.Silva 2002, included in the primary reference phylogeny, is considered the
+    species most closely related to L. hirta [Troncoso, 1974; Múlgura & al., 1998]), but not
+    Lantana camara L. 1753 and Phyla nodiflora (L.) Greene 1899 and Lippia thymoides Mart. & Schauer
+    1847.
+  note: As printed (Taxon, Appendix 2, no. 14), "ex." included.
+
+- number: 864 # Dipterocalyx
+  specifier: Lippia hirta
+  value: { authors: (Cham.) Meisn. ex Walp. }
+  note: >-
+    As the definition gives the authority (where it is printed "ex."); the old database spelled it
+    out as "Chamisso, Meissner & Walpers".
+
+- number: 864 # Dipterocalyx
+  specifier: Lippia thymoides
+  value: { authors: Mart. & Schauer }
+  note: As the definition gives the authority; the old database spelled it out.
+
+- number: 864 # Dipterocalyx
+  specifier: Lantana camara
+  value: { authors: L. }
+  note: As the definition gives the authority; the old database spelled it out.
+
+- number: 861 # Burroughsia
+  column: definition
+  expect: >-
+    The maximum crown clade containing Burroughsia appendiculata (B. L. Rob. & Greenm.) Moldenke
+    1940 (Burroughsia fastigiata (Brandegee) Moldenke 1940 included in the primary reference
+    phylogeny is the only other species in the genus Burroughsia and was included in Marx et al.
+    (2010), where it occupies the same position as sister to Phyla and is considered to be most
+    closely related to B. appendiculata [Moldenke, 1940]), but not Phyla nodiflora (L.) Greene 1899
+    and Salimenaea integrifolia (Griseb.) N. O’Leary & P. Moroni 2023 and Lantana camara L. 1753.
+  value: >-
+    The maximum crown clade containing Burroughsia appendiculata (B.L.Rob. & Greenm.) Moldenke 1940
+    (Burroughsia fastigiata (Brandegee) Moldenke 1940 included in the primary reference phylogeny is
+    the only other species in the genus Burroughsia and was included in Marx & al., 2010, where it
+    occupies the same position as sister to Phyla and is considered most closely related to B.
+    appendiculata [Moldenke, 1940]), but not Lantana camara L. 1753 and Phyla nodiflora (L.) Greene
+    1899 and Salimenaea integrifolia (Griseb.) N.O’Leary & P.Moroni 2023.
+  note: As printed (Taxon, Appendix 2, no. 11).
+
+# Clupeiformes and Clupeoidei, submitted: "Engaulis" for Engraulis, confirmed by the Registration
+# Committee (2026-12-06).
+
+- number: 900 # Clupeiformes
+  column: definition
+  expect: >-
+    The least inclusive crown clade that contains Denticeps clupeoides Clausen 1959, Clupea harengus
+    Linnaeus 1758, and Engaulis encrasicolus (Linnaeus 1758).
+  value: >-
+    The least inclusive crown clade that contains Denticeps clupeoides Clausen 1959, Clupea harengus
+    Linnaeus 1758, and Engraulis encrasicolus (Linnaeus 1758).
+  note: Misspelled "Engaulis".
+
+- number: 900 # Clupeiformes
+  column: abbreviation
+  expect: Denticeps clupeoides & Clupea harengus & Engaulis encrasicolus
+  value: Denticeps clupeoides & Clupea harengus & Engraulis encrasicolus
+  note: Misspelled "Engaulis"; the specifier is restored from it.
+
+- number: 901 # Clupeoidei
+  column: definition
+  expect: >-
+    The least inclusive crown clade that contains Spratelloides gracilis (Temminck and Schlegel
+    1846), Clupea harengus Linnaeus 1758, and Engaulis encrasicolus (Linnaeus 1758), but not
+    Denticeps clupeoides Clausen 1959.
+  value: >-
+    The least inclusive crown clade that contains Spratelloides gracilis (Temminck and Schlegel
+    1846), Clupea harengus Linnaeus 1758, and Engraulis encrasicolus (Linnaeus 1758), but not
+    Denticeps clupeoides Clausen 1959.
+  note: Misspelled "Engaulis".
+
+- number: 901 # Clupeoidei
+  column: abbreviation
+  expect: Spratelloides gracilis & Clupea harengus & Engaulis encrasicolus ~ Denticeps clupeoides
+  value: Spratelloides gracilis & Clupea harengus & Engraulis encrasicolus ~ Denticeps clupeoides
+  note: Misspelled "Engaulis"; the specifier is restored from it.

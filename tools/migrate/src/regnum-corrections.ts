@@ -135,10 +135,11 @@ const SpecimenChange = SpecimenSpecifier.partial({ role: true, links: true });
 const ApomorphyChange = ApomorphySpecifier.omit({ kind: true }).partial();
 
 /** A converted name's preexisting name: its authors (else the publication's) and publication. */
-const PreexistingAddition = z.object({
-  authors: z.array(PersonName).optional(),
-  publication: Publication,
-});
+/** The preexisting name's publication, and its authors if they differ; or only its authors. */
+const PreexistingAddition = z.union([
+  z.object({ authors: z.array(PersonName).optional(), publication: Publication }),
+  z.object({ authors: z.array(PersonName) }),
+]);
 
 const FILE = path.join(import.meta.dirname, "../data/regnum-corrections.yaml");
 
@@ -298,6 +299,11 @@ function add(registration: Registration, c: Addition): string | undefined {
         return "not a converted name";
       }
       const preexisting = registration.name.preexisting;
+      if (!("publication" in parsed.data)) {
+        // Only its authors, where the old database has them wrong.
+        preexisting.authors = parsed.data.authors;
+        return undefined;
+      }
       if (normal(preexisting.publication.title)) return "the old database now has a publication";
       preexisting.publication = parsed.data.publication;
       preexisting.authors = parsed.data.authors ?? parsed.data.publication.authors;

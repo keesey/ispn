@@ -597,6 +597,15 @@ export function italicizeSpecies(text: string, species: string[]): string {
     );
     result = outsideItalics(result, (plain) => plain.replace(pattern, italicName));
   }
+  // The same species with its genus abbreviated, as a definition names it again: "B. appendiculata".
+  for (const name of names) {
+    const [genus, ...epithets] = name.split(" ");
+    const pattern = new RegExp(
+      `(?<![\\p{L}_.-])${escape(genus!.charAt(0))}\\.\\s+${epithets.map(escape).join("\\s+")}(?![\\p{L}_-])`,
+      "gu",
+    );
+    result = outsideItalics(result, (plain) => plain.replace(pattern, (match) => `_${match}_`));
+  }
   return result;
 }
 
@@ -682,7 +691,11 @@ function nearest(
 export function misspelledSpecies(text: string, species: string[]): [string, string][] {
   const known = knownSpecies(species);
   const found: [string, string][] = [];
-  for (const [, genus, aside, epithet] of text.replace(/_/g, "").matchAll(NEAR_PATTERN)) {
+  const plain = text.replace(/_/g, "");
+  for (const m of plain.matchAll(NEAR_PATTERN)) {
+    const [whole, genus, aside, epithet] = m;
+    // Misspelled as printed, and marked so: "Dolomena pulchellus [sic]".
+    if (/^\s*\[sic\]/.test(plain.slice(m.index + whole.length))) continue;
     // "Phaëthon (now Phaethon) aethereus": the genus as originally spelled, then as now.
     const now = aside?.match(/\((?:now|originally)\s+(\p{Lu}\p{Ll}+)\)/u)?.[1];
     if (now && nearest(now, epithet!, known)?.exact) continue;

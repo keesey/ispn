@@ -4,9 +4,11 @@ import type { Definition, Specifier } from "@ispn/regnum-schema";
  * The abbreviated form of a definition (Note 9.4.1, Rec. 9.4A), from its type and specifiers, in
  * the forms of Arts. 9.5–9.10 and Note 9.5.1: "min ∇ (A & B)", "max ∇ (A ~ Z)", "∇ apo M [A]",
  * "min crown ∇ (A & B)" or "min crown ∇ (A)" (Note 9.9.2), "max crown ∇ (A ~ Y & Z)",
- * "crown ∇ apo M [A]", "max total ∇ (A ~ Z)", "total ∇ of X". A qualifying clause excluding
- * species follows in the form of Art. 11.12, Ex. 1 (Note 11.12.1): "min ∇ (A & B) | ~ (Y ∨ Z)";
- * other qualifying clauses aren't abbreviated.
+ * "crown ∇ apo M [A]", "max total ∇ (A ~ Z)", "total ∇ of X" or "total ∇ of max crown ∇ (A ~ Z)".
+ * A qualifying clause excluding species follows in the form of Art. 11.12, Ex. 1 (Note 11.12.1):
+ * "min ∇ (A & B) | ~ (Y ∨ Z)"; other qualifying clauses aren't abbreviated. Excluded species in a
+ * definition whose specifiers are normally internal follow the rest, as in a maximum-clade
+ * definition: "min ∇ (A & B ~ Z)".
  *
  * Specifiers are cited as in published protologues and on the record pages: a species name with
  * its authority, "_Apteryx australis_ Shaw 1813", in parentheses when it is not the original
@@ -43,30 +45,35 @@ export function abbreviate(
   const z = cite(external, 1, " & ");
   const m = apomorphy && cited1(apomorphy);
   const all = (...parts: (string | undefined)[]) => parts.every(Boolean);
+  // Definitions whose specifiers are normally all internal may exclude some too (Art. 11.2), as
+  // a maximum-clade definition does: "min ∇ (A & B ~ Z)". The Code gives no abbreviation for this.
+  const but = external.length ? z && ` ~ ${z}` : "";
 
   const form = ((): string | undefined => {
     switch (d.type) {
       case "minimum-clade":
-        return all(ab) ? `min ∇ (${ab})` : undefined;
+        return all(ab) && but !== undefined ? `min ∇ (${ab}${but})` : undefined;
       case "directly-specified-ancestor":
-        return all(a) ? `min ∇ (${a})` : undefined;
+        return all(a) && but !== undefined ? `min ∇ (${a}${but})` : undefined;
       case "maximum-clade":
         return all(a, z) ? `max ∇ (${a} ~ ${z})` : undefined;
       case "apomorphy-based":
-        return all(m, a) ? `∇ apo ${m} [${a}]` : undefined;
+        return all(m, a) && but !== undefined ? `∇ apo ${m} [${a}${but}]` : undefined;
       case "minimum-crown-clade":
         // One internal specifier will do: "min crown ∇ (A)" (Note 9.9.2).
-        return all(a) ? `min crown ∇ (${a})` : undefined;
+        return all(a) && but !== undefined ? `min crown ∇ (${a}${but})` : undefined;
       case "maximum-crown-clade":
         // With nothing excluded, the crown clade of all extant life: "max crown ∇ (A)" (Biota).
         if (all(a) && !external.length) return `max crown ∇ (${a})`;
         return all(a, z) ? `max crown ∇ (${a} ~ ${z})` : undefined;
       case "apomorphy-modified-crown-clade":
-        return all(m, a) ? `crown ∇ apo ${m} [${a}]` : undefined;
+        return all(m, a) && but !== undefined ? `crown ∇ apo ${m} [${a}${but}]` : undefined;
       case "maximum-total-clade":
         return all(a, z) ? `max total ∇ (${a} ~ ${z})` : undefined;
       case "crown-based-total-clade":
-        return crownName ? `total ∇ of _${crownName}_` : undefined;
+        if (crownName) return `total ∇ of _${crownName}_`;
+        // "The total clade of the largest crown clade containing A but not Z" (Art. 9.10).
+        return all(a, z) ? `total ∇ of max crown ∇ (${a} ~ ${z})` : undefined;
       case "ad-hoc":
         return undefined;
     }
