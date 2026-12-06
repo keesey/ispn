@@ -714,6 +714,112 @@ const RANK_ENDINGS =
   /(?:oidea|idae|inae|ini|iformes|aceae|oideae|ineae|ales|phyta|phytina|mycota|mycotina|opsida|mycetes|phyceae)$/;
 
 /**
+ * Clade names that definitions cite, as the higher taxa of their specifiers, but that were never
+ * submitted to RegNum and lack the standard endings of rank-based names: "(Mollusca)",
+ * "(Dicondylia/Zygentoma)". Italicized like the names RegNum has.
+ */
+export const OTHER_CLADES: readonly string[] = [
+  "Acoela",
+  "Acoelomorpha",
+  "Alethinophidia",
+  "Amoebozoa",
+  "Anura",
+  "Aphroditiformia",
+  "Apicomplexa",
+  "Aplanulata",
+  "Araneoclada",
+  "Archaeognatha",
+  "Arthropoda",
+  "Ascetosporea",
+  "Biarmosuchia",
+  "Bryozoa",
+  "Caenophidia",
+  "Calcaronea",
+  "Calcarea",
+  "Calcinea",
+  "Carnosauria",
+  "Charadrii",
+  "Choanoflagellata",
+  "Chondrichthyes",
+  "Cirrata",
+  "Clitellata",
+  "Clupeomorpha",
+  "Craniida",
+  "Ctenophora",
+  "Democlavia",
+  "Diadectomorpha",
+  "Dicondylia",
+  "Dinoflagellata",
+  "Elsholtzieae",
+  "Embolomeri",
+  "Excavata",
+  "Filosa",
+  "Folivora",
+  "Gordiida",
+  "Gymnotoidei",
+  "Haploscleromorpha",
+  "Heterolobosea",
+  "Hexapoda",
+  "Incirrata",
+  "Integripalpia",
+  "Jakobida",
+  "Keratosa",
+  "Lamieae",
+  "Lari",
+  "Leptosporangiatae",
+  "Limnomedusae",
+  "Mentheae",
+  "Mollusca",
+  "Myxospongiae",
+  "Mysticeti",
+  "Narcomedusae",
+  "Neosauropoda",
+  "Neotheropoda",
+  "Ocimeae",
+  "Odonata",
+  "Odontoceti",
+  "Paleocribellatae",
+  "Perolamiina",
+  "Phoronida",
+  "Phytomyxea",
+  "Placozoa",
+  "Platyhelminthes",
+  "Plenitentoria",
+  "Polychaeta",
+  "Priapula",
+  "Pterygota",
+  "Retaria",
+  "Rhynchocephalia",
+  "Rhynchonellida",
+  "Scolecophidia",
+  "Scolopaci",
+  "Suchia",
+  "Temnospondyli",
+  "Terebelliformia",
+  "Terebratellidina",
+  "Terebratulida",
+  "Terebratulidina",
+  "Thecideida",
+  "Vermilingua",
+  "Vertebrata",
+  "Zygentoma",
+];
+
+/**
+ * Italicizes a species named in an aside, as its original combination or a synonym, which isn't
+ * among the specifiers: "(originally described as Taxus macrophylla Thunberg 1783)", "(originally
+ * Pteris aquilina)", "(= Porphyridium purpureum (Bory …)".
+ */
+export function italicizeAsides(text: string): string {
+  return outsideItalics(text, (plain) =>
+    plain.replace(
+      /(\((?:originally(?: described as)?\s+|=\s*))(\p{Lu}\p{Ll}+\s+\p{Ll}[\p{Ll}-]+)(?![\p{L}_-])/gu,
+      "$1_$2_",
+    ),
+  );
+}
+
+/**
  * Italicizes taxon names outside the existing italics: the clade names it is given (those
  * registered), and rank-based names recognized by their endings. A word with such an ending that
  * a year follows is an author, not a taxon: "Meneghini 1841", "Griffini, 1913".

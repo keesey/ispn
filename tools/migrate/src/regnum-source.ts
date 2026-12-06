@@ -21,8 +21,10 @@ import {
 import { readDump, type Row } from "./regnum-dump.ts";
 import {
   toRegistration as fromLegacy,
+  italicizeAsides,
   italicizeClades,
   italicizeSpecies,
+  OTHER_CLADES,
   type Backfill,
 } from "./regnum-legacy.ts";
 import { toRegistration as fromSnapshot } from "./regnum-model.ts";
@@ -110,14 +112,16 @@ export function loadSource(dump = process.argv[2] ?? process.env.REGNUM_DUMP): S
     );
     for (const skipped of applied.skipped) console.warn(`Correction skipped: ${skipped}`);
     for (const { registration } of records) italicizePhylonymsChapters(registration);
-    // Clade names are italic too: every name submitted to the old database.
-    const clades = new Set(
-      records.flatMap(({ registration: r }) =>
+    // Clade names are italic too: every name submitted to the old database, and others that
+    // definitions cite.
+    const clades = new Set([
+      ...records.flatMap(({ registration: r }) =>
         r.kind === "name" && /^[A-Z][a-z]+(-[A-Z][a-z]+)*$/.test(r.name.spelling)
           ? [r.name.spelling]
           : [],
       ),
-    );
+      ...OTHER_CLADES,
+    ]);
     // Species too, wherever any record names them, not only among a record's own specifiers.
     const species = [
       ...new Set(
@@ -128,9 +132,11 @@ export function loadSource(dump = process.argv[2] ?? process.env.REGNUM_DUMP): S
     ];
     const italicize = (text: string) =>
       italicizeClades(
-        italicizeSpecies(
-          text,
-          species.filter((name) => text.includes(name.replace(/_/g, "").split(" ")[0]!)),
+        italicizeAsides(
+          italicizeSpecies(
+            text,
+            species.filter((name) => text.includes(name.replace(/_/g, "").split(" ")[0]!)),
+          ),
         ),
         clades,
       );

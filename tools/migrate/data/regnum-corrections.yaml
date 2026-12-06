@@ -20016,17 +20016,70 @@
     Named in the definition, which misprints it "Caenorhabiditis" (marked [sic] there); the old
     database had the misprint.
 
-# Therapsida: the preexisting name's citation is a journal article, not a book (2026-12-06).
+# Genera and species named in passing, in italics (2026-12-06). Clade names that RegNum doesn't
+# have and species named as original combinations or synonyms are italicized on import.
 
-- citation: { title: On the use of the term Anomodontia }
-  value:
-    type: article
-    title: On the use of the term _Anomodontia_
-    journal: Records of the Albany Museum
-    volume: "1"
-    pages: 266–269
-    publisher: null
-    place: Grahamstown, South Africa
-  note: >-
-    An article in the Records of the Albany Museum, not a book with the journal as its
-    publisher; "Grahmstown" misspelled.
+- number: 45 # Fungi
+  column: definition
+  expect: >-
+    The smallest crown clade containing Rozella allomycis F.K. Faust 1937, Batrachochytrium
+    dendrobatidis Longcore, Pessier & D.K. Nichols 1999, Allomyces arbusculus E.J. Butler 1911,
+    Entomophthora muscae (Cohn) Fresen. 1856, Coemansia reversa Tiegh. & G. Le Monn. 1873,
+    Rhizophagus intraradices (N.C. Schenck & G.S. Sm.) C. Walker & A. Schüßler 2010 [the name Glomus
+    intraradices is used on the primary reference phylogeny], Rhizopus oryzae Went & Prins. Geerl.
+    1895, Saccharomyces cerevisiae Meyen 1838, and Coprinopsis cinerea (Schaeff.) Redhead, Vilgalys
+    & Moncalvo 2001.
+  value: >-
+    The smallest crown clade containing Rozella allomycis F.K. Faust 1937, Batrachochytrium
+    dendrobatidis Longcore, Pessier & D.K. Nichols 1999, Allomyces arbusculus E.J. Butler 1911,
+    Entomophthora muscae (Cohn) Fresen. 1856, Coemansia reversa Tiegh. & G. Le Monn. 1873,
+    Rhizophagus intraradices (N.C. Schenck & G.S. Sm.) C. Walker & A. Schüßler 2010 [the name
+    _Glomus intraradices_ is used on the primary reference phylogeny], Rhizopus oryzae Went & Prins.
+    Geerl. 1895, Saccharomyces cerevisiae Meyen 1838, and Coprinopsis cinerea (Schaeff.) Redhead,
+    Vilgalys & Moncalvo 2001.
+  note: The synonym in italics.
+
+- number: 66 # Metamonada
+  column: definition
+  expect: >-
+    The smallest crown clade containing Paratrimastix pyriformis (Klebs, 1893) Zhang et al. 2015,
+    Trichomonas vaginalis Donné 1836, and Spironucleus barkhanus Sterud et al. 1997, provided that
+    the clade does not include any organisms with mitochondria capable of oxidative phosphorylation
+    (e.g. Malawimonas jakobiformis O’Kelly and Nerad, 1999).
+  value: >-
+    The smallest crown clade containing Paratrimastix pyriformis (Klebs, 1893) Zhang et al. 2015,
+    Trichomonas vaginalis Donné 1836, and Spironucleus barkhanus Sterud et al. 1997, provided that
+    the clade does not include any organisms with mitochondria capable of oxidative phosphorylation
+    (e.g. _Malawimonas jakobiformis_ O’Kelly and Nerad, 1999).
+  note: The species given as an example, in italics.
+
+- number: 118 # Pan-Lepidosauria
+  column: definition
+  expect: >-
+    The total clade of the crown clade Lepidosauria—that is, the total clade containing both
+    Squamata and Sphenodon but not Aves, Testudines, Crocodylia, and Mammalia.
+  value: >-
+    The total clade of the crown clade Lepidosauria—that is, the total clade containing both
+    Squamata and _Sphenodon_ but not Aves, Testudines, Crocodylia, and Mammalia.
+  note: The genus in italics.
+
+# Trichoptera: its species is misprinted "Phyrganea" in the publication (2026-12-06).
+
+- number: 178 # Trichoptera
+  column: definition
+  expect: >-
+    The crown clade originating in the most recent common ancestor of Phyrganea grandis Linnaeus
+    1758 (Integripalpia, Plenitentoria [=Limnephiloidea], Phryganeidae) and all extant species that
+    inherited both apneustic aquatic larval stages and the prelabio-hypopharyngeal lobe forming a
+    “haustellum” in adults synapomorphic with those in P. grandis Linnaeus.
+  value: >-
+    The crown clade originating in the most recent common ancestor of Phyrganea grandis [sic]
+    Linnaeus 1758 (Integripalpia, Plenitentoria [=Limnephiloidea], Phryganeidae) and all extant
+    species that inherited both apneustic aquatic larval stages and the prelabio-hypopharyngeal lobe
+    forming a “haustellum” in adults synapomorphic with those in P. grandis Linnaeus.
+  note: The misprinted species marked [sic].
+
+- number: 178 # Trichoptera
+  specifier: Phyrganea grandis
+  value: { name: Phryganea grandis }
+  note: Misprinted "Phyrganea" in the definition (marked [sic] there).

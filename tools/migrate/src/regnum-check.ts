@@ -146,6 +146,8 @@ for (const { registration } of source.records) {
     // "Enyalioides/Zimiamviasaurus annularis": either genus.
     const other = before.match(/(\p{Lu}\p{Ll}+)\/$/u)?.[1];
     if (JOINING.has(epithet!) || found.has(name)) continue;
+    // Misspelled as printed, and marked so; the specifier has the correct spelling.
+    if (/^\s*\[sic\]/.test(plain.slice(match.index + whole.length))) continue;
     if (specified.has(name.toLowerCase()) || specified.has(now.toLowerCase())) continue;
     if (of && specified.has(of.toLowerCase())) continue;
     if (other && specified.has(`${other} ${epithet}`.toLowerCase())) continue;
