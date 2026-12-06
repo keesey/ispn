@@ -19978,3 +19978,40 @@
   specifier: Lantana camara
   value: { authors: "L." }
   note: As printed in the definition; the old database had "Linnaeus".
+
+# Lophotrochozoa: clade names that aren't in RegNum, in italics, and a misprinted species
+# (2026-12-06).
+
+- number: 191 # Lophotrochozoa
+  column: definition
+  expect: >-
+    The largest crown clade containing Glycera americana Leidy, 1855 (Annelida), Placopecten
+    magellanicus (Gmelin 1791) (Mollusca), Phoronis vancouverensis Pixell 1912 (Phoronida),
+    Terebratalia transversa (Sowerby 1846) (Brachiopoda), and Plumatella repens (Linnaeus 1758)
+    (Bryozoa), but not Drosophila melanogaster Meigen 1830 (Arthropoda, Insecta), Caenorhabiditis
+    elegans (Maupas 1900) (Nematoda) and Strongylocentrotus purpuratus (Stimpson 1857)
+    (Deuterostomia, Echinodermata).
+  value: >-
+    The largest crown clade containing Glycera americana Leidy, 1855 (Annelida), Placopecten
+    magellanicus (Gmelin 1791) (_Mollusca_), Phoronis vancouverensis Pixell 1912 (_Phoronida_),
+    Terebratalia transversa (Sowerby 1846) (Brachiopoda), and Plumatella repens (Linnaeus 1758)
+    (_Bryozoa_), but not Drosophila melanogaster Meigen 1830 (_Arthropoda_/Insecta),
+    Caenorhabiditis elegans [sic] (Maupas 1900) (Nematoda) and Strongylocentrotus purpuratus
+    (Stimpson 1857) (Deuterostomia/Echinodermata).
+  note: >-
+    As printed, with "/" between the higher clades. The clade names RegNum doesn't have are in
+    italics; the rest are italicized on import. The misprinted species marked [sic].
+
+- number: 191 # Lophotrochozoa
+  add: specifier
+  value:
+    name: Caenorhabditis elegans
+    authors: Maupas
+    year: "1900"
+    parenthetical: true
+    code: ICZN
+    role: external
+    extant: true
+  note: >-
+    Named in the definition, which misprints it "Caenorhabiditis" (marked [sic] there); the old
+    database had the misprint.

@@ -325,7 +325,16 @@ function whereNamed(definition: string, name: string): number {
     `(?<![\\p{L}-])(?:${escape(genus)}|${escape(genus[0] ?? "")}\\.)(?:/\\p{Lu}\\p{Ll}+)?\\s+(?:\\([^)]*\\)\\s+)?${escape(epithet)}(?![\\p{L}-])`,
     "u",
   );
-  return definition.replace(/_/g, "").search(pattern);
+  const plain = definition.replace(/_/g, "");
+  const found = plain.search(pattern);
+  if (found >= 0) return found;
+  // Misspelled as printed, and marked so, with the genus or the epithet as spelled here:
+  // "Caenorhabiditis elegans [sic]", "Dolomena pulchellus [sic]".
+  const sic = new RegExp(
+    `(?<![\\p{L}-])(?:\\p{Lu}\\p{Ll}+\\s+${escape(epithet)}|${escape(genus)}\\s+\\p{Ll}+)\\s+\\[sic\\]`,
+    "u",
+  );
+  return plain.search(sic);
 }
 
 /** Applies one specifier correction; returns why it couldn't be, if it couldn't. */
