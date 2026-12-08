@@ -8,5 +8,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- Migrated phylonames.org from the old project to Next.js, styled with Panda CSS. Every old URL
-  redirects to its new address.
+- Migrated `phylonames.org` from the old project to Next.js, styled with Panda CSS. Every old URL redirects to its new address.
