@@ -115,7 +115,7 @@ Supporting services:
 - **Database:** managed PostgreSQL (Neon through the Vercel Marketplace), with point-in-time recovery.
 - **Files:** object storage for uploaded specifier images and publication copies.
 - **Email:** a transactional email service for account and status notifications.
-- **DNS:** phylonames.org and phylocode.org move from Route 53 to Vercel DNS: at GoDaddy, their nameservers change to `ns1.vercel-dns.com` and `ns2.vercel-dns.com`. Vercel can only issue the certificate for the wildcard \*.phylocode.org when it serves the domain's DNS. Before the switch, every record that is not for the website is recreated in Vercel, starting from an export of each Route 53 zone; for phylonames.org these include the ImprovMX mail records (MX, and SPF in TXT). The Route 53 zones are deleted after the switch has settled. phyloregnum.org needs a DNS change by whoever controls its GoDaddy account.
+- **DNS:** phylonames.org and phylocode.org move from Route 53 to Vercel DNS: at GoDaddy, their nameservers change to `ns1.vercel-dns.com` and `ns2.vercel-dns.com`. Vercel can only issue the certificate for the wildcard \*.phylocode.org when it serves the domain's DNS. Before the switch, every record still in use that is not for the website is recreated in Vercel, starting from an export of each Route 53 zone. The ImprovMX mail records of phylonames.org (MX, and SPF in TXT) are not carried over: @phylonames.org email does not work now and will be set up again later. The Route 53 zones are deleted after the switch has settled. phyloregnum.org needs a DNS change by whoever controls its GoDaddy account.
 
 ## 5. Society site and PhyloCode
 
@@ -242,5 +242,6 @@ Phases 2 and 3 can overlap.
 - **Parallel development.** FLMNH is still actively changing the current app. Agree on a freeze date for schema changes so the importer has a fixed target.
 - **Registry continuity.** RegNum is the official registry under the Code. Downtime, lost records, or changed registration numbers would affect published nomenclature. The rehearsal and verification steps exist for this.
 - **Operations.** Someone at ISPN must own the Vercel team, database backups, and reviewer and admin accounts after launch.
+- **Email.** @phylonames.org addresses do not work. Decide which addresses are needed and set up a mail service for them after the DNS move.
 - **Editors.** Confirm who will edit Society content and whether GitHub accounts are acceptable for them.
 - **Old repository leak.** The public `phyloregnum` repo contains a 2013 database dump with four user emails and password hashes. FLMNH should remove it and reset those passwords now, independent of the rewrite.
