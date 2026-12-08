@@ -2,5 +2,5 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "installCommand": "cd ../.. && yarn install --immutable",
-  "buildCommand": "cd ../.. && yarn turbo run build --filter=@ispn/phyloregnum"
+  "buildCommand": "cd ../.. && npx turbo run build --filter=@ispn/phyloregnum"
 }
