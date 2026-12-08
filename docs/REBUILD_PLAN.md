@@ -30,7 +30,7 @@ Recommendations still to confirm:
 ### Society site
 
 - Built with punch (unmaintained), Bootstrap 3, and jQuery. Content is JSON in `contents/`, templates are Mustache.
-- Hosted on an S3 website endpoint with Route 53 DNS. There is no HTTPS.
+- Hosted on an S3 website endpoint with Route 53 DNS. There is no HTTPS. The domain is registered at GoDaddy.
 - Deployed by hand. The live site is one commit behind the repository.
 - Content that changes: news (about 40 items), literature (8 categories of citations), officers, council, committees, membership types with PayPal buttons.
 
@@ -39,7 +39,7 @@ Recommendations still to confirm:
 - About 45 hand-written HTML pages, each with the full site and Code navigation duplicated. Built with gulp 4.
 - Deployed to the same S3 bucket from a local credentials file.
 - Also owns `/events` and `/documents`, plus legacy redirect stubs (`art8.html` and similar) from the old phylocode.org.
-- phylocode.org redirects to `http://phylonames.org/`.
+- phylocode.org redirects to `http://phylonames.org/`. Like phylonames.org, it is registered at GoDaddy with DNS in Route 53. Only phylocode.org and www.phylocode.org resolve.
 
 ### RegNum
 
@@ -103,7 +103,7 @@ Estimated running costs, at list prices checked 30 November 2026:
 - File storage: under $1 per month.
 - Free at this size: Pages CMS, Resend email (up to 100 emails a day), ORCID sign-in, the external lookup services, and GitHub for a public repository.
 - Until RegNum development reaches a preview deployment, the only cost is Vercel's $20 per month.
-- Not included: development and maintenance labor, and the existing domain and DNS charges, which do not change.
+- Not included: development and maintenance labor, and the domain registration charges, which do not change. The Route 53 charges (about $0.50 per hosted zone per month) end once DNS moves to Vercel.
 
 To confirm before signing up:
 
@@ -115,7 +115,7 @@ Supporting services:
 - **Database:** managed PostgreSQL (Neon through the Vercel Marketplace), with point-in-time recovery.
 - **Files:** object storage for uploaded specifier images and publication copies.
 - **Email:** a transactional email service for account and status notifications.
-- **DNS:** phylonames.org and phylocode.org stay in Route 53 and point at Vercel. phyloregnum.org needs a DNS change by whoever controls the GoDaddy account.
+- **DNS:** phylonames.org and phylocode.org move from Route 53 to Vercel DNS: at GoDaddy, their nameservers change to `ns1.vercel-dns.com` and `ns2.vercel-dns.com`. Vercel can only issue the certificate for the wildcard \*.phylocode.org when it serves the domain's DNS. Before the switch, every record that is not for the website is recreated in Vercel, starting from an export of each Route 53 zone; for phylonames.org these include the ImprovMX mail records (MX, and SPF in TXT). The Route 53 zones are deleted after the switch has settled. phyloregnum.org needs a DNS change by whoever controls its GoDaddy account.
 
 ## 5. Society site and PhyloCode
 
@@ -124,7 +124,7 @@ Supporting services:
 - Every existing Code URL and anchor is preserved. The old redirect stubs become permanent HTTP redirects in the Next.js config. The Code is cited by these addresses.
 - `/events` and `/documents` and all PDFs move over unchanged.
 - PayPal membership buttons are kept as they are.
-- HTTP redirects to HTTPS on phylonames.org and phylocode.org.
+- www.phylonames.org is the main address. HTTP redirects to HTTPS. phylonames.org, phylocode.org, and every subdomain of phylocode.org redirect permanently to www.phylonames.org, keeping the path, so old phylocode.org links reach the legacy redirects. These are domain redirects set in the Vercel project, not in the Next.js config.
 
 Content management:
 
