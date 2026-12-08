@@ -63,12 +63,12 @@ Deployment Protection covers previews only.
 
 - **Database:** Neon (`regnum-db`, Free plan, `iad1`) from the Vercel Marketplace, connected to
   Production only. It holds the FLMNH dump. Pages read the database at build time, so migrate it
-  before pushing a schema change:
+  before pushing a schema change. Its environment variables are Sensitive, so `vercel env pull`
+  leaves them empty: copy the unpooled connection string from the database's page under Storage
+  in the Vercel dashboard (or from the Neon console), and pass it in without saving it:
 
   ```sh
-  vercel env pull --environment production .env.neon --cwd apps/phyloregnum
-  # then, with DATABASE_URL_UNPOOLED from .env.neon (delete the file afterwards):
-  DATABASE_URL=… yarn workspace @ispn/regnum-db db:migrate
+  DATABASE_URL='<unpooled connection string>' yarn workspace @ispn/regnum-db db:migrate
   ```
 
 - **Sign-in:** the beta uses the same orcid.org client as local development, with
