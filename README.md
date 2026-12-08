@@ -52,8 +52,38 @@ yarn workspace @ispn/phylonames dev
 
 ## Deployment
 
-Each app deploys separately (planned: one Vercel project per app, with the root directory set to
-`apps/phylonames` or `apps/phyloregnum`).
+Each app is its own project in the ISPN team on Vercel, with its root directory set to
+`apps/phylonames` or `apps/phyloregnum`. Pushing to `main` deploys to production.
+
+### RegNum beta
+
+Until launch, the `phyloregnum` project's production deployment is a public beta at
+https://phyloregnum.vercel.app. Only `main` deploys (see `apps/phyloregnum/vercel.json`), and
+Deployment Protection covers previews only.
+
+- **Database:** Neon (`regnum-db`, Free plan, `iad1`) from the Vercel Marketplace, connected to
+  Production only. It holds the FLMNH dump. Pages read the database at build time, so migrate it
+  before pushing a schema change:
+
+  ```sh
+  vercel env pull --environment production .env.neon --cwd apps/phyloregnum
+  # then, with DATABASE_URL_UNPOOLED from .env.neon (delete the file afterwards):
+  DATABASE_URL=… yarn workspace @ispn/regnum-db db:migrate
+  ```
+
+- **Sign-in:** the beta uses the same orcid.org client as local development, with
+  `https://phyloregnum.vercel.app/api/auth/callback/orcid` among its redirect URIs.
+- **Email:** none yet, so the claim form is hidden. Administrators can still link old accounts.
+
+At launch:
+
+1. Freeze the old site, take a fresh dump, and rerun `db:migrate` and `regnum:import` against
+   Neon. The import replaces every record, so beta submissions are lost. It keeps old accounts
+   and their claims.
+2. Move Neon to a paid plan for longer point-in-time recovery.
+3. Replace `AUTH_SECRET` (signs out every beta session), and switch `AUTH_ORCID_ID` and
+   `AUTH_ORCID_SECRET` to an orcid.org client owned by ISPN.
+4. Add phyloregnum.org to the project and change its DNS.
 
 ## License
 
