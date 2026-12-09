@@ -121,11 +121,19 @@ const STATUSES: Record<RegistrationStatus, string> = {
   withdrawn: "Withdrawn",
 };
 
-/** The latest status and when it changed: from the history, else the registration date. */
+/**
+ * The latest status and its date. For a published name, the publication's own date (Art. 5), as
+ * in its citation; otherwise when the status changed: from the history, else the registration date.
+ */
 function latestStatus(record: RegNumRecord): { status: RegistrationStatus; date?: string } {
-  const { history, status, registeredOn } = record.registration;
+  const { history, status, registeredOn, publication } = record.registration;
   const last = history.at(-1);
-  return last ? { status: last.to, date: last.at.slice(0, 10) } : { status, date: registeredOn };
+  const latest = last
+    ? { status: last.to, date: last.at.slice(0, 10) }
+    : { status, date: registeredOn };
+  return latest.status === "published" && publication?.date
+    ? { ...latest, date: publication.date }
+    : latest;
 }
 
 /** The record's permanent address, e.g. https://www.phyloregnum.org/names/4. */
