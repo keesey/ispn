@@ -99,15 +99,16 @@ interface Unpublication {
 }
 
 /**
- * Confirms the publication of a record the old database leaves registered: the work it was
- * registered for has appeared, so its number becomes permanent (Art. 8.1). The change is
- * recorded in its history, on the date given.
+ * Confirms the publication of a record the old database leaves registered, or returned to its
+ * submitter: the work it was registered for has appeared, so its number becomes permanent
+ * (Art. 8.1). A returned record without a registration date is registered on the date given. The
+ * change is recorded in its history, on that date.
  */
 interface PublicationConfirmation {
   number: number;
   status: "published";
   /** The status the old database has now: skipped, and reported, if it no longer does. */
-  expect: "registered";
+  expect: "registered" | "returned";
   /**
    * The history event's date: when the publication was confirmed, which may be backdated to
    * match other names from the same work.
@@ -413,7 +414,9 @@ function unpublish(registration: Registration, c: Unpublication): string | undef
 
 /** Applies one confirmation of publication; returns why it couldn't be, if it couldn't. */
 function publish(registration: Registration, c: PublicationConfirmation): string | undefined {
-  if (c.expect !== "registered") return "only registered → published is supported";
+  if (c.expect !== "registered" && c.expect !== "returned") {
+    return "only registered or returned → published is supported";
+  }
   if (registration.status !== c.expect) return `the record is now ${registration.status}`;
   const at = new Date(c.on);
   if (Number.isNaN(at.getTime())) return `"${c.on}" isn't a date`;
@@ -422,9 +425,10 @@ function publish(registration: Registration, c: PublicationConfirmation): string
   registration.status = "published";
   if (registration.number) registration.number = { ...registration.number, permanent: true };
   registration.publication = parsed.data;
+  registration.registeredOn ??= at.toISOString().slice(0, 10);
   registration.history.push({
     at: at.toISOString(),
-    from: "registered",
+    from: c.expect,
     to: "published",
     by: "import:corrections",
     comment: c.note,

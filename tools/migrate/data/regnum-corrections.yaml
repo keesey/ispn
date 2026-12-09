@@ -40,11 +40,13 @@
 #   on:      the date of the correction, for its history
 #   note:    why; shown in the history
 #
-# or confirms the publication of a record the old database leaves registered, making its number
-# permanent and recording the change in its history:
+# or confirms the publication of a record the old database leaves registered or returned, making
+# its number permanent (and a returned one without a registration date registered on the date
+# given) and recording the change in its history:
 #   number:       the registration number
 #   status:       published
-#   expect:       registered (skipped and reported if the old database no longer has it so)
+#   expect:       registered or returned (skipped and reported if the old database no longer has
+#                 it so)
 #   on:           the date for its history: when the publication was confirmed, which may be
 #                 backdated to match other names from the same work
 #   publication:  the protologue, checked against the schema
@@ -718,6 +720,141 @@
   note: >-
     Published by Chen & Field (2020) with the rest of that paper's names (383–402, 422, 423);
     the old database left it registered, without its publication.
+
+- number: 767 # Cornus
+  status: published
+  expect: returned
+  on: 2026-12-09
+  publication: &du2023
+    type: article
+    authors:
+      - { family: Du, given: Z.-Y. }
+      - { family: Xiang, given: Q.-Y. J. }
+      - { family: Cheng, given: J. }
+      - { family: Zhou, given: W. }
+      - { family: Wang, given: Q.-F. }
+      - { family: Soltis, given: D. E. }
+      - { family: Soltis, given: P. S. }
+    date: "2023"
+    title: >-
+      An updated phylogeny, biogeography, and PhyloCode-based classification of Cornaceae based
+      on three sets of genomic data
+    journal: American Journal of Botany
+    volume: "110"
+    issue: "2"
+    pages: e16116
+    doi: 10.1002/ajb2.16116
+  note: >-
+    Published by Du et al. (2023) with the rest of that paper's names (767, 826–834, 836–838);
+    the old database left it returned.
+
+- number: 826 # Swida
+  status: published
+  expect: returned
+  on: 2026-12-09
+  publication: *du2023
+  note: >-
+    Published by Du et al. (2023) with the rest of that paper's names (767, 826–834, 836–838);
+    the old database left it returned.
+
+- number: 827 # Kraniopsis
+  status: published
+  expect: returned
+  on: 2026-12-09
+  publication: *du2023
+  note: >-
+    Published by Du et al. (2023) with the rest of that paper's names (767, 826–834, 836–838);
+    the old database left it returned.
+
+- number: 828 # Mesomora
+  status: published
+  expect: returned
+  on: 2026-12-09
+  publication: *du2023
+  note: >-
+    Published by Du et al. (2023) with the rest of that paper's names (767, 826–834, 836–838);
+    the old database left it returned.
+
+- number: 829 # Yinquania
+  status: published
+  expect: returned
+  on: 2026-12-09
+  publication: *du2023
+  note: >-
+    Published by Du et al. (2023) with the rest of that paper's names (767, 826–834, 836–838);
+    the old database left it returned.
+
+- number: 830 # Involucratae
+  status: published
+  expect: returned
+  on: 2026-12-09
+  publication: *du2023
+  note: >-
+    Published by Du et al. (2023) with the rest of that paper's names (767, 826–834, 836–838);
+    the old database left it returned.
+
+- number: 831 # Macrocarpium
+  status: published
+  expect: returned
+  on: 2026-12-09
+  publication: *du2023
+  note: >-
+    Published by Du et al. (2023) with the rest of that paper's names (767, 826–834, 836–838);
+    the old database left it returned.
+
+- number: 832 # Eurasiamacrocarpium
+  status: published
+  expect: returned
+  on: 2026-12-09
+  publication: *du2023
+  note: >-
+    Published by Du et al. (2023) with the rest of that paper's names (767, 826–834, 836–838);
+    the old database left it returned.
+
+- number: 833 # Arctocrania
+  status: published
+  expect: returned
+  on: 2026-12-09
+  publication: *du2023
+  note: >-
+    Published by Du et al. (2023) with the rest of that paper's names (767, 826–834, 836–838);
+    the old database left it returned.
+
+- number: 834 # Bractipetaloides
+  status: published
+  expect: returned
+  on: 2026-12-09
+  publication: *du2023
+  note: >-
+    Published by Du et al. (2023) with the rest of that paper's names (767, 826–834, 836–838);
+    the old database left it returned.
+
+- number: 836 # Benthamidia
+  status: published
+  expect: returned
+  on: 2026-12-09
+  publication: *du2023
+  note: >-
+    Published by Du et al. (2023) with the rest of that paper's names (767, 826–834, 836–838);
+    the old database left it returned.
+
+- number: 837 # Cynoxylon
+  status: published
+  expect: returned
+  on: 2026-12-09
+  publication: *du2023
+  note: >-
+    Published by Du et al. (2023) with the rest of that paper's names (767, 826–834, 836–838);
+    the old database left it returned.
+
+- number: 838 # Syncarpea
+  status: published
+  expect: returned
+  on: 2026-12-09
+  publication: *du2023
+  note: >-
+    Published by Du et al. (2023) with the rest of that paper's names (767, 826–834, 836–838);
+    the old database left it returned.
 
 - citation:
     title: >-
