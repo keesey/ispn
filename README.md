@@ -73,7 +73,8 @@ Deployment Protection covers previews only.
 
 - **Sign-in:** the beta uses the same orcid.org client as local development, with
   `https://phyloregnum.vercel.app/api/auth/callback/orcid` among its redirect URIs.
-- **Email:** none yet, so the claim-by-link form is hidden. People can still claim an old account
+- **Email:** Resend, sending from a phylonames.org address until launch (set `RESEND_API_KEY`
+  and `REGNUM_MAIL_FROM` for Production). Until they are set, the claim-by-link form is hidden. People can still claim an old account
   whose address their ORCID record lists (public and verified), and administrators can link the
   rest. `yarn workspace @ispn/migrate regnum:orcid-match <out.csv>` (with the Neon
   `DATABASE_URL`) lists ORCID records that publicly list old accounts' addresses, for
@@ -88,7 +89,9 @@ At launch:
 2. Move Neon to a paid plan for longer point-in-time recovery.
 3. Replace `AUTH_SECRET` (signs out every beta session), and switch `AUTH_ORCID_ID` and
    `AUTH_ORCID_SECRET` to an orcid.org client owned by ISPN.
-4. Add phyloregnum.org to the project and change its DNS.
+4. Add phyloregnum.org to the project and change its DNS. Add its Resend records and its Forward
+   Email records (see the plan, section 4), and switch `REGNUM_MAIL_FROM` to a phyloregnum.org
+   address.
 
 ## License
 

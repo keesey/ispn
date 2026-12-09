@@ -114,8 +114,12 @@ Supporting services:
 
 - **Database:** managed PostgreSQL (Neon through the Vercel Marketplace), with point-in-time recovery.
 - **Files:** object storage for uploaded specifier images and publication copies.
-- **Email:** a transactional email service for account and status notifications.
-- **DNS:** phylonames.org and phylocode.org move from Route 53 to Vercel DNS: at GoDaddy, their nameservers change to `ns1.vercel-dns.com` and `ns2.vercel-dns.com`. Vercel can only issue the certificate for the wildcard \*.phylocode.org when it serves the domain's DNS. Before the switch, every record still in use that is not for the website is recreated in Vercel, starting from an export of each Route 53 zone. The ImprovMX mail records of phylonames.org (MX, and SPF in TXT) are not carried over: @phylonames.org email does not work now and will be set up again later. The Route 53 zones are deleted after the switch has settled. phyloregnum.org needs a DNS change by whoever controls its GoDaddy account.
+- **Email:** Resend sends RegNum's account and status notifications. Forward Email (free plan) forwards role addresses such as support@phylonames.org and support@phyloregnum.org to personal inboxes. The two do not conflict: Resend's records sit on the `send.` subdomain, Forward Email's on the root.
+  - Forwarding records, at the root of each domain: MX `mx1.forwardemail.net` and `mx2.forwardemail.net` (priority 0), and a TXT record `forward-email=support:<destination address>`, with further aliases separated by commas. On the free plan these records are public, so destination addresses can be read from DNS. This is accepted. Check Forward Email's current instructions, including SPF, when adding them.
+  - Replying as support@ is not needed, so no paid plan.
+  - phylonames.org: forwarding is set up now, in Vercel DNS. The RegNum beta sends from a phylonames.org address until cutover.
+  - phyloregnum.org: its Resend and forwarding records are added when its DNS moves, at cutover. Its current MX records point to GoDaddy mail (`secureserver.net`); ask FLMNH whether any addresses there are in use before replacing them.
+- **DNS:** phylonames.org and phylocode.org move from Route 53 to Vercel DNS: at GoDaddy, their nameservers change to `ns1.vercel-dns.com` and `ns2.vercel-dns.com`. Vercel can only issue the certificate for the wildcard \*.phylocode.org when it serves the domain's DNS. Before the switch, every record still in use that is not for the website is recreated in Vercel, starting from an export of each Route 53 zone. The ImprovMX mail records of phylonames.org (MX, and SPF in TXT) are not carried over: @phylonames.org email is set up again with Forward Email (see Email above). The Route 53 zones are deleted after the switch has settled. phyloregnum.org needs a DNS change by whoever controls its GoDaddy account.
 
 ## 5. Society site and PhyloCode
 
@@ -242,6 +246,6 @@ Phases 2 and 3 can overlap.
 - **Parallel development.** FLMNH is still actively changing the current app. Agree on a freeze date for schema changes so the importer has a fixed target.
 - **Registry continuity.** RegNum is the official registry under the Code. Downtime, lost records, or changed registration numbers would affect published nomenclature. The rehearsal and verification steps exist for this.
 - **Operations.** Someone at ISPN must own the Vercel team, database backups, and reviewer and admin accounts after launch.
-- **Email.** @phylonames.org addresses do not work. Decide which addresses are needed and set up a mail service for them after the DNS move.
+- **Email.** Decide which role addresses besides support@ are needed, and where each forwards. See section 4.
 - **Editors.** Confirm who will edit Society content and whether GitHub accounts are acceptable for them.
 - **Old repository leak.** The public `phyloregnum` repo contains a 2013 database dump with four user emails and password hashes. FLMNH should remove it and reset those passwords now, independent of the rewrite.
