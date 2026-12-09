@@ -54,7 +54,7 @@ const styles = {
   name: css({ fontFamily: "serif", fontSize: "xl", fontStyle: "italic" }),
   unpublished: css({ marginInlineStart: "3", verticalAlign: "0.2em" }),
   nameString: css({ color: "text.muted" }),
-  definition: css({ maxWidth: "measure", fontFamily: "serif" }),
+  definition: css({ fontFamily: "serif" }),
   meta: css({ color: "text.muted", fontSize: "sm" }),
 };
 
