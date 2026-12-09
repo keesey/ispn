@@ -63,6 +63,20 @@ async function get<T>(path: string): Promise<T> {
 const fold = (s: string | null | undefined) =>
   (s ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
 
+/** For comparing names, also ignoring how parts are joined: "Sánchez-Fenollosa", "Sanchez Fenollosa". */
+const foldName = (s: string | null | undefined) =>
+  fold(s)
+    .replace(/[\s\p{Pd}.'’]+/gu, " ")
+    .trim();
+
+/** Whether the old family name is the record's, or ends its credit name (the name it shows). */
+function familyAgrees(family: string | null, recordFamily: string | null, credit: string | null) {
+  const name = foldName(family);
+  if (!name) return false;
+  const shown = foldName(credit);
+  return foldName(recordFamily) === name || shown === name || shown.endsWith(` ${name}`);
+}
+
 const csv = (values: (string | number)[]) =>
   values
     .map((v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v))
@@ -121,7 +135,7 @@ async function main() {
         orcidName,
         r["institution-name"].join("; "),
         verified ? "yes" : "no",
-        account.family && fold(account.family) === fold(r["family-names"]) ? "yes" : "no",
+        familyAgrees(account.family, r["family-names"], r["credit-name"]) ? "yes" : "no",
         results.length,
       ]);
     }
