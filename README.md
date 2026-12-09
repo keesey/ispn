@@ -89,9 +89,8 @@ At launch:
 2. Move Neon to a paid plan for longer point-in-time recovery.
 3. Replace `AUTH_SECRET` (signs out every beta session), and switch `AUTH_ORCID_ID` and
    `AUTH_ORCID_SECRET` to an orcid.org client owned by ISPN.
-4. Add phyloregnum.org to the project and change its DNS. Add its Resend records and its Forward
-   Email records (see the plan, section 4), and switch `REGNUM_MAIL_FROM` to a phyloregnum.org
-   address.
+4. Add phyloregnum.org to the project and change its DNS. Add its Resend records (see the plan,
+   section 4), and switch `REGNUM_MAIL_FROM` to a phyloregnum.org address.
 
 ## License
 
