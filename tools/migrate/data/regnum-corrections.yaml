@@ -20362,6 +20362,30 @@
     extant: true
   note: Named in the definition; missing from the old database.
 
+- number: 813 # Gondwanamorpha
+  status: published
+  expect: registered
+  on: 2026-12-09
+  publication:
+    type: article
+    authors:
+      - { family: Lemierre, given: A. }
+      - { family: Bailon, given: S. }
+      - { family: Folie, given: A. }
+      - { family: Laurin, given: M. }
+    date: "2023"
+    title: >-
+      A new pipid from the Cretaceous of Africa (In Becetèn, Niger) and early evolution of the
+      Pipidae
+    journal: Journal of Systematic Palaeontology
+    volume: "21"
+    issue: "1"
+    pages: "2266428"
+    doi: 10.1080/14772019.2023.2266428
+  note: >-
+    Published by Lemierre et al. (2023, p. 17) with the rest of that paper's names (809–814); the
+    old database left it registered, without its publication.
+
 - number: 861 # Burroughsia
   specifier: Burroughsia appendiculata
   value: { authors: (B.L.Rob. & Greenm.) Moldenke }
