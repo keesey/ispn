@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
-import { and, eq, gt, isNull, sql } from "drizzle-orm";
+import { and, eq, gt, inArray, isNull, sql } from "drizzle-orm";
 import type { Db } from "./client.ts";
 import * as t from "./schema.ts";
 
@@ -9,6 +9,8 @@ import * as t from "./schema.ts";
  *
  * - by email: they ask for a link to be sent to the address on file (requestLegacyClaim) and
  *   open it while signed in (redeemLegacyClaim);
+ * - by their ORCID record: it lists the address on file, verified by ORCID, so they have shown
+ *   ORCID that they control it (claimableByEmails, claimLegacyAccountByOrcid);
  * - or an administrator links the account (linkLegacyAccount), for an address that no longer
  *   works or a submitter the old database had no account for.
  *
@@ -33,7 +35,8 @@ export type LegacyClaimErrorCode =
   | "link-expired"
   | "already-claimed"
   | "held-by-someone-else"
-  | "no-such-account";
+  | "no-such-account"
+  | "not-on-orcid-record";
 
 export class LegacyClaimError extends Error {
   readonly code: LegacyClaimErrorCode;
@@ -190,6 +193,59 @@ export async function redeemLegacyClaim(
     if (!account) throw new LegacyClaimError("already-claimed", "The account has been claimed.");
     return account;
   });
+}
+
+/**
+ * The unclaimed old accounts with any of these addresses: for someone whose ORCID record lists
+ * them, verified.
+ */
+export async function claimableByEmails(
+  db: Db,
+  emails: readonly string[],
+): Promise<LegacyAccount[]> {
+  if (!emails.length) return [];
+  return db
+    .select()
+    .from(t.legacyAccounts)
+    .where(
+      and(
+        inArray(t.legacyAccounts.email, emails.map(normalizeEmail)),
+        isNull(t.legacyAccounts.claimedBy),
+      ),
+    )
+    .orderBy(t.legacyAccounts.id);
+}
+
+/**
+ * Claims an old account for someone whose ORCID record lists its address, verified: `emails` are
+ * those addresses, as ORCID gives them now (the caller fetches them; this doesn't trust a form).
+ * A LegacyClaimError if the account doesn't have one of them, or has been claimed.
+ */
+export async function claimLegacyAccountByOrcid(
+  db: Db,
+  actor: string,
+  accountId: number,
+  emails: readonly string[],
+): Promise<LegacyAccount> {
+  const verified = emails.map(normalizeEmail);
+  const [account] = await db
+    .update(t.legacyAccounts)
+    .set({ claimedBy: actor, claimedAt: new Date(), claimMethod: "orcid", linkedBy: null })
+    .where(
+      and(
+        eq(t.legacyAccounts.id, accountId),
+        isNull(t.legacyAccounts.claimedBy),
+        verified.length ? inArray(t.legacyAccounts.email, verified) : sql`false`,
+      ),
+    )
+    .returning();
+  if (account) return account;
+  const [current] = await db
+    .select({ claimedBy: t.legacyAccounts.claimedBy })
+    .from(t.legacyAccounts)
+    .where(eq(t.legacyAccounts.id, accountId));
+  if (current?.claimedBy) throw new LegacyClaimError("already-claimed", "Already claimed.");
+  throw new LegacyClaimError("not-on-orcid-record", "The address isn't on the ORCID record.");
 }
 
 /**

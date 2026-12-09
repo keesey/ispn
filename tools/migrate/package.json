@@ -12,6 +12,7 @@
     "regnum:parse": "node src/regnum-parse.ts",
     "regnum:check": "node src/regnum-check.ts",
     "regnum:import": "node src/regnum-import.ts",
+    "regnum:orcid-match": "node src/regnum-orcid-match.ts",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },

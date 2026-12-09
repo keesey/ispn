@@ -317,12 +317,13 @@ export const attachments = pgTable("attachments", {
 
 // ── Old RegNum accounts ────────────────────────────────────────────────────────────────────
 
-export const legacyClaimMethod = pgEnum("legacy_claim_method", ["email", "admin"]);
+export const legacyClaimMethod = pgEnum("legacy_claim_method", ["email", "orcid", "admin"]);
 
 /**
  * Accounts in the old RegNum, which owned its submissions (`legacy-user:<id>` as their
- * submitter). Someone signed in with ORCID claims one by proving the email address on file, or
- * an administrator links it; the account's submissions are then theirs (legacy.ts). Not
+ * submitter). Someone signed in with ORCID claims one by proving the email address on file
+ * (by a link sent there, or because their ORCID record lists it, verified), or an administrator
+ * links it; the account's submissions are then theirs (legacy.ts). Not
  * referenced by registrations, so re-importing them leaves claims in place. PRIVATE: none of it
  * is public, and passwords were never carried over.
  */

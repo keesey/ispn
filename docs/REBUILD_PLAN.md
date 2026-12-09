@@ -221,7 +221,7 @@ Not part of the initial launch: it follows once the new RegNum is live (phase 7)
 - An importer in `tools/migrate` parses the serialized authors, specifiers, and citations into the new tables. Expect manual cleanup of irregular records.
 - Existing registration numbers are kept exactly.
 - Existing public URLs (`/search/:id`, `/name/:id`) redirect to the new record pages.
-- Users re-claim their accounts by verifying the email address on file: signed in with ORCID, they ask for a one-time link sent to that address, and the old account's submissions become theirs. Administrators link the rest by ORCID iD at `/review/accounts` (addresses that no longer work; submitters whose old accounts were deleted). Password hashes are not carried over. See `packages/regnum-db/src/legacy.ts`.
+- Users re-claim their accounts by verifying the email address on file: signed in with ORCID, they ask for a one-time link sent to that address, or claim it on the account page if their ORCID record lists the address, public and verified by ORCID. The old account's submissions then become theirs. To find more, `regnum:orcid-match` looks up the old addresses in ORCID's public registry and lists candidate iDs for administrators to check. Administrators link the rest by ORCID iD at `/review/accounts` (addresses that no longer work; submitters whose old accounts were deleted). Password hashes are not carried over. See `packages/regnum-db/src/legacy.ts`.
 - The cutover is rehearsed at least once against a fresh export. On the day: freeze the old site, run the import, verify counts and spot checks, switch DNS.
 
 ## 7. Phases

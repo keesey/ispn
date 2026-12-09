@@ -58,7 +58,11 @@ const styles = {
   }),
 };
 
-const METHODS = { email: "claimed by email", admin: "linked" } as const;
+const METHODS = {
+  email: "claimed by email",
+  orcid: "claimed through ORCID record",
+  admin: "linked",
+} as const;
 
 /**
  * Old RegNum accounts, for administrators: who had them, what they submitted, and who holds them
@@ -80,8 +84,9 @@ export default async function OldAccountsPage({ searchParams }: Props) {
       <h1 className={styles.title}>Old accounts</h1>
       <p className={styles.lede}>
         Accounts from the old RegNum. Their submissions belong to whoever holds the account now:
-        someone who proved the email address on file, or whom an administrator linked. {claimed} of{" "}
-        {all.length} are held.
+        someone who proved the email address on file (by a link sent there, or because their ORCID
+        record lists it, verified), or whom an administrator linked. {claimed} of {all.length} are
+        held.
       </p>
       {error && (
         <aside role="alert" className={cx(note(), styles.message)}>

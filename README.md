@@ -73,7 +73,12 @@ Deployment Protection covers previews only.
 
 - **Sign-in:** the beta uses the same orcid.org client as local development, with
   `https://phyloregnum.vercel.app/api/auth/callback/orcid` among its redirect URIs.
-- **Email:** none yet, so the claim form is hidden. Administrators can still link old accounts.
+- **Email:** none yet, so the claim-by-link form is hidden. People can still claim an old account
+  whose address their ORCID record lists (public and verified), and administrators can link the
+  rest. `yarn workspace @ispn/migrate regnum:orcid-match <out.csv>` (with the Neon
+  `DATABASE_URL`) lists ORCID records that publicly list old accounts' addresses, for
+  administrators to check and link. The CSV holds private addresses: write it outside the
+  repository.
 
 At launch:
 

@@ -1,0 +1,1 @@
+ALTER TYPE "public"."legacy_claim_method" ADD VALUE 'orcid' BEFORE 'admin';

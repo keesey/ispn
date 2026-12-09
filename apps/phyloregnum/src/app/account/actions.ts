@@ -1,6 +1,7 @@
 "use server";
 
 import {
+  claimLegacyAccountByOrcid,
   CLAIM_LINK_LIFETIME_MS,
   db,
   LegacyClaimError,
@@ -12,6 +13,7 @@ import { notFound, redirect } from "next/navigation";
 import { auth, signInAvailable } from "@/auth";
 import type { LegacyError } from "@/lib/legacy-messages";
 import { mailAvailable, sendMail, siteOrigin } from "@/lib/mail";
+import { verifiedPublicEmails } from "@/lib/orcid";
 import { actor } from "@/lib/reviewer";
 
 async function requireSignedIn(returnTo: string) {
@@ -69,6 +71,29 @@ export async function redeemClaimAction(formData: FormData) {
     error = e.code;
   }
   if (error) redirect(`${page}?error=${error}`);
+  revalidatePath("/submit");
+  redirect("/account?claim=done#old-accounts");
+}
+
+/**
+ * Claims an old account whose address the signed-in person's ORCID record lists, public and
+ * verified (form field: account). The record is read again here, not taken from the form.
+ */
+export async function claimByOrcidAction(formData: FormData) {
+  const user = await requireSignedIn("/account");
+  const accountId = Number(formData.get("account"));
+  let error: LegacyError | undefined;
+  if (!Number.isInteger(accountId)) error = "no-such-account";
+  else {
+    try {
+      const emails = await verifiedPublicEmails(user.orcid);
+      await claimLegacyAccountByOrcid(db(), actor(user), accountId, emails);
+    } catch (e) {
+      if (!(e instanceof LegacyClaimError)) throw e;
+      error = e.code;
+    }
+  }
+  if (error) redirect(`/account?error=${error}#old-accounts`);
   revalidatePath("/submit");
   redirect("/account?claim=done#old-accounts");
 }

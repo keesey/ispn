@@ -14,6 +14,8 @@ export const LEGACY_ERRORS = {
   "already-claimed": "That account has already been claimed.",
   "held-by-someone-else": "That account belongs to someone else. Unlink it first, or move it.",
   "no-such-account": "No such account.",
+  "not-on-orcid-record":
+    "Your ORCID record doesn't list that account's address as public and verified (any more).",
   "not-orcid": "That isn't an ORCID iD (0000-0000-0000-0000).",
   "not-email": "That isn't an email address.",
 } as const satisfies Record<LegacyClaimErrorCode | "not-orcid" | "not-email", string>;

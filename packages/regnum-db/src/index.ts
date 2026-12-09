@@ -23,6 +23,8 @@ export {
 } from "./submissions.ts";
 export {
   CLAIM_LINK_LIFETIME_MS,
+  claimableByEmails,
+  claimLegacyAccountByOrcid,
   legacyAccountsOf,
   LegacyClaimError,
   legacySubmitterId,

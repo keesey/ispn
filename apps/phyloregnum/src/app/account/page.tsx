@@ -1,4 +1,4 @@
-import { db, legacyAccountsOf } from "@ispn/regnum-db";
+import { claimableByEmails, db, legacyAccountsOf } from "@ispn/regnum-db";
 import { css, cx } from "@ispn/ui/css";
 import { button, container, note } from "@ispn/ui/recipes";
 import type { Metadata } from "next";
@@ -8,8 +8,9 @@ import { auth, orcidUrl, signIn, signInAvailable, signOut, type Role } from "@/a
 import { formatDate } from "@/lib/dates";
 import { legacyErrorMessage } from "@/lib/legacy-messages";
 import { mailAvailable } from "@/lib/mail";
+import { verifiedPublicEmails } from "@/lib/orcid";
 import { actor, canReview } from "@/lib/reviewer";
-import { requestClaimAction } from "./actions";
+import { claimByOrcidAction, requestClaimAction } from "./actions";
 
 export const metadata: Metadata = {
   title: "Account",
@@ -42,6 +43,7 @@ const styles = {
   list: css({ paddingInlineStart: "5", listStyle: "disc" }),
   muted: css({ color: "text.muted" }),
   claim: css({ display: "flex", flexWrap: "wrap", gap: "2", alignItems: "end" }),
+  claimable: css({ "& > li + li": { marginTop: "2" } }),
   label: css({ display: "grid", gap: "1", fontSize: "sm", fontWeight: "600" }),
   input: css({
     width: "20rem",
@@ -107,7 +109,11 @@ export default async function AccountPage({ searchParams }: Props) {
   if (returnTo) redirect(returnTo);
 
   const { name, orcid, role } = session.user;
-  const oldAccounts = await legacyAccountsOf(db(), actor(session.user));
+  // Old accounts the person holds, and unclaimed ones whose address their ORCID record lists.
+  const [oldAccounts, claimable] = await Promise.all([
+    legacyAccountsOf(db(), actor(session.user)),
+    verifiedPublicEmails(orcid).then((emails) => claimableByEmails(db(), emails)),
+  ]);
   const error = legacyErrorMessage(query.error);
   return (
     <div className={cx(container(), styles.page)}>
@@ -168,10 +174,42 @@ export default async function AccountPage({ searchParams }: Props) {
             </ul>
           </>
         ) : (
-          <p>
-            If you had an account on the old RegNum, claim it to see and finish what you submitted
-            there.
-          </p>
+          !claimable.length && (
+            <p>
+              If you had an account on the old RegNum, claim it to see and finish what you submitted
+              there.
+            </p>
+          )
+        )}
+        {claimable.length > 0 && (
+          <>
+            <p>
+              Your ORCID record lists the email address of{" "}
+              {claimable.length === 1 ? "an old account" : "old accounts"}. Claim{" "}
+              {claimable.length === 1 ? "it" : "them"} to see and finish what you submitted there:
+            </p>
+            <ul className={styles.claimable}>
+              {claimable.map((a) => (
+                <li key={a.id}>
+                  <form action={claimByOrcidAction} className={styles.claim}>
+                    <input type="hidden" name="account" value={a.id} />
+                    <span>
+                      {a.email}
+                      {(a.given || a.family) && (
+                        <span className={styles.muted}>
+                          {" "}
+                          ({[a.given, a.family].filter(Boolean).join(" ")})
+                        </span>
+                      )}
+                    </span>
+                    <button type="submit" className={button()}>
+                      Claim
+                    </button>
+                  </form>
+                </li>
+              ))}
+            </ul>
+          </>
         )}
         {query.claim === "sent" && (
           <aside role="status" className={note()}>
@@ -207,12 +245,14 @@ export default async function AccountPage({ searchParams }: Props) {
               Send a link
             </button>
           </form>
-        ) : (
-          <p className={styles.muted}>
-            Claiming by email isn&rsquo;t available yet. Write to the RegNum administrators to have
-            your old account linked.
-          </p>
-        )}
+        ) : null}
+        <p className={styles.muted}>
+          {mailAvailable ? "Or add" : "To claim an old account, add"} its email address to{" "}
+          <a href={orcidUrl(orcid)}>your ORCID record</a>, verified and visible to everyone, then
+          reload this page.{" "}
+          {!mailAvailable &&
+            "If you no longer have that address, write to the RegNum administrators to have the account linked."}
+        </p>
       </section>
     </div>
   );
