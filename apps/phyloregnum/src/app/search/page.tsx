@@ -74,8 +74,8 @@ export default async function SearchPage({ searchParams }: Props) {
       {searchable && (
         <p className={styles.summary} role="status">
           {results.length === 0
-            ? `No registered names match “${query}”.`
-            : `${results.length} ${results.length === 1 ? "name matches" : "names match"} “${query}”.`}{" "}
+            ? `No results found for “${query}”.`
+            : `${results.length} ${results.length === 1 ? "result" : "results"} found for “${query}”.`}{" "}
           {results.length === 0 && (
             <>
               Browse <Link href="/names">all registered names</Link>.
