@@ -134,11 +134,19 @@ const SpecifierChange = SpeciesSpecifier.omit({ kind: true }).partial();
 const SpecimenChange = SpecimenSpecifier.partial({ role: true, links: true });
 const ApomorphyChange = ApomorphySpecifier.omit({ kind: true }).partial();
 
-/** A converted name's preexisting name: its authors (else the publication's) and publication. */
-/** The preexisting name's publication, and its authors if they differ; or only its authors. */
+/**
+ * The preexisting name's publication, and its authors if they differ; or only its authors; and
+ * its spelling where it differs from the converted name's.
+ */
 const PreexistingAddition = z.union([
-  z.object({ authors: z.array(PersonName).optional(), publication: Publication }),
-  z.object({ authors: z.array(PersonName) }),
+  z.object({
+    spelling: z.string().optional(),
+    authors: z.array(PersonName).optional(),
+    publication: Publication,
+  }),
+  z
+    .object({ spelling: z.string().optional(), authors: z.array(PersonName).optional() })
+    .refine((v) => v.spelling || v.authors, "Give a spelling, authors or a publication."),
 ]);
 
 const FILE = path.join(import.meta.dirname, "../data/regnum-corrections.yaml");
@@ -299,9 +307,11 @@ function add(registration: Registration, c: Addition): string | undefined {
         return "not a converted name";
       }
       const preexisting = registration.name.preexisting;
+      // The old database has no column for it, so it always has the converted name's spelling.
+      if (parsed.data.spelling) preexisting.spelling = parsed.data.spelling;
       if (!("publication" in parsed.data)) {
-        // Only its authors, where the old database has them wrong.
-        preexisting.authors = parsed.data.authors;
+        // Only its spelling or authors, where the old database has them wrong.
+        if (parsed.data.authors) preexisting.authors = parsed.data.authors;
         return undefined;
       }
       if (normal(preexisting.publication.title)) return "the old database now has a publication";

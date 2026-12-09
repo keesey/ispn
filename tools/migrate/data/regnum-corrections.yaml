@@ -18,7 +18,8 @@
 #            preexisting: a converted name's preexisting name, { authors, publication }, the
 #              authors defaulting to the publication's. Skipped, and reported, if the record
 #              has a preexisting publication. With { authors } only, corrects the authors of
-#              the preexisting name the record has.
+#              the preexisting name the record has. A spelling, { spelling }, alone or with the
+#              others, where it differs from the converted name's (the old database has none).
 #            apomorphyStatement: the protologue's statement of the apomorphies supporting the
 #              clade, instead of a reference phylogeny (Art. 9.13). Skipped, and reported, if
 #              the record has one.
@@ -4693,6 +4694,33 @@
       pages: 12764–12769
       doi: 10.1073/pnas.1423041112
   note: Untitled in the old database.
+
+- number: 298 # Biota
+  column: preexisting_code
+  expect: ICZN
+  value: "None"
+  note: Its preexisting name was not governed by any rank-based code.
+
+- number: 299 # Pan-Biota
+  column: preexisting_code
+  expect: ICZN
+  value: "None"
+  note: Its preexisting name, Panbiota, was not governed by any rank-based code.
+
+- number: 299 # Pan-Biota
+  add: preexisting
+  value: { spelling: Panbiota }
+  note: The preexisting name's spelling, without the hyphen.
+
+- number: 272 # Pan-Testudines
+  add: preexisting
+  value: { spelling: Pantestudines }
+  note: The preexisting name's spelling, without the hyphen.
+
+- number: 404 # Pan-Aves
+  add: preexisting
+  value: { spelling: Panaves }
+  note: The preexisting name's spelling, without the hyphen.
 
 - number: 117 # Pentapetalae
   column: definition
