@@ -6,6 +6,7 @@ import type {
   PersonName,
   Publication,
 } from "@ispn/regnum-schema";
+import { abbreviate } from "./abbreviate";
 
 /**
  * The public records, from the RegNum database (packages/regnum-db). Pages use only these
@@ -79,6 +80,21 @@ export async function findRecord(number: number): Promise<RegNumRecord | undefin
 /** A record by its registration's id, for references between registrations. */
 export async function findRecordById(id: string): Promise<RegNumRecord | undefined> {
   return id ? (await loaded()).byId.get(id) : undefined;
+}
+
+/**
+ * The definition's abbreviated form (Note 9.4.1): as its authors wrote it for an ad hoc definition,
+ * otherwise from its type and specifiers, citing species by name alone.
+ */
+export async function abbreviatedDefinition(record: RegNumRecord): Promise<string | undefined> {
+  const { definition } = record.registration;
+  if (definition.type === "ad-hoc") return definition.abbreviated;
+  const { crownClade } = definition;
+  const crown = crownClade
+    ? ((await findRecordById(crownClade.id)) ??
+      (crownClade.number ? await findRecord(crownClade.number) : undefined))
+    : undefined;
+  return abbreviate(definition, crown?.name, { authorities: false }) ?? definition.abbreviated;
 }
 
 /** The initial letter a name is listed under: "A" for Acrodonta and Apo-Chiroptera. */
@@ -155,15 +171,21 @@ export function initials(given: string): string {
     .join(" ");
 }
 
-/** "J. A. Schulte, II" */
-export function personName(person: PersonName): string {
-  const name = person.given ? `${initials(person.given)} ${person.family}` : person.family;
+/** How people are named in citations. */
+export interface NameOptions {
+  /** Whether to give their initials, as the Code cites names; off for short citations. Default on. */
+  given?: boolean;
+}
+
+/** "J. A. Schulte, II", or "Schulte, II" without given names. */
+export function personName(person: PersonName, { given = true }: NameOptions = {}): string {
+  const name = given && person.given ? `${initials(person.given)} ${person.family}` : person.family;
   return person.suffix ? `${name}, ${person.suffix}` : name;
 }
 
 /** "J. A. Schulte, II, K. de Queiroz & O. Torres-Carvajal" */
-export function peopleNames(people: PersonName[] = []): string {
-  const names = people.map(personName);
+export function peopleNames(people: PersonName[] = [], options?: NameOptions): string {
+  const names = people.map((person) => personName(person, options));
   return names.length > 1 ? `${names.slice(0, -1).join(", ")} & ${names.at(-1)}` : (names[0] ?? "");
 }
 
@@ -181,23 +203,26 @@ export function yearOf(publication: Publication | undefined): string | undefined
  * "_Acrodonta_ W. Martin 1838 [J. A. Schulte, II, K. de Queiroz & O. Torres-Carvajal 2020],
  * converted clade name" (Art. 19.2).
  */
-export function nameString(record: { registration: NameRegistration }): string {
+export function nameString(
+  record: { registration: NameRegistration },
+  options?: NameOptions,
+): string {
   const { name, definitionalAuthors, publication } = record.registration;
   const words = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(" ");
   switch (name.type) {
     case "converted": {
       const preexisting = words(
-        peopleNames(name.preexisting.authors),
+        peopleNames(name.preexisting.authors, options),
         yearOf(name.preexisting.publication),
       );
-      const converting = words(peopleNames(definitionalAuthors), yearOf(publication));
+      const converting = words(peopleNames(definitionalAuthors, options), yearOf(publication));
       const bracketed = converting ? `[${converting}]` : "";
       return `${words(`_${name.spelling}_`, preexisting, bracketed)}, converted clade name.`;
     }
     case "replacement":
-      return `${words(`_${name.spelling}_`, peopleNames(name.nominalAuthors), yearOf(publication))}, replacement name.`;
+      return `${words(`_${name.spelling}_`, peopleNames(name.nominalAuthors, options), yearOf(publication))}, replacement name.`;
     case "new":
-      return `${words(`_${name.spelling}_`, peopleNames(definitionalAuthors), yearOf(publication))}, new clade name.`;
+      return `${words(`_${name.spelling}_`, peopleNames(definitionalAuthors, options), yearOf(publication))}, new clade name.`;
   }
 }
 

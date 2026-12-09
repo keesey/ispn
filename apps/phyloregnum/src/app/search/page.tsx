@@ -5,7 +5,13 @@ import Link from "next/link";
 import { Inline } from "@/components/Inline";
 import { SearchForm } from "@/components/SearchForm";
 import { UnpublishedBadge } from "@/components/UnpublishedBadge";
-import { definitionTypeLabel, isUnpublished, nameString, recordPath } from "@/lib/records";
+import {
+  abbreviatedDefinition,
+  definitionTypeLabel,
+  isUnpublished,
+  nameString,
+  recordPath,
+} from "@/lib/records";
 import { isSearchable, MIN_QUERY_LENGTH, search, type SearchResult } from "@/lib/search";
 
 type Param = string | string[] | undefined;
@@ -52,15 +58,13 @@ const styles = {
   meta: css({ color: "text.muted", fontSize: "sm" }),
 };
 
-/** The first sentence or so of a definition. */
-function excerpt(text: string, length = 220): string {
-  return text.length <= length ? text : `${text.slice(0, length).replace(/\s+\S*$/, "")} …`;
-}
-
 export default async function SearchPage({ searchParams }: Props) {
   const query = await queryOf(searchParams);
   const searchable = isSearchable(query);
   const results = searchable ? await search(query) : [];
+  const abbreviations = await Promise.all(
+    results.map(({ record }) => abbreviatedDefinition(record)),
+  );
 
   return (
     <div className={cx(container(), styles.page)}>
@@ -85,18 +89,18 @@ export default async function SearchPage({ searchParams }: Props) {
       )}
       {results.length > 0 && (
         <ol className={styles.results}>
-          {results.map(({ record, matched }) => (
+          {results.map(({ record, matched }, i) => (
             <li key={record.number} className={styles.result}>
               <Link href={recordPath(record)} className={styles.name}>
                 {record.name}
               </Link>
               {isUnpublished(record) && <UnpublishedBadge className={styles.unpublished} />}
               <p className={styles.nameString}>
-                <Inline text={nameString(record)} />
+                <Inline text={nameString(record, { given: false })} />
               </p>
-              {record.registration.definition.text && (
+              {abbreviations[i] && (
                 <p className={styles.definition}>
-                  <Inline text={excerpt(record.registration.definition.text)} />
+                  <Inline text={abbreviations[i]} />
                 </p>
               )}
               <p className={styles.meta}>

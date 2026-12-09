@@ -11,13 +11,12 @@ import { Inline } from "@/components/Inline";
 import { RecordSections } from "@/components/RecordSections";
 import { UnpublishedBadge } from "@/components/UnpublishedBadge";
 import { JsonLd } from "@/components/JsonLd";
-import { abbreviate } from "@/lib/abbreviate";
 import { formatDate } from "@/lib/dates";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { breadcrumbs, taxonName } from "@/lib/structuredData";
 import {
+  abbreviatedDefinition,
   findRecord,
-  findRecordById,
   initialOf,
   isUnpublished,
   listRecords,
@@ -129,21 +128,6 @@ function latestStatus(record: RegNumRecord): { status: RegistrationStatus; date?
   return last ? { status: last.to, date: last.at.slice(0, 10) } : { status, date: registeredOn };
 }
 
-/**
- * The definition's abbreviated form (Note 9.4.1): as its authors wrote it for an ad hoc definition,
- * otherwise from its type and specifiers, citing species by name alone.
- */
-async function abbreviated(record: RegNumRecord): Promise<string | undefined> {
-  const { definition } = record.registration;
-  if (definition.type === "ad-hoc") return definition.abbreviated;
-  const { crownClade } = definition;
-  const crown = crownClade
-    ? ((await findRecordById(crownClade.id)) ??
-      (crownClade.number ? await findRecord(crownClade.number) : undefined))
-    : undefined;
-  return abbreviate(definition, crown?.name, { authorities: false }) ?? definition.abbreviated;
-}
-
 /** The record's permanent address, e.g. https://www.phyloregnum.org/names/4. */
 function permanentLink(record: RegNumRecord): string {
   return `${sites.phyloregnum.origin}/names/${record.number}`;
@@ -162,7 +146,7 @@ export default async function RecordPage({ params }: Props) {
   const record = await resolve(params);
   const { definitionalAuthors } = record.registration;
   const status = latestStatus(record);
-  const abbreviation = await abbreviated(record);
+  const abbreviation = await abbreviatedDefinition(record);
 
   return (
     <article className={cx(container(), styles.page)}>
