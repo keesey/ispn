@@ -97,13 +97,55 @@ const WORK_TYPES = {
   other: "CreativeWork",
 } as const satisfies Record<Publication["type"], string>;
 
+/**
+ * ISBNs or ISSNs as schema.org wants them, one per value, without the form they're for:
+ * "2815-9233 (print), 2815-9241 (online)" becomes ["2815-9233", "2815-9241"].
+ */
+function standardNumbers(value: string | undefined): string | string[] | undefined {
+  const numbers = (value ?? "")
+    .split(",")
+    .map((n) => n.replace(/\(.*?\)/g, "").trim())
+    .filter(Boolean);
+  return numbers.length > 1 ? numbers : numbers[0];
+}
+
+/**
+ * The work a publication is part of: a chapter's book, with its ISBN, or an article's journal,
+ * with its ISSN. schema.org gives ISBNs to books and ISSNs to periodicals, not to their parts.
+ */
+function container(p: Publication): Pick<CreativeWorkLeaf, "isPartOf"> {
+  if (p.type === "chapter" && (p.bookTitle || p.isbn)) {
+    const isbn = standardNumbers(p.isbn);
+    return {
+      isPartOf: {
+        "@type": "Book",
+        ...(p.bookTitle ? { name: plainText(p.bookTitle) } : {}),
+        ...(isbn ? { isbn } : {}),
+      },
+    };
+  }
+  if (p.type === "article" && (p.journal || p.issn)) {
+    const issn = standardNumbers(p.issn);
+    return {
+      isPartOf: {
+        "@type": "Periodical",
+        ...(p.journal ? { name: plainText(p.journal) } : {}),
+        ...(issn ? { issn } : {}),
+      },
+    };
+  }
+  return p.bookTitle ? { isPartOf: { "@type": "Book", name: plainText(p.bookTitle) } } : {};
+}
+
 function creativeWork(p: Publication): CreativeWork {
+  const isbn = p.type === "book" ? standardNumbers(p.isbn) : undefined;
   return {
     "@type": WORK_TYPES[p.type],
     ...(p.title ? { name: plainText(p.title) } : {}),
     ...(p.authors.length ? { author: p.authors.map(person) } : {}),
     ...(p.date ? { datePublished: p.date } : {}),
-    ...(p.bookTitle ? { isPartOf: { "@type": "Book", name: plainText(p.bookTitle) } } : {}),
+    ...container(p),
+    ...(isbn ? { isbn } : {}),
     ...(p.doi
       ? { sameAs: `https://doi.org/${p.doi}` }
       : p.url && isWebUrl(p.url)
