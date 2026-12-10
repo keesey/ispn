@@ -17081,6 +17081,11 @@
   value: { doi: 10.1201/9780429446276-50 }
   fill: true
 
+- citation:
+    { title: _Hepaticae_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
+  value: { doi: 10.1201/9780429446276-51 }
+  fill: true
+
 - citation: { title: _Musci_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
   value: { doi: 10.1201/9780429446276-52 }
   fill: true
@@ -18047,10 +18052,6 @@
   value: { doi: 10.1201/9780429446276-235 }
   fill: true
 
-- citation: { title: Carnivora, date: "2005" }
-  value: { doi: 10.1201/9780429446276-235 }
-  fill: true
-
 - citation:
     { title: _Pan-Feliformia_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
   value: { doi: 10.1201/9780429446276-236 }
@@ -18273,10 +18274,6 @@
   value: { doi: 10.1201/9780429446276-277 }
   fill: true
 
-- citation: { title: Pterosauria, date: "1978" }
-  value: { doi: 10.1201/9780429446276-277 }
-  fill: true
-
 - citation:
     {
       title: _Pterodactyloidea_,
@@ -18298,10 +18295,6 @@
 
 - citation:
     { title: _Sauropodomorpha_, bookTitle: "Phylonyms: A Companion to the PhyloCode", date: "2020" }
-  value: { doi: 10.1201/9780429446276-281 }
-  fill: true
-
-- citation: { title: Sauropodomorpha, date: "2007" }
   value: { doi: 10.1201/9780429446276-281 }
   fill: true
 

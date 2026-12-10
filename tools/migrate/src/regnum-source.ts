@@ -113,6 +113,20 @@ export function italicizePhylonymsChapters(r: Registration): void {
   }
 }
 
+/** When _Phylonyms_ was published, and with it every name it established (Art. 5). */
+const PHYLONYMS_DATE = "2020-04-30";
+
+/**
+ * Dates every _Phylonyms_ chapter a record cites to the book's publication, with or without a
+ * DOI to date it by. After the corrections, which match these chapters by their year.
+ */
+export function datePhylonymsChapters(r: Registration): void {
+  for (const p of citationsOf(r)) {
+    if (p.type !== "chapter" || !/^Phylonyms\b/.test(p.bookTitle ?? "")) continue;
+    if (!p.date || PHYLONYMS_DATE.startsWith(p.date)) p.date = PHYLONYMS_DATE;
+  }
+}
+
 /** Who imported records from the snapshot, in place of a submitter's account. */
 const IMPORTER = "import:phyloregnum.org";
 
@@ -148,7 +162,10 @@ export function loadSource(dump = process.argv[2] ?? process.env.REGNUM_DUMP): S
       applied,
     );
     for (const skipped of applied.skipped) console.warn(`Correction skipped: ${skipped}`);
-    for (const { registration } of records) italicizePhylonymsChapters(registration);
+    for (const { registration } of records) {
+      italicizePhylonymsChapters(registration);
+      datePhylonymsChapters(registration);
+    }
     // Clade names are italic too: every name submitted to the old database, and others that
     // definitions cite.
     const clades = new Set([
@@ -197,6 +214,7 @@ export function loadSource(dump = process.argv[2] ?? process.env.REGNUM_DUMP): S
     const registration: Registration = { ...fromSnapshot(record), submitterId: IMPORTER };
     completePhylonymsChapter(registration);
     italicizePhylonymsChapters(registration);
+    datePhylonymsChapters(registration);
     return { registration };
   });
   const dated: Applied = { applied: 0, skipped: [] };
