@@ -253,9 +253,8 @@ export default async function AccountPage({ searchParams }: Props) {
           reload this page.{" "}
           {!mailAvailable && (
             <>
-              If you no longer have that address, write to the{" "}
-              <a href={`mailto:${SUPPORT_EMAIL}`}>RegNum administrators</a> to have the account
-              linked.
+              If you no longer have that address, write to the RegNum administrators (
+              <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>) to have the account linked.
             </>
           )}
         </p>
