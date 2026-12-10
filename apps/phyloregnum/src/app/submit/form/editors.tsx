@@ -134,7 +134,6 @@ export function AuthorEditor({
         label="Suffix"
         optional
         span={1}
-        placeholder="Jr."
         value={a.suffix}
         onChange={(suffix) => set({ suffix })}
       />
@@ -152,7 +151,7 @@ export function AuthorEditor({
         label="ORCID iD"
         optional
         span={3}
-        placeholder="0000-0000-0000-0000"
+        placeholder="XXXX-XXXX-XXXX-XXXX"
         value={a.orcid}
         onChange={(orcid) => set({ orcid })}
       />
@@ -328,7 +327,7 @@ export function PublicationEditor({
         label="Date"
         optional
         span={2}
-        placeholder="2020 or 2020-04-29"
+        placeholder="YYYY or YYYY-MM-DD"
         path="date"
         value={p.date}
         onChange={(date) => set({ date })}
@@ -338,7 +337,7 @@ export function PublicationEditor({
         label="Disambiguating letter"
         optional
         span={2}
-        placeholder="b"
+        placeholder="x"
         path="yearSuffix"
         value={p.yearSuffix}
         onChange={(yearSuffix) => set({ yearSuffix })}
@@ -393,7 +392,7 @@ export function PublicationEditor({
             label="ISSN"
             optional
             span={2}
-            placeholder="0000-0000"
+            placeholder="XXXX-XXXX"
             value={p.issn}
             onChange={(issn) => set({ issn })}
           />
@@ -474,7 +473,7 @@ export function PublicationEditor({
         label="DOI"
         optional
         span={3}
-        placeholder="10.1234/…"
+        placeholder="10.XXXX/YYYY"
         value={p.doi}
         onChange={(doi) => set({ doi })}
       />
@@ -570,7 +569,7 @@ function SpeciesNameFields({
         required
         italic
         span={3}
-        placeholder="Homo sapiens"
+        placeholder="Genus species"
         value={speciesShown(v.name)}
         onChange={(typed) => onChange({ name: speciesTyped(typed) })}
       />
@@ -578,7 +577,6 @@ function SpeciesNameFields({
         label="Author(s)"
         required
         span={2}
-        placeholder="Linnaeus"
         value={v.authors}
         onChange={(authors) => onChange({ authors })}
       />
@@ -586,7 +584,7 @@ function SpeciesNameFields({
         label="Year"
         required
         span={1}
-        placeholder="1758"
+        placeholder="YYYY"
         value={v.year}
         onChange={(year) => onChange({ year })}
       />
@@ -674,7 +672,7 @@ export function SpecifierEditor({
             label="Kind of type"
             optional
             span={3}
-            placeholder="Holotype"
+            hint="e.g., Holotype"
             value={s.typifies.typeKind}
             onChange={(typeKind) => onChange({ ...s, typifies: { ...s.typifies!, typeKind } })}
           />
@@ -682,7 +680,6 @@ export function SpecifierEditor({
             label="Collection and number"
             optional
             span={3}
-            placeholder="USNM 12345"
             value={s.collectionData}
             onChange={(collectionData) => onChange({ ...s, collectionData })}
           />
@@ -732,7 +729,6 @@ export function SpecifierEditor({
             label="Short name"
             optional
             span={6}
-            placeholder="Feathers"
             value={s.name}
             onChange={(name) => onChange({ ...s, name })}
           />
@@ -795,7 +791,7 @@ export function PhylogenyEditor({
         label="Figure or tree"
         optional
         span={2}
-        placeholder="Fig. 2"
+        placeholder="Fig. X"
         value={p.figure}
         onChange={(figure) => set({ figure })}
       />

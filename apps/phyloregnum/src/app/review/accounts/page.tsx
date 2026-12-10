@@ -152,7 +152,7 @@ export default async function OldAccountsPage({ searchParams }: Props) {
                     <input
                       name="orcid"
                       aria-label={`ORCID iD to link old account ${a.id} to`}
-                      placeholder="0000-0000-0000-0000"
+                      placeholder="XXXX-XXXX-XXXX-XXXX"
                       required
                       className={styles.input}
                     />
