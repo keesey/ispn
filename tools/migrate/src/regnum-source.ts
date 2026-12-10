@@ -15,6 +15,7 @@ import {
   addToRecords,
   citationsOf,
   correctCitations,
+  italicizeComments,
   correctColumns,
   loadCorrections,
   type Applied,
@@ -189,7 +190,14 @@ export function loadSource(dump = process.argv[2] ?? process.env.REGNUM_DUMP): S
         italicizeAsides(
           italicizeSpecies(
             text,
-            species.filter((name) => text.includes(name.replace(/_/g, "").split(" ")[0]!)),
+            // Those whose genus the text names, or that it names with the genus abbreviated:
+            // "C. eydeana".
+            species.filter((name) => {
+              const [genus = "", epithet = ""] = name.replace(/_/g, "").split(" ");
+              return (
+                text.includes(genus) || (!!epithet && text.includes(`${genus[0]}. ${epithet}`))
+              );
+            }),
           ),
         ),
         clades,
@@ -200,7 +208,19 @@ export function loadSource(dump = process.argv[2] ?? process.env.REGNUM_DUMP): S
       if (definition.qualifyingClause) {
         definition.qualifyingClause = italicize(definition.qualifyingClause);
       }
+      // The old database kept the authors' comments as plain text too.
+      if (registration.authorComments) {
+        registration.authorComments = italicize(registration.authorComments);
+      }
     }
+    const italics: Applied = { applied: 0, skipped: [] };
+    italicizeComments(
+      records.map(({ registration }) => registration),
+      corrections,
+      italics,
+    );
+    for (const skipped of italics.skipped) console.warn(`Correction skipped: ${skipped}`);
+    applied.applied += italics.applied;
     return {
       description: `the old database's dump (${tables.submissions.length} submissions, ${applied.applied} ${applied.applied === 1 ? "correction" : "corrections"})`,
       records,

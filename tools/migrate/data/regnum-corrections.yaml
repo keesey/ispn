@@ -61,6 +61,12 @@
 #   value:               fields to change, e.g. { figure: "3" }; a publication replaces the work;
 #                        null removes it (list removals last first, as the positions shift)
 #
+# or italicizes words in the converted record's comments that the importer can't tell are italic
+# (taxon names that aren't registered, provisional names, Latin words), after its own italics:
+#   number:     the registration number
+#   italicize:  the words, each italicized wherever it stands as a whole word outside italics;
+#               skipped, and reported, if one doesn't
+#
 # or corrects a cited work wherever any record cites it (protologue, preexisting name, reference
 # phylogeny), matched by DOI or else by title (ignoring case and a final period):
 #   citation:  { doi: … } or { title: … }, and optionally other fields a citation must have to be
@@ -1756,6 +1762,44 @@
   specifier: _Cornus kousa_
   value: { authors: Bürger ex Hance }
   note: '"C. kousa H. Bürger ex Hance 1872" (Du et al. 2024).'
+
+# Italics in the comments, as Du et al. (2024) set them.
+
+- number: 826 # Swida
+  italicize: [Thelycrania]
+
+- number: 827 # Kraniopsis
+  italicize: [Thelycrania]
+
+- number: 828 # Mesomora
+  italicize: [Bothrocaryum, Thelycrania]
+
+- number: 829 # Yinquania
+  italicize: [Oblongifoliae]
+
+- number: 830 # Involucratae
+  italicize: [Involucry]
+
+- number: 831 # Macrocarpium
+  italicize: [Afrocrania, Sinocornus]
+
+- number: 832 # Eurasiamacrocarpium
+  italicize: [Eurasiancherry, Prunus]
+
+- number: 833 # Arctocrania
+  italicize: [Chamaepericlymenum, chamae, periclymenum]
+
+- number: 834 # Bractipetaloides
+  italicize: [Bractishowy]
+
+- number: 836 # Benthamidia
+  italicize: [Benthamia, sensu]
+
+- number: 837 # Cynoxylon
+  italicize: [Apocarpea]
+
+- number: 838 # Syncarpea
+  italicize: [Dendrobenthamia, Benthamia, Cephalocrania]
 
 - citation:
     title: >-

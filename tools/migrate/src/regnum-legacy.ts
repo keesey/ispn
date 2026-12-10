@@ -580,7 +580,7 @@ function roleIn(definition: string, name: string): "internal" | "external" | und
 }
 
 /** Replaces only outside the parts already in italics (`_…_`). */
-function outsideItalics(text: string, replace: (plain: string) => string): string {
+export function outsideItalics(text: string, replace: (plain: string) => string): string {
   return text
     .split(/(_[^_]+_)/)
     .map((part, i) => (i % 2 ? part : replace(part)))
@@ -848,8 +848,9 @@ export function italicizeAsides(text: string): string {
 
 /**
  * Italicizes taxon names outside the existing italics: the clade names it is given (those
- * registered), and rank-based names recognized by their endings. A word with such an ending that
- * a year follows is an author, not a taxon: "Meneghini 1841", "Griffini, 1913".
+ * registered), and rank-based names recognized by their endings. A word with such an ending is an
+ * author, not a taxon, where a year follows it ("Meneghini 1841", "Griffini, 1913"), or "et al.",
+ * initials ("Cappellini, E."), or co-authors and a year ("Gasparini, Chiape and Fernández 1991").
  */
 export function italicizeClades(text: string, clades: Set<string>): string {
   return outsideItalics(text, (plain) =>
@@ -857,12 +858,16 @@ export function italicizeClades(text: string, clades: Set<string>): string {
       /(?<![\p{L}_-])\p{Lu}[\p{Ll}]+(?:-\p{Lu}[\p{Ll}]+)*(?![\p{L}_-])/gu,
       (word, offset: number, whole: string) =>
         clades.has(word) ||
-        (RANK_ENDINGS.test(word) && !/^,?\s+\d{4}\b/.test(whole.slice(offset + word.length)))
+        (RANK_ENDINGS.test(word) && !AUTHOR_AFTER.test(whole.slice(offset + word.length)))
           ? `_${word}_`
           : word,
     ),
   );
 }
+
+/** What follows an author's surname: see italicizeClades. */
+const AUTHOR_AFTER =
+  /^(?:,?\s+\d{4}\b|\s+et al\b|,\s+\p{Lu}\.|(?:,\s*\p{Lu}[\p{L}'-]+)*,?\s+(?:and|&)\s+\p{Lu}[\p{L}'-]+,?\s+\d{4}\b)/u;
 
 export interface Backfill {
   /** Species added, with where their authority came from. */

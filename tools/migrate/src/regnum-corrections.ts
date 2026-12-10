@@ -23,7 +23,7 @@ import {
   type Registration,
 } from "../../../packages/regnum-schema/src/model.ts";
 import type { Row } from "./regnum-dump.ts";
-import { italicizeSpecies, speciesName } from "./regnum-legacy.ts";
+import { italicizeSpecies, outsideItalics, speciesName } from "./regnum-legacy.ts";
 
 interface ColumnCorrection {
   number: number;
@@ -120,7 +120,19 @@ interface PublicationConfirmation {
   note: string;
 }
 
+/**
+ * Italicizes words in a record's comments that the importer can't tell are italic: names of taxa
+ * that aren't registered, provisional names, Latin and Greek words. Each is italicized wherever
+ * it stands as a whole word outside the existing italics; skipped, and reported, if it doesn't.
+ */
+interface CommentItalics {
+  number: number;
+  italicize: string[];
+  note?: string;
+}
+
 type Correction =
+  | CommentItalics
   | Unpublication
   | PublicationConfirmation
   | ColumnCorrection
@@ -512,6 +524,38 @@ export function citationsOf(r: Registration): Publication[] {
     found.push(r.cpnDecision);
   }
   return found.filter((p) => p !== undefined);
+}
+
+/** Applies the italics corrections to the records' comments, in place: after the importer's own. */
+export function italicizeComments(
+  registrations: Registration[],
+  corrections: Correction[],
+  result: Applied,
+) {
+  const byNumber = new Map(registrations.map((r) => [r.number?.value, r]));
+  for (const c of corrections) {
+    if (!("italicize" in c)) continue;
+    const registration = byNumber.get(c.number);
+    const where = `${c.number} comments`;
+    if (!registration?.authorComments) {
+      result.skipped.push(`${where}: ${registration ? "no comments" : "no such registration"}`);
+      continue;
+    }
+    let text = registration.authorComments;
+    const missing: string[] = [];
+    for (const word of c.italicize) {
+      const pattern = new RegExp(
+        `(?<![\\p{L}_-])${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}_-])`,
+        "gu",
+      );
+      const before = text;
+      text = outsideItalics(text, (plain) => plain.replace(pattern, `_${word}_`));
+      if (text === before) missing.push(word);
+    }
+    registration.authorComments = text;
+    if (missing.length) result.skipped.push(`${where}: no ${missing.join(", ")} outside italics`);
+    else result.applied++;
+  }
 }
 
 /** Applies the citation corrections to every record, in place. */
