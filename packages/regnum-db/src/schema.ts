@@ -3,6 +3,7 @@ import {
   DefinitionType,
   ExternalLink,
   PersonName,
+  PreexistingName,
   Publication,
   RankBasedCode,
   RegistrationStatus,
@@ -121,6 +122,10 @@ export const names = pgTable(
     // Converted names (Art. 9.15)
     preexistingSpelling: text("preexisting_spelling"),
     preexistingAuthors: jsonb("preexisting_authors").$type<z.infer<typeof PersonName>[]>(),
+    /** The parenthetical author, "(Spach)" in "Macrocarpium (Spach) Nakai" (ICNafp Art. 49.1). */
+    preexistingParenthetical: jsonb("preexisting_parenthetical").$type<
+      NonNullable<PreexistingName["parenthetical"]>
+    >(),
     preexistingPublicationId: uuid("preexisting_publication_id").references(() => publications.id),
     /** A rank-based code, or "none" for names no code governs. */
     preexistingCode: text("preexisting_code"),

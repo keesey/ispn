@@ -43,6 +43,13 @@
       "when": 1796884915247,
       "tag": "0005_drop_attachments",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796914997194,
+      "tag": "0006_preexisting_parenthetical",
+      "breakpoints": true
     }
   ]
 }

@@ -61,6 +61,12 @@ function tidy(c: SubmitterContent): SubmitterContent {
             preexisting: {
               ...name.preexisting,
               authors: name.preexisting.authors.filter((a) => !blank(a)),
+              ...(name.preexisting.parenthetical && {
+                parenthetical: {
+                  ...name.preexisting.parenthetical,
+                  authors: name.preexisting.parenthetical.authors.filter((a) => !blank(a)),
+                },
+              }),
               publication: withoutBlanks(name.preexisting.publication),
             },
           }

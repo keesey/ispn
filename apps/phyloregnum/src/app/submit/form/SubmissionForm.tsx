@@ -533,6 +533,59 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
                       }
                     />
                   )}
+                  <Checkbox
+                    label="Check this if the name is cited with a parenthetical author, as a botanical name at a new rank is: “Macrocarpium (Spach) Nakai”."
+                    checked={!!name.preexisting.parenthetical}
+                    onChange={(checked) =>
+                      setName({
+                        ...name,
+                        preexisting: {
+                          ...name.preexisting,
+                          parenthetical: checked ? { authors: [] } : undefined,
+                        },
+                      })
+                    }
+                  />
+                  {name.preexisting.parenthetical && (
+                    <>
+                      <PeopleEditor
+                        label="Parenthetical author(s)"
+                        required
+                        stacked
+                        path="name.preexisting.parenthetical"
+                        people={name.preexisting.parenthetical.authors}
+                        onChange={(authors) =>
+                          setName({
+                            ...name,
+                            preexisting: {
+                              ...name.preexisting,
+                              parenthetical: { ...name.preexisting.parenthetical, authors },
+                            },
+                          })
+                        }
+                      />
+                      <TextField
+                        label="Year"
+                        optional
+                        span={2}
+                        value={name.preexisting.parenthetical.year}
+                        onChange={(year) =>
+                          setName({
+                            ...name,
+                            preexisting: {
+                              ...name.preexisting,
+                              parenthetical: {
+                                authors: [],
+                                ...name.preexisting.parenthetical,
+                                year,
+                              },
+                            },
+                          })
+                        }
+                        hint="If the citation gives one: “(Endlicher 1839) Reichenbach 1841”."
+                      />
+                    </>
+                  )}
                 </div>
               </div>
             )}

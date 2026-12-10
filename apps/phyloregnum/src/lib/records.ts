@@ -202,7 +202,8 @@ export function yearOf(publication: Publication | undefined): string | undefined
  * A. R. Wyss 2020, new clade name"; a converted name with the preexisting name's authors and
  * year, then its definitional authors and the year of the converting work in brackets,
  * "_Acrodonta_ W. Martin 1838 [J. A. Schulte, II, K. de Queiroz & O. Torres-Carvajal 2020],
- * converted clade name" (Art. 19.2).
+ * converted clade name" (Art. 19.2), any parenthetical author first: "_Macrocarpium_ (Spach)
+ * Nakai 1909 […]".
  */
 export function nameString(
   record: { registration: NameRegistration },
@@ -212,7 +213,11 @@ export function nameString(
   const words = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(" ");
   switch (name.type) {
     case "converted": {
+      const { parenthetical } = name.preexisting;
+      const based =
+        parenthetical && words(peopleNames(parenthetical.authors, options), parenthetical.year);
       const preexisting = words(
+        based && `(${based})`,
         peopleNames(name.preexisting.authors, options),
         yearOf(name.preexisting.publication),
       );

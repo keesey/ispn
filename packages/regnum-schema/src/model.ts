@@ -329,6 +329,15 @@ export type ConservationStatus = z.infer<typeof ConservationStatus>;
 export const PreexistingName = z.object({
   spelling: z.string().describe("Usually the same as the converted name."),
   authors: z.array(PersonName).describe("Nominal authors (Art. 19.1)."),
+  parenthetical: z
+    .object({
+      authors: z.array(PersonName),
+      year: z.string().optional().describe("Where the citation gives one."),
+    })
+    .optional()
+    .describe(
+      'The author of the name it was based on, cited in parentheses before its own authors, as the botanical code cites a name at a new rank: "_Macrocarpium_ (Spach) Nakai 1909", "_Arctocrania_ (Endlicher 1839) Reichenbach 1841" (ICNafp Art. 49.1).',
+    ),
   publication: Publication.describe("Its original publication, including year (App. A)."),
   code: z
     .union([RankBasedCode, z.literal("none")])

@@ -104,6 +104,11 @@ function checkName(name: CladeName, definition: Definition): Issue[] {
         ),
       );
     }
+    if (p.parenthetical && !p.parenthetical.authors.length) {
+      issues.push(
+        required("name.preexisting.parenthetical", "the parenthetical author", "ICNafp Art. 49.1"),
+      );
+    }
     if (!p.publication.title || !p.publication.date) {
       issues.push(
         required(

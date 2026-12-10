@@ -180,6 +180,7 @@ async function insertName(tx: Tx, registrationId: string, n: CladeName) {
       ...base,
       preexistingSpelling: p.spelling,
       preexistingAuthors: p.authors,
+      preexistingParenthetical: p.parenthetical,
       preexistingPublicationId: await insertPublication(tx, p.publication),
       preexistingCode: p.code,
       preexistingLinks: p.links,
@@ -534,6 +535,7 @@ export async function loadRegistrations(db: Db, where?: SQL): Promise<Registrati
         preexisting: defined({
           spelling: name.preexistingSpelling ?? name.spelling,
           authors: name.preexistingAuthors ?? [],
+          parenthetical: orUndefined(name.preexistingParenthetical),
           publication: pub(name.preexistingPublicationId) ?? EMPTY_PUBLICATION,
           code: orUndefined(name.preexistingCode) as PreexistingName["code"],
           links: name.preexistingLinks ?? [],

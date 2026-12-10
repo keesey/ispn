@@ -173,6 +173,16 @@ export function RecordSections({ registration, review = false }: Props) {
         <section className={recordSection} aria-labelledby="preexisting">
           <h2 id="preexisting">Preexisting name</h2>
           <dl className={styles.fields}>
+            {preexisting.parenthetical && (
+              <>
+                <dt>Parenthetical author</dt>
+                <dd>
+                  {[peopleNames(preexisting.parenthetical.authors), preexisting.parenthetical.year]
+                    .filter(Boolean)
+                    .join(" ")}
+                </dd>
+              </>
+            )}
             {/* Only when it isn't simply the publication's authors, e.g. "Cuvier in Cuvier &
                 Valenciennes" (ICZN Art. 50.1.1). */}
             {peopleNames(preexisting.authors) !== peopleNames(preexisting.publication.authors) &&

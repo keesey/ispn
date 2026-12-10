@@ -83,6 +83,7 @@ function indexOf(record: RegNumRecord): Indexed {
     authors: text([
       nameString(record),
       peopleNames(definitionalAuthors),
+      peopleNames(preexisting?.parenthetical?.authors),
       peopleNames(preexisting?.authors),
       name.type === "replacement" ? peopleNames(name.nominalAuthors) : undefined,
     ]),
