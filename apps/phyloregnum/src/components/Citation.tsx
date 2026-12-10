@@ -9,7 +9,8 @@ const work = css({ fontStyle: "italic", "& em": { fontStyle: "normal" } });
 /**
  * A reference, formatted from its fields: "Schulte, J. S., K. de Queiroz & O. Torres-Carvajal
  * (2020). Acrodonta. Pp. 1169–1174 in Phylonyms … (K. de Queiroz, …, eds.). CRC Press, Boca
- * Raton, FL." A reference imported only as text (no authors, type "other") is shown as it is.
+ * Raton, FL." Then a book's ISBN ("ISBN 978-…") or a journal's ISSN ("ISSN 0001-3765"), then its
+ * DOI or URL. A reference imported only as text (no authors, type "other") is shown as it is.
  */
 export function Citation({ publication: p }: { publication: Publication }) {
   const link = p.doi ? (
@@ -81,6 +82,8 @@ export function Citation({ publication: p }: { publication: Publication }) {
       {!container && p.volume && ` Vol. ${p.volume}.`}
       {!container && pages && ` Pp. ${pages}.`}
       {place && ` ${place}.`}
+      {p.isbn && ` ISBN ${p.isbn}.`}
+      {p.issn && ` ISSN ${p.issn}.`}
       {link}
     </>
   );
