@@ -2,11 +2,11 @@ import type { ReactNode } from "react";
 import { css, cx } from "../styled-system/css";
 import { container } from "../styled-system/recipes";
 import { CladeMark } from "./Logo";
-import { hrefFrom, sites, type SiteKey } from "./sites";
+import { hrefFrom, sites, SUPPORT_EMAIL, type SiteKey } from "./sites";
 
 export interface SiteFooterProps {
   site: SiteKey;
-  /** Inline text after the copyright, separated by a bullet, e.g. RegNum's data license. */
+  /** Inline text after the copyright and support address, separated by a bullet, e.g. RegNum's data license. */
   children?: ReactNode;
 }
 
@@ -58,6 +58,7 @@ export function SiteFooter({ site, children }: SiteFooterProps) {
             <p className={styles.name}>{sites.phylonames.fullName}</p>
             <p>
               © {year} <abbr title="International Society for Phylogenetic Nomenclature">ISPN</abbr>
+              {" • "}Problems? Contact <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
               {children ? <> • {children}</> : null}
             </p>
           </div>

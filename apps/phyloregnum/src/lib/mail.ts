@@ -1,8 +1,10 @@
+import { SUPPORT_EMAIL } from "@ispn/ui";
 import { headers } from "next/headers";
 
 /**
  * Email from RegNum, through Resend (plan, section 4). Until RESEND_API_KEY and REGNUM_MAIL_FROM
- * are set, nothing is sent, and the features that need email aren't offered.
+ * are set, nothing is sent, and the features that need email aren't offered. Replies go to the
+ * support address: the sending address receives no mail.
  */
 export const mailAvailable = Boolean(process.env.RESEND_API_KEY && process.env.REGNUM_MAIL_FROM);
 
@@ -14,7 +16,11 @@ export async function sendMail(message: { to: string; subject: string; text: str
       Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ from: process.env.REGNUM_MAIL_FROM, ...message }),
+    body: JSON.stringify({
+      from: process.env.REGNUM_MAIL_FROM,
+      reply_to: SUPPORT_EMAIL,
+      ...message,
+    }),
   });
   if (!response.ok) {
     throw new Error(`Resend refused the message: ${response.status} ${await response.text()}`);

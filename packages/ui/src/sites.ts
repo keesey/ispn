@@ -42,6 +42,9 @@ export const sites: Record<SiteKey, Site> = {
   },
 };
 
+/** Where people write with problems, for both sites (forwarded through ImprovMX; plan, section 4). */
+export const SUPPORT_EMAIL = "support@phylonames.org";
+
 export interface NavItem {
   key: NavKey;
   label: string;

@@ -1,5 +1,6 @@
 import { css, cx } from "../styled-system/css";
 import { container } from "../styled-system/recipes";
+import { SUPPORT_EMAIL } from "./sites";
 
 const styles = {
   page: css({ paddingBlock: { base: "16", md: "24" } }),
@@ -17,6 +18,10 @@ export function NotFound() {
       <h1 className={styles.title}>Incertae Sedis</h1>
       <p className={styles.message}>
         The page you requested cannot be found. Please try the <a href="/">Home Page</a>.
+      </p>
+      <p className={styles.message}>
+        If you believe you have reached this page in error, please contact{" "}
+        <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
       </p>
     </div>
   );

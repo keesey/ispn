@@ -11,6 +11,7 @@ export {
   navItemForPath,
   navs,
   sites,
+  SUPPORT_EMAIL,
   type NavItem,
   type NavKey,
   type Site,
