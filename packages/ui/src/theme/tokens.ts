@@ -107,6 +107,12 @@ export const semanticTokens = defineSemanticTokens({
       surface: { value: "#fff4c2" },
       border: { value: "#e0a800" },
     },
+    /** Approval, e.g. a name the CPN has conserved. The text is 7.1:1 on the surface; the border is decorative. */
+    success: {
+      DEFAULT: { value: "#1e5b2e" },
+      surface: { value: "#dcf5e1" },
+      border: { value: "#3fa25a" },
+    },
     /** An error, e.g. a field that isn't filled in correctly. 6.5:1 on the surface. */
     danger: {
       DEFAULT: { value: "#b3261e" },

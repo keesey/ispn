@@ -2,6 +2,7 @@ import type { Registration } from "@ispn/regnum-schema";
 import { css, cx } from "@ispn/ui/css";
 import { Citation } from "@/components/Citation";
 import { CodeName } from "@/components/CodeName";
+import { ConservationFields } from "@/components/Conservation";
 import { Inline } from "@/components/Inline";
 import { Provisions } from "@/components/Provisions";
 import { Phylogeny } from "@/components/ReferencePhylogeny";
@@ -69,7 +70,8 @@ type Props = {
 
 /**
  * A record's main sections, the same on its public page and its review page: Definition,
- * Published in, Preexisting name, Reference phylogenies, Diagnostic apomorphies, Comments.
+ * Conservation or Suppression, Published in, Preexisting name, Reference phylogenies, Diagnostic
+ * apomorphies, Comments.
  */
 export function RecordSections({ registration, review = false }: Props) {
   const { definition, publication, authorComments, status } = registration;
@@ -78,6 +80,7 @@ export function RecordSections({ registration, review = false }: Props) {
     registration.kind === "name" && registration.name.type === "converted"
       ? registration.name.preexisting
       : undefined;
+  const conservation = registration.kind === "name" ? registration.name.conservation : undefined;
   const none = <p className={styles.muted}>None.</p>;
 
   return (
@@ -126,8 +129,27 @@ export function RecordSections({ registration, review = false }: Props) {
               </dd>
             </>
           )}
+          {definition.extantMeaning && (
+            // For a crown-clade definition, if its authors specify it (Arts. 9.11, 9.12).
+            <>
+              <dt>What “extant” means</dt>
+              <dd>
+                <Inline text={definition.extantMeaning} />
+              </dd>
+            </>
+          )}
         </dl>
       </section>
+
+      {conservation && (
+        // Arts. 15.2–15.7, 22.7.
+        <section className={recordSection} aria-labelledby="conservation">
+          <h2 id="conservation">
+            {conservation.status === "conserved" ? "Conservation" : "Suppression"}
+          </h2>
+          <ConservationFields conservation={conservation} fieldsClassName={styles.fields} />
+        </section>
+      )}
 
       {(review || publication) && (
         <section className={recordSection} aria-labelledby="protologue">

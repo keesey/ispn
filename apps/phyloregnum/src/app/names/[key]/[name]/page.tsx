@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ConservationBadge } from "@/components/Conservation";
 import { CopyButton } from "@/components/CopyButton";
 import { Inline } from "@/components/Inline";
 import { RecordSections } from "@/components/RecordSections";
@@ -178,6 +179,9 @@ export default async function RecordPage({ params }: Props) {
         <div className={styles.heading}>
           <h1 className={styles.title}>{record.name}</h1>
           {isUnpublished(record) && <UnpublishedBadge />}
+          {record.registration.name.conservation && (
+            <ConservationBadge conservation={record.registration.name.conservation} />
+          )}
         </div>
         <p className={styles.nameString}>
           <Inline text={nameString(record)} />
