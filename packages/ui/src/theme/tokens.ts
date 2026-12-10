@@ -27,6 +27,8 @@ export const tokens = defineTokens({
       400: { value: "#9fb2bf" },
       /** 3.5:1 on white: the least for the edges of form controls (WCAG 1.4.11). */
       500: { value: "#7a8c99" },
+      /** 4.9:1 on white, 4.6:1 on mist.50: the lightest text that passes AA. */
+      600: { value: "#64737f" },
       700: { value: "#4f5f6b" },
       900: { value: "#1c2730" },
     },
@@ -74,6 +76,8 @@ export const semanticTokens = defineSemanticTokens({
     text: {
       DEFAULT: { value: "{colors.mist.900}" },
       muted: { value: "{colors.mist.700}" },
+      /** Placeholder hints in form fields: passes AA, but light enough not to read as an entry. */
+      placeholder: { value: "{colors.mist.600}" },
     },
     heading: { value: "{colors.logo.navy}" },
     link: {
