@@ -156,11 +156,12 @@ export function definitionTypeLabel(record: RegNumRecord): string {
 
 /**
  * Given names as initials, as names are cited: "James A." and "J.A." become "J. A.", and
- * "Jean-Claude" becomes "J.-C.". The records spell initials inconsistently.
+ * "Jean-Claude" and "Z.-Y." become "J.-C." and "Z.-Y.". The records spell initials
+ * inconsistently. A period before a hyphen stays inside its part, so "Z.-Y." isn't split.
  */
 export function initials(given: string): string {
   return given
-    .split(/[\s.]+/)
+    .split(/\s+|\.(?!-)/)
     .filter(Boolean)
     .map((part) =>
       part
