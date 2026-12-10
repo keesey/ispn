@@ -20,6 +20,7 @@ import {
   type Applied,
 } from "./regnum-corrections.ts";
 import { readDump, type Row } from "./regnum-dump.ts";
+import { datePublications, loadPublicationDates } from "./regnum-publication-dates.ts";
 import {
   toRegistration as fromLegacy,
   italicizeAsides,
@@ -141,6 +142,11 @@ export function loadSource(dump = process.argv[2] ?? process.env.REGNUM_DUMP): S
       corrections,
       applied,
     );
+    datePublications(
+      records.map(({ registration }) => registration),
+      loadPublicationDates(),
+      applied,
+    );
     for (const skipped of applied.skipped) console.warn(`Correction skipped: ${skipped}`);
     for (const { registration } of records) italicizePhylonymsChapters(registration);
     // Clade names are italic too: every name submitted to the old database, and others that
@@ -187,13 +193,21 @@ export function loadSource(dump = process.argv[2] ?? process.env.REGNUM_DUMP): S
   const snapshot: SnapshotFile = JSON.parse(
     readFileSync(path.join(ROOT, "apps/phyloregnum/data/snapshot.json"), "utf8"),
   );
+  const records = snapshot.records.map((record) => {
+    const registration: Registration = { ...fromSnapshot(record), submitterId: IMPORTER };
+    completePhylonymsChapter(registration);
+    italicizePhylonymsChapters(registration);
+    return { registration };
+  });
+  const dated: Applied = { applied: 0, skipped: [] };
+  datePublications(
+    records.map(({ registration }) => registration),
+    loadPublicationDates(),
+    dated,
+  );
+  for (const skipped of dated.skipped) console.warn(`Correction skipped: ${skipped}`);
   return {
     description: `the public snapshot (${snapshot.records.length} records)`,
-    records: snapshot.records.map((record) => {
-      const registration: Registration = { ...fromSnapshot(record), submitterId: IMPORTER };
-      completePhylonymsChapter(registration);
-      italicizePhylonymsChapters(registration);
-      return { registration };
-    }),
+    records,
   };
 }
