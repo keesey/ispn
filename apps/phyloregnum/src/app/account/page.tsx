@@ -1,4 +1,5 @@
 import { claimableByEmails, db, legacyAccountsOf } from "@ispn/regnum-db";
+import { SUPPORT_EMAIL } from "@ispn/ui";
 import { css, cx } from "@ispn/ui/css";
 import { button, container, note } from "@ispn/ui/recipes";
 import type { Metadata } from "next";
@@ -250,8 +251,13 @@ export default async function AccountPage({ searchParams }: Props) {
           {mailAvailable ? "Or add" : "To claim an old account, add"} its email address to{" "}
           <a href={orcidUrl(orcid)}>your ORCID record</a>, verified and visible to everyone, then
           reload this page.{" "}
-          {!mailAvailable &&
-            "If you no longer have that address, write to the RegNum administrators to have the account linked."}
+          {!mailAvailable && (
+            <>
+              If you no longer have that address, write to the{" "}
+              <a href={`mailto:${SUPPORT_EMAIL}`}>RegNum administrators</a> to have the account
+              linked.
+            </>
+          )}
         </p>
       </section>
     </div>
