@@ -250,13 +250,8 @@ export default async function AccountPage({ searchParams }: Props) {
         <p className={styles.muted}>
           {mailAvailable ? "Or add" : "To claim an old account, add"} its email address to{" "}
           <a href={orcidUrl(orcid)}>your ORCID record</a>, verified and visible to everyone, then
-          reload this page.{" "}
-          {!mailAvailable && (
-            <>
-              If you no longer have that address, write to the RegNum administrators (
-              <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>) to have the account linked.
-            </>
-          )}
+          reload this page. If you no longer have that address, write to the RegNum administrators (
+          <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>) to have the account linked.
         </p>
       </section>
     </div>
