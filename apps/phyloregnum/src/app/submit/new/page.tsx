@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+// Per request: otherwise a build without sign-in's credentials saves its "not found" as the page.
+export const dynamic = "force-dynamic";
+
 /** "Given Family" as a person's name parts: the last word as the surname. */
 function nameParts(name: string | null | undefined) {
   const words = (name ?? "").trim().split(/\s+/).filter(Boolean);
