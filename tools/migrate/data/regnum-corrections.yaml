@@ -194,6 +194,11 @@
   value: { name: Orobanche major }
   note: Misspelled.
 
+- number: 15 # Apo-Tracheophyta
+  specifier: apomorphy tracheids
+  value: { name: tracheids }
+  note: The apomorphy is tracheids; "apomorphy" was carried over from the definition's wording.
+
 - number: 218 # Annelida
   column: abbreviation
   expect: >-
