@@ -21,7 +21,7 @@ const styles = {
   }),
   inner: css({
     display: "flex",
-    flexWrap: "wrap",
+    flexWrap: { base: "wrap", lg: "nowrap" },
     alignItems: "flex-start",
     justifyContent: "space-between",
     gap: "6",
@@ -31,7 +31,9 @@ const styles = {
   org: css({
     display: "flex",
     gap: "3",
-    maxWidth: "md",
+    // On desktop, as wide as the links beside it allow (less the column gap).
+    maxWidth: { base: "md", lg: "none" },
+    flex: { lg: "1" },
     "& p": { margin: "0" },
   }),
   mark: css({ width: "8", flex: "none" }),
@@ -41,6 +43,7 @@ const styles = {
     flexWrap: "wrap",
     gap: "2",
     columnGap: "6",
+    flex: "none",
     margin: "0",
     padding: "0",
     listStyle: "none",
