@@ -205,6 +205,5 @@ export function toRegistration(r: SnapshotRecord): NameRegistration {
     ...(r.comments ? { authorComments: r.comments } : {}),
     annotations: [],
     submitterId: "",
-    attachments: [],
   };
 }

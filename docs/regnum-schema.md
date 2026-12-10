@@ -80,12 +80,12 @@ A definition has:
 **Specifiers** are species, specimens or apomorphies (Art. 11.1), each with the fields Appendix A
 requires. A specimen is either a type specimen or another specimen:
 
-| Kind                 | Required                                                                                  | Source                  |
-| -------------------- | ----------------------------------------------------------------------------------------- | ----------------------- |
-| Species              | name, author, year, governing code                                                        | Art. 11.3, App. A       |
-| Specimen: type       | the species name it typifies, that name's author, year and governing code                 | Art. 11.5, App. A       |
-| Specimen: not a type | repository, collection data, and a description or image or reference to a published image | Arts. 11.7–11.9, App. A |
-| Apomorphy            | description                                                                               | Art. 11.1, App. A       |
+| Kind                 | Required                                                                  | Source                   |
+| -------------------- | ------------------------------------------------------------------------- | ------------------------ |
+| Species              | name, author, year, governing code                                        | Art. 11.3, App. A        |
+| Specimen: type       | the species name it typifies, that name's author, year and governing code | Art. 11.5, App. A        |
+| Specimen: not a type | repository, collection data, description                                  | Arts. 11.7, 11.8, App. A |
+| Apomorphy            | description                                                               | Art. 11.1, App. A        |
 
 Each specifier is internal or external (apomorphies are always internal; Art. 11.2), may be marked
 extant or extinct for crown-clade definitions (Arts. 9.9, 9.11), and keeps links to the outside
@@ -114,13 +114,13 @@ Two corrections to how the old RegNum stores definitions:
 - **Annotations** are dated administrator notes, of the kinds the Code calls for: a corrected
   definition or spelling (Notes 8.3.1, 8.4.1, 8.5.1, 18.5.1), an error in the protologue, and
   conservation or suppression (Arts. 15.3, 22.7).
-- **Attachments**: images of specimens and apomorphies, which are public (with authorization for
-  copyrighted images; Art. 11.9), and an optional copy of the publication, which only the submitter
-  and reviewers can see.
 
 RegNum does not record what the Code requires of a protologue but Appendix A doesn't list: the
 clade's hypothesized composition (Art. 9.14) and the rationale for the choice of name (Recs. 10.1A,
-10.1B). They stay in the publication.
+10.1B). They stay in the publication. Appendix A lets a specimen that is not a type be described
+by "description or image or bibliographic reference to published image", but an image belongs in
+the publication (Art. 11.9), and the old RegNum kept only a description, so RegNum takes a
+description and keeps no images or uploaded files.
 
 ## Validation
 

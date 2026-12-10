@@ -1,6 +1,5 @@
 import {
   Annotation,
-  Attachment,
   DefinitionType,
   ExternalLink,
   PersonName,
@@ -46,7 +45,6 @@ export const specifierKind = pgEnum("specifier_kind", ["species", "specimen", "a
 export const specifierRole = pgEnum("specifier_role", ["internal", "external"]);
 export const publicationType = pgEnum("publication_type", values(Publication.shape.type));
 export const annotationKind = pgEnum("annotation_kind", values(Annotation.shape.kind));
-export const attachmentPurpose = pgEnum("attachment_purpose", values(Attachment.shape.purpose));
 export const conservationStatus = pgEnum("conservation_status", ["conserved", "suppressed"]);
 export const authorRole = pgEnum("author_role", ["definitional", "nominal"]);
 
@@ -206,14 +204,12 @@ export const specifiers = pgTable(
     typifiedCode: rankBasedCode("typified_code"),
     typifiedParenthetical: boolean("typified_parenthetical"),
     typeKind: text("type_kind"),
-    // Other specimens (Arts. 11.7–11.9)
+    // Other specimens (Arts. 11.7, 11.8)
     repository: text("repository"),
     collectionData: text("collection_data"),
-    publishedImageId: uuid("published_image_id").references(() => publications.id),
     justification: text("justification"),
     // Specimens and apomorphies
     description: text("description"),
-    imageAttachmentId: uuid("image_attachment_id"),
     // Apomorphies (Arts. 9.7, 11.1)
     apomorphyName: text("apomorphy_name"),
     requiredAspects: text("required_aspects"),
@@ -296,22 +292,6 @@ export const annotations = pgTable("annotations", {
   sourceId: uuid("source_id").references(() => publications.id),
   /** PRIVATE. */
   by: text("by").notNull(),
-  createdAt: created(),
-});
-
-/** Uploaded files: specimen and apomorphy images (public), and publication copies (private). */
-export const attachments = pgTable("attachments", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  registrationId: uuid("registration_id")
-    .notNull()
-    .references(() => registrations.id, { onDelete: "cascade" }),
-  purpose: attachmentPurpose("purpose").notNull(),
-  filename: text("filename").notNull(),
-  contentType: text("content_type").notNull(),
-  /** Where the file is kept in object storage. */
-  storageKey: text("storage_key").notNull(),
-  shareAuthorized: boolean("share_authorized"),
-  public: boolean("public").notNull(),
   createdAt: created(),
 });
 

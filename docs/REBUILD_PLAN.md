@@ -113,7 +113,6 @@ To confirm before signing up:
 Supporting services:
 
 - **Database:** managed PostgreSQL (Neon through the Vercel Marketplace), with point-in-time recovery.
-- **Files:** object storage for uploaded specifier images and publication copies.
 - **Email:** Resend sends RegNum's account and status notifications. ImprovMX (free plan: one domain, 25 aliases, 500 forwards a day) forwards support@phylonames.org to a personal inbox. All incoming mail, for both sites, goes through that one address; phyloregnum.org receives no mail.
   - Forwarding records, at the root of phylonames.org in Vercel DNS: MX `mx1.improvmx.com` (priority 10) and `mx2.improvmx.com` (priority 20), and TXT `v=spf1 include:spf.improvmx.com ~all`. Aliases and their destinations are kept in the ImprovMX dashboard, not in DNS.
   - Resend's records sit on the `send.` subdomain, so the two do not conflict.
@@ -193,13 +192,12 @@ Design:
 ### File uploads
 
 - The current app has a table for files attached to a submission's citations, meant for a PDF copy of the cited publication. Upload appears to be disabled: the upload form and the model's file handling are commented out, and FLMNH has open issues about it.
-- New RegNum: images for specimen and apomorphy specifiers. Appendix A allows an image in place of a description for a non-type specimen.
-- New RegNum: an optional copy of the publication, visible only to the submitter and reviewers, for checking that the published definition matches the registered one. Public records link to the publication by DOI and never serve the copy.
+- New RegNum: no uploads. Images of specifiers belong in the publication (Art. 11.9), and the old database never held any, so a non-type specimen is described in text. Public records link to the publication by DOI.
 
 ### Stack
 
 - Next.js for the web interface and the API routes.
-- PostgreSQL with a normalized schema: names, definitions, specifiers, citations, authors, attachments, status events, annotations.
+- PostgreSQL with a normalized schema: names, definitions, specifiers, citations, authors, status events, annotations.
 - Schema and validation defined once in `packages/regnum-schema` and used by the forms, the API, and the generated OpenAPI description.
 - Sign-in with ORCID, plus email links as a fallback. No passwords are stored.
 - An audit trail for every change to a registered record.

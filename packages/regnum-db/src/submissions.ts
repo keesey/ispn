@@ -82,7 +82,7 @@ export const MAX_DRAFTS = 50;
  * Saves a submitter's name registration. Without an id, it is a new draft; otherwise it replaces
  * the name, definition and authors of their draft or returned registration, keeping its status,
  * number and history. What the submitter doesn't control (status, number, annotations,
- * attachments, conservation) is never taken from `r`. Returns the registration's id.
+ * conservation) is never taken from `r`. Returns the registration's id.
  */
 export async function saveDraft(
   db: Db,
@@ -116,7 +116,6 @@ export async function saveDraft(
       registeredOn: undefined,
       submitterId,
       annotations: [],
-      attachments: [],
     });
   }
 
@@ -137,16 +136,11 @@ export async function saveDraft(
       .select({ id: t.referencePhylogenies.publicationId })
       .from(t.referencePhylogenies)
       .where(eq(t.referencePhylogenies.registrationId, id));
-    const images = await tx
-      .select({ id: t.specifiers.publishedImageId })
-      .from(t.specifiers)
-      .where(eq(t.specifiers.registrationId, id));
     const oldPublications = [
       current.publicationId,
       name?.preexisting,
       name?.replaced,
       ...phylogenies.map((p) => p.id),
-      ...images.map((p) => p.id),
     ].filter((p): p is string => !!p);
 
     await tx.delete(t.names).where(eq(t.names.registrationId, id));

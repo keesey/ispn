@@ -9,7 +9,6 @@ export function emptyRegistration(author: Partial<Author>): NameRegistration {
     history: [],
     submitterId: "",
     annotations: [],
-    attachments: [],
     name: { type: "new", spelling: "" },
     definitionalAuthors: [{ family: "", email: "", ...author }],
     definition: { type: "minimum-clade", text: "", specifiers: [], referencePhylogenies: [] },

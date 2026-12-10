@@ -108,7 +108,6 @@ async function save(input: unknown): Promise<SaveResult> {
         history: [],
         submitterId: submitter.id,
         annotations: [],
-        attachments: [],
       },
       submitter,
     );

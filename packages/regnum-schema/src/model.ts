@@ -190,17 +190,7 @@ export const SpecimenSpecifier = z.object({
     .string()
     .optional()
     .describe("Catalog number or other data to locate it. Required for a non-type (Art. 11.8)."),
-  description: z
-    .string()
-    .optional()
-    .describe(
-      "For a non-type, at least one of description, image, or published image (Art. 11.9).",
-    ),
-  imageAttachmentId: z
-    .string()
-    .optional()
-    .describe("An image; copyrighted images need authorization to share them (Art. 11.9)."),
-  publishedImage: Publication.optional(),
+  description: z.string().optional().describe("Required for a non-type (App. A)."),
   justification: z
     .string()
     .optional()
@@ -217,7 +207,6 @@ export const ApomorphySpecifier = z.object({
     .string()
     .optional()
     .describe("For a complex apomorphy, which aspects must be present (Rec. 9.7B, Art. 9.8)."),
-  imageAttachmentId: z.string().optional(),
 });
 
 /** Species, specimens and apomorphies (Art. 11.1). */
@@ -398,21 +387,6 @@ export const Annotation = z.object({
 });
 export type Annotation = z.infer<typeof Annotation>;
 
-export const Attachment = z.object({
-  id: z.string(),
-  purpose: z.enum(["specimen-image", "apomorphy-image", "publication-copy"]),
-  filename: z.string(),
-  contentType: z.string(),
-  shareAuthorized: z
-    .boolean()
-    .optional()
-    .describe("A copyrighted image needs written authorization to share it (Art. 11.9)."),
-  public: z
-    .boolean()
-    .describe("Specifier images are public; a copy of the publication is for reviewers only."),
-});
-export type Attachment = z.infer<typeof Attachment>;
-
 // ── Registrations ──────────────────────────────────────────────────────────────────────────
 
 /**
@@ -464,7 +438,6 @@ const registrationBase = {
   annotations: z.array(Annotation).describe('App. A: "Administrator\'s annotations".'),
   registeredOn: IsoDate.optional().describe('App. A: "Date of registration".'),
   submitterId: z.string().describe("PRIVATE."),
-  attachments: z.array(Attachment),
 };
 
 /** Establishes a name: new, converted, or a replacement name (Arts. 9.1, 9.2, 13.6). */

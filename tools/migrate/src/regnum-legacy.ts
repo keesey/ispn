@@ -1118,7 +1118,6 @@ export function toRegistration(row: Row, changes: Row[]): Converted {
       annotations: [],
       ...(approved ? { registeredOn: approved } : {}),
       submitterId: legacyUser(row.submitted_by),
-      attachments: [],
     },
   };
 }

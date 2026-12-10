@@ -150,18 +150,14 @@ function checkSpecifier(s: Specifier, i: number): Issue[] {
         need(s.typifies.year, "the publication year of the typified species name", "Art. 11.5");
         need(s.typifies.code, "the code governing the typified name", "App. A");
       } else {
-        // Any other specimen: where it is, and what it looks like (Arts. 11.8, 11.9).
+        // Any other specimen: where it is, and what it looks like (Art. 11.8, App. A).
         need(s.repository, "the institution or collection holding the specimen", "Art. 11.8");
         need(
           s.collectionData,
           "the collection number or other data identifying the specimen",
           "Art. 11.8",
         );
-        need(
-          s.description || s.imageAttachmentId || s.publishedImage,
-          "a description, an image, or a reference to a published image of the specimen",
-          "Art. 11.9",
-        );
+        need(s.description, "a description of the specimen", "App. A");
         if (!s.justification) {
           issues.push({
             severity: "warning",
@@ -337,11 +333,6 @@ function publicationsOf(r: Registration): [string, Publication][] {
   r.definition.referencePhylogenies.forEach((p, i) =>
     found.push([`definition.referencePhylogenies[${i}].publication`, p.publication]),
   );
-  r.definition.specifiers.forEach((s, i) => {
-    if (s.kind === "specimen") {
-      found.push([`definition.specifiers[${i}].publishedImage`, s.publishedImage]);
-    }
-  });
   r.annotations.forEach((a, i) => found.push([`annotations[${i}].source`, a.source]));
   return found.filter((entry): entry is [string, Publication] => !!entry[1]);
 }

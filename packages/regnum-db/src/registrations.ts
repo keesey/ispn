@@ -73,7 +73,6 @@ function specifierRow(registrationId: string, position: number, s: Specifier) {
         repository: s.repository,
         collectionData: s.collectionData,
         description: s.description,
-        imageAttachmentId: s.imageAttachmentId,
         justification: s.justification,
       };
     case "apomorphy":
@@ -82,7 +81,6 @@ function specifierRow(registrationId: string, position: number, s: Specifier) {
         apomorphyName: s.name,
         description: s.description,
         requiredAspects: s.requiredAspects,
-        imageAttachmentId: s.imageAttachmentId,
       };
   }
 }
@@ -302,7 +300,6 @@ function toSpecifier(row: typeof t.specifiers.$inferSelect): Specifier {
         repository: orUndefined(row.repository),
         collectionData: orUndefined(row.collectionData),
         description: orUndefined(row.description),
-        imageAttachmentId: orUndefined(row.imageAttachmentId),
         justification: orUndefined(row.justification),
       });
     case "apomorphy":
@@ -312,7 +309,6 @@ function toSpecifier(row: typeof t.specifiers.$inferSelect): Specifier {
         name: orUndefined(row.apomorphyName),
         description: row.description ?? "",
         requiredAspects: orUndefined(row.requiredAspects),
-        imageAttachmentId: orUndefined(row.imageAttachmentId),
       });
   }
 }
@@ -502,7 +498,6 @@ export async function loadRegistrations(db: Db, where?: SQL): Promise<Registrati
       ),
       registeredOn: orUndefined(reg.registeredOn),
       submitterId: reg.submitterId,
-      attachments: [],
     });
 
     if (reg.kind === "emendation") {
@@ -600,7 +595,6 @@ function publicView(r: NameRegistration & { number: RegistrationNumber }): Publi
     definitionalAuthors: r.definitionalAuthors.map(author),
     annotations: r.annotations.map((a) => ({ ...a, by: "" })),
     submitterId: "",
-    attachments: r.attachments.filter((a) => a.public),
     name:
       r.name.type === "replacement"
         ? { ...r.name, nominalAuthors: r.name.nominalAuthors.map(author) }
