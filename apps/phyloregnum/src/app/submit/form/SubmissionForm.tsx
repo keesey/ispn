@@ -32,7 +32,15 @@ import {
   SpecifierEditor,
   specifierTitle,
 } from "./editors";
-import { Checkbox, fieldStyles, ListEditor, RadioField, SelectField, TextField } from "./fields";
+import {
+  Checkbox,
+  fieldStyles,
+  ListEditor,
+  preventEnterSubmit,
+  RadioField,
+  SelectField,
+  TextField,
+} from "./fields";
 import { IssueProvider, IssueScope } from "./issues";
 
 /**
@@ -391,6 +399,7 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
     <form
       className={styles.layout}
       noValidate
+      onKeyDown={preventEnterSubmit}
       onSubmit={(e) => {
         e.preventDefault();
         save(false);

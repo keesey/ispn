@@ -1,7 +1,7 @@
 "use client";
 
 import { css, cx } from "@ispn/ui/css";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { withProvisions } from "@/components/Provisions";
 import { IssueScope, useIssueProps } from "./issues";
 
@@ -10,6 +10,16 @@ import { IssueScope, useIssueProps } from "./issues";
  * optional text field reports an empty value as undefined, so absent fields stay absent in the
  * registration (and dates and disambiguating letters, which have a format, aren't checked when empty).
  */
+
+/**
+ * For a form's onKeyDown. Enter in a text field would otherwise submit the whole form, which on a
+ * long form is more likely a slip than a request to save. Textareas, buttons and links keep it.
+ */
+export function preventEnterSubmit(e: KeyboardEvent<HTMLFormElement>) {
+  if (e.key === "Enter" && !e.nativeEvent.isComposing && e.target instanceof HTMLInputElement) {
+    e.preventDefault();
+  }
+}
 
 export const fieldStyles = {
   grid: css({

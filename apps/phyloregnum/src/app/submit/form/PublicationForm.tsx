@@ -6,7 +6,7 @@ import { button, note } from "@ispn/ui/recipes";
 import { useState, useTransition } from "react";
 import { savePublicationAction, type PublicationResult } from "../actions";
 import { emptyPublication, PublicationEditor } from "./editors";
-import { Checkbox, fieldStyles } from "./fields";
+import { Checkbox, fieldStyles, preventEnterSubmit } from "./fields";
 
 const styles = {
   form: css({ marginTop: "8", maxWidth: "3xl" }),
@@ -40,6 +40,7 @@ export function PublicationForm({ id, initial }: { id: string; initial?: Publica
     <form
       className={styles.form}
       noValidate
+      onKeyDown={preventEnterSubmit}
       onSubmit={(e) => {
         e.preventDefault();
         // aria-disabled rather than disabled, so the button keeps focus; it still does nothing.
