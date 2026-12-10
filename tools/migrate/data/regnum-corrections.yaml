@@ -17,9 +17,11 @@
 #              Skipped, and reported, if the record has the same reference (by DOI, or title).
 #            preexisting: a converted name's preexisting name, { authors, publication }, the
 #              authors defaulting to the publication's. Skipped, and reported, if the record
-#              has a preexisting publication. With { authors } only, corrects the authors of
-#              the preexisting name the record has. A spelling, { spelling }, alone or with the
-#              others, where it differs from the converted name's (the old database has none).
+#              has a preexisting publication. With { authors } or { pages } only, corrects the
+#              authors of the preexisting name the record has, or the page it is on. A
+#              spelling, { spelling }, alone or with the others, where it differs from the
+#              converted name's (the old database has none); likewise a parenthetical author,
+#              { parenthetical: { authors, year } }, the year where the citation gives one.
 #            apomorphyStatement: the protologue's statement of the apomorphies supporting the
 #              clade, instead of a reference phylogeny (Art. 9.13). Skipped, and reported, if
 #              the record has one.
@@ -730,136 +732,1030 @@
   status: published
   expect: returned
   on: 2026-12-09
-  publication: &du2023
+  publication: &du2024
     type: article
     authors:
       - { family: Du, given: Z.-Y. }
       - { family: Xiang, given: Q.-Y. J. }
-      - { family: Cheng, given: J. }
-      - { family: Zhou, given: W. }
-      - { family: Wang, given: Q.-F. }
-      - { family: Soltis, given: D. E. }
       - { family: Soltis, given: P. S. }
-    date: "2023"
+      - { family: Soltis, given: D. E. }
+    date: "2024"
     title: >-
-      An updated phylogeny, biogeography, and PhyloCode-based classification of Cornaceae based
-      on three sets of genomic data
-    journal: American Journal of Botany
-    volume: "110"
-    issue: "2"
-    pages: e16116
-    doi: 10.1002/ajb2.16116
+      Addition to “An updated phylogeny, biogeography, and _PhyloCode_-based classification of
+      _Cornaceae_ based on three sets of genomic data”
+    journal: Bulletin of Phylogenetic Nomenclature
+    volume: "1"
+    issue: "3"
+    pages: 83–92
+    doi: 10.11646/bpn.1.3.3
   note: >-
-    Published by Du et al. (2023) with the rest of that paper's names (767, 826–834, 836–838);
+    Published by Du et al. (2024) with the rest of that paper's names (767, 826–834, 836–838);
     the old database left it returned.
 
 - number: 826 # Swida
   status: published
   expect: returned
   on: 2026-12-09
-  publication: *du2023
+  publication: *du2024
   note: >-
-    Published by Du et al. (2023) with the rest of that paper's names (767, 826–834, 836–838);
+    Published by Du et al. (2024) with the rest of that paper's names (767, 826–834, 836–838);
     the old database left it returned.
 
 - number: 827 # Kraniopsis
   status: published
   expect: returned
   on: 2026-12-09
-  publication: *du2023
+  publication: *du2024
   note: >-
-    Published by Du et al. (2023) with the rest of that paper's names (767, 826–834, 836–838);
+    Published by Du et al. (2024) with the rest of that paper's names (767, 826–834, 836–838);
     the old database left it returned.
 
 - number: 828 # Mesomora
   status: published
   expect: returned
   on: 2026-12-09
-  publication: *du2023
+  publication: *du2024
   note: >-
-    Published by Du et al. (2023) with the rest of that paper's names (767, 826–834, 836–838);
+    Published by Du et al. (2024) with the rest of that paper's names (767, 826–834, 836–838);
     the old database left it returned.
 
 - number: 829 # Yinquania
   status: published
   expect: returned
   on: 2026-12-09
-  publication: *du2023
+  publication: *du2024
   note: >-
-    Published by Du et al. (2023) with the rest of that paper's names (767, 826–834, 836–838);
+    Published by Du et al. (2024) with the rest of that paper's names (767, 826–834, 836–838);
     the old database left it returned.
 
 - number: 830 # Involucratae
   status: published
   expect: returned
   on: 2026-12-09
-  publication: *du2023
+  publication: *du2024
   note: >-
-    Published by Du et al. (2023) with the rest of that paper's names (767, 826–834, 836–838);
+    Published by Du et al. (2024) with the rest of that paper's names (767, 826–834, 836–838);
     the old database left it returned.
 
 - number: 831 # Macrocarpium
   status: published
   expect: returned
   on: 2026-12-09
-  publication: *du2023
+  publication: *du2024
   note: >-
-    Published by Du et al. (2023) with the rest of that paper's names (767, 826–834, 836–838);
+    Published by Du et al. (2024) with the rest of that paper's names (767, 826–834, 836–838);
     the old database left it returned.
 
 - number: 832 # Eurasiamacrocarpium
   status: published
   expect: returned
   on: 2026-12-09
-  publication: *du2023
+  publication: *du2024
   note: >-
-    Published by Du et al. (2023) with the rest of that paper's names (767, 826–834, 836–838);
+    Published by Du et al. (2024) with the rest of that paper's names (767, 826–834, 836–838);
     the old database left it returned.
 
 - number: 833 # Arctocrania
   status: published
   expect: returned
   on: 2026-12-09
-  publication: *du2023
+  publication: *du2024
   note: >-
-    Published by Du et al. (2023) with the rest of that paper's names (767, 826–834, 836–838);
+    Published by Du et al. (2024) with the rest of that paper's names (767, 826–834, 836–838);
     the old database left it returned.
 
 - number: 834 # Bractipetaloides
   status: published
   expect: returned
   on: 2026-12-09
-  publication: *du2023
+  publication: *du2024
   note: >-
-    Published by Du et al. (2023) with the rest of that paper's names (767, 826–834, 836–838);
+    Published by Du et al. (2024) with the rest of that paper's names (767, 826–834, 836–838);
     the old database left it returned.
 
 - number: 836 # Benthamidia
   status: published
   expect: returned
   on: 2026-12-09
-  publication: *du2023
+  publication: *du2024
   note: >-
-    Published by Du et al. (2023) with the rest of that paper's names (767, 826–834, 836–838);
+    Published by Du et al. (2024) with the rest of that paper's names (767, 826–834, 836–838);
     the old database left it returned.
 
 - number: 837 # Cynoxylon
   status: published
   expect: returned
   on: 2026-12-09
-  publication: *du2023
+  publication: *du2024
   note: >-
-    Published by Du et al. (2023) with the rest of that paper's names (767, 826–834, 836–838);
+    Published by Du et al. (2024) with the rest of that paper's names (767, 826–834, 836–838);
     the old database left it returned.
 
 - number: 838 # Syncarpea
   status: published
   expect: returned
   on: 2026-12-09
-  publication: *du2023
+  publication: *du2024
   note: >-
-    Published by Du et al. (2023) with the rest of that paper's names (767, 826–834, 836–838);
+    Published by Du et al. (2024) with the rest of that paper's names (767, 826–834, 836–838);
     the old database left it returned.
+
+# Du et al. (2024), checked against the paper (2026-12-10).
+
+- number: 767 # Cornus
+  column: authors
+  expect: |
+    ---
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Zhi
+        middle_name: Yuan
+        last_name: Du
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Qiu
+        middle_name: Yun
+        last_name: Xiang
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Pamela
+        middle_name: S.
+        last_name: Soltis
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Douglas
+        middle_name: E.
+        last_name: Soltis
+      permitted: false
+  value: |
+    ---
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Zhi-Yuan
+        middle_name: ''
+        last_name: Du
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Qiu-Yun
+        middle_name: Jenny
+        last_name: Xiang
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Pamela
+        middle_name: S.
+        last_name: Soltis
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Douglas
+        middle_name: E.
+        last_name: Soltis
+      permitted: false
+  note: >-
+    Zhi-Yuan Du and Qiu-Yun Jenny Xiang, as in the byline of Du et al. (2024); the old form
+    split their given names into first and middle names ("Zhi", "Yuan").
+
+- number: 826 # Swida
+  column: authors
+  expect: |
+    ---
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Zhi
+        middle_name: Yuan
+        last_name: Du
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Qiu
+        middle_name: Yun
+        last_name: Xiang
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Douglas
+        middle_name: E.
+        last_name: Soltis
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Pamela
+        middle_name: S.
+        last_name: Soltis
+      permitted: false
+  value: |
+    ---
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Zhi-Yuan
+        middle_name: ''
+        last_name: Du
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Qiu-Yun
+        middle_name: Jenny
+        last_name: Xiang
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Pamela
+        middle_name: S.
+        last_name: Soltis
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Douglas
+        middle_name: E.
+        last_name: Soltis
+      permitted: false
+  note: >-
+    Zhi-Yuan Du, Qiu-Yun Jenny Xiang, and P. S. Soltis before D. E. Soltis, as in the byline of
+    Du et al. (2024); the old form split the given names into first and middle names ("Zhi",
+    "Yuan").
+
+- number: 827 # Kraniopsis
+  column: authors
+  expect: |
+    ---
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: 'Zhi '
+        middle_name: Yuan
+        last_name: Du
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Qiu
+        middle_name: Yun
+        last_name: Xiang
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Douglas
+        middle_name: E.
+        last_name: Soltis
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Pamela
+        middle_name: S.
+        last_name: Soltis
+      permitted: false
+  value: |
+    ---
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Zhi-Yuan
+        middle_name: ''
+        last_name: Du
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Qiu-Yun
+        middle_name: Jenny
+        last_name: Xiang
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Pamela
+        middle_name: S.
+        last_name: Soltis
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Douglas
+        middle_name: E.
+        last_name: Soltis
+      permitted: false
+  note: >-
+    Zhi-Yuan Du, Qiu-Yun Jenny Xiang, and P. S. Soltis before D. E. Soltis, as in the byline of
+    Du et al. (2024); the old form split the given names into first and middle names ("Zhi",
+    "Yuan").
+
+- number: 828 # Mesomora
+  column: authors
+  expect: |
+    ---
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Zhi
+        middle_name: Yuan
+        last_name: Du
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Qiu
+        middle_name: Yun
+        last_name: Xiang
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Douglas
+        middle_name: E.
+        last_name: Soltis
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Pamela
+        middle_name: S.
+        last_name: Soltis
+      permitted: false
+  value: |
+    ---
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Zhi-Yuan
+        middle_name: ''
+        last_name: Du
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Qiu-Yun
+        middle_name: Jenny
+        last_name: Xiang
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Pamela
+        middle_name: S.
+        last_name: Soltis
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Douglas
+        middle_name: E.
+        last_name: Soltis
+      permitted: false
+  note: >-
+    Zhi-Yuan Du, Qiu-Yun Jenny Xiang, and P. S. Soltis before D. E. Soltis, as in the byline of
+    Du et al. (2024); the old form split the given names into first and middle names ("Zhi",
+    "Yuan").
+
+- number: 829 # Yinquania
+  column: authors
+  expect: |
+    ---
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Zhi
+        middle_name: Yuan
+        last_name: Du
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Qiu
+        middle_name: Yun
+        last_name: Xiang
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Douglas
+        middle_name: E.
+        last_name: Soltis
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Pamela
+        middle_name: S.
+        last_name: Soltis
+      permitted: false
+  value: |
+    ---
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Zhi-Yuan
+        middle_name: ''
+        last_name: Du
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Qiu-Yun
+        middle_name: Jenny
+        last_name: Xiang
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Pamela
+        middle_name: S.
+        last_name: Soltis
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Douglas
+        middle_name: E.
+        last_name: Soltis
+      permitted: false
+  note: >-
+    Zhi-Yuan Du, Qiu-Yun Jenny Xiang, and P. S. Soltis before D. E. Soltis, as in the byline of
+    Du et al. (2024); the old form split the given names into first and middle names ("Zhi",
+    "Yuan").
+
+- number: 830 # Involucratae
+  column: authors
+  expect: |
+    ---
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Zhi
+        middle_name: Yuan
+        last_name: Du
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Qiu
+        middle_name: Yun
+        last_name: Xiang
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Douglas
+        middle_name: E.
+        last_name: Soltis
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Pamela
+        middle_name: S.
+        last_name: Soltis
+      permitted: false
+  value: |
+    ---
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Zhi-Yuan
+        middle_name: ''
+        last_name: Du
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Qiu-Yun
+        middle_name: Jenny
+        last_name: Xiang
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Pamela
+        middle_name: S.
+        last_name: Soltis
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Douglas
+        middle_name: E.
+        last_name: Soltis
+      permitted: false
+  note: >-
+    Zhi-Yuan Du, Qiu-Yun Jenny Xiang, and P. S. Soltis before D. E. Soltis, as in the byline of
+    Du et al. (2024); the old form split the given names into first and middle names ("Zhi",
+    "Yuan").
+
+- number: 831 # Macrocarpium
+  column: authors
+  expect: |
+    ---
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Zhi
+        middle_name: Yuan
+        last_name: Du
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Qiu
+        middle_name: Yun
+        last_name: Xiang
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Douglas
+        middle_name: E.
+        last_name: Soltis
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Pamela
+        middle_name: S.
+        last_name: Soltis
+      permitted: false
+  value: |
+    ---
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Zhi-Yuan
+        middle_name: ''
+        last_name: Du
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Qiu-Yun
+        middle_name: Jenny
+        last_name: Xiang
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Pamela
+        middle_name: S.
+        last_name: Soltis
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Douglas
+        middle_name: E.
+        last_name: Soltis
+      permitted: false
+  note: >-
+    Zhi-Yuan Du, Qiu-Yun Jenny Xiang, and P. S. Soltis before D. E. Soltis, as in the byline of
+    Du et al. (2024); the old form split the given names into first and middle names ("Zhi",
+    "Yuan").
+
+- number: 832 # Eurasiamacrocarpium
+  column: authors
+  expect: |
+    ---
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Zhi
+        middle_name: Yuan
+        last_name: Du
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Qiu
+        middle_name: Yun
+        last_name: Xiang
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Douglas
+        middle_name: E.
+        last_name: Soltis
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Pamela
+        middle_name: S.
+        last_name: Soltis
+      permitted: false
+  value: |
+    ---
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Zhi-Yuan
+        middle_name: ''
+        last_name: Du
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Qiu-Yun
+        middle_name: Jenny
+        last_name: Xiang
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Pamela
+        middle_name: S.
+        last_name: Soltis
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Douglas
+        middle_name: E.
+        last_name: Soltis
+      permitted: false
+  note: >-
+    Zhi-Yuan Du, Qiu-Yun Jenny Xiang, and P. S. Soltis before D. E. Soltis, as in the byline of
+    Du et al. (2024); the old form split the given names into first and middle names ("Zhi",
+    "Yuan").
+
+- number: 833 # Arctocrania
+  column: authors
+  expect: |
+    ---
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Zhi
+        middle_name: Yuan
+        last_name: Du
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Qiu
+        middle_name: Yun
+        last_name: Xiang
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Pamela
+        middle_name: S.
+        last_name: Soltis
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Douglas
+        middle_name: E.
+        last_name: Soltis
+      permitted: false
+  value: |
+    ---
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Zhi-Yuan
+        middle_name: ''
+        last_name: Du
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Qiu-Yun
+        middle_name: Jenny
+        last_name: Xiang
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Pamela
+        middle_name: S.
+        last_name: Soltis
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Douglas
+        middle_name: E.
+        last_name: Soltis
+      permitted: false
+  note: >-
+    Zhi-Yuan Du and Qiu-Yun Jenny Xiang, as in the byline of Du et al. (2024); the old form
+    split their given names into first and middle names ("Zhi", "Yuan").
+
+- number: 834 # Bractipetaloides
+  column: authors
+  expect: |
+    ---
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Zhi
+        middle_name: Yuan
+        last_name: Du
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Qiu
+        middle_name: Yun
+        last_name: Xiang
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Douglas
+        middle_name: E.
+        last_name: Soltis
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Pamela
+        middle_name: S.
+        last_name: Soltis
+      permitted: false
+  value: |
+    ---
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Zhi-Yuan
+        middle_name: ''
+        last_name: Du
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Qiu-Yun
+        middle_name: Jenny
+        last_name: Xiang
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Pamela
+        middle_name: S.
+        last_name: Soltis
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Douglas
+        middle_name: E.
+        last_name: Soltis
+      permitted: false
+  note: >-
+    Zhi-Yuan Du, Qiu-Yun Jenny Xiang, and P. S. Soltis before D. E. Soltis, as in the byline of
+    Du et al. (2024); the old form split the given names into first and middle names ("Zhi",
+    "Yuan").
+
+- number: 836 # Benthamidia
+  column: authors
+  expect: |
+    ---
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Zhi
+        middle_name: Yuan
+        last_name: Du
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Qiu
+        middle_name: Yun
+        last_name: Xiang
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Pamela
+        middle_name: S.
+        last_name: Soltis
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Douglas
+        middle_name: E.
+        last_name: Soltis
+      permitted: false
+  value: |
+    ---
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Zhi-Yuan
+        middle_name: ''
+        last_name: Du
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Qiu-Yun
+        middle_name: Jenny
+        last_name: Xiang
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Pamela
+        middle_name: S.
+        last_name: Soltis
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Douglas
+        middle_name: E.
+        last_name: Soltis
+      permitted: false
+  note: >-
+    Zhi-Yuan Du and Qiu-Yun Jenny Xiang, as in the byline of Du et al. (2024); the old form
+    split their given names into first and middle names ("Zhi", "Yuan").
+
+- number: 837 # Cynoxylon
+  column: authors
+  expect: |
+    ---
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Zhi
+        middle_name: Yuan
+        last_name: Du
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Qiu
+        middle_name: Yun
+        last_name: Xiang
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Douglas
+        middle_name: E.
+        last_name: Soltis
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Pamela
+        middle_name: S.
+        last_name: Soltis
+      permitted: false
+  value: |
+    ---
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Zhi-Yuan
+        middle_name: ''
+        last_name: Du
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Qiu-Yun
+        middle_name: Jenny
+        last_name: Xiang
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Pamela
+        middle_name: S.
+        last_name: Soltis
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Douglas
+        middle_name: E.
+        last_name: Soltis
+      permitted: false
+  note: >-
+    Zhi-Yuan Du, Qiu-Yun Jenny Xiang, and P. S. Soltis before D. E. Soltis, as in the byline of
+    Du et al. (2024); the old form split the given names into first and middle names ("Zhi",
+    "Yuan").
+
+- number: 838 # Syncarpea
+  column: authors
+  expect: |
+    ---
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Zhi
+        middle_name: Yuan
+        last_name: Du
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Qiu
+        middle_name: Yun
+        last_name: Xiang
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Douglas
+        middle_name: E.
+        last_name: Soltis
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Pamela
+        middle_name: S.
+        last_name: Soltis
+      permitted: false
+  value: |
+    ---
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Zhi-Yuan
+        middle_name: ''
+        last_name: Du
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Qiu-Yun
+        middle_name: Jenny
+        last_name: Xiang
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Pamela
+        middle_name: S.
+        last_name: Soltis
+      permitted: false
+    - !ruby/object:ActionController::Parameters
+      parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+        first_name: Douglas
+        middle_name: E.
+        last_name: Soltis
+      permitted: false
+  note: >-
+    Zhi-Yuan Du, Qiu-Yun Jenny Xiang, and P. S. Soltis before D. E. Soltis, as in the byline of
+    Du et al. (2024); the old form split the given names into first and middle names ("Zhi",
+    "Yuan").
+
+- number: 826 # Swida
+  add: preexisting
+  value:
+    authors:
+      - { family: von Berchtold, given: F. }
+      - { family: Opiz, given: P. M. }
+  note: '"Opiz." with a stray period in the old database.'
+
+- citation: { title: "Oekonomisch-technische Flora Boh- mens, Band 1, Teil 2" }
+  value:
+    authors:
+      - { family: von Berchtold, given: F. }
+      - { family: Opiz, given: P. M. }
+    title: Oekonomisch-technische Flora Böhmens, Band 1, Teil 2
+  note: >-
+    "Opiz." with a stray period, and "Böhmens" split across a line break, in the old database
+    (as in Du et al. 2024).
+
+- number: 833 # Arctocrania
+  add: preexisting
+  value:
+    authors:
+      - { family: Reichenbach, given: H. G. L. }
+  note: '"H. G.L." in the old database.'
+
+- citation:
+    title: >-
+      Deutsche Botaniker, Erster Band. Das Herbarienbuch: Erklärung des natürlichen
+      Pflanzensystems, systematische Aufzählung, Synonymik und Register der bis jetzt bekannten
+      Pflanzengattungen
+  value:
+    authors:
+      - { family: Reichenbach, given: H. G. L. }
+  note: '"H. G.L." in the old database.'
+
+- number: 831 # Macrocarpium
+  add: preexisting
+  value: { pages: "38" }
+  note: >-
+    "Macrocarpium (Spach) Nakai 1909 (23): 38" (Du et al. 2024). The old database has page 41,
+    where Nakai published Syncarpea (838).
+
+- number: 830 # Involucratae
+  column: definition
+  expect: >-
+    The phylogenetic definition of Involucry[P] is the smallest crown clade containing Cornus mas
+    Linnaeus 1753, C. canadensis Linnaeus 1753, and C. florida Linnaeus 1753.
+  value: >-
+    The phylogenetic definition of Involucratae is the smallest crown clade containing Cornus mas
+    Linnaeus 1753, C. canadensis Linnaeus 1753, and C. florida Linnaeus 1753.
+  note: >-
+    Named for "Involucry", Du et al.'s (2023) name for the clade, which Du et al. (2024) replaced
+    with Involucratae.
+
+- number: 832 # Eurasiamacrocarpium
+  column: definition
+  expect: >-
+    The phylogenetic definition of Eurasiancherry is the smallest crown clade containing Cornus
+    eydeana Q. Y. Xiang & Y. M. Shui 2003, C. chinensis W. Wangerin 1908, Cornus mas C. Linnaeus
+    1753, and Cornus officinalis P. Siebold & J. G. Zuccarini 1839.
+  value: >-
+    The phylogenetic definition of Eurasiamacrocarpium is the smallest crown clade containing
+    Cornus eydeana Q. Y. Xiang & Y. M. Shui 2003, C. chinensis W. Wangerin 1908, Cornus mas C.
+    Linnaeus 1753, and Cornus officinalis P. Siebold & J. G. Zuccarini 1839.
+  note: >-
+    Named for "Eurasiancherry", Du et al.'s (2023) name for the clade, which Du et al. (2024)
+    revised to Eurasiamacrocarpium.
+
+- number: 832 # Eurasiamacrocarpium
+  referencePhylogeny: 1
+  expect: { figure: "9" }
+  value: { figure: "1" }
+  note: '"Figure 1 in Du et al. (2023)" (Du et al. 2024), as for the rest of its names.'
+
+- number: 833 # Arctocrania
+  add: preexisting
+  value:
+    parenthetical:
+      authors:
+        - { family: Endlicher, given: S. L. }
+      year: "1839"
+  note: '"Arctocrania (Endlicher 1839) Reichenbach 1841: 143" (Du et al. 2024).'
+
+- number: 831 # Macrocarpium
+  add: preexisting
+  value:
+    parenthetical:
+      authors:
+        - { family: Spach, given: Édouard }
+  note: '"Macrocarpium (Spach) Nakai 1909 (23): 38" (Du et al. 2024). Spach as in 836.'
+
+- number: 837 # Cynoxylon
+  add: preexisting
+  value:
+    parenthetical:
+      authors:
+        - { family: Rafinesque }
+  note: '"Cynoxylon (Rafinesque) Rafinesque 1838: 59" (Du et al. 2024).'
+
+- number: 836 # Benthamidia
+  column: definition
+  expect: >-
+    The phylogenetic definition of Benthamidia is the smallest crown clade containing Cornus
+    nuttallii J. J. Audubon 1838, Cornus disciflora Mociño & Sessé 1830, Cornus florida Linnaeus
+    1753, and Cornus kousa H. Bürger 1872.
+  value: >-
+    The phylogenetic definition of Benthamidia is the smallest crown clade containing Cornus
+    nuttallii J. J. Audubon 1838, Cornus disciflora Mociño & Sessé 1830, Cornus florida Linnaeus
+    1753, and Cornus kousa H. Bürger ex Hance 1872.
+  note: '"C. kousa H. Bürger ex Hance 1872" (Du et al. 2024).'
+
+- number: 836 # Benthamidia
+  specifier: _Cornus kousa_
+  value: { authors: Bürger ex Hance }
+  note: '"C. kousa H. Bürger ex Hance 1872" (Du et al. 2024).'
+
+- number: 838 # Syncarpea
+  column: definition
+  expect: >-
+    The phylogenetic definition of Syncarpea is the smallest crown clade containing Cornus capitata
+    N. Wallich 1820 and Cornus kousa H. Bürger 1872.
+  value: >-
+    The phylogenetic definition of Syncarpea is the smallest crown clade containing Cornus capitata
+    N. Wallich 1820 and Cornus kousa H. Bürger ex Hance 1872.
+  note: '"C. kousa H. Bürger ex Hance 1872" (Du et al. 2024).'
+
+- number: 838 # Syncarpea
+  specifier: _Cornus kousa_
+  value: { authors: Bürger ex Hance }
+  note: '"C. kousa H. Bürger ex Hance 1872" (Du et al. 2024).'
 
 - citation:
     title: >-

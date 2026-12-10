@@ -15,6 +15,7 @@ import { z } from "zod";
 import {
   ApomorphySpecifier,
   PersonName,
+  PreexistingName,
   Publication,
   ReferencePhylogeny,
   SpeciesSpecifier,
@@ -136,18 +137,28 @@ const SpecimenChange = SpecimenSpecifier.partial({ role: true, links: true });
 const ApomorphyChange = ApomorphySpecifier.omit({ kind: true }).partial();
 
 /**
- * The preexisting name's publication, and its authors if they differ; or only its authors; and
- * its spelling where it differs from the converted name's.
+ * The preexisting name's publication, and its authors if they differ; or only its authors, its
+ * parenthetical author, or the page it is on in the publication the record has; and its spelling
+ * where it differs from the converted name's.
  */
 const PreexistingAddition = z.union([
   z.object({
     spelling: z.string().optional(),
     authors: z.array(PersonName).optional(),
+    parenthetical: PreexistingName.shape.parenthetical,
     publication: Publication,
   }),
   z
-    .object({ spelling: z.string().optional(), authors: z.array(PersonName).optional() })
-    .refine((v) => v.spelling || v.authors, "Give a spelling, authors or a publication."),
+    .object({
+      spelling: z.string().optional(),
+      authors: z.array(PersonName).optional(),
+      parenthetical: PreexistingName.shape.parenthetical,
+      pages: z.string().optional(),
+    })
+    .refine(
+      (v) => v.spelling || v.authors || v.parenthetical || v.pages,
+      "Give a spelling, authors, a parenthetical author, pages or a publication.",
+    ),
 ]);
 
 const FILE = path.join(import.meta.dirname, "../data/regnum-corrections.yaml");
@@ -310,9 +321,16 @@ function add(registration: Registration, c: Addition): string | undefined {
       const preexisting = registration.name.preexisting;
       // The old database has no column for it, so it always has the converted name's spelling.
       if (parsed.data.spelling) preexisting.spelling = parsed.data.spelling;
+      // The old database has no column for it either.
+      if (parsed.data.parenthetical) preexisting.parenthetical = parsed.data.parenthetical;
       if (!("publication" in parsed.data)) {
-        // Only its spelling or authors, where the old database has them wrong.
+        // Only its spelling, authors, parenthetical author or page, where the old database has
+        // them wrong or lacks them.
         if (parsed.data.authors) preexisting.authors = parsed.data.authors;
+        if (parsed.data.pages) {
+          // A copy: other records may share the publication, and cite other pages of it.
+          preexisting.publication = { ...preexisting.publication, pages: parsed.data.pages };
+        }
         return undefined;
       }
       if (normal(preexisting.publication.title)) return "the old database now has a publication";
