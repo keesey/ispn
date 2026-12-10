@@ -22,16 +22,18 @@ export const recordSection = css({
   },
 });
 
+// Quoted from the protologue: the definition, and the authors' comments.
+const quote = {
+  margin: "0",
+  paddingInlineStart: "5",
+  borderInlineStart: "3px solid {colors.brand}",
+  fontFamily: "serif",
+  lineHeight: "1.5",
+  "& p": { margin: "0" },
+} as const;
+
 const styles = {
-  definition: css({
-    margin: "0",
-    paddingInlineStart: "5",
-    borderInlineStart: "3px solid {colors.brand}",
-    fontFamily: "serif",
-    fontSize: "xl",
-    lineHeight: "1.5",
-    "& p": { margin: "0" },
-  }),
+  definition: css(quote, { fontSize: "xl" }),
   clause: css({ marginTop: "4" }),
   // Like the field labels below, so it reads as a label, not as part of the quoted text.
   clauseLabel: css({
@@ -53,8 +55,9 @@ const styles = {
     "& dt": { color: "text.muted", fontSize: "sm", fontWeight: "600", paddingTop: "0.5" },
     "& dd": { margin: "0" },
   }),
-  // A blank line between paragraphs.
-  comments: css({ "& p": { margin: "0" }, "& p + p": { marginTop: "1lh" } }),
+  // Smaller than the definition, as comments run to several paragraphs, with a blank line
+  // between them.
+  comments: css(quote, { fontSize: "lg", "& p + p": { marginTop: "1lh" } }),
   list: css({ margin: "0", paddingInlineStart: "5", "& li + li": { marginTop: "3" } }),
   muted: css({ color: "text.muted", fontSize: "sm" }),
 };
@@ -252,13 +255,13 @@ export function RecordSections({ registration, review = false }: Props) {
         <section className={recordSection} aria-labelledby="comments">
           <h2 id="comments">Comments</h2>
           {/* In paragraphs, separated by blank lines. */}
-          <div className={styles.comments}>
+          <blockquote className={styles.comments}>
             {authorComments.split(/\n\s*\n/).map((paragraph, i) => (
               <p key={i}>
                 <Inline text={paragraph} />
               </p>
             ))}
-          </div>
+          </blockquote>
         </section>
       )}
     </>
