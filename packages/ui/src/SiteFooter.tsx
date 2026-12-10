@@ -6,7 +6,7 @@ import { hrefFrom, sites, SUPPORT_EMAIL, type SiteKey } from "./sites";
 
 export interface SiteFooterProps {
   site: SiteKey;
-  /** Inline text after the copyright and support address, separated by a bullet, e.g. RegNum's data license. */
+  /** Inline text between the copyright and the support address, separated by bullets, e.g. RegNum's data license. */
   children?: ReactNode;
 }
 
@@ -58,8 +58,8 @@ export function SiteFooter({ site, children }: SiteFooterProps) {
             <p className={styles.name}>{sites.phylonames.fullName}</p>
             <p>
               © {year} <abbr title="International Society for Phylogenetic Nomenclature">ISPN</abbr>
-              {" • "}Problems? Contact <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
               {children ? <> • {children}</> : null}
+              {" • "}Problems? Contact <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
             </p>
           </div>
         </div>
