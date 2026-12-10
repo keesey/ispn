@@ -455,12 +455,15 @@ _RegNum's practice, pending guidance._
 Seven published maximum-clade definitions of turtle names name no external species, only that
 the clade is extinct: 445, 448, 456, 459, 460, 490 and 498. RegNum records "extinct" as their
 qualifying clause and accepts it in place of external specifiers. The Code gives no abbreviation
-for this, so RegNum shows none for these records. Two minimum-clade definitions, 446 and 450,
-have the same clause; their abbreviations leave it out.
+for this, so RegNum abbreviates them as a maximum-clade definition with "extant" as the external
+specifier: "max ∇ (A ~ extant)". Two minimum-clade definitions, 446 and 450, have the same
+clause; RegNum abbreviates it in the form of Art. 11.12, Ex. 1: "min ∇ (A & B) | ~ (extant)".
+Directly-specified-ancestor and apomorphy-based definitions with the clause take the same form,
+e.g. "∇ apo M [A] | ~ (extant)".
 
-**Question.** How should such a definition be abbreviated? One possibility is "max ∇ (A) |
-extinct". Is a maximum-clade definition with no external specifiers, bounded only by excluding
-extant taxa, a maximum-clade definition at all (Art. 9.6)?
+**Question.** Should the Code give abbreviations for these, and should they be these? Is a
+maximum-clade definition with no external specifiers, bounded only by excluding extant taxa, a
+maximum-clade definition at all (Art. 9.6)?
 
 ## Note for the Council: Lantaneae names published while still awaiting review
 

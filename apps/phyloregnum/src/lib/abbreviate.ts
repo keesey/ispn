@@ -8,7 +8,10 @@ import type { Definition, Specifier } from "@ispn/regnum-schema";
  * A qualifying clause excluding species follows in the form of Art. 11.12, Ex. 1 (Note 11.12.1):
  * "min ∇ (A & B) | ~ (Y ∨ Z)"; other qualifying clauses aren't abbreviated. Excluded species in a
  * definition whose specifiers are normally internal follow the rest, as in a maximum-clade
- * definition: "min ∇ (A & B ~ Z)".
+ * definition: "min ∇ (A & B ~ Z)". A maximum-clade definition whose qualifying clause is "extinct"
+ * cites "extant" as an external specifier: "max ∇ (A ~ extant)", or "max ∇ (A ~ Z & extant)";
+ * minimum-clade, directly-specified-ancestor and apomorphy-based definitions exclude "extant" in
+ * the form of Art. 11.12, Ex. 1: "min ∇ (A & B) | ~ (extant)", "∇ apo M [A] | ~ (extant)".
  *
  * Specifiers are cited as in published protologues and on the record pages: a species name with
  * its authority, "_Apteryx australis_ Shaw 1813", in parentheses when it is not the original
@@ -55,8 +58,13 @@ export function abbreviate(
         return all(ab) && but !== undefined ? `min ∇ (${ab}${but})` : undefined;
       case "directly-specified-ancestor":
         return all(a) && but !== undefined ? `min ∇ (${a}${but})` : undefined;
-      case "maximum-clade":
-        return all(a, z) ? `max ∇ (${a} ~ ${z})` : undefined;
+      case "maximum-clade": {
+        // "Extinct" excludes every extant organism, cited as an external specifier (RegNum's
+        // convention; the Code gives none): "max ∇ (A ~ extant)".
+        if (!isExtinctClause(d)) return all(a, z) ? `max ∇ (${a} ~ ${z})` : undefined;
+        const outside = external.length ? z && `${z} & extant` : "extant";
+        return all(a, outside) ? `max ∇ (${a} ~ ${outside})` : undefined;
+      }
       case "apomorphy-based":
         return all(m, a) && but !== undefined ? `∇ apo ${m} [${a}${but}]` : undefined;
       case "minimum-crown-clade":
@@ -78,9 +86,25 @@ export function abbreviate(
         return undefined;
     }
   })();
+  // "Extinct", as the clause excluding species (RegNum's convention; the Code gives none):
+  // "min ∇ (A & B) | ~ (extant)". Maximum clades cite it as a specifier instead, and crown and
+  // total clades can't be extinct.
+  if (form && EXCLUDES_EXTANT.has(d.type) && isExtinctClause(d)) return `${form} | ~ (extant)`;
   if (!form || !excluded.length) return form;
   const clause = cite(excluded, 1, " ∨ ");
   return clause && `${form} | ~ (${clause})`;
+}
+
+/** Definition types whose "extinct" clause is abbreviated "| ~ (extant)". */
+const EXCLUDES_EXTANT = new Set<Definition["type"]>([
+  "minimum-clade",
+  "directly-specified-ancestor",
+  "apomorphy-based",
+]);
+
+/** Whether the qualifying clause is just "extinct", excluding every extant organism. */
+function isExtinctClause(d: Definition): boolean {
+  return /^extinct\.?$/i.test(d.qualifyingClause?.trim() ?? "");
 }
 
 /**

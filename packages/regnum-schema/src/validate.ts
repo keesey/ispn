@@ -204,6 +204,7 @@ function checkDefinition(d: Definition): Issue[] {
   const external = d.specifiers.filter((s) => s.role === "external");
   const apomorphies = d.specifiers.filter((s) => s.kind === "apomorphy");
   const organisms = internal.filter((s) => s.kind !== "apomorphy");
+  const extinct = /^extinct\.?$/i.test(d.qualifyingClause?.trim() ?? "");
 
   switch (d.type) {
     case "minimum-clade":
@@ -241,9 +242,10 @@ function checkDefinition(d: Definition): Issue[] {
         });
       } else if (
         !internal.length ||
-        // "Extinct" as the qualifying clause excludes every extant organism, in place of a named
-        // external specifier: "the largest extinct clade containing A" (e.g. Meiolaniformes, 445).
-        (!external.length && !/^extinct\.?$/i.test(d.qualifyingClause?.trim() ?? ""))
+        // "Extinct" as the qualifying clause of a maximum-clade definition excludes every extant
+        // organism, in place of a named external specifier: "the largest extinct clade containing
+        // A" (e.g. Meiolaniformes, 445). Crown and total clades can't be extinct.
+        (!external.length && !(d.type === "maximum-clade" && extinct))
       ) {
         error(
           "definition.specifiers",
@@ -278,6 +280,15 @@ function checkDefinition(d: Definition): Issue[] {
         );
       }
       break;
+  }
+
+  // A crown clade has extant members by definition, and a total clade contains a crown clade.
+  if (extinct && (d.type.includes("crown") || d.type.includes("total"))) {
+    error(
+      "definition.qualifyingClause",
+      "A crown or total clade includes extant organisms, so it cannot be extinct.",
+      "Arts. 9.9, 9.10",
+    );
   }
 
   if (d.type.includes("crown") && d.type !== "crown-based-total-clade") {
