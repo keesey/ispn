@@ -22229,12 +22229,10 @@
     title: Yinquania Z. Y. Zhu—a new genus of Cornaceae from China
     authors:
       - { family: Zhu, given: Zheng-yin }
-    journal: Bulletin of Botanical Research
+    journal: Bulletin of Botanical Research (Harbin)
     issue: "4"
     pages: 121–128
-    place: null
   note: >-
     From the article (Bulletin of Botanical Research 4(4): 121–128, October 1984): the full title,
     printed in capitals, without italics; the author as in the byline (Zhu Zheng-yin); the
-    journal's name, which the old database cut off ("Bulletin of Botanical Research (Harbin");
-    and the issue. The old database also gave the place "Beijing & St. Louis", not the journal's.
+    journal's closing parenthesis, which the old database cut off; and the issue.
