@@ -1,4 +1,10 @@
-import { db, loadPublicRegistrations, type PublicRegistration } from "@ispn/regnum-db";
+import {
+  db,
+  loadPublicEmendations,
+  loadPublicRegistrations,
+  type PublicEmendation,
+  type PublicRegistration,
+} from "@ispn/regnum-db";
 import type {
   Definition,
   DefinitionType,
@@ -23,6 +29,8 @@ export interface RegNumRecord {
   /** The clade name, e.g. "Acrodonta". */
   name: string;
   registration: PublicRegistration;
+  /** Its definition's public emendations, by registration number (Arts. 15.8–15.14). */
+  emendations: PublicEmendation[];
 }
 
 const TTL = 60_000;
@@ -37,11 +45,16 @@ interface Loaded {
 let cache: { at: number; loaded: Promise<Loaded> } | undefined;
 
 async function load(): Promise<Loaded> {
-  const records = (await loadPublicRegistrations(db()))
+  const [registrations, emendations] = await Promise.all([
+    loadPublicRegistrations(db()),
+    loadPublicEmendations(db()),
+  ]);
+  const records = registrations
     .map((registration) => ({
       number: registration.number.value,
       name: registration.name.spelling,
       registration,
+      emendations: emendations.filter((e) => e.emends.id === registration.id),
     }))
     .sort((a, b) => a.name.localeCompare(b.name, "en") || a.number - b.number);
   return {

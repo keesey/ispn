@@ -1,11 +1,13 @@
-import type { Registration } from "@ispn/regnum-schema";
+import type { EmendationRegistration, Registration } from "@ispn/regnum-schema";
 import { css, cx } from "@ispn/ui/css";
 import { Citation } from "@/components/Citation";
 import { CodeName } from "@/components/CodeName";
 import { ConservationFields } from "@/components/Conservation";
+import { Emendations } from "@/components/Emendations";
 import { Inline } from "@/components/Inline";
 import { Provisions } from "@/components/Provisions";
 import { Phylogeny } from "@/components/ReferencePhylogeny";
+import { ReplacedName } from "@/components/ReplacedName";
 import { CrownClade, Specifier, specifierList } from "@/components/Specifiers";
 import { definitionTypeName, peopleNames } from "@/lib/records";
 
@@ -69,19 +71,25 @@ type Props = {
    * the gaps.
    */
   review?: boolean;
+  /** The definition's emendations, shown in the Definition section (Arts. 15.8–15.14). */
+  emendations?: EmendationRegistration[];
 };
 
 /**
  * A record's main sections, the same on its public page and its review page: Definition,
- * Conservation or Suppression, Published in, Preexisting name, Reference phylogenies, Diagnostic
- * apomorphies, Comments.
+ * Conservation or Suppression, Published in, Replaced name, Preexisting name, Reference
+ * phylogenies, Diagnostic apomorphies, Comments.
  */
-export function RecordSections({ registration, review = false }: Props) {
+export function RecordSections({ registration, review = false, emendations = [] }: Props) {
   const { definition, publication, authorComments, status } = registration;
   const { specifiers, crownClade, referencePhylogenies: phylogenies } = definition;
   const preexisting =
     registration.kind === "name" && registration.name.type === "converted"
       ? registration.name.preexisting
+      : undefined;
+  const replacement =
+    registration.kind === "name" && registration.name.type === "replacement"
+      ? registration.name
       : undefined;
   const conservation = registration.kind === "name" ? registration.name.conservation : undefined;
   const none = <p className={styles.muted}>None.</p>;
@@ -141,6 +149,7 @@ export function RecordSections({ registration, review = false }: Props) {
               </dd>
             </>
           )}
+          <Emendations emendations={emendations} />
         </dl>
       </section>
 
@@ -169,6 +178,35 @@ export function RecordSections({ registration, review = false }: Props) {
               <Provisions text="This name is registered but its publication has not been confirmed, so its registration number is temporary. It is not established until the work is published (Arts. 7.2, 8.1)." />
             </p>
           )}
+        </section>
+      )}
+
+      {replacement && (
+        // Art. 13.7; App. A: "For a replacement name: replaced name*".
+        <section className={recordSection} aria-labelledby="replaced">
+          <h2 id="replaced">Replaced name</h2>
+          <dl className={styles.fields}>
+            <dt>Name</dt>
+            <dd>
+              <ReplacedName {...replacement.replaced} />
+            </dd>
+            {replacement.replaced.publication.title ||
+            replacement.replaced.publication.authors.length > 0 ? (
+              <>
+                <dt>Published in</dt>
+                <dd>
+                  <Citation publication={replacement.replaced.publication} />
+                </dd>
+              </>
+            ) : (
+              review && (
+                <>
+                  <dt>Published in</dt>
+                  <dd>None</dd>
+                </>
+              )
+            )}
+          </dl>
         </section>
       )}
 

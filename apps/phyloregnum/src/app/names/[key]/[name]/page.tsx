@@ -190,7 +190,7 @@ export default async function RecordPage({ params }: Props) {
 
       <div className={styles.layout}>
         <div>
-          <RecordSections registration={record.registration} />
+          <RecordSections registration={record.registration} emendations={record.emendations} />
         </div>
 
         <div className={styles.sidebar}>

@@ -1,7 +1,10 @@
-import { db, loadRegistration, REVIEW_TRANSITIONS } from "@ispn/regnum-db";
+import { db, loadEmendationsOf, loadRegistration, REVIEW_TRANSITIONS } from "@ispn/regnum-db";
 import {
   checkRegistration,
+  isWebUrl,
   missingFromPublication,
+  type Annotation,
+  type Author,
   type Registration,
   type RegistrationStatus,
 } from "@ispn/regnum-schema";
@@ -11,6 +14,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { Citation } from "@/components/Citation";
 import { Inline } from "@/components/Inline";
 import { Provisions } from "@/components/Provisions";
 import { RecordSections, recordSection } from "@/components/RecordSections";
@@ -163,6 +167,7 @@ const styles = {
       font: "inherit",
     },
   }),
+  address: css({ color: "text.muted", whiteSpace: "pre-line" }),
   history: css({
     margin: "0",
     padding: "0",
@@ -171,6 +176,39 @@ const styles = {
   }),
   message: css({ marginTop: "6" }),
 };
+
+/** What each kind of annotation records. */
+const ANNOTATION_KINDS: Record<Annotation["kind"], string> = {
+  "definition-corrected": "Definition corrected",
+  "protologue-error": "Error in the protologue",
+  "spelling-corrected": "Spelling corrected",
+  conservation: "Conservation or suppression",
+  other: "Note",
+};
+
+/** Authors with every contact detail they gave (App. A), which only reviewers see. */
+function AuthorList({ authors }: { authors: Author[] }) {
+  if (!authors.length) return <>None</>;
+  return (
+    <ul className={styles.authors}>
+      {authors.map((a, i) => (
+        <li key={i}>
+          {personName(a)}
+          {a.email && <div className={styles.muted}>{a.email}</div>}
+          {a.orcid && <div className={styles.muted}>ORCID {a.orcid}</div>}
+          {a.mailingAddress && <div className={styles.address}>{a.mailingAddress}</div>}
+          {a.phone && <div className={styles.muted}>Phone {a.phone}</div>}
+          {a.fax && <div className={styles.muted}>Fax {a.fax}</div>}
+          {a.homepage && (
+            <div className={styles.muted}>
+              {isWebUrl(a.homepage) ? <a href={a.homepage}>{a.homepage}</a> : a.homepage}
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 /** "a", "a and b", "a, b and c". */
 function listOf(items: string[]): string {
@@ -195,6 +233,9 @@ export default async function ReviewRegistrationPage({ params, searchParams }: P
   await requireReviewer(path);
   const r = await find(key);
   if (!r) notFound();
+  const emendations = r.kind === "name" ? await loadEmendationsOf(db(), r.id) : [];
+  const nominalAuthors =
+    r.kind === "name" && r.name.type === "replacement" ? r.name.nominalAuthors : undefined;
 
   const name = r.kind === "name" ? r.name.spelling || "(unnamed)" : "Emendation";
   const { issues } = checkRegistration(r);
@@ -252,7 +293,28 @@ export default async function ReviewRegistrationPage({ params, searchParams }: P
               </ul>
             )}
           </section>
-          <RecordSections registration={r} review />
+          <RecordSections registration={r} review emendations={emendations} />
+          <section className={recordSection} aria-labelledby="annotations">
+            <h2 id="annotations">Annotations</h2>
+            {r.annotations.length ? (
+              <ul className={specifierList}>
+                {r.annotations.map((a, i) => (
+                  <li key={i}>
+                    <strong>{ANNOTATION_KINDS[a.kind]}</strong>,{" "}
+                    <time dateTime={a.date}>{formatDate(a.date)}</time>: <Inline text={a.text} />
+                    {a.source && (
+                      <div>
+                        Source: <Citation publication={a.source} />
+                      </div>
+                    )}
+                    <div className={styles.muted}>{a.by}</div>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className={styles.muted}>None.</p>
+            )}
+          </section>
         </div>
 
         <div className={styles.sidebar}>
@@ -314,23 +376,20 @@ export default async function ReviewRegistrationPage({ params, searchParams }: P
                 <dd>{statusDate && <time dateTime={statusDate}>{formatDate(statusDate)}</time>}</dd>
               </div>
               <div>
-                <dt>Authors</dt>
+                <dt>{nominalAuthors ? "Definitional authors" : "Authors"}</dt>
                 <dd>
-                  {r.definitionalAuthors.length ? (
-                    <ul className={styles.authors}>
-                      {r.definitionalAuthors.map((a, i) => (
-                        <li key={i}>
-                          {personName(a)}
-                          {a.email && <div className={styles.muted}>{a.email}</div>}
-                          {a.orcid && <div className={styles.muted}>ORCID {a.orcid}</div>}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    "None"
-                  )}
+                  <AuthorList authors={r.definitionalAuthors} />
                 </dd>
               </div>
+              {nominalAuthors && (
+                // A replacement name's own authors (Art. 19.3), with contact details (App. A).
+                <div>
+                  <dt>Authors of the replacement name</dt>
+                  <dd>
+                    <AuthorList authors={nominalAuthors} />
+                  </dd>
+                </div>
+              )}
               <div>
                 <dt>Submitted by</dt>
                 <dd>{r.submitterId}</dd>
