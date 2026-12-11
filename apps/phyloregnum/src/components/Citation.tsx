@@ -39,6 +39,17 @@ export function Citation({ publication: p }: { publication: Publication }) {
   // "Schulte, J. S. … (2020)", whatever of it is known.
   const lead = [peopleNames(p.authors), year && `(${year})`].filter(Boolean).join(" ");
   const place = [p.publisher, p.place].filter(Boolean).join(", ");
+  // A chapter's book editors, then the series' editors, which books have too (the model has no
+  // series title): "(A. Smith, ed.; B. Jones, series ed.)".
+  const seriesEditors =
+    (p.type === "book" || chapter) && p.seriesEditors?.length
+      ? `${peopleNames(p.seriesEditors)}, ${p.seriesEditors.length === 1 ? "series ed." : "series eds."}`
+      : undefined;
+  const bookEditors =
+    chapter && p.editors?.length
+      ? `${peopleNames(p.editors)}, ${p.editors.length === 1 ? "ed." : "eds."}`
+      : undefined;
+  const editors = [bookEditors, seriesEditors].filter(Boolean).join("; ");
 
   return (
     <>
@@ -48,13 +59,17 @@ export function Citation({ publication: p }: { publication: Publication }) {
           {lead && " "}
           {/* A book is a whole work: its title in italics, like a journal's. */}
           {p.type === "book" ? (
-            <cite className={work}>
-              <Inline text={p.title} />
-            </cite>
+            <>
+              <cite className={work}>
+                <Inline text={p.title} />
+              </cite>
+              {editors && ` (${editors})`}
+            </>
           ) : (
             <Inline text={p.title} />
           )}
-          {!/[.?!]$/.test(p.title) && "."}
+          {/* The editors after a book's title end it, whatever its own last character. */}
+          {(p.type === "book" && editors) || !/[.?!]$/.test(p.title) ? "." : ""}
         </>
       )}
       {container && (
@@ -64,9 +79,7 @@ export function Citation({ publication: p }: { publication: Publication }) {
           <cite className={work}>
             <Inline text={container} />
           </cite>
-          {p.editors?.length
-            ? ` (${peopleNames(p.editors)}, ${p.editors.length === 1 ? "ed." : "eds."})`
-            : ""}
+          {chapter ? editors && ` (${editors})` : ""}
           {/* A journal's volume in bold: "Biology Letters 6: 216–218". */}
           {!chapter && p.volume && (
             <>
