@@ -163,15 +163,6 @@ function checkSpecifier(s: Specifier, i: number): Issue[] {
           "Art. 11.8",
         );
         need(s.description, "a description of the specimen", "App. A");
-        if (!s.justification) {
-          issues.push({
-            severity: "warning",
-            path,
-            message:
-              "Specimens that are not types may be specifiers only in the situations of Art. 11.7. Say which applies.",
-            provision: "Art. 11.7",
-          });
-        }
       }
       break;
     case "apomorphy":
@@ -318,6 +309,25 @@ function checkDefinition(d: Definition): Issue[] {
       "Art. 9.13, App. A",
     );
   }
+  d.referencePhylogenies.forEach((p, i) => {
+    const path = `definition.referencePhylogenies[${i}]`;
+    const need = (value: string, field: string, what: string) => {
+      if (!value.trim()) issues.push(required(`${path}.${field}`, what, "App. A"));
+    };
+    switch (p.kind) {
+      case "publication":
+        need(p.publication.title, "publication", "the bibliographic reference");
+        break;
+      case "url":
+        need(p.url, "url", "the reference phylogeny's URL");
+        break;
+      case "accession":
+        need(p.accession, "accession", "the accession number");
+        need(p.repository, "repository", "the repository's name");
+        need(p.repositoryUrl, "repositoryUrl", "the repository's URL");
+        break;
+    }
+  });
   return issues;
 }
 
@@ -332,12 +342,12 @@ function publicationsOf(r: Registration): [string, Publication][] {
       found.push(["name.replaced.publication", r.name.replaced.publication]);
     }
     found.push(["name.conservation.decision", r.name.conservation?.decision]);
-  } else {
-    found.push(["cpnDecision", r.cpnDecision]);
   }
-  r.definition.referencePhylogenies.forEach((p, i) =>
-    found.push([`definition.referencePhylogenies[${i}].publication`, p.publication]),
-  );
+  r.definition.referencePhylogenies.forEach((p, i) => {
+    if (p.kind === "publication") {
+      found.push([`definition.referencePhylogenies[${i}].publication`, p.publication]);
+    }
+  });
   r.annotations.forEach((a, i) => found.push([`annotations[${i}].source`, a.source]));
   return found.filter((entry): entry is [string, Publication] => !!entry[1]);
 }
@@ -380,7 +390,7 @@ export function isWebUrl(url: string): boolean {
 }
 
 /** Fields holding web addresses, wherever they appear in a registration. */
-const URL_FIELDS = new Set(["url", "homepage"]);
+const URL_FIELDS = new Set(["url", "homepage", "repositoryUrl"]);
 
 /** Web addresses that aren't http or https; blank ones are left to the other checks. */
 function checkUrls(value: unknown, path: string, issues: Issue[]): Issue[] {
@@ -474,14 +484,10 @@ export function validateRegistration(r: Registration): Issue[] {
   });
   issues.push(...checkPublicationFormats(r));
   issues.push(...checkUrls(r, "", []));
-  if (r.kind === "emendation" && r.emendationType === "restricted" && !r.cpnDecision) {
-    issues.push(
-      required(
-        "cpnDecision",
-        "the CPN decision approving a restricted emendation",
-        "Arts. 15.8, 22.7",
-      ),
-    );
+  // The emendation's publication carries what supports it: the CPN's approval of a restricted
+  // emendation, or evidence that the original authors were contacted (Arts. 15.8–15.14).
+  if (r.kind === "emendation" && !r.publication) {
+    issues.push(required("publication", "the publication of the emendation", "Arts. 15.8, 15.9"));
   }
   if (r.status === "published") {
     if (!r.publication) {

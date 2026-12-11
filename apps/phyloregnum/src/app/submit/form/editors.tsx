@@ -2,7 +2,6 @@
 
 import type {
   Author,
-  ExternalLink,
   PersonName,
   Publication,
   RankBasedCode,
@@ -14,7 +13,7 @@ import { useId, useState } from "react";
 import { Provisions } from "@/components/Provisions";
 import { parseCitation } from "./citation";
 import { speciesShown, speciesTyped } from "./species";
-import { Checkbox, fieldStyles, ListEditor, SelectField, TextField } from "./fields";
+import { Checkbox, fieldStyles, ListEditor, RadioField, SelectField, TextField } from "./fields";
 import { IssueScope, useIssueProps } from "./issues";
 
 /** Editors for the parts of a registration that recur: people, publications, specifiers. */
@@ -219,15 +218,9 @@ const CITATION_FILES = ".bib,.bibtex,.ris,.json,.enw,.nbib,.txt";
 
 /**
  * Fills in a publication from a citation pasted or uploaded in a common format (see
- * parseCitation). It replaces what was filled in, except the plate or figure cited.
+ * parseCitation). It replaces what was filled in.
  */
-function CitationImport({
-  publication: p,
-  onChange,
-}: {
-  publication: Publication;
-  onChange: (publication: Publication) => void;
-}) {
+function CitationImport({ onChange }: { onChange: (publication: Publication) => void }) {
   const id = useId();
   const [text, setText] = useState("");
   const [message, setMessage] = useState<{ text: string; error?: boolean }>();
@@ -242,7 +235,7 @@ function CitationImport({
       setMessage({ text: result.error, error: true });
       return;
     }
-    onChange({ ...result.publication, ...(p.figure ? { figure: p.figure } : {}) });
+    onChange(result.publication);
     setText("");
     setMessage({
       text: `Filled in from ${result.format}${
@@ -302,20 +295,17 @@ function CitationImport({
 export function PublicationEditor({
   publication: p,
   onChange,
-  figure = false,
   stackedPeople = false,
 }: {
   publication: Publication;
   onChange: (publication: Publication) => void;
-  /** Whether to ask for the plate or figure cited. */
-  figure?: boolean;
   /** Whether authors' and editors' names are stacked, with their buttons beside them. */
   stackedPeople?: boolean;
 }) {
   const set = (change: Partial<Publication>) => onChange({ ...p, ...change });
   return (
     <div className={fieldStyles.grid}>
-      <CitationImport publication={p} onChange={onChange} />
+      <CitationImport onChange={onChange} />
       <SelectField
         label="Type"
         span={2}
@@ -485,15 +475,6 @@ export function PublicationEditor({
         value={p.url}
         onChange={(url) => set({ url })}
       />
-      {figure && (
-        <TextField
-          label="Plate or figure"
-          optional
-          span={3}
-          value={p.figure}
-          onChange={(figure) => set({ figure })}
-        />
-      )}
     </div>
   );
 }
@@ -710,15 +691,7 @@ export function SpecifierEditor({
             optional
             value={s.description}
             onChange={(description) => onChange({ ...s, description })}
-            hint="A description of the specimen, or a published image of it (Art. 11.9). Uploading an image will come later."
-          />
-          <TextField
-            label="Why a specimen that is not a type"
-            multiline
-            optional
-            value={s.justification}
-            onChange={(justification) => onChange({ ...s, justification })}
-            hint="Which situation of Art. 11.7 permits it."
+            hint="Required for a specimen that is not a type (App. A)."
           />
         </>
       )}
@@ -739,14 +712,6 @@ export function SpecifierEditor({
             value={s.description}
             onChange={(description) => onChange({ ...s, description })}
           />
-          <TextField
-            label="Aspects that must be present"
-            multiline
-            optional
-            value={s.requiredAspects}
-            onChange={(requiredAspects) => onChange({ ...s, requiredAspects })}
-            hint="For a complex apomorphy (Rec. 9.7B, Art. 9.8)."
-          />
         </>
       )}
     </div>
@@ -755,13 +720,29 @@ export function SpecifierEditor({
 
 // ── Reference phylogenies ──────────────────────────────────────────────────────────────────
 
-const ACCESSION_SOURCES: readonly (readonly [ExternalLink["source"], string])[] = [
-  ["treebase", "TreeBASE"],
-  ["otl", "Open Tree of Life"],
-  ["other", "Other"],
+/** The three ways App. A allows a reference phylogeny to be cited. */
+const PHYLOGENY_KINDS: readonly (readonly [ReferencePhylogeny["kind"], string])[] = [
+  ["publication", "Bibliographic reference"],
+  ["url", "URL"],
+  ["accession", "Accession number in a public repository"],
 ];
 
-/** A reference phylogeny: where it was published, or where it is deposited (Art. 9.13). */
+/** A new, empty reference phylogeny of the kind chosen. */
+function phylogenyOf(kind: ReferencePhylogeny["kind"]): ReferencePhylogeny {
+  switch (kind) {
+    case "publication":
+      return { kind, publication: emptyPublication() };
+    case "url":
+      return { kind, url: "" };
+    case "accession":
+      return { kind, accession: "", repository: "", repositoryUrl: "" };
+  }
+}
+
+/**
+ * A reference phylogeny: a bibliographic reference, a URL, or an accession number in a public
+ * repository (Art. 9.13, App. A).
+ */
 export function PhylogenyEditor({
   phylogeny: p,
   onChange,
@@ -769,65 +750,75 @@ export function PhylogenyEditor({
   phylogeny: ReferencePhylogeny;
   onChange: (phylogeny: ReferencePhylogeny) => void;
 }) {
-  const set = (change: Partial<ReferencePhylogeny>) => onChange({ ...p, ...change });
   return (
     <div className={fieldStyles.grid}>
-      <Checkbox
-        label="Published"
-        checked={!!p.publication}
-        onChange={(published) => set({ publication: published ? emptyPublication() : undefined })}
+      <RadioField
+        label="Cited as"
+        options={PHYLOGENY_KINDS}
+        value={p.kind}
+        onChange={(kind) => kind !== p.kind && onChange(phylogenyOf(kind))}
       />
-      {p.publication && (
-        <div className={css({ gridColumn: { md: "span 6" } })}>
-          <IssueScope path="publication">
-            <PublicationEditor
-              publication={p.publication}
-              onChange={(publication) => set({ publication })}
-            />
-          </IssueScope>
-        </div>
+      {p.kind === "publication" && (
+        <>
+          <div className={css({ gridColumn: { md: "span 6" } })}>
+            <IssueScope path="publication">
+              <PublicationEditor
+                publication={p.publication}
+                onChange={(publication) => onChange({ ...p, publication })}
+              />
+            </IssueScope>
+          </div>
+          <TextField
+            label="Figure or tree"
+            optional
+            span={2}
+            placeholder="Fig. X"
+            value={p.figure}
+            onChange={(figure) => onChange({ ...p, figure })}
+          />
+        </>
       )}
-      <TextField
-        label="Figure or tree"
-        optional
-        span={2}
-        placeholder="Fig. X"
-        value={p.figure}
-        onChange={(figure) => set({ figure })}
-      />
-      <TextField
-        label="URL"
-        type="url"
-        optional
-        span={4}
-        value={p.url}
-        onChange={(url) => set({ url })}
-      />
-      <SelectField<ExternalLink["source"]>
-        label="Deposited in"
-        optional
-        span={2}
-        options={ACCESSION_SOURCES}
-        value={p.accession?.source}
-        onChange={(source) => set({ accession: source ? { ...p.accession, source } : undefined })}
-      />
-      {p.accession && (
+      {p.kind === "url" && (
         <TextField
-          label="Accession number"
-          optional
-          span={4}
-          value={p.accession.id}
-          onChange={(id) => set({ accession: { ...p.accession!, id } })}
+          label="URL"
+          type="url"
+          span={6}
+          path="url"
+          required
+          value={p.url}
+          onChange={(url) => onChange({ ...p, url })}
         />
       )}
-      <TextField
-        label="Specifiers not on the tree"
-        multiline
-        optional
-        value={p.specifierNote}
-        onChange={(specifierNote) => set({ specifierNote })}
-        hint="If some specifiers are not on the tree, how they relate to taxa that are (Art. 11.11)."
-      />
+      {p.kind === "accession" && (
+        <>
+          <TextField
+            label="Accession number"
+            span={2}
+            path="accession"
+            required
+            value={p.accession}
+            onChange={(accession) => onChange({ ...p, accession })}
+          />
+          <TextField
+            label="Repository"
+            span={2}
+            path="repository"
+            required
+            value={p.repository}
+            onChange={(repository) => onChange({ ...p, repository })}
+            hint="Its name, e.g. TreeBASE."
+          />
+          <TextField
+            label="Repository URL"
+            type="url"
+            span={2}
+            path="repositoryUrl"
+            required
+            value={p.repositoryUrl}
+            onChange={(repositoryUrl) => onChange({ ...p, repositoryUrl })}
+          />
+        </>
+      )}
     </div>
   );
 }

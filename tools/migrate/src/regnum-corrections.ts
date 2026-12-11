@@ -17,6 +17,7 @@ import {
   PersonName,
   PreexistingName,
   Publication,
+  PublishedPhylogeny,
   ReferencePhylogeny,
   SpeciesSpecifier,
   SpecimenSpecifier,
@@ -208,10 +209,14 @@ export function correctColumns(submissions: Row[], corrections: Correction[], re
   }
 }
 
-/** The same reference: by DOI, or else by title. */
+/** The same reference: by DOI, or else by title; or the same URL or accession. */
 function sameReference(a: ReferencePhylogeny, b: ReferencePhylogeny): boolean {
   const key = (p: ReferencePhylogeny) =>
-    p.publication?.doi?.toLowerCase() ?? normal(p.publication?.title).toLowerCase();
+    p.kind === "publication"
+      ? (p.publication.doi?.toLowerCase() ?? normal(p.publication.title).toLowerCase())
+      : p.kind === "url"
+        ? p.url
+        : `${p.repository} ${p.accession}`;
   return key(a) !== "" && key(a) === key(b);
 }
 
@@ -281,7 +286,8 @@ const issues = (error: z.ZodError) =>
 function add(registration: Registration, c: Addition): string | undefined {
   switch (c.add) {
     case "referencePhylogeny": {
-      const parsed = ReferencePhylogeny.safeParse(c.value);
+      // A bibliographic reference unless the correction says otherwise.
+      const parsed = ReferencePhylogeny.safeParse({ kind: "publication", ...(c.value as object) });
       if (!parsed.success) return issues(parsed.error);
       const list = registration.definition.referencePhylogenies;
       if (list.some((existing) => sameReference(existing, parsed.data))) {
@@ -490,20 +496,21 @@ function correctReferencePhylogeny(
   const list = registration.definition.referencePhylogenies;
   const current = list[c.referencePhylogeny - 1];
   if (!current) return "the record has no such reference phylogeny";
+  if (current.kind !== "publication") return "it is not a bibliographic reference";
   if (c.expect?.figure !== undefined && normal(current.figure) !== normal(c.expect.figure)) {
     return `its figure is now ${JSON.stringify(current.figure)}`;
   }
   if (
     c.expect?.title !== undefined &&
-    titleKey(current.publication?.title) !== titleKey(c.expect.title)
+    titleKey(current.publication.title) !== titleKey(c.expect.title)
   ) {
-    return `it now cites ${JSON.stringify(current.publication?.title)}`;
+    return `it now cites ${JSON.stringify(current.publication.title)}`;
   }
   if (c.value === null) {
     list.splice(c.referencePhylogeny - 1, 1);
     return undefined;
   }
-  const parsed = ReferencePhylogeny.partial().safeParse(c.value);
+  const parsed = PublishedPhylogeny.omit({ kind: true }).partial().safeParse(c.value);
   if (!parsed.success) return issues(parsed.error);
   list[c.referencePhylogeny - 1] = { ...current, ...parsed.data };
   return undefined;
@@ -513,15 +520,15 @@ function correctReferencePhylogeny(
 export function citationsOf(r: Registration): Publication[] {
   const found: (Publication | undefined)[] = [
     r.publication,
-    ...r.definition.referencePhylogenies.map((p) => p.publication),
+    ...r.definition.referencePhylogenies.map((p) =>
+      p.kind === "publication" ? p.publication : undefined,
+    ),
     ...r.annotations.map((a) => a.source),
   ];
   if (r.kind === "name") {
     if (r.name.type === "converted") found.push(r.name.preexisting.publication);
     if (r.name.type === "replacement") found.push(r.name.replaced.publication);
     found.push(r.name.conservation?.decision);
-  } else {
-    found.push(r.cpnDecision);
   }
   return found.filter((p) => p !== undefined);
 }

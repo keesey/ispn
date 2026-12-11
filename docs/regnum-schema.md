@@ -19,7 +19,10 @@ A registration number identifies a **registration**, not a name. There are two k
   clade name, or a replacement name (Arts. 9.1, 9.2, 13.6).
 - **Emendation registrations** register a changed definition for a name that is already
   registered. Article 15.9 requires emendations to be registered. Each one records whether it is
-  restricted (needs CPN approval) or unrestricted (Arts. 15.8–15.14).
+  restricted (needs CPN approval) or unrestricted (Arts. 15.8–15.14), and must cite its
+  publication, which carries the CPN's approval or the evidence that the original authors were
+  contacted; RegNum keeps no separate field for either. A name's page shows its emendations with
+  its definition.
 
 Spelling does not identify anything on its own. Homonyms are separate registrations, and when two
 share a publication date the lower registration number has precedence (Arts. 13.4, 14.3).
@@ -76,7 +79,9 @@ A definition has:
 - a qualifying clause if part of the definition (Art. 11.12);
 - its specifiers;
 - reference phylogenies in order, the first being the primary one, or a statement about the distribution of
-  apomorphies (Art. 9.13; Rec. 9.13B).
+  apomorphies (Art. 9.13; Rec. 9.13B). Each reference phylogeny is one of the three App. A allows:
+  a bibliographic reference (with the figure or tree), a URL, or an accession number with the
+  repository's name and URL.
 
 **Specifiers** are species, specimens or apomorphies (Art. 11.1), each with the fields Appendix A
 requires. A specimen is either a type specimen or another specimen:
@@ -105,12 +110,12 @@ Two corrections to how the old RegNum stores definitions:
 
 - **Authors** of a registration have a name and contact details: email (required for each
   author, as App. A now reads; see the proposed revision below), mailing address, phone, fax,
-  home page (App. A), plus an optional ORCID. Contact details are private:
-  never shown on the site or returned by the public API. Rec. 8B expects them to help people
-  reach a registrant, so the administrator can use them.
+  home page (App. A), plus an optional ORCID. Contact details, the home page included, are private:
+  only reviewers see them, and the public API never returns them. Rec. 8B expects them to help
+  people reach a registrant, so the administrator can use them.
 - **Publications** have every element Art. 9.16 requires of a "direct and unambiguous" citation:
-  authors' surnames in full and initials, year, title, journal, editors, book title, pages, and
-  plate or figure. Also DOI and URL. Dates are a year or a fuller date (Art. 5), with an optional
+  authors' surnames in full and initials, year, title, journal, editors, book title and pages (a
+  reference phylogeny names its own figure or tree). Also DOI and URL. Dates are a year or a fuller date (Art. 5), with an optional
   letter telling apart works by the same authors in the same year (the "a" of Cope 1871a).
 - **Annotations** are dated administrator notes, of the kinds the Code calls for: a corrected
   definition or spelling (Notes 8.3.1, 8.4.1, 8.5.1, 18.5.1), an error in the protologue, and

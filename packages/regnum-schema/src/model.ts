@@ -42,20 +42,19 @@ export type PersonName = z.infer<typeof PersonName>;
 
 /** An author of a registration: their name, and contact details (App. A). */
 export const Author = PersonName.extend({
-  accountId: z.string().optional().describe("The author's account, if they have one. PRIVATE."),
   orcid: z.string().optional(),
   email: z.string().describe("Mandatory (App. A). PRIVATE."),
   mailingAddress: z.string().optional().describe("App. A. PRIVATE."),
   phone: z.string().optional().describe("App. A. PRIVATE."),
   fax: z.string().optional().describe("App. A. PRIVATE."),
-  homepage: z.string().optional().describe("App. A."),
+  homepage: z.string().optional().describe("App. A. PRIVATE."),
 });
 export type Author = z.infer<typeof Author>;
 
 /**
  * A bibliographic reference, with everything Art. 9.16 requires of a "direct and unambiguous"
  * citation: authors' surnames in full and initials, year, title, journal, editors, book title,
- * pages, and plate or figure.
+ * and pages. (A reference phylogeny names its figure or tree itself.)
  */
 export const Publication = z.object({
   type: z.enum(["article", "chapter", "book", "thesis", "decision", "other"]),
@@ -86,7 +85,6 @@ export const Publication = z.object({
   publisher: z.string().optional(),
   place: z.string().optional(),
   pages: z.string().optional().describe("Pages of an article or chapter, or the page(s) cited."),
-  figure: z.string().optional().describe("Plate or figure cited (Art. 9.16)."),
   doi: z.string().optional(),
   isbn: z.string().optional().describe("For a book or chapter: the book's ISBN."),
   issn: z
@@ -176,7 +174,7 @@ export const Typification = z.object({
 /**
  * A specimen: a type specimen, identified through the species name it typifies (Arts. 11.5,
  * 11.6), or another specimen, allowed only where Art. 11.7 permits and identified by where it is
- * kept and a description or image (Arts. 11.8, 11.9).
+ * kept and a description (Art. 11.8, App. A).
  */
 export const SpecimenSpecifier = z.object({
   kind: z.literal("specimen"),
@@ -191,10 +189,6 @@ export const SpecimenSpecifier = z.object({
     .optional()
     .describe("Catalog number or other data to locate it. Required for a non-type (Art. 11.8)."),
   description: z.string().optional().describe("Required for a non-type (App. A)."),
-  justification: z
-    .string()
-    .optional()
-    .describe("For a non-type: which situation of Art. 11.7 permits using it."),
 });
 
 /** An apomorphy (Arts. 9.7, 11.1; App. A: "description*"). */
@@ -203,10 +197,6 @@ export const ApomorphySpecifier = z.object({
   ...specifierBase,
   name: z.string().optional().describe('A short name for the character, e.g. "Seeds".'),
   description: z.string(),
-  requiredAspects: z
-    .string()
-    .optional()
-    .describe("For a complex apomorphy, which aspects must be present (Rec. 9.7B, Art. 9.8)."),
 });
 
 /** Species, specimens and apomorphies (Art. 11.1). */
@@ -255,20 +245,37 @@ export const CLADE_CATEGORY: Record<DefinitionType, "crown" | "total" | "unspeci
   "ad-hoc": "unspecified",
 };
 
-export const ReferencePhylogeny = z.object({
-  publication: Publication.optional().describe(
-    "App. A: a bibliographic reference, URL, or accession number in a public repository.",
-  ),
+/** A reference phylogeny cited by its publication, and the figure or tree in it. */
+export const PublishedPhylogeny = z.object({
+  kind: z.literal("publication"),
+  publication: Publication,
   figure: z.string().optional().describe('The figure or tree, e.g. "Fig. 2".'),
-  url: z.string().optional(),
-  accession: ExternalLink.optional().describe(
-    "E.g. a TreeBASE or Open Tree of Life study and tree.",
-  ),
-  specifierNote: z
-    .string()
-    .optional()
-    .describe("How the specifiers relate to taxa on the tree, if they are not on it (Art. 11.11)."),
 });
+export type PublishedPhylogeny = z.infer<typeof PublishedPhylogeny>;
+
+/** A reference phylogeny at a URL. */
+export const PhylogenyAtUrl = z.object({
+  kind: z.literal("url"),
+  url: z.string(),
+});
+
+/** A reference phylogeny deposited in a public repository, e.g. TreeBASE. */
+export const DepositedPhylogeny = z.object({
+  kind: z.literal("accession"),
+  accession: z.string().describe("Its accession number in the repository."),
+  repository: z.string().describe('The repository\'s name, e.g. "TreeBASE".'),
+  repositoryUrl: z.string().describe("The repository's URL."),
+});
+
+/**
+ * App. A: "Reference phylogeny (bibliographic reference, URL, or accession number in public
+ * repository)*": one of the three.
+ */
+export const ReferencePhylogeny = z.discriminatedUnion("kind", [
+  PublishedPhylogeny,
+  PhylogenyAtUrl,
+  DepositedPhylogeny,
+]);
 export type ReferencePhylogeny = z.infer<typeof ReferencePhylogeny>;
 
 export const Definition = z.object({
@@ -465,13 +472,6 @@ export const EmendationRegistration = z.object({
   emendationType: z
     .enum(["restricted", "unrestricted"])
     .describe("Restricted emendations need CPN approval (Arts. 15.8, 15.10, 15.11)."),
-  cpnDecision: Publication.optional().describe("For a restricted emendation (Arts. 15.8, 22.7)."),
-  contactEvidence: z
-    .string()
-    .optional()
-    .describe(
-      "For an unrestricted emendation by others: evidence the original authors were contacted (Art. 15.14, Note 15.14.1). PRIVATE.",
-    ),
 });
 export type EmendationRegistration = z.infer<typeof EmendationRegistration>;
 

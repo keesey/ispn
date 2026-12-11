@@ -141,6 +141,7 @@ function referencePhylogenies(r: SnapshotRecord): ReferencePhylogeny[] {
   return [r.primaryPhylogeny, ...(r.additionalPhylogenies ?? [])]
     .filter((p) => p !== undefined)
     .map((p) => ({
+      kind: "publication" as const,
       publication: {
         type: "other",
         authors: [],

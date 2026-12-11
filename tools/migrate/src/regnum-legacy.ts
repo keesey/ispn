@@ -1042,6 +1042,7 @@ export function toRegistration(row: Row, changes: Row[]): Converted {
     // the apomorphies supporting the clade instead (Art. 9.13).
     .filter((c) => !/^no (tree|reference phylogeny)\b/i.test(text(c.title) ?? ""))
     .map((c) => ({
+      kind: "publication" as const,
       publication: publication(c),
       ...(text(c.figure) ? { figure: text(c.figure) } : {}),
     }));

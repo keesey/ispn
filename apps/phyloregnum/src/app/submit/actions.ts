@@ -80,10 +80,9 @@ function tidy(c: SubmitterContent): SubmitterContent {
             ? { ...s, typifies: { ...s.typifies, name: speciesSaved(s.typifies.name) } }
             : s,
       ),
-      referencePhylogenies: definition.referencePhylogenies.map((p) => ({
-        ...p,
-        publication: withoutBlanks(p.publication),
-      })),
+      referencePhylogenies: definition.referencePhylogenies.map((p) =>
+        p.kind === "publication" ? { ...p, publication: withoutBlanks(p.publication) } : p,
+      ),
     },
   };
 }

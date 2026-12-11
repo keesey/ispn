@@ -753,7 +753,7 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
               noun="phylogeny"
               path="definition.referencePhylogenies"
               addLabel="Add a reference phylogeny"
-              create={() => ({ publication: emptyPublication() })}
+              create={() => ({ kind: "publication" as const, publication: emptyPublication() })}
               render={(p, change) => <PhylogenyEditor phylogeny={p} onChange={change} />}
             />
             {!r.definition.referencePhylogenies.length && (

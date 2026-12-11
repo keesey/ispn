@@ -3,10 +3,13 @@ export * as tables from "./schema.ts";
 export { createDb, db, type Db } from "./client.ts";
 export {
   insertRegistration,
+  loadEmendationsOf,
+  loadPublicEmendations,
   loadPublicRegistrations,
   loadRegistration,
   loadRegistrations,
   PUBLIC_STATUSES,
+  type PublicEmendation,
   type PublicRegistration,
 } from "./registrations.ts";
 export {

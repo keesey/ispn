@@ -3,6 +3,7 @@ import type {
   CladeName,
   ConservationStatus,
   Definition,
+  EmendationRegistration,
   NameRegistration,
   PreexistingName,
   Publication,
@@ -73,14 +74,12 @@ function specifierRow(registrationId: string, position: number, s: Specifier) {
         repository: s.repository,
         collectionData: s.collectionData,
         description: s.description,
-        justification: s.justification,
       };
     case "apomorphy":
       return {
         ...base,
         apomorphyName: s.name,
         description: s.description,
-        requiredAspects: s.requiredAspects,
       };
   }
 }
@@ -92,8 +91,6 @@ function specifierRow(registrationId: string, position: number, s: Specifier) {
 export async function insertRegistration(db: Db, r: Registration): Promise<string> {
   return db.transaction(async (tx) => {
     const publicationId = await insertOptionalPublication(tx, r.publication);
-    const cpnDecisionId =
-      r.kind === "emendation" ? await insertOptionalPublication(tx, r.cpnDecision) : null;
     const [row] = await tx
       .insert(t.registrations)
       .values({
@@ -110,8 +107,6 @@ export async function insertRegistration(db: Db, r: Registration): Promise<strin
           ? {
               emendsId: r.emends.id || null,
               emendationType: r.emendationType,
-              cpnDecisionId,
-              contactEvidence: r.contactEvidence,
             }
           : {}),
       })
@@ -232,15 +227,19 @@ async function insertDefinition(tx: Tx, registrationId: string, d: Definition) {
       .values(d.specifiers.map((s, position) => specifierRow(registrationId, position, s)));
   }
   for (const [position, p] of d.referencePhylogenies.entries()) {
-    await tx.insert(t.referencePhylogenies).values({
-      registrationId,
-      position,
-      publicationId: await insertOptionalPublication(tx, p.publication),
-      figure: p.figure,
-      url: p.url,
-      accession: p.accession,
-      specifierNote: p.specifierNote,
-    });
+    const base = { registrationId, position, kind: p.kind };
+    await tx.insert(t.referencePhylogenies).values(
+      p.kind === "publication"
+        ? { ...base, publicationId: await insertPublication(tx, p.publication), figure: p.figure }
+        : p.kind === "url"
+          ? { ...base, url: p.url }
+          : {
+              ...base,
+              accession: p.accession,
+              repository: p.repository,
+              repositoryUrl: p.repositoryUrl,
+            },
+    );
   }
 }
 
@@ -263,7 +262,6 @@ function toPublication(row: typeof t.publications.$inferSelect): Publication {
     publisher: orUndefined(row.publisher),
     place: orUndefined(row.place),
     pages: orUndefined(row.pages),
-    figure: orUndefined(row.figure),
     doi: orUndefined(row.doi),
     isbn: orUndefined(row.isbn),
     issn: orUndefined(row.issn),
@@ -301,7 +299,6 @@ function toSpecifier(row: typeof t.specifiers.$inferSelect): Specifier {
         repository: orUndefined(row.repository),
         collectionData: orUndefined(row.collectionData),
         description: orUndefined(row.description),
-        justification: orUndefined(row.justification),
       });
     case "apomorphy":
       return defined({
@@ -309,7 +306,6 @@ function toSpecifier(row: typeof t.specifiers.$inferSelect): Specifier {
         ...base,
         name: orUndefined(row.apomorphyName),
         description: row.description ?? "",
-        requiredAspects: orUndefined(row.requiredAspects),
       });
   }
 }
@@ -319,7 +315,6 @@ function toAuthor(row: typeof t.registrationAuthors.$inferSelect): Author {
     family: row.family,
     given: orUndefined(row.given),
     suffix: orUndefined(row.suffix),
-    accountId: orUndefined(row.accountId),
     orcid: orUndefined(row.orcid),
     email: row.email,
     mailingAddress: orUndefined(row.mailingAddress),
@@ -327,6 +322,29 @@ function toAuthor(row: typeof t.registrationAuthors.$inferSelect): Author {
     fax: orUndefined(row.fax),
     homepage: orUndefined(row.homepage),
   });
+}
+
+function toPhylogeny(
+  row: typeof t.referencePhylogenies.$inferSelect,
+  pub: (id: string | null) => Publication | undefined,
+): ReferencePhylogeny {
+  switch (row.kind) {
+    case "publication":
+      return defined({
+        kind: "publication" as const,
+        publication: pub(row.publicationId) ?? EMPTY_PUBLICATION,
+        figure: orUndefined(row.figure),
+      });
+    case "url":
+      return { kind: "url" as const, url: row.url ?? "" };
+    case "accession":
+      return {
+        kind: "accession" as const,
+        accession: row.accession ?? "",
+        repository: row.repository ?? "",
+        repositoryUrl: row.repositoryUrl ?? "",
+      };
+  }
 }
 
 /** Rows grouped by registration, keeping their order. */
@@ -408,7 +426,7 @@ export async function loadRegistrations(db: Db, where?: SQL): Promise<Registrati
 
   const publicationIds = new Set<string>();
   for (const pid of [
-    ...regs.flatMap((r) => [r.publicationId, r.cpnDecisionId]),
+    ...regs.map((r) => r.publicationId),
     ...nameRows.flatMap((n) => [n.preexistingPublicationId, n.replacedPublicationId]),
     ...phylogenyRows.map((p) => p.publicationId),
     ...annotationRows.map((a) => a.sourceId),
@@ -473,15 +491,7 @@ export async function loadRegistrations(db: Db, where?: SQL): Promise<Registrati
                 number: orUndefined(definition.crownCladeNumber),
               })
             : undefined,
-        referencePhylogenies: (phylogenies.get(id) ?? []).map((p): ReferencePhylogeny =>
-          defined({
-            publication: pub(p.publicationId),
-            figure: orUndefined(p.figure),
-            url: orUndefined(p.url),
-            accession: orUndefined(p.accession),
-            specifierNote: orUndefined(p.specifierNote),
-          }),
-        ),
+        referencePhylogenies: (phylogenies.get(id) ?? []).map((p) => toPhylogeny(p, pub)),
         apomorphyStatement: orUndefined(definition.apomorphyStatement),
         extantMeaning: orUndefined(definition.extantMeaning),
       }),
@@ -507,8 +517,6 @@ export async function loadRegistrations(db: Db, where?: SQL): Promise<Registrati
         kind: "emendation" as const,
         emends: { id: reg.emendsId ?? "" },
         emendationType: reg.emendationType ?? "unrestricted",
-        cpnDecision: pub(reg.cpnDecisionId),
-        contactEvidence: orUndefined(reg.contactEvidence),
       });
     }
 
@@ -572,6 +580,15 @@ export async function loadRegistration(
   return registration;
 }
 
+/** Every emendation of a registration's definition, whatever its status: for reviewers. */
+export async function loadEmendationsOf(db: Db, id: string): Promise<EmendationRegistration[]> {
+  const emendations = await loadRegistrations(
+    db,
+    and(eq(t.registrations.kind, "emendation"), eq(t.registrations.emendsId, id)),
+  );
+  return emendations.filter((r) => r.kind === "emendation");
+}
+
 // ── Public view ────────────────────────────────────────────────────────────────────────────
 
 /** Statuses shown publicly: registered names are shown as not yet published (Rec. 8B). */
@@ -580,44 +597,54 @@ export const PUBLIC_STATUSES = ["registered", "published"] as const;
 /** A registration as the public sees it: numbered, and without the fields marked PRIVATE. */
 export type PublicRegistration = NameRegistration & { number: RegistrationNumber };
 
-/** Removes what the model marks PRIVATE: contact details, accounts, who did what. */
-function publicView(r: NameRegistration & { number: RegistrationNumber }): PublicRegistration {
-  const author = (a: Author): Author =>
-    defined({
-      family: a.family,
-      given: a.given,
-      suffix: a.suffix,
-      orcid: a.orcid,
-      homepage: a.homepage,
-      email: "",
-    });
-  return {
-    ...r,
-    history: r.history.map((e) => ({ ...e, by: "" })),
-    definitionalAuthors: r.definitionalAuthors.map(author),
-    annotations: r.annotations.map((a) => ({ ...a, by: "" })),
-    submitterId: "",
-    name:
-      r.name.type === "replacement"
-        ? { ...r.name, nominalAuthors: r.name.nominalAuthors.map(author) }
-        : r.name,
-  };
+/** An emendation as the public sees it, shown with the name it emends. */
+export type PublicEmendation = EmendationRegistration & { number: RegistrationNumber };
+
+/** Without its contact details: only the name and ORCID iD are public. */
+function publicAuthor(a: Author): Author {
+  return defined({ family: a.family, given: a.given, suffix: a.suffix, orcid: a.orcid, email: "" });
 }
 
-/** Every public name registration, by registration number. */
-export async function loadPublicRegistrations(db: Db): Promise<PublicRegistration[]> {
+/** Removes what the model marks PRIVATE: contact details, submitters, who did what. */
+function publicView<R extends Registration>(r: R): R {
+  const view = {
+    ...r,
+    history: r.history.map((e) => ({ ...e, by: "" })),
+    definitionalAuthors: r.definitionalAuthors.map(publicAuthor),
+    annotations: r.annotations.map((a) => ({ ...a, by: "" })),
+    submitterId: "",
+  };
+  return view.kind === "name" && view.name.type === "replacement"
+    ? {
+        ...view,
+        name: { ...view.name, nominalAuthors: view.name.nominalAuthors.map(publicAuthor) },
+      }
+    : view;
+}
+
+/** Public registrations of one kind: registered or published, and numbered. */
+async function loadPublic(db: Db, kind: Registration["kind"]): Promise<Registration[]> {
   const registrations = await loadRegistrations(
     db,
     and(
-      eq(t.registrations.kind, "name"),
+      eq(t.registrations.kind, kind),
       inArray(t.registrations.status, [...PUBLIC_STATUSES]),
       isNotNull(t.registrations.number),
     ),
   );
-  return registrations
-    .filter(
-      (r): r is NameRegistration & { number: RegistrationNumber } =>
-        r.kind === "name" && !!r.number,
-    )
-    .map(publicView);
+  return registrations.filter((r) => !!r.number).map(publicView);
+}
+
+/** Every public name registration, by registration number. */
+export async function loadPublicRegistrations(db: Db): Promise<PublicRegistration[]> {
+  return (await loadPublic(db, "name")).filter(
+    (r): r is PublicRegistration => r.kind === "name" && !!r.number,
+  );
+}
+
+/** Every public emendation, by registration number (Arts. 15.8–15.14). */
+export async function loadPublicEmendations(db: Db): Promise<PublicEmendation[]> {
+  return (await loadPublic(db, "emendation")).filter(
+    (r): r is PublicEmendation => r.kind === "emendation" && !!r.number,
+  );
 }

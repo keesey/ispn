@@ -48,6 +48,11 @@ export const publicationType = pgEnum("publication_type", values(Publication.sha
 export const annotationKind = pgEnum("annotation_kind", values(Annotation.shape.kind));
 export const conservationStatus = pgEnum("conservation_status", ["conserved", "suppressed"]);
 export const authorRole = pgEnum("author_role", ["definitional", "nominal"]);
+export const referencePhylogenyKind = pgEnum("reference_phylogeny_kind", [
+  "publication",
+  "url",
+  "accession",
+]);
 
 const created = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
 const updated = () => timestamp("updated_at", { withTimezone: true }).notNull().defaultNow();
@@ -71,7 +76,6 @@ export const publications = pgTable("publications", {
   publisher: text("publisher"),
   place: text("place"),
   pages: text("pages"),
-  figure: text("figure"),
   doi: text("doi"),
   isbn: text("isbn"),
   issn: text("issn"),
@@ -98,9 +102,6 @@ export const registrations = pgTable(
     // Emendations (Arts. 15.8–15.14)
     emendsId: uuid("emends_id"),
     emendationType: emendationType("emendation_type"),
-    cpnDecisionId: uuid("cpn_decision_id").references(() => publications.id),
-    /** PRIVATE (Note 15.14.1). */
-    contactEvidence: text("contact_evidence"),
     createdAt: created(),
     updatedAt: updated(),
   },
@@ -212,17 +213,18 @@ export const specifiers = pgTable(
     // Other specimens (Arts. 11.7, 11.8)
     repository: text("repository"),
     collectionData: text("collection_data"),
-    justification: text("justification"),
     // Specimens and apomorphies
     description: text("description"),
     // Apomorphies (Arts. 9.7, 11.1)
     apomorphyName: text("apomorphy_name"),
-    requiredAspects: text("required_aspects"),
   },
   (t) => [uniqueIndex("specifiers_position").on(t.registrationId, t.position)],
 );
 
-/** Reference phylogenies, in order: the first is the primary one (Art. 9.13, Rec. 9.13B). */
+/**
+ * Reference phylogenies, in order: the first is the primary one (Art. 9.13, Rec. 9.13B). Each is
+ * a publication (and figure), a URL, or an accession number in a repository (App. A).
+ */
 export const referencePhylogenies = pgTable(
   "reference_phylogenies",
   {
@@ -231,11 +233,13 @@ export const referencePhylogenies = pgTable(
       .notNull()
       .references(() => registrations.id, { onDelete: "cascade" }),
     position: integer("position").notNull(),
+    kind: referencePhylogenyKind("kind").notNull().default("publication"),
     publicationId: uuid("publication_id").references(() => publications.id),
     figure: text("figure"),
     url: text("url"),
-    accession: jsonb("accession").$type<z.infer<typeof ExternalLink>>(),
-    specifierNote: text("specifier_note"),
+    accession: text("accession"),
+    repository: text("repository"),
+    repositoryUrl: text("repository_url"),
   },
   (t) => [uniqueIndex("reference_phylogenies_position").on(t.registrationId, t.position)],
 );
@@ -256,7 +260,6 @@ export const registrationAuthors = pgTable(
     family: text("family").notNull(),
     given: text("given"),
     suffix: text("suffix"),
-    accountId: text("account_id"),
     orcid: text("orcid"),
     email: text("email").notNull().default(""),
     mailingAddress: text("mailing_address"),
