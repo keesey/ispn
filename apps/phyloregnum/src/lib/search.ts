@@ -159,3 +159,47 @@ export async function search(query: string): Promise<SearchResult[]> {
     )
     .map(({ result }) => result);
 }
+
+/**
+ * Where the query appears in a name, as [start, end) ranges of the name's own characters, for
+ * highlighting: the whole query wherever it appears, as names match it (so "aves" in Pan-Aves),
+ * or else each word of it at the start of a word. Matched as {@link normalize} matches, ignoring
+ * case, accents and punctuation.
+ */
+export function matchRanges(name: string, query: string): [number, number][] {
+  const q = normalize(query);
+  if (!q) return [];
+  // The name normalized as normalize() does, with where each normalized character came from.
+  let text = "";
+  const from: [number, number][] = [];
+  let offset = 0;
+  for (const char of name) {
+    const folded = char.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+    const span: [number, number] = [offset, offset + char.length];
+    if (/^[\p{L}\p{N}]+$/u.test(folded)) {
+      text += folded;
+      for (let i = 0; i < folded.length; i++) from.push(span);
+    } else if (text && !text.endsWith(" ")) {
+      text += " ";
+      from.push(span);
+    }
+    offset += char.length;
+  }
+  const ranges: [number, number][] = [];
+  const find = (needle: string, atWordStart: boolean) => {
+    for (let i = text.indexOf(needle); i >= 0; i = text.indexOf(needle, i + 1)) {
+      if (atWordStart && i > 0 && text[i - 1] !== " ") continue;
+      ranges.push([from[i]![0], from[i + needle.length - 1]![1]]);
+    }
+  };
+  find(q, false);
+  if (!ranges.length) for (const word of q.split(" ")) find(word, true);
+  // In order, overlapping ranges merged.
+  ranges.sort((a, b) => a[0] - b[0]);
+  return ranges.reduce<[number, number][]>((merged, range) => {
+    const last = merged.at(-1);
+    if (last && range[0] <= last[1]) last[1] = Math.max(last[1], range[1]);
+    else merged.push(range);
+    return merged;
+  }, []);
+}

@@ -117,6 +117,11 @@ export const semanticTokens = defineSemanticTokens({
       surface: { value: "#dcf5e1" },
       border: { value: "#3fa25a" },
     },
+    /**
+     * The text a search matched, as its fill and the glow around it. The text keeps its own
+     * color: link blue is 7.7:1 on it.
+     */
+    highlight: { value: "#fff6b8" },
     /** An error, e.g. a field that isn't filled in correctly. 6.5:1 on the surface. */
     danger: {
       DEFAULT: { value: "#b3261e" },

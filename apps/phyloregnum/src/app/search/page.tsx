@@ -12,7 +12,13 @@ import {
   nameString,
   recordPath,
 } from "@/lib/records";
-import { isSearchable, MIN_QUERY_LENGTH, search, type SearchResult } from "@/lib/search";
+import {
+  isSearchable,
+  matchRanges,
+  MIN_QUERY_LENGTH,
+  search,
+  type SearchResult,
+} from "@/lib/search";
 
 type Param = string | string[] | undefined;
 type Props = { searchParams: Promise<{ q?: Param; term?: Param }> };
@@ -52,11 +58,35 @@ const styles = {
     "& > * + *": { marginTop: "1" },
   }),
   name: css({ fontFamily: "serif", fontSize: "xl", fontStyle: "italic" }),
+  match: css({
+    color: "inherit",
+    backgroundColor: "highlight",
+    borderRadius: "2px",
+    boxShadow: "0 0 4px {colors.highlight}, 0 0 8px {colors.highlight}",
+    boxDecorationBreak: "clone",
+  }),
   unpublished: css({ marginInlineStart: "3", verticalAlign: "0.2em" }),
   nameString: css({ color: "text.muted" }),
   definition: css({ fontFamily: "serif" }),
   meta: css({ color: "text.muted", fontSize: "sm" }),
 };
+
+/** The name, with the parts the query matched marked. */
+function Highlighted({ name, query }: { name: string; query: string }) {
+  const parts: React.ReactNode[] = [];
+  let at = 0;
+  for (const [start, end] of matchRanges(name, query)) {
+    parts.push(name.slice(at, start));
+    parts.push(
+      <mark key={start} className={styles.match}>
+        {name.slice(start, end)}
+      </mark>,
+    );
+    at = end;
+  }
+  parts.push(name.slice(at));
+  return <>{parts}</>;
+}
 
 export default async function SearchPage({ searchParams }: Props) {
   const query = await queryOf(searchParams);
@@ -92,7 +122,7 @@ export default async function SearchPage({ searchParams }: Props) {
           {results.map(({ record, matched }, i) => (
             <li key={record.number} className={styles.result}>
               <Link href={recordPath(record)} className={styles.name}>
-                {record.name}
+                <Highlighted name={record.name} query={query} />
               </Link>
               {isUnpublished(record) && <UnpublishedBadge className={styles.unpublished} />}
               <p className={styles.nameString}>
@@ -104,9 +134,13 @@ export default async function SearchPage({ searchParams }: Props) {
                 </p>
               )}
               <p className={styles.meta}>
-                {[`No. ${record.number}`, definitionTypeLabel(record), MATCHED[matched]]
-                  .filter(Boolean)
-                  .join(" · ")}
+                {`No. ${record.number} · ${definitionTypeLabel(record)}`}
+                {MATCHED[matched] && (
+                  <>
+                    {" · "}
+                    <mark className={styles.match}>{MATCHED[matched]}</mark>
+                  </>
+                )}
               </p>
             </li>
           ))}
