@@ -49,3 +49,4 @@ export {
   REVIEW_TRANSITIONS,
   TransitionError,
 } from "./review.ts";
+export { loadTaxonomicNamespaces, type TaxonomicNamespace } from "./taxonomic.ts";

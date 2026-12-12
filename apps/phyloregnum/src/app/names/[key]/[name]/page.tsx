@@ -10,9 +10,11 @@ import { ConservationBadge } from "@/components/Conservation";
 import { CopyButton } from "@/components/CopyButton";
 import { Inline } from "@/components/Inline";
 import { RecordSections } from "@/components/RecordSections";
+import { TaxonomicRecords } from "@/components/TaxonomicRecords";
 import { UnpublishedBadge } from "@/components/UnpublishedBadge";
 import { JsonLd } from "@/components/JsonLd";
 import { formatDate } from "@/lib/dates";
+import { linkRecords } from "@/lib/taxonomic";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { breadcrumbs, taxonName } from "@/lib/structuredData";
 import {
@@ -89,6 +91,8 @@ const styles = {
     fontFamily: "serif",
     fontSize: "lg",
   }),
+  // The name's records in taxonomic databases, under the name string.
+  records: css({ marginTop: "3" }),
   layout: css({
     display: "grid",
     gridTemplateColumns: { base: "1fr", lg: "minmax(0, 2fr) minmax(0, 1fr)" },
@@ -156,12 +160,15 @@ export default async function RecordPage({ params }: Props) {
   const { definitionalAuthors } = record.registration;
   const status = latestStatus(record);
   const abbreviation = await abbreviatedDefinition(record);
+  const sameAs = (await linkRecords(record.registration.name.taxonomicRecords)).flatMap(
+    (r) => r.href ?? [],
+  );
 
   return (
     <article className={cx(container(), styles.page)}>
       <JsonLd
         data={[
-          taxonName(record),
+          taxonName(record, sameAs),
           breadcrumbs([
             { name: "Names", path: "/names" },
             { name: initialOf(record.name), path: `/names/${initialOf(record.name)}` },
@@ -186,6 +193,10 @@ export default async function RecordPage({ params }: Props) {
         <p className={styles.nameString}>
           <Inline text={nameString(record)} />
         </p>
+        <TaxonomicRecords
+          records={record.registration.name.taxonomicRecords}
+          className={styles.records}
+        />
       </header>
 
       <div className={styles.layout}>

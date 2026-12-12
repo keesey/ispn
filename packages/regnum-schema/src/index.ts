@@ -12,5 +12,6 @@ export {
   type Issue,
 } from "./validate.ts";
 export { registrationJsonSchema } from "./jsonSchema.ts";
+export { linkedRecord, recordsFromLinks } from "./links.ts";
 // The interim snapshot of the current site's public records, until the database replaces it.
 export type * from "./snapshot.ts";

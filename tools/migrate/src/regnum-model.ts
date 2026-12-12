@@ -24,7 +24,7 @@ import type {
   SnapshotRecord,
   SnapshotSpecifier,
 } from "../../../packages/regnum-schema/src/snapshot.ts";
-import { recordsFromLinks } from "./regnum-links.ts";
+import { recordsFromLinks } from "../../../packages/regnum-schema/src/links.ts";
 
 const DEFINITION_TYPES: Record<string, DefinitionType> = {
   "Minimum Clade - Standard": "minimum-clade",
