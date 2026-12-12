@@ -10,7 +10,9 @@ import {
 } from "@ispn/regnum-schema";
 import { sql } from "drizzle-orm";
 import {
+  type AnyPgColumn,
   boolean,
+  check,
   index,
   integer,
   jsonb,
@@ -82,6 +84,49 @@ export const publications = pgTable("publications", {
   url: text("url"),
 });
 
+/** An outside taxonomic or nomenclatural database (GBIF, NCBI Taxonomy, …). */
+export const taxonomicDatabases = pgTable("taxonomic_databases", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  /** "Global Biodiversity Information Facility". */
+  name: text("name").notNull().unique(),
+  /** "GBIF". */
+  abbreviation: text("abbreviation").notNull().unique(),
+  /** "https://www.gbif.org/". */
+  url: text("url").notNull().unique(),
+});
+
+/** A kind of record in a taxonomic database, whose identifiers are unique within it ("Species"). */
+export const taxonomicNamespaces = pgTable(
+  "taxonomic_namespaces",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    databaseId: uuid("database_id")
+      .notNull()
+      .references(() => taxonomicDatabases.id),
+    name: text("name").notNull(),
+    /** A record's URL, with "%s" for its identifier: "https://www.gbif.org/species/%s". */
+    resolver: text("resolver"),
+  },
+  (t) => [uniqueIndex("taxonomic_namespaces_name").on(t.databaseId, t.name)],
+);
+
+/**
+ * A link to a record in a taxonomic database's namespace: both columns or neither. For a name, its
+ * equivalent there; for a species specifier, the species.
+ */
+const externalRecord = () => ({
+  externalNamespaceId: uuid("external_namespace_id").references(() => taxonomicNamespaces.id),
+  externalId: text("external_id"),
+});
+const externalRecordBothOrNeither = (
+  table: string,
+  t: { externalNamespaceId: AnyPgColumn; externalId: AnyPgColumn },
+) =>
+  check(
+    `${table}_external_record_complete`,
+    sql`(${t.externalNamespaceId} IS NULL) = (${t.externalId} IS NULL)`,
+  );
+
 /** What a registration number identifies: a name, or an emendation of one (Art. 15.9). */
 export const registrations = pgTable(
   "registrations",
@@ -135,8 +180,13 @@ export const names = pgTable(
     replacedNumber: integer("replaced_number"),
     replacedSpelling: text("replaced_spelling"),
     replacedPublicationId: uuid("replaced_publication_id").references(() => publications.id),
+    ...externalRecord(),
   },
-  (t) => [index("names_spelling").on(sql`lower(${t.spelling})`)],
+  (t) => [
+    index("names_spelling").on(sql`lower(${t.spelling})`),
+    index("names_external_record").on(t.externalNamespaceId, t.externalId),
+    externalRecordBothOrNeither("names", t),
+  ],
 );
 
 /** Conservation or suppression by the CPN (Arts. 15.2–15.7, 22.7). */
@@ -202,6 +252,7 @@ export const specifiers = pgTable(
     speciesCode: rankBasedCode("species_code"),
     /** The authority in parentheses: not the original combination. */
     speciesParenthetical: boolean("species_parenthetical"),
+    ...externalRecord(),
     // Type specimens (Art. 11.5)
     typifiedName: text("typified_name"),
     typifiedAuthors: text("typified_authors"),
@@ -217,7 +268,15 @@ export const specifiers = pgTable(
     // Apomorphies (Arts. 9.7, 11.1)
     apomorphyName: text("apomorphy_name"),
   },
-  (t) => [uniqueIndex("specifiers_position").on(t.registrationId, t.position)],
+  (t) => [
+    uniqueIndex("specifiers_position").on(t.registrationId, t.position),
+    index("specifiers_external_record").on(t.externalNamespaceId, t.externalId),
+    externalRecordBothOrNeither("specifiers", t),
+    check(
+      "specifiers_external_record_species",
+      sql`${t.externalNamespaceId} IS NULL OR ${t.kind} = 'species'`,
+    ),
+  ],
 );
 
 /**
