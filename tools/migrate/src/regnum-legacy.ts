@@ -27,6 +27,7 @@ import type {
 import { CLADE_CATEGORY } from "../../../packages/regnum-schema/src/model.ts";
 import { parse as parseYaml, type CollectionTag } from "yaml";
 import type { Row } from "./regnum-dump.ts";
+import { recordsFromLinks } from "./regnum-links.ts";
 
 // ── YAML ───────────────────────────────────────────────────────────────────────────────────
 
@@ -322,6 +323,7 @@ function specifiers(s: LegacySpecifier): Specifier[] {
           ...(speciesCode ? { code: speciesCode } : {}),
           ...base,
           links: links(s),
+          ...(recordsFromLinks(links(s)) ? { taxonomicRecords: recordsFromLinks(links(s)) } : {}),
         },
       ]
     : [];
