@@ -49,76 +49,59 @@ export async function insertOptionalPublication(w: Writer, p: Publication | unde
 /** A namespace, as the model names it: its database's abbreviation and its own name. */
 const namespaceKey = (database: string, namespace: string) => `${database}\u0000${namespace}`;
 
-/** The columns for a taxonomic record: its namespace's id and its identifier, or neither. */
-type RecordColumns = (r: TaxonomicRecord | undefined) => {
-  externalNamespaceId: string | null;
-  externalId: string | null;
-};
+/** A taxonomic record's namespace id. */
+type NamespaceId = (record: TaxonomicRecord) => string;
 
 /** Looks up the namespaces a registration's taxonomic records name. Unknown ones are errors. */
-async function recordColumns(w: Writer, r: Registration): Promise<RecordColumns> {
+async function namespaceIds(w: Writer, r: Registration): Promise<NamespaceId> {
   const named = [
-    r.kind === "name" ? r.name.taxonomicRecord : undefined,
-    ...r.definition.specifiers.map((s) => (s.kind === "species" ? s.taxonomicRecord : undefined)),
-  ].some((record) => record);
+    r.kind === "name" ? r.name.taxonomicRecords : undefined,
+    ...r.definition.specifiers.map((s) => (s.kind === "species" ? s.taxonomicRecords : undefined)),
+  ].some((records) => records?.length);
   const ids = new Map(
-    named
-      ? (
-          await w
-            .select({
-              id: t.taxonomicNamespaces.id,
-              database: t.taxonomicDatabases.abbreviation,
-              namespace: t.taxonomicNamespaces.name,
-            })
-            .from(t.taxonomicNamespaces)
-            .innerJoin(
-              t.taxonomicDatabases,
-              eq(t.taxonomicDatabases.id, t.taxonomicNamespaces.databaseId),
-            )
-        ).map((row) => [namespaceKey(row.database, row.namespace), row.id])
-      : [],
+    named ? (await namespaces(w)).map((n) => [namespaceKey(n.database, n.namespace), n.id]) : [],
   );
   return (record) => {
-    if (!record) return { externalNamespaceId: null, externalId: null };
     const id = ids.get(namespaceKey(record.database, record.namespace));
     if (!id) {
       throw new Error(`No taxonomic namespace "${record.namespace}" in "${record.database}"`);
     }
-    return { externalNamespaceId: id, externalId: record.id };
+    return id;
   };
 }
 
-/** Taxonomic records by namespace id and identifier, as the model gives them. */
-type ToRecord = (namespaceId: string | null, id: string | null) => TaxonomicRecord | undefined;
+/** Every namespace, with its database's abbreviation. */
+function namespaces(w: Writer) {
+  return w
+    .select({
+      id: t.taxonomicNamespaces.id,
+      database: t.taxonomicDatabases.abbreviation,
+      namespace: t.taxonomicNamespaces.name,
+    })
+    .from(t.taxonomicNamespaces)
+    .innerJoin(t.taxonomicDatabases, eq(t.taxonomicDatabases.id, t.taxonomicNamespaces.databaseId));
+}
 
-async function recordLoader(db: Db): Promise<ToRecord> {
-  const namespaces = new Map(
-    (
-      await db
-        .select({
-          id: t.taxonomicNamespaces.id,
-          database: t.taxonomicDatabases.abbreviation,
-          namespace: t.taxonomicNamespaces.name,
-        })
-        .from(t.taxonomicNamespaces)
-        .innerJoin(
-          t.taxonomicDatabases,
-          eq(t.taxonomicDatabases.id, t.taxonomicNamespaces.databaseId),
-        )
-    ).map(({ id, ...rest }) => [id, rest]),
-  );
-  return (namespaceId, id) => {
-    const namespace = namespaceId === null ? undefined : namespaces.get(namespaceId);
-    return namespace && id !== null ? { ...namespace, id } : undefined;
+/** Rows of taxonomic records as the model gives them, by database and namespace; none if empty. */
+type ToRecords = (
+  rows: { namespaceId: string; externalId: string }[] | undefined,
+) => TaxonomicRecord[] | undefined;
+
+async function recordLoader(db: Db): Promise<ToRecords> {
+  const byId = new Map((await namespaces(db)).map(({ id, ...rest }) => [id, rest]));
+  return (rows) => {
+    const records = (rows ?? []).flatMap((row) => {
+      const namespace = byId.get(row.namespaceId);
+      return namespace ? [{ ...namespace, id: row.externalId }] : [];
+    });
+    records.sort(
+      (a, b) => a.database.localeCompare(b.database) || a.namespace.localeCompare(b.namespace),
+    );
+    return records.length ? records : undefined;
   };
 }
 
-function specifierRow(
-  registrationId: string,
-  position: number,
-  s: Specifier,
-  record: RecordColumns,
-) {
+function specifierRow(registrationId: string, position: number, s: Specifier) {
   const base = {
     registrationId,
     position,
@@ -136,7 +119,6 @@ function specifierRow(
         speciesYear: s.year,
         speciesParenthetical: s.parenthetical,
         speciesCode: s.code,
-        ...record(s.taxonomicRecord),
       };
     case "specimen":
       return {
@@ -222,9 +204,9 @@ export async function insertRegistration(db: Db, r: Registration): Promise<strin
  * replaces these whole when a draft is saved (submissions.ts).
  */
 export async function insertContent(tx: Tx, id: string, r: Registration) {
-  const record = await recordColumns(tx, r);
-  if (r.kind === "name") await insertName(tx, id, r.name, record);
-  await insertDefinition(tx, id, r.definition, record);
+  const namespaceId = await namespaceIds(tx, r);
+  if (r.kind === "name") await insertName(tx, id, r.name, namespaceId);
+  await insertDefinition(tx, id, r.definition, namespaceId);
 
   const authors = [
     ...r.definitionalAuthors.map((a, position) => authorRow(id, "definitional", position, a)),
@@ -244,13 +226,8 @@ function authorRow(
   return { registrationId, role, position, ...a };
 }
 
-async function insertName(tx: Tx, registrationId: string, n: CladeName, record: RecordColumns) {
-  const base = {
-    registrationId,
-    spelling: n.spelling,
-    type: n.type,
-    ...record(n.taxonomicRecord),
-  };
+async function insertName(tx: Tx, registrationId: string, n: CladeName, namespaceId: NamespaceId) {
+  const base = { registrationId, spelling: n.spelling, type: n.type };
   if (n.type === "converted") {
     const p = n.preexisting;
     await tx.insert(t.names).values({
@@ -271,6 +248,15 @@ async function insertName(tx: Tx, registrationId: string, n: CladeName, record: 
     });
   } else {
     await tx.insert(t.names).values(base);
+  }
+  if (n.taxonomicRecords?.length) {
+    await tx.insert(t.nameTaxonomicRecords).values(
+      n.taxonomicRecords.map((record) => ({
+        registrationId,
+        namespaceId: namespaceId(record),
+        externalId: record.id,
+      })),
+    );
   }
   if (n.conservation) {
     await tx.insert(t.conservation).values({
@@ -293,7 +279,7 @@ async function insertDefinition(
   tx: Tx,
   registrationId: string,
   d: Definition,
-  record: RecordColumns,
+  namespaceId: NamespaceId,
 ) {
   await tx.insert(t.definitions).values({
     registrationId,
@@ -308,9 +294,21 @@ async function insertDefinition(
     extantMeaning: d.extantMeaning,
   });
   if (d.specifiers.length) {
-    await tx
+    const rows = await tx
       .insert(t.specifiers)
-      .values(d.specifiers.map((s, position) => specifierRow(registrationId, position, s, record)));
+      .values(d.specifiers.map((s, position) => specifierRow(registrationId, position, s)))
+      .returning({ id: t.specifiers.id, position: t.specifiers.position });
+    const records = rows.flatMap(({ id, position }) => {
+      const s = d.specifiers[position];
+      return s?.kind === "species"
+        ? (s.taxonomicRecords ?? []).map((record) => ({
+            specifierId: id,
+            namespaceId: namespaceId(record),
+            externalId: record.id,
+          }))
+        : [];
+    });
+    if (records.length) await tx.insert(t.specifierTaxonomicRecords).values(records);
   }
   for (const [position, p] of d.referencePhylogenies.entries()) {
     const base = { registrationId, position, kind: p.kind };
@@ -355,7 +353,10 @@ function toPublication(row: typeof t.publications.$inferSelect): Publication {
   });
 }
 
-function toSpecifier(row: typeof t.specifiers.$inferSelect, toRecord: ToRecord): Specifier {
+function toSpecifier(
+  row: typeof t.specifiers.$inferSelect,
+  records: TaxonomicRecord[] | undefined,
+): Specifier {
   const base = defined({ role: row.role, extant: orUndefined(row.extant), links: row.links });
   switch (row.kind) {
     case "species":
@@ -367,7 +368,7 @@ function toSpecifier(row: typeof t.specifiers.$inferSelect, toRecord: ToRecord):
         year: row.speciesYear ?? "",
         parenthetical: orUndefined(row.speciesParenthetical),
         code: orUndefined(row.speciesCode),
-        taxonomicRecord: toRecord(row.externalNamespaceId, row.externalId),
+        taxonomicRecords: records,
       });
     case "specimen":
       return defined({
@@ -471,7 +472,9 @@ export async function loadRegistrations(db: Db, where?: SQL): Promise<Registrati
     annotationRows,
     conservationRows,
     relativeRows,
-    toRecord,
+    nameRecordRows,
+    specifierRecordRows,
+    toRecords,
   ] = await Promise.all([
     db.select().from(t.names).where(of(t.names.registrationId)),
     db.select().from(t.definitions).where(of(t.definitions.registrationId)),
@@ -510,6 +513,16 @@ export async function loadRegistrations(db: Db, where?: SQL): Promise<Registrati
       .from(t.conservationRelative)
       .innerJoin(t.registrations, eq(t.registrations.id, t.conservationRelative.otherId))
       .where(of(t.conservationRelative.registrationId)),
+    db.select().from(t.nameTaxonomicRecords).where(of(t.nameTaxonomicRecords.registrationId)),
+    db
+      .select({
+        specifierId: t.specifierTaxonomicRecords.specifierId,
+        namespaceId: t.specifierTaxonomicRecords.namespaceId,
+        externalId: t.specifierTaxonomicRecords.externalId,
+      })
+      .from(t.specifierTaxonomicRecords)
+      .innerJoin(t.specifiers, eq(t.specifiers.id, t.specifierTaxonomicRecords.specifierId))
+      .where(of(t.specifiers.registrationId)),
     recordLoader(db),
   ]);
 
@@ -544,6 +557,11 @@ export async function loadRegistrations(db: Db, where?: SQL): Promise<Registrati
   const history = byRegistration(events);
   const annotations = byRegistration(annotationRows);
   const relatives = byRegistration(relativeRows);
+  const nameRecords = byRegistration(nameRecordRows);
+  const specifierRecords = new Map<string, typeof specifierRecordRows>();
+  for (const row of specifierRecordRows) {
+    specifierRecords.set(row.specifierId, [...(specifierRecords.get(row.specifierId) ?? []), row]);
+  }
 
   return regs.map((reg): Registration => {
     const { id } = reg;
@@ -572,7 +590,9 @@ export async function loadRegistrations(db: Db, where?: SQL): Promise<Registrati
         text: definition.text,
         abbreviated: orUndefined(definition.abbreviated),
         qualifyingClause: orUndefined(definition.qualifyingClause),
-        specifiers: (specifiers.get(id) ?? []).map((s) => toSpecifier(s, toRecord)),
+        specifiers: (specifiers.get(id) ?? []).map((s) =>
+          toSpecifier(s, toRecords(specifierRecords.get(s.id))),
+        ),
         crownClade:
           definition.crownCladeId || definition.crownCladeNumber !== null
             ? defined({
@@ -625,7 +645,7 @@ export async function loadRegistrations(db: Db, where?: SQL): Promise<Registrati
     const nameBase = defined({
       spelling: name.spelling,
       conservation,
-      taxonomicRecord: toRecord(name.externalNamespaceId, name.externalId),
+      taxonomicRecords: toRecords(nameRecords.get(id)),
     });
 
     let cladeName: CladeName;

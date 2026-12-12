@@ -10,9 +10,7 @@ import {
 } from "@ispn/regnum-schema";
 import { sql } from "drizzle-orm";
 import {
-  type AnyPgColumn,
   boolean,
-  check,
   index,
   integer,
   jsonb,
@@ -110,23 +108,6 @@ export const taxonomicNamespaces = pgTable(
   (t) => [uniqueIndex("taxonomic_namespaces_name").on(t.databaseId, t.name)],
 );
 
-/**
- * A link to a record in a taxonomic database's namespace: both columns or neither. For a name, its
- * equivalent there; for a species specifier, the species.
- */
-const externalRecord = () => ({
-  externalNamespaceId: uuid("external_namespace_id").references(() => taxonomicNamespaces.id),
-  externalId: text("external_id"),
-});
-const externalRecordBothOrNeither = (
-  table: string,
-  t: { externalNamespaceId: AnyPgColumn; externalId: AnyPgColumn },
-) =>
-  check(
-    `${table}_external_record_complete`,
-    sql`(${t.externalNamespaceId} IS NULL) = (${t.externalId} IS NULL)`,
-  );
-
 /** What a registration number identifies: a name, or an emendation of one (Art. 15.9). */
 export const registrations = pgTable(
   "registrations",
@@ -180,13 +161,8 @@ export const names = pgTable(
     replacedNumber: integer("replaced_number"),
     replacedSpelling: text("replaced_spelling"),
     replacedPublicationId: uuid("replaced_publication_id").references(() => publications.id),
-    ...externalRecord(),
   },
-  (t) => [
-    index("names_spelling").on(sql`lower(${t.spelling})`),
-    index("names_external_record").on(t.externalNamespaceId, t.externalId),
-    externalRecordBothOrNeither("names", t),
-  ],
+  (t) => [index("names_spelling").on(sql`lower(${t.spelling})`)],
 );
 
 /** Conservation or suppression by the CPN (Arts. 15.2–15.7, 22.7). */
@@ -252,7 +228,6 @@ export const specifiers = pgTable(
     speciesCode: rankBasedCode("species_code"),
     /** The authority in parentheses: not the original combination. */
     speciesParenthetical: boolean("species_parenthetical"),
-    ...externalRecord(),
     // Type specimens (Art. 11.5)
     typifiedName: text("typified_name"),
     typifiedAuthors: text("typified_authors"),
@@ -268,14 +243,44 @@ export const specifiers = pgTable(
     // Apomorphies (Arts. 9.7, 11.1)
     apomorphyName: text("apomorphy_name"),
   },
+  (t) => [uniqueIndex("specifiers_position").on(t.registrationId, t.position)],
+);
+
+/** A name's equivalent records in taxonomic databases: at most one in each namespace. */
+export const nameTaxonomicRecords = pgTable(
+  "name_taxonomic_records",
+  {
+    registrationId: uuid("registration_id")
+      .notNull()
+      .references(() => names.registrationId, { onDelete: "cascade" }),
+    namespaceId: uuid("namespace_id")
+      .notNull()
+      .references(() => taxonomicNamespaces.id),
+    /** The record's identifier in the namespace. */
+    externalId: text("external_id").notNull(),
+  },
   (t) => [
-    uniqueIndex("specifiers_position").on(t.registrationId, t.position),
-    index("specifiers_external_record").on(t.externalNamespaceId, t.externalId),
-    externalRecordBothOrNeither("specifiers", t),
-    check(
-      "specifiers_external_record_species",
-      sql`${t.externalNamespaceId} IS NULL OR ${t.kind} = 'species'`,
-    ),
+    primaryKey({ columns: [t.registrationId, t.namespaceId] }),
+    index("name_taxonomic_records_record").on(t.namespaceId, t.externalId),
+  ],
+);
+
+/** A species specifier's records in taxonomic databases: at most one in each namespace. */
+export const specifierTaxonomicRecords = pgTable(
+  "specifier_taxonomic_records",
+  {
+    specifierId: uuid("specifier_id")
+      .notNull()
+      .references(() => specifiers.id, { onDelete: "cascade" }),
+    namespaceId: uuid("namespace_id")
+      .notNull()
+      .references(() => taxonomicNamespaces.id),
+    /** The record's identifier in the namespace. */
+    externalId: text("external_id").notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.specifierId, t.namespaceId] }),
+    index("specifier_taxonomic_records_record").on(t.namespaceId, t.externalId),
   ],
 );
 

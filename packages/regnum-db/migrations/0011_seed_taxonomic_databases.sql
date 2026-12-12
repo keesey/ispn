@@ -30,41 +30,33 @@ FROM (VALUES
 ) AS v ("abbreviation", "name", "resolver")
 JOIN "taxonomic_databases" d ON d."abbreviation" = v."abbreviation";
 --> statement-breakpoint
--- Species specifiers' links from the old RegNum, where one names a record in a namespace above:
--- NCBI Taxonomy IDs ("9606" or "NCBI:txid9606"), TreeBASE taxon IDs, and Tropicos, PBDB and
--- ZooBank URLs. uBio no longer exists and is left out, as are links to publications, sequences
--- and specimens. Where a specifier has more than one, the first in the order below. The "links"
--- column is unchanged.
+-- Species specifiers' records from the old RegNum's links, where one names a record in a
+-- namespace above: NCBI Taxonomy IDs ("9606" or "NCBI:txid9606"), TreeBASE taxon IDs, and
+-- Tropicos, PBDB and ZooBank URLs. uBio no longer exists and is left out, as are links to
+-- publications, sequences and specimens. Where a specifier has two in one namespace, the first.
+-- The "links" column is unchanged.
 WITH "candidates" AS (
-  SELECT
-    s."id",
-    c."abbreviation",
-    c."namespace",
-    c."external_id",
-    c."preference"
+  SELECT s."id", l."position", c."abbreviation", c."namespace", c."external_id"
   FROM "specifiers" s
-  CROSS JOIN LATERAL jsonb_array_elements(s."links") AS l ("link")
+  CROSS JOIN LATERAL jsonb_array_elements(s."links") WITH ORDINALITY AS l ("link", "position")
   CROSS JOIN LATERAL (VALUES
-    (1, 'NCBI', 'Taxonomy',
+    ('NCBI', 'Taxonomy',
       CASE WHEN l."link"->>'source' = 'ncbi' AND coalesce(l."link"->>'url', '') !~ '/nuccore/'
         THEN substring(l."link"->>'id' FROM '^(?:NCBI:txid)?([0-9]+)$') END),
-    (2, 'Tropicos', 'Names',
+    ('Tropicos', 'Names',
       substring(l."link"->>'url' FROM '^https?://(?:www\.)?tropicos\.org/name/([0-9]+)')),
-    (3, 'PBDB', 'Taxa',
+    ('PBDB', 'Taxa',
       substring(l."link"->>'url' FROM '^https?://paleobiodb\.org/.*[?&]taxon_no=([0-9]+)')),
-    (4, 'ZooBank', 'Nomenclatural Acts',
+    ('ZooBank', 'Nomenclatural Acts',
       translate(substring(l."link"->>'url' FROM '^urn:lsid:zoobank\.org:act:(.+)$'), '–', '-')),
-    (5, 'TreeBASE', 'Taxa',
+    ('TreeBASE', 'Taxa',
       CASE WHEN l."link"->>'source' = 'treebase' THEN l."link"->>'id' END)
-  ) AS c ("preference", "abbreviation", "namespace", "external_id")
+  ) AS c ("abbreviation", "namespace", "external_id")
   WHERE s."kind" = 'species' AND c."external_id" IS NOT NULL
-),
-"chosen" AS (
-  SELECT DISTINCT ON ("id") * FROM "candidates" ORDER BY "id", "preference"
 )
-UPDATE "specifiers" s
-SET "external_namespace_id" = n."id", "external_id" = ch."external_id"
-FROM "chosen" ch
-JOIN "taxonomic_databases" d ON d."abbreviation" = ch."abbreviation"
-JOIN "taxonomic_namespaces" n ON n."database_id" = d."id" AND n."name" = ch."namespace"
-WHERE s."id" = ch."id";
+INSERT INTO "specifier_taxonomic_records" ("specifier_id", "namespace_id", "external_id")
+SELECT DISTINCT ON (ca."id", n."id") ca."id", n."id", ca."external_id"
+FROM "candidates" ca
+JOIN "taxonomic_databases" d ON d."abbreviation" = ca."abbreviation"
+JOIN "taxonomic_namespaces" n ON n."database_id" = d."id" AND n."name" = ca."namespace"
+ORDER BY ca."id", n."id", ca."position";

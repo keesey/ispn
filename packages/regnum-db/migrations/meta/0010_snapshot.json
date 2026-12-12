@@ -1,5 +1,5 @@
 {
-  "id": "3f196e7b-5561-48e1-8fcc-339477396b98",
+  "id": "79057e12-cc47-4546-815c-9bc4813fde17",
   "prevId": "3b9ec8b9-a4dd-460c-a8ea-2a2bebd9f9e2",
   "version": "7",
   "dialect": "postgresql",
@@ -499,6 +499,94 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
+    "public.name_taxonomic_records": {
+      "name": "name_taxonomic_records",
+      "schema": "",
+      "columns": {
+        "registration_id": {
+          "name": "registration_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "namespace_id": {
+          "name": "namespace_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "external_id": {
+          "name": "external_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "name_taxonomic_records_record": {
+          "name": "name_taxonomic_records_record",
+          "columns": [
+            {
+              "expression": "namespace_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "external_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "name_taxonomic_records_registration_id_names_registration_id_fk": {
+          "name": "name_taxonomic_records_registration_id_names_registration_id_fk",
+          "tableFrom": "name_taxonomic_records",
+          "tableTo": "names",
+          "columnsFrom": [
+            "registration_id"
+          ],
+          "columnsTo": [
+            "registration_id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "name_taxonomic_records_namespace_id_taxonomic_namespaces_id_fk": {
+          "name": "name_taxonomic_records_namespace_id_taxonomic_namespaces_id_fk",
+          "tableFrom": "name_taxonomic_records",
+          "tableTo": "taxonomic_namespaces",
+          "columnsFrom": [
+            "namespace_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "name_taxonomic_records_registration_id_namespace_id_pk": {
+          "name": "name_taxonomic_records_registration_id_namespace_id_pk",
+          "columns": [
+            "registration_id",
+            "namespace_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
     "public.names": {
       "name": "names",
       "schema": "",
@@ -575,18 +663,6 @@
           "type": "uuid",
           "primaryKey": false,
           "notNull": false
-        },
-        "external_namespace_id": {
-          "name": "external_namespace_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "external_id": {
-          "name": "external_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
         }
       },
       "indexes": {
@@ -597,27 +673,6 @@
               "expression": "lower(\"spelling\")",
               "asc": true,
               "isExpression": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "names_external_record": {
-          "name": "names_external_record",
-          "columns": [
-            {
-              "expression": "external_namespace_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "external_id",
-              "isExpression": false,
-              "asc": true,
               "nulls": "last"
             }
           ],
@@ -666,30 +721,12 @@
           ],
           "onDelete": "no action",
           "onUpdate": "no action"
-        },
-        "names_external_namespace_id_taxonomic_namespaces_id_fk": {
-          "name": "names_external_namespace_id_taxonomic_namespaces_id_fk",
-          "tableFrom": "names",
-          "tableTo": "taxonomic_namespaces",
-          "columnsFrom": [
-            "external_namespace_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {
-        "names_external_record_complete": {
-          "name": "names_external_record_complete",
-          "value": "(\"names\".\"external_namespace_id\" IS NULL) = (\"names\".\"external_id\" IS NULL)"
-        }
-      },
+      "checkConstraints": {},
       "isRLSEnabled": false
     },
     "public.publications": {
@@ -1234,6 +1271,94 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
+    "public.specifier_taxonomic_records": {
+      "name": "specifier_taxonomic_records",
+      "schema": "",
+      "columns": {
+        "specifier_id": {
+          "name": "specifier_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "namespace_id": {
+          "name": "namespace_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "external_id": {
+          "name": "external_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "specifier_taxonomic_records_record": {
+          "name": "specifier_taxonomic_records_record",
+          "columns": [
+            {
+              "expression": "namespace_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "external_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "specifier_taxonomic_records_specifier_id_specifiers_id_fk": {
+          "name": "specifier_taxonomic_records_specifier_id_specifiers_id_fk",
+          "tableFrom": "specifier_taxonomic_records",
+          "tableTo": "specifiers",
+          "columnsFrom": [
+            "specifier_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "specifier_taxonomic_records_namespace_id_taxonomic_namespaces_id_fk": {
+          "name": "specifier_taxonomic_records_namespace_id_taxonomic_namespaces_id_fk",
+          "tableFrom": "specifier_taxonomic_records",
+          "tableTo": "taxonomic_namespaces",
+          "columnsFrom": [
+            "namespace_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "specifier_taxonomic_records_specifier_id_namespace_id_pk": {
+          "name": "specifier_taxonomic_records_specifier_id_namespace_id_pk",
+          "columns": [
+            "specifier_id",
+            "namespace_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
     "public.specifiers": {
       "name": "specifiers",
       "schema": "",
@@ -1312,18 +1437,6 @@
         "species_parenthetical": {
           "name": "species_parenthetical",
           "type": "boolean",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "external_namespace_id": {
-          "name": "external_namespace_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "external_id": {
-          "name": "external_id",
-          "type": "text",
           "primaryKey": false,
           "notNull": false
         },
@@ -1410,27 +1523,6 @@
           "concurrently": false,
           "method": "btree",
           "with": {}
-        },
-        "specifiers_external_record": {
-          "name": "specifiers_external_record",
-          "columns": [
-            {
-              "expression": "external_namespace_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "external_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
         }
       },
       "foreignKeys": {
@@ -1446,34 +1538,12 @@
           ],
           "onDelete": "cascade",
           "onUpdate": "no action"
-        },
-        "specifiers_external_namespace_id_taxonomic_namespaces_id_fk": {
-          "name": "specifiers_external_namespace_id_taxonomic_namespaces_id_fk",
-          "tableFrom": "specifiers",
-          "tableTo": "taxonomic_namespaces",
-          "columnsFrom": [
-            "external_namespace_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {
-        "specifiers_external_record_complete": {
-          "name": "specifiers_external_record_complete",
-          "value": "(\"specifiers\".\"external_namespace_id\" IS NULL) = (\"specifiers\".\"external_id\" IS NULL)"
-        },
-        "specifiers_external_record_species": {
-          "name": "specifiers_external_record_species",
-          "value": "\"specifiers\".\"external_namespace_id\" IS NULL OR \"specifiers\".\"kind\" = 'species'"
-        }
-      },
+      "checkConstraints": {},
       "isRLSEnabled": false
     },
     "public.status_events": {

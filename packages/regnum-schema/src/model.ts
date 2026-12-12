@@ -113,6 +113,18 @@ export const TaxonomicRecord = z.object({
 });
 export type TaxonomicRecord = z.infer<typeof TaxonomicRecord>;
 
+/** Records in taxonomic databases: at most one in each namespace. */
+const taxonomicRecords = (description: string) =>
+  z
+    .array(TaxonomicRecord)
+    .refine(
+      (records) =>
+        new Set(records.map((r) => `${r.database}\u0000${r.namespace}`)).size === records.length,
+      { message: "At most one record in each namespace." },
+    )
+    .optional()
+    .describe(description);
+
 // ── Registration references and numbers ────────────────────────────────────────────────────
 
 export const RegistrationRef = z
@@ -164,8 +176,8 @@ export const SpeciesSpecifier = z.object({
       'Whether the authority is cited in parentheses, "(Linnaeus 1758)", because the name is not in its original combination (ICZN Art. 51.3). A botanical basionym author is part of `authors` instead: "(Jacquin) A. de Candolle".',
     ),
   code: RankBasedCode.optional().describe("Required (App. A); optional here so drafts parse."),
-  taxonomicRecord: TaxonomicRecord.optional().describe(
-    'The species in a taxonomic database (App. A: "URL of taxonomic database").',
+  taxonomicRecords: taxonomicRecords(
+    'The species in taxonomic databases (App. A: "URL of taxonomic database").',
   ),
 });
 
@@ -373,9 +385,7 @@ const nameBase = {
     .string()
     .describe("One word, initial capital, Latin letters; hyphens only as Art. 17.1 allows."),
   conservation: ConservationStatus.optional().describe("App. A; Arts. 15.2–15.7, 22.7."),
-  taxonomicRecord: TaxonomicRecord.optional().describe(
-    "The clade or name in a taxonomic or nomenclatural database.",
-  ),
+  taxonomicRecords: taxonomicRecords("The clade or name in taxonomic and nomenclatural databases."),
 };
 
 export const CladeName = z.discriminatedUnion("type", [
