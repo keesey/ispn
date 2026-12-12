@@ -103,6 +103,16 @@ export const ExternalLink = z.object({
 });
 export type ExternalLink = z.infer<typeof ExternalLink>;
 
+/** The equivalent record in a taxonomic or nomenclatural database: a taxon, or a name. */
+export const TaxonomicRecord = z.object({
+  database: z.string().describe('The database, by its abbreviation, e.g. "GBIF".'),
+  namespace: z
+    .string()
+    .describe('The kind of record, whose identifiers are unique in the database, e.g. "Species".'),
+  id: z.string().describe('The record\'s identifier in that namespace, e.g. "2433451".'),
+});
+export type TaxonomicRecord = z.infer<typeof TaxonomicRecord>;
+
 // ── Registration references and numbers ────────────────────────────────────────────────────
 
 export const RegistrationRef = z
@@ -154,6 +164,9 @@ export const SpeciesSpecifier = z.object({
       'Whether the authority is cited in parentheses, "(Linnaeus 1758)", because the name is not in its original combination (ICZN Art. 51.3). A botanical basionym author is part of `authors` instead: "(Jacquin) A. de Candolle".',
     ),
   code: RankBasedCode.optional().describe("Required (App. A); optional here so drafts parse."),
+  taxonomicRecord: TaxonomicRecord.optional().describe(
+    'The species in a taxonomic database (App. A: "URL of taxonomic database").',
+  ),
 });
 
 /** What a type specimen typifies (Art. 11.5; App. A). */
@@ -360,6 +373,9 @@ const nameBase = {
     .string()
     .describe("One word, initial capital, Latin letters; hyphens only as Art. 17.1 allows."),
   conservation: ConservationStatus.optional().describe("App. A; Arts. 15.2–15.7, 22.7."),
+  taxonomicRecord: TaxonomicRecord.optional().describe(
+    "The clade or name in a taxonomic or nomenclatural database.",
+  ),
 };
 
 export const CladeName = z.discriminatedUnion("type", [

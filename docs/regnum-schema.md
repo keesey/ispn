@@ -66,6 +66,18 @@ conditional (Arts. 15.3–15.7). That status names the CPN decision and the othe
 Spelling is checked against Article 17.1: one word, an initial capital, Latin letters only, and a
 hyphen only in the permitted forms (Pan-, Apo-, Recs. 10D and 10F).
 
+A name may name its equivalent record in a taxonomic or nomenclatural database.
+
+### Taxonomic databases
+
+RegNum keeps a list of taxonomic and nomenclatural databases (GBIF, NCBI Taxonomy, the
+Paleobiology Database, …), each with a name, an abbreviation and a URL, and the namespaces in each:
+the kinds of record whose identifiers are unique there ("Species" in GBIF). A namespace may have a
+resolver, a URL with "%s" for the identifier: "https://www.gbif.org/species/%s".
+
+A name, or a species specifier, can name one record: the database by its abbreviation, the
+namespace and the identifier, as in `{ "database": "GBIF", "namespace": "Species", "id": "2433451" }`.
+
 ## Definitions
 
 A definition has:
@@ -95,7 +107,8 @@ requires. A specimen is either a type specimen or another specimen:
 
 Each specifier is internal or external (apomorphies are always internal; Art. 11.2), may be marked
 extant or extinct for crown-clade definitions (Arts. 9.9, 9.11), and keeps links to the outside
-database records it was matched to.
+database records it was matched to. A species may also name its equivalent record in a taxonomic
+database (App. A: "URL of taxonomic database"); see [Taxonomic databases](#taxonomic-databases).
 
 Two corrections to how the old RegNum stores definitions:
 
