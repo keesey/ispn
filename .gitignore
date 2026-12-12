@@ -23,6 +23,9 @@ next-env.d.ts
 # Turborepo
 .turbo/
 
+# Responses cached by tools (tools/migrate regnum:taxa)
+.cache/
+
 # Vercel
 .vercel/
 

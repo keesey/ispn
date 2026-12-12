@@ -13,6 +13,7 @@
     "regnum:check": "node src/regnum-check.ts",
     "regnum:import": "node src/regnum-import.ts",
     "regnum:orcid-match": "node src/regnum-orcid-match.ts",
+    "regnum:taxa": "node src/regnum-taxa.ts",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
