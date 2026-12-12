@@ -447,7 +447,6 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
                             spelling: name.spelling,
                             authors: [],
                             publication: emptyPublication(),
-                            links: [],
                           },
                         }
                       : { type: "new", spelling: name.spelling },

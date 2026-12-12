@@ -196,7 +196,6 @@ export function toRegistration(r: SnapshotRecord): NameRegistration {
                 : CODES[pre.code ?? ""]
                   ? { code: CODES[pre.code ?? ""] }
                   : {}),
-              links: [],
             },
           },
     definition,

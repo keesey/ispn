@@ -352,7 +352,6 @@ export const PreexistingName = z.object({
     .describe(
       'The code governing it, or "none" if no rank-based code does. Zoological names above the family group are governed by the ICZN, although it has few rules for them.',
     ),
-  links: z.array(ExternalLink).describe('App. A: "URL of taxonomic database".'),
 });
 export type PreexistingName = z.infer<typeof PreexistingName>;
 

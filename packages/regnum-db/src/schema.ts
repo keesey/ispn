@@ -130,7 +130,6 @@ export const names = pgTable(
     preexistingPublicationId: uuid("preexisting_publication_id").references(() => publications.id),
     /** A rank-based code, or "none" for names no code governs. */
     preexistingCode: text("preexisting_code"),
-    preexistingLinks: jsonb("preexisting_links").$type<z.infer<typeof ExternalLink>[]>(),
     // Replacement names (Art. 13.7)
     replacedId: uuid("replaced_id"),
     replacedNumber: integer("replaced_number"),

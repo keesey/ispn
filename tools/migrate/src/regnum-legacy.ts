@@ -1092,7 +1092,6 @@ export function toRegistration(row: Row, changes: Row[]): Converted {
                   ? publication(preexisting)
                   : { type: "other", authors: [], title: "" },
                 ...(preexistingCode ? { code: preexistingCode } : {}),
-                links: [],
               },
             }
           : { type: "new", spelling: text(row.name) ?? "" },

@@ -56,10 +56,10 @@ A name has its spelling, its type (new, converted, replacement) and, if the CPN 
 its status as conserved or suppressed. Suppression of a heterodefinitional synonym can be
 conditional (Arts. 15.3–15.7). That status names the CPN decision and the other names involved.
 
-- **Converted names** carry the preexisting name: its spelling, authors, original publication,
-  governing code (or "none", for names no code governs) and links to taxonomic databases
-  (App. A; Art. 9.15). A botanical name may also have a parenthetical author, with a year if the
-  citation gives one: "_Arctocrania_ (Endlicher 1839) Reichenbach 1841" (ICNafp Art. 49.1).
+- **Converted names** carry the preexisting name: its spelling, authors, original publication
+  and governing code, or "none" for names no code governs (App. A; Art. 9.15). A botanical name
+  may also have a parenthetical author, with a year if the citation gives one: "_Arctocrania_
+  (Endlicher 1839) Reichenbach 1841" (ICNafp Art. 49.1).
 - **Replacement names** carry the replaced name's registration number and citation (Art. 13.7)
   and their own nominal authors (Art. 19.3).
 

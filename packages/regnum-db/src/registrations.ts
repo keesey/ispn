@@ -178,7 +178,6 @@ async function insertName(tx: Tx, registrationId: string, n: CladeName) {
       preexistingParenthetical: p.parenthetical,
       preexistingPublicationId: await insertPublication(tx, p.publication),
       preexistingCode: p.code,
-      preexistingLinks: p.links,
     });
   } else if (n.type === "replacement") {
     await tx.insert(t.names).values({
@@ -546,7 +545,6 @@ export async function loadRegistrations(db: Db, where?: SQL): Promise<Registrati
           parenthetical: orUndefined(name.preexistingParenthetical),
           publication: pub(name.preexistingPublicationId) ?? EMPTY_PUBLICATION,
           code: orUndefined(name.preexistingCode) as PreexistingName["code"],
-          links: name.preexistingLinks ?? [],
         }),
       };
     } else if (name.type === "replacement") {
