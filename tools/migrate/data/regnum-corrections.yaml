@@ -22236,3 +22236,12 @@
     From the article (Bulletin of Botanical Research 4(4): 121–128, October 1984): the full title,
     printed in capitals, without italics; the author as in the byline (Zhu Zheng-yin); the
     journal's closing parenthesis, which the old database cut off; and the issue.
+
+# Odacini: Odax pullus, whose author the old database gave as the species epithet (2026-12-12).
+
+- number: 1153 # Odacini
+  specifier: Odax pullus
+  value: { authors: Forster, parenthetical: true }
+  note: >-
+    Recorded as "Pullus 1801"; it is (Forster 1801), as Hypsigenyinae (1155) cites it, confirmed
+    by the Registration Committee.

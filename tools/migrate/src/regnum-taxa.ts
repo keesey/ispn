@@ -10,10 +10,14 @@
  * taxa-sources.ts), so a rerun, or --apply after checking the CSV, asks only about new names.
  *
  * A match is "sure" when exactly one record has the name in the realm (zoological, botanical, …)
- * the name's code puts it in, and its year, if the database gives one, is the species' year;
- * or when, among several, exactly one has that year. Otherwise it is "doubtful", for someone to
- * check. "differs" is a sure match to a record other than the one already linked. A clade name's
- * realm is its preexisting name's code, or else the code its species specifiers all share.
+ * the name's code puts it in, and neither its year nor its authors, where the database gives
+ * them, are other than the species' (no author in common); or when, among several, exactly one is
+ * by just the species' authors, or else by some of them, or else from its year; or, failing that,
+ * exactly one of those is the database's accepted name. Authors agree across abbreviations and
+ * spellings: "L." and "Linné" are Linnaeus, "DC." De Candolle, "Michx." Michaux, "Forskål"
+ * Forsskål. Otherwise it is "doubtful", for someone to check. "differs" is a sure match to a
+ * record other than the one already linked; "questioned", a linked record now doubtful. A clade
+ * name's realm is its preexisting name's code, or else the code its species specifiers all share.
  */
 import { writeFileSync } from "node:fs";
 import { createDb, tables as t } from "@ispn/regnum-db";
@@ -46,6 +50,8 @@ interface Subject {
   /** As RegNum has it: "_Proteus anguinus_", "Testudininae". */
   label: string;
   authority: string;
+  /** A species specifier's authors, without the year. */
+  authors?: string;
   year?: string;
   code?: string;
   query?: Query;
@@ -55,7 +61,7 @@ interface Subject {
   linked: Map<string, string>;
 }
 
-type Verdict = "sure" | "doubtful" | "differs";
+type Verdict = "sure" | "doubtful" | "differs" | "questioned";
 
 interface Proposal {
   subject: Subject;
@@ -74,8 +80,8 @@ const fold = (s: string) =>
     .toLowerCase()
     .trim();
 
-/** The first year in an authorship: "(Linnaeus, 1758)" → "1758". */
-const yearOf = (s: string | undefined) => /\b(1[5-9]\d\d|20\d\d)\b/.exec(s ?? "")?.[1];
+/** The first year in an authorship: "(Linnaeus, 1758)" → "1758", "Gray 1831b" → "1831". */
+const yearOf = (s: string | undefined) => /\b(1[5-9]\d\d|20\d\d)(?!\d)/.exec(s ?? "")?.[1];
 
 /** The species name as databases spell it, from RegNum's "_Agama agama_" (none for oddities). */
 function speciesQueryName(label: string): string | undefined {
@@ -152,6 +158,7 @@ async function loadSubjects(
       status: s.status,
       label: s.name ?? "",
       authority: [s.authors, s.year].filter(Boolean).join(" "),
+      authors: s.authors ?? undefined,
       year: yearOf(s.year ?? undefined),
       code: s.code ?? undefined,
       query: name ? { name, realm } : undefined,
@@ -204,20 +211,175 @@ function judge(subject: Subject, source: Source, found: Candidate[]): Proposal |
         reason: `linked to ${existing}`,
       };
     }
+    if (verdict === "doubtful" && existing && chosen.some((c) => c.id === existing)) {
+      return {
+        subject,
+        source,
+        verdict: "questioned",
+        candidates: chosen.filter((c) => c.id === existing),
+        reason: `linked, but ${reason}`,
+      };
+    }
     return { subject, source, verdict, candidates: chosen, reason };
   };
+  // Never one whose year or authors are not the subject's, when both are known.
+  const yearClash = (c: Candidate) => {
+    const year = yearOf(c.authorship);
+    return Boolean(subject.year && year && year !== subject.year);
+  };
   if (candidates.length === 1) {
-    const year = yearOf(candidates[0]!.authorship);
-    return subject.year && year && year !== subject.year
-      ? proposal("doubtful", candidates, `its year is ${year}`)
+    const [c] = candidates as [Candidate];
+    if (yearClash(c))
+      return proposal("doubtful", candidates, `its year is ${yearOf(c.authorship)}`);
+    return authorsAgree(subject.authors, c.authorship) === "no"
+      ? proposal("doubtful", candidates, `its authors are ${c.authorship}`)
       : proposal("sure", candidates, "");
   }
+  const possible = candidates.filter(
+    (c) => !yearClash(c) && authorsAgree(subject.authors, c.authorship) !== "no",
+  );
+  // The one record by the subject's authors (or else from its year), or the one accepted one.
+  const pick = (by: string, ...tiers: Candidate[][]) => {
+    for (const tier of tiers) {
+      if (tier.length === 1) {
+        return proposal("sure", tier, `the only one ${by} of ${candidates.length}`);
+      }
+      if (tier.length > 1) {
+        const accepted = tier.filter((c) => /\baccepted\b/i.test(c.note ?? ""));
+        if (accepted.length === 1) {
+          return proposal("sure", accepted, `the only accepted one ${by} of ${candidates.length}`);
+        }
+        return undefined;
+      }
+    }
+    return undefined;
+  };
+  const byAuthors = (strength: Agreement) =>
+    possible.filter((c) => authorsAgree(subject.authors, c.authorship) === strength);
   const sameYear = subject.year
-    ? candidates.filter((c) => yearOf(c.authorship) === subject.year)
+    ? possible.filter((c) => yearOf(c.authorship) === subject.year)
     : [];
-  return sameYear.length === 1
-    ? proposal("sure", sameYear, `the only one of ${candidates.length} from ${subject.year}`)
-    : proposal("doubtful", candidates, `${candidates.length} records`);
+  return (
+    pick(`by ${subject.authors}`, byAuthors("exactly"), byAuthors("yes")) ??
+    pick(`from ${subject.year}`, sameYear) ??
+    proposal("doubtful", candidates, `${candidates.length} records`)
+  );
+}
+
+type Agreement = "exactly" | "yes" | "no" | "unknown";
+
+/** Other spellings of an author's name, as databases abbreviate or transliterate it. */
+const AUTHOR_ALIASES: Record<string, string> = {
+  l: "linnaeus",
+  linn: "linnaeus",
+  linne: "linnaeus",
+  dc: "decandolle",
+};
+
+/** Words that join or qualify authors rather than name them. */
+const NOT_AUTHORS = new Set("ex et and al emend non nom sensu".split(" "));
+
+/** Particles, which belong to the name after them: "De Candolle", "de la Beche", "D' Arcy". */
+const PARTICLES = /\b(d|da|dalla|de|del|della|di|du|la|le|van|von|der|den|ten|ter)\s+(?=[a-z])/g;
+const PARTICLE = /^(d|da|dalla|de|del|della|di|du|la|le|van|von|der|den|ten|ter)+(?=[a-z]{4})/;
+
+/** An author list's names, as comparable words: "A.DC." → decandolle; "Ørsted" → oersted. */
+function authorWords(authors: string): string[] {
+  return authors
+    .replace(/[äÄ]/g, "ae")
+    .replace(/[öÖøØ]/g, "oe")
+    .replace(/[üÜ]/g, "ue")
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[‘’'`]/g, "")
+    .toLowerCase()
+    .replace(PARTICLES, "$1")
+    .split(/[^a-z]+/)
+    .map((w) => AUTHOR_ALIASES[w] ?? w)
+    .filter((w) => (w.length > 1 || w === "linnaeus") && !NOT_AUTHORS.has(w));
+}
+
+/**
+ * An authorship's authors, split into the basionym's (in parentheses) and the name's own, without
+ * a year, a note in brackets ("[auct. misspelling]"), or the work's authors after "in": "(L.)
+ * R.Br." → [l], [r, br]; "Boulenger in Beneden, 1881" → [], [boulenger].
+ */
+function authorship(s: string) {
+  const plain = s.replace(/\[[^\]]*\]/g, "").replace(/\d{4}/g, "");
+  const cut = (part: string) => part.replace(/\bin\b.*$/s, "");
+  const basionym = /\(([^)]*)\)/.exec(plain)?.[1] ?? "";
+  const own = plain.replace(/\([^)]*\)/g, "");
+  return {
+    basionym: authorWords(cut(basionym)),
+    own: authorWords(cut(own)),
+    etAl: /\bet al\b/.test(plain),
+  };
+}
+
+/**
+ * Whether two spellings of an author are the same author: equal, an abbreviation ("Michx." of
+ * Michaux, "Trevis." of Trevisan), or one letter off ("Forskål", "Forsskål"), with or without a
+ * particle ("de Blainville", "Blainville").
+ */
+const sameAuthor = (a: string, b: string) =>
+  similar(a, b) || similar(a.replace(PARTICLE, ""), b.replace(PARTICLE, ""));
+
+function similar(a: string, b: string): boolean {
+  if (a === b) return true;
+  const [short, long] = a.length < b.length ? [a, b] : [b, a];
+  if (short[0] === long[0] && isSubsequence(short, long)) return true;
+  return short.length >= 5 && editDistance(a, b) <= 1;
+}
+
+const isSubsequence = (short: string, long: string) => {
+  let i = 0;
+  for (const c of long) if (c === short[i]) i++;
+  return i === short.length;
+};
+
+/** Edits (insertions, deletions, substitutions, swaps of neighbors) between two words. */
+function editDistance(a: string, b: string): number {
+  const d = Array.from({ length: a.length + 1 }, (_, i) =>
+    Array.from({ length: b.length + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0)),
+  );
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      d[i]![j] = Math.min(
+        d[i - 1]![j]! + 1,
+        d[i]![j - 1]! + 1,
+        d[i - 1]![j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1),
+      );
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        d[i]![j] = Math.min(d[i]![j]!, d[i - 2]![j - 2]! + 1);
+      }
+    }
+  }
+  return d[a.length]![b.length]!;
+}
+
+const overlap = (a: string[], b: string[]) => a.some((x) => b.some((y) => sameAuthor(x, y)));
+const covers = (a: string[], b: string[]) => b.every((y) => a.some((x) => sameAuthor(x, y)));
+
+/**
+ * Whether a database's authorship is by RegNum's authors: "no" when they have no author in common
+ * (comparing the names' own authors, not their basionyms', when both cite both); "exactly"
+ * when each has all of the other's; "yes" otherwise, as when one lists fewer ("Wang et al.",
+ * "F.Schmidt" for "F. Schmidt ex Maxim."); "unknown" when either has none.
+ */
+function authorsAgree(ours: string | undefined, theirs: string | undefined): Agreement {
+  const a = authorship(ours ?? "");
+  const b = authorship(theirs ?? "");
+  const allA = [...a.basionym, ...a.own];
+  const allB = [...b.basionym, ...b.own];
+  if (!allA.length || !allB.length) return "unknown";
+  // Compare the names' own authors, unless one cites a basionym's author and the other doesn't: a
+  // zoological "Engelmann" is the "(Engelmann) Penard" of a database following a combination.
+  const agree =
+    a.own.length && b.own.length && !a.basionym.length === !b.basionym.length
+      ? overlap(a.own, b.own)
+      : overlap(allA, allB);
+  if (!agree) return "no";
+  return !a.etAl && !b.etAl && covers(allA, allB) && covers(allB, allA) ? "exactly" : "yes";
 }
 
 /** Looks each distinct name up in one database, in turn. */
@@ -297,10 +459,12 @@ async function main() {
   const proposals = (await Promise.all(sources.map((s) => run(s, subjects)))).flat();
 
   const rows = proposals
-    // Where something is linked already, only a different sure match is worth showing.
+    // Where something is linked already, only a different sure match, or doubts about the linked
+    // record, are worth showing.
     .filter(
       (p) =>
         p.verdict === "differs" ||
+        p.verdict === "questioned" ||
         !p.subject.linked.has(key(p.source.database, p.source.namespace)),
     )
     .sort(
@@ -356,7 +520,7 @@ async function main() {
   const count = (verdict: Verdict) => rows.filter((p) => p.verdict === verdict).length;
   console.log(
     `Wrote ${out}: ${count("sure")} sure, ${count("doubtful")} doubtful, ${count("differs")} ` +
-      `different from what is linked. Not looked up: ${subjects.length - looked.length}.`,
+      `different from what is linked, ${count("questioned")} linked but doubtful. Not looked up: ${subjects.length - looked.length}.`,
   );
   for (const s of sources) {
     const mine = rows.filter((p) => p.source === s);
