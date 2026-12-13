@@ -8938,6 +8938,14 @@
   value: ICBN
   note: A plant family name, recorded under the zoological code.
 
+- number: 72 # Opisthokonta
+  column: preexisting_code
+  expect: ICBN
+  value: "None"
+  note: >-
+    Its preexisting name was not governed by any rank-based code: the clade has always included
+    both zoological organisms (Metazoa, Choanoflagellata) and botanical ones (Fungi).
+
 - number: 27 # Chlorophyta
   specifier: Chlamydomonas reinhardti
   value: { code: ICNafp }
@@ -23441,3 +23449,131 @@
   specifier: Tapejara wellnhofer
   value: { name: Tapejara wellnhoferi }
   note: Misspelled; Tapejara wellnhoferi Kellner 1989, as the other records have it.
+
+# Species specifiers whose year IPNI gives otherwise, where no other taxonomic database disagrees,
+# and a preexisting name's year, found by regnum:taxa and checked by the Registration Committee
+# (2026-12-13). A definition's text stays as published.
+
+- citation: { title: Plantae Lorentzianae }
+  value: { date: "1874" }
+  note: Grisebach's Plantae Lorentzianae (Acantholippia), recorded as 1784; 1874 in IPNI and NCBI.
+
+- number: 65 # Mesangiospermae
+  specifier: Amborella trichopoda
+  value: { year: "1873" }
+  note: Recorded as Baillon 1869; Baill. 1873 in IPNI and NCBI.
+
+- number: 41 # Ericales
+  specifier: Impatiens capensis
+  value: { year: "1775" }
+  note: Recorded as Meerburgh 1794; Meerb. 1775 in IPNI and NCBI.
+
+- number: 251 # Rosidae
+  specifier: Gunnera perpensa
+  value: { year: "1767" }
+  note: Recorded as L. 1753; L. 1767 in IPNI, as 48 Gunneridae and 117 Pentapetalae have it.
+
+- number: 1122 # Solandreae
+  specifier: Juanulloa parasitica
+  value: { year: "1799" }
+  note: Recorded as Ruiz & Pavon 1794; Ruiz & Pav. 1799 in IPNI and NCBI.
+
+- number: 858 # Troncosoa
+  specifier: Lippia dulcis
+  value: { year: "1827" }
+  note: Recorded as Trevir. 1826; Trevir. 1827 in IPNI.
+
+- number: 860 # Salimenaea
+  specifier: Lippia dulcis
+  value: { year: "1827" }
+  note: Recorded as Trevir. 1826; Trevir. 1827 in IPNI.
+
+- number: 862 # Phyla
+  specifier: Lippia dulcis
+  value: { year: "1827" }
+  note: Recorded as Trevir. 1826; Trevir. 1827 in IPNI.
+
+- number: 877 # Goniostachyum
+  specifier: Lippia origanoides
+  value: { year: "1818" }
+  note: Recorded as Kunth 1817; Kunth 1818 in IPNI and NCBI.
+
+- number: 878 # Nashia
+  specifier: Lippia origanoides
+  value: { year: "1818" }
+  note: Recorded as Kunth 1817; Kunth 1818 in IPNI and NCBI.
+
+- number: 878 # Nashia
+  specifier: Lippia turbinata
+  value: { year: "1874" }
+  note: Recorded as Griseb. 1847; Griseb. 1874 in IPNI and NCBI.
+
+- number: 98 # Solanaceae
+  specifier: Salpiglossis sinuata
+  value: { year: "1798" }
+  note: Recorded as Ruiz et Pavon 1794; Ruiz & Pav. 1798 in IPNI and NCBI.
+
+- number: 1107 # Cestroideae
+  specifier: Salpiglossis sinuata
+  value: { year: "1798" }
+  note: Recorded as Ruiz & Pavon 1794; Ruiz & Pav. 1798 in IPNI and NCBI.
+
+- number: 1109 # Cestreae
+  specifier: Salpiglossis sinuata
+  value: { year: "1798" }
+  note: Recorded as Ruiz & Pavon 1794; Ruiz & Pav. 1798 in IPNI and NCBI.
+
+- number: 48 # Gunneridae
+  specifier: Saxifraga mertensiana
+  value: { year: "1832" }
+  note: Recorded as Bong. 1835; Bong. 1832 in IPNI and NCBI.
+
+- number: 117 # Pentapetalae
+  specifier: Saxifraga mertensiana
+  value: { year: "1832" }
+  note: Recorded as Bong. 1835; Bong. 1832 in IPNI and NCBI.
+
+- number: 251 # Rosidae
+  specifier: Saxifraga mertensiana
+  value: { year: "1832" }
+  note: Recorded as Bong. 1835; Bong. 1832 in IPNI and NCBI.
+
+- number: 98 # Solanaceae
+  specifier: Schizanthus pinnatus
+  value: { year: "1798" }
+  note: Recorded as Ruiz et Pavon 1794; Ruiz & Pav. 1798 in IPNI and NCBI.
+
+- number: 1112 # Schwenckieae
+  specifier: Schwenckia americana
+  value: { year: "1764" }
+  note: Recorded as Linnaeus 1753; L. 1764 in IPNI and NCBI.
+
+- number: 1135 # Brevantherum
+  specifier: Solanum havanense
+  value: { year: "1760" }
+  note: Recorded as Jacquin 1794; Jacq. 1760 in IPNI and NCBI.
+
+- number: 1137 # Geminata
+  specifier: Solanum havanense
+  value: { year: "1760" }
+  note: Recorded as Jacquin 1794; Jacq. 1760 in IPNI and NCBI.
+
+- number: 1132 # Petota
+  specifier: Solanum jamesii
+  value: { year: "1827" }
+  note: Recorded as Torrey 1828; Torr. 1827 in IPNI and NCBI.
+
+- number: 1140 # Leptostemonum
+  specifier: Solanum macrocarpum
+  value: { name: Solanum macrocarpon, year: "1771" }
+  note: Recorded as Solanum macrocarpum Linnaeus 1753, a name Linnaeus never published; Solanum macrocarpon L. 1771 in IPNI. The definition misspells it too.
+
+- number: 1142 # Hemigeacanthos
+  specifier: Solanum pubescens
+  value: { year: "1794" }
+  note: Recorded as Willdenow 1814; Willd. 1794 in IPNI and NCBI.
+
+- number: 70 # Myrtales
+  specifier: Terminalia catappa
+  value: { year: "1767" }
+  note: Recorded as Linnaeus 1771; L. 1767 in IPNI and NCBI.

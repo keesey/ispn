@@ -60,6 +60,8 @@ export const PAUSE_MS: Record<string, number> = {
   ncbi: 400, // three requests a second without an API key
   otol: 300,
   zoobank: 500,
+  ipni: 500,
+  if: 500,
 };
 
 const USER_AGENT = "RegNum taxonomic-database links (https://www.phyloregnum.org/)";
@@ -443,4 +445,177 @@ export const zoobank: Source = {
   },
 };
 
-export const SOURCES = [gbif, pbdb, col, worms, ncbi, otol, zoobank];
+// ── IPNI ───────────────────────────────────────────────────────────────────────────────────
+
+interface IpniName {
+  recordType?: string;
+  id: string;
+  name: string;
+  authors?: string;
+  rank?: string;
+  publicationYear?: number;
+  family?: string;
+  topCopy?: boolean;
+  suppressed?: boolean;
+  inPowo?: boolean;
+}
+
+/** The botanical codes' rank abbreviations, as IPNI and Index Fungorum give them. */
+const BOTANICAL_RANKS: Record<string, string> = {
+  "spec.": "species",
+  "sp.": "species",
+  "subsp.": "subspecies",
+  "var.": "variety",
+  "f.": "form",
+  "gen.": "genus",
+  "subgen.": "subgenus",
+  "sect.": "section",
+  "trib.": "tribe",
+  "subtrib.": "subtribe",
+  "fam.": "family",
+  "subfam.": "subfamily",
+  "ord.": "order",
+  "subord.": "suborder",
+  "class.": "class",
+  "subclass.": "subclass",
+  "phyl.": "phylum",
+  "subphyl.": "subphylum",
+  "div.": "division",
+  "regn.": "kingdom",
+  "subregn.": "subkingdom",
+};
+
+const botanicalRank = (rank: string | undefined) =>
+  rank ? (BOTANICAL_RANKS[rank.toLowerCase()] ?? rank.toLowerCase()) : undefined;
+
+/** Family names the botanical code conserves without "-aceae". */
+const FAMILIES = new Set([
+  "compositae",
+  "cruciferae",
+  "gramineae",
+  "guttiferae",
+  "labiatae",
+  "leguminosae",
+  "palmae",
+  "papilionaceae",
+  "umbelliferae",
+]);
+
+/**
+ * IPNI's filter for the ranks a name's ending implies, or none where IPNI has few names of them
+ * (above family): "-aceae" a family, "-oideae", "-eae", "-inae" below it, else a genus.
+ */
+function ipniFilter(name: string): string | undefined {
+  const lower = name.toLowerCase();
+  if (name.includes(" ")) return "f_species";
+  if (lower.endsWith("aceae") || FAMILIES.has(lower)) return "f_familial";
+  if (
+    /(ales|ineae|anae|idae|opsida|phyta|phytina|mycota|mycotina|mycetes|mycetidae)$/.test(lower)
+  ) {
+    return undefined;
+  }
+  if (/(oideae|eae|inae)$/.test(lower)) return "f_infrafamilial";
+  return "f_generic";
+}
+
+/**
+ * The International Plant Names Index: names of seed plants, ferns and lycophytes as published,
+ * each combination its own record, with authors and year. Botanical names only, at or below
+ * family.
+ */
+export const ipni: Source = {
+  database: "IPNI",
+  namespace: "Names",
+  async lookup({ name, realm }, request) {
+    if (realm && realm !== "botanical") return [];
+    const filter = ipniFilter(name);
+    if (!filter) return [];
+    const found = (await request(
+      "ipni",
+      `https://www.ipni.org/api/1/search?perPage=100&f=${filter}&q=${encodeURIComponent(name)}`,
+    )) as { results?: IpniName[] } | null;
+    const named = (found?.results ?? []).filter(
+      (r) =>
+        r.recordType === "citation" &&
+        r.topCopy !== false &&
+        !r.suppressed &&
+        r.name.toLowerCase() === name.toLowerCase(),
+    );
+    // IPNI's records come from three indexes, which may each have the name: of those with the
+    // same authors, the one Plants of the World Online uses, where it uses one.
+    const authorsOf = (r: IpniName) => fold(r.authors ?? "");
+    const used = new Set(named.filter((r) => r.inPowo).map(authorsOf));
+    return named
+      .filter((r) => r.inPowo || !used.has(authorsOf(r)))
+      .map((r) => ({
+        id: r.id,
+        name: r.name,
+        authorship:
+          [r.authors, r.publicationYear].filter((p) => p !== undefined && p !== "").join(" ") ||
+          undefined,
+        realm: "botanical" as const,
+        rank: botanicalRank(r.rank),
+        note: [botanicalRank(r.rank), r.family].filter(Boolean).join(", "),
+      }));
+  },
+};
+
+// ── Index Fungorum ─────────────────────────────────────────────────────────────────────────
+
+/** A field of an Index Fungorum record, whose XML element names encode spaces as "_x0020_". */
+function fungorumField(record: string, field: string): string | undefined {
+  const tag = field.replace(/ /g, "_x0020_");
+  const value = new RegExp(`<${tag}>([^<]*)</${tag}>`).exec(record)?.[1];
+  return value
+    ?.replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&amp;/g, "&")
+    .trim();
+}
+
+/**
+ * Index Fungorum: names of fungi as published, each combination its own record, with authors and
+ * year, at every rank. Leaves out its deprecated records and orthographic variants. Botanical
+ * names only.
+ */
+export const indexFungorum: Source = {
+  database: "IF",
+  namespace: "Names",
+  async lookup({ name, realm }, request) {
+    if (realm && realm !== "botanical") return [];
+    const xml = (await request(
+      "if",
+      `https://www.indexfungorum.org/ixfwebservice/fungus.asmx/NameSearch?SearchText=${encodeURIComponent(name)}&AnywhereInText=false&MaxNumber=100`,
+      { text: true },
+    )) as string | null;
+    const found: Candidate[] = [];
+    for (const [, record] of (xml ?? "").matchAll(/<IndexFungorum>([\s\S]*?)<\/IndexFungorum>/g)) {
+      const own = fungorumField(record!, "NAME OF FUNGUS");
+      const id = fungorumField(record!, "RECORD NUMBER");
+      if (!own || !id || own.toLowerCase() !== name.toLowerCase()) continue;
+      const flag = fungorumField(record!, "STS FLAG");
+      if (flag === "d" || flag === "o") continue;
+      const rank = botanicalRank(fungorumField(record!, "INFRASPECIFIC RANK"));
+      const status = fungorumField(record!, "NAME STATUS");
+      const current = fungorumField(record!, "CURRENT NAME");
+      found.push({
+        id,
+        name: own,
+        authorship:
+          [fungorumField(record!, "AUTHORS"), fungorumField(record!, "YEAR OF PUBLICATION")]
+            .filter(Boolean)
+            .join(" ") || undefined,
+        realm: "botanical",
+        rank,
+        note: [rank, status?.toLowerCase(), current && current !== own ? `now ${current}` : ""]
+          .filter(Boolean)
+          .join(", "),
+      });
+    }
+    return found;
+  },
+};
+
+export const SOURCES = [gbif, pbdb, col, worms, ncbi, otol, zoobank, ipni, indexFungorum];

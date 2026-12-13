@@ -1,7 +1,7 @@
 /**
  * Finds the records in taxonomic databases (GBIF, PBDB, Catalogue of Life, WoRMS, NCBI Taxonomy,
- * Open Tree, ZooBank) that RegNum's species specifiers and clade names are, by name, and writes
- * them as a CSV for checking:
+ * Open Tree, ZooBank, IPNI, Index Fungorum) that RegNum's species specifiers and clade names are,
+ * by name, and writes them as a CSV for checking:
  *
  *   yarn workspace @ispn/migrate regnum:taxa <out.csv> [--apply] [--only=GBIF,PBDB]
  *

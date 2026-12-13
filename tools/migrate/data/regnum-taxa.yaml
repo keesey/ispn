@@ -7,7 +7,7 @@
 #   species:   a species specifier's name, as looked up ("Siren lacertina"), for every
 #              registration that has it as a specifier
 #   or number: a clade name's registration number
-#   database:  GBIF, PBDB, COL, WoRMS, NCBI, OTOL or ZooBank
+#   database:  GBIF, PBDB, COL, WoRMS, NCBI, OTOL, ZooBank, IPNI or IF
 #   record:    the record's identifier in the database, or null for none
 #   note:      why
 
@@ -47,6 +47,11 @@
   database: GBIF
   record: "12343341"
   note: The class.
+
+- number: 72 # Opisthokonta
+  database: IF
+  record: null
+  note: Only Copeland's 1956 phylum of fungi, not Cavalier-Smith's clade of fungi and animals.
 
 - number: 88 # Reptilia
   database: GBIF
@@ -203,10 +208,30 @@
   record: null
   note: A draft with no specifiers, so which Macropodia it is can't be told.
 
+- number: 781 # Macropodia
+  database: IF
+  record: null
+  note: Only Fuckel's genus of fungi; a draft with no specifiers, so which Macropodia it is can't be told.
+
+- number: 781 # Macropodia
+  database: IPNI
+  record: null
+  note: Only Bentham's genus of Haemodoraceae; a draft with no specifiers, so which Macropodia it is can't be told.
+
 - number: 783 # Potoroinae
   database: PBDB
   record: "399787"
   note: The subfamily; the other is corrected to Potoroidae.
+
+- number: 828 # Mesomora
+  database: IPNI
+  record: null
+  note: Only Rudbeck's 1916 genus, from Rafinesque's subgenus of Cornus; not Rafinesque's name.
+
+- number: 833 # Arctocrania
+  database: IPNI
+  record: null
+  note: Only Nakai's 1909 genus, from Endlicher's group of Cornus; not Reichenbach's name.
 
 - number: 856 # Acantholippia
   database: COL
@@ -217,6 +242,16 @@
   database: OTOL
   record: "387089"
   note: Loureiro's genus of plants; the other is a subgenus of animals.
+
+- number: 868 # Sarcolippia
+  database: IPNI
+  record: null
+  note: Only Chamisso's 1832 genus, not Schauer's 1847 name in Lippia.
+
+- number: 877 # Goniostachyum
+  database: IPNI
+  record: null
+  note: Only Small's 1903 genus, not Schauer's 1847 name in Lippia.
 
 - number: 901 # Clupeoidei
   database: GBIF
@@ -250,6 +285,16 @@
 
 - number: 1134 # Morella
   database: NCBI
+  record: null
+  note: Only Loureiro's genus of Myricaceae, a homonym of Dumortier's group in Solanum.
+
+- number: 1134 # Morella
+  database: IF
+  record: null
+  note: Only Pérez Reyes's genus of fungi, a homonym of Dumortier's group in Solanum.
+
+- number: 1134 # Morella
+  database: IPNI
   record: null
   note: Only Loureiro's genus of Myricaceae, a homonym of Dumortier's group in Solanum.
 
@@ -505,6 +550,11 @@
   record: "1487197"
   note: The same species, as Peziza vesiculosa Bolton, 1790; RegNum has Bull. 1790.
 
+- species: Peziza vesiculosa
+  database: IF
+  record: "194560"
+  note: Bulliard's species, legitimate, as Peziza vesiculosa Bull. 1791; RegNum has 1790.
+
 - species: Platysternon megacephalum
   database: PBDB
   record: "253397"
@@ -609,16 +659,6 @@
   database: GBIF
   record: "2929017"
   note: The same species, as Solanum alternatopinnatum Steud.; RegNum has Strudel 1841.
-
-- species: Solanum macrocarpum
-  database: COL
-  record: null
-  note: Only Kudô's homonym, not Linnaeus's species.
-
-- species: Solanum macrocarpum
-  database: GBIF
-  record: null
-  note: Only Kudô's and Koidzumi's homonyms, not Linnaeus's species.
 
 - species: Stellaria media
   database: COL

@@ -7,8 +7,8 @@
  * them, are other than the name's (no author in common); or when, among several, exactly one is
  * by just the name's authors, or else by some of them, or else from its year; or, failing that,
  * exactly one of those is the database's accepted name. Authors agree across abbreviations and
- * spellings: "L." and "Linné" are Linnaeus, "DC." De Candolle, "Michx." Michaux, "Forskål"
- * Forsskål. Otherwise it is "doubtful", for someone to choose.
+ * spellings: "L.", "Linné" and "von Linné" are Linnaeus, "DC." De Candolle, "Michx." Michaux,
+ * "Forskål" Forsskål. Otherwise it is "doubtful", for someone to choose.
  */
 import type { Candidate } from "./sources.ts";
 
@@ -168,6 +168,7 @@ const AUTHOR_ALIASES: Record<string, string> = {
   l: "linnaeus",
   linn: "linnaeus",
   linne: "linnaeus",
+  vonlinne: "linnaeus",
   dc: "decandolle",
 };
 

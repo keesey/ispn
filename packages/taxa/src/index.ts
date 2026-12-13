@@ -15,6 +15,8 @@ export {
   col,
   fetchFromService,
   gbif,
+  indexFungorum,
+  ipni,
   ncbi,
   otol,
   PAUSE_MS,
