@@ -620,11 +620,6 @@
   record: null
   note: Only Kudô's and Koidzumi's homonyms, not Linnaeus's species.
 
-- species: Sparus auratus
-  database: GBIF
-  record: null
-  note: Houttuyn's 1782 name; the gilthead seabream is Sparus aurata Linnaeus 1758, which RegNum misspells.
-
 - species: Stellaria media
   database: COL
   record: "4ZRH7"

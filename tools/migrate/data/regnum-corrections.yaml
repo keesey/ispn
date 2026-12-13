@@ -22245,3 +22245,902 @@
   note: >-
     Recorded as "Pullus 1801"; it is (Forster 1801), as Hypsigenyinae (1155) cites it, confirmed
     by the Registration Committee.
+
+# Species specifiers whose authors or year the taxonomic databases (COL, GBIF, PBDB, WoRMS) give
+# otherwise, where they agree, or the old database misspelled, found by regnum:taxa and checked
+# by the Registration Committee (2026-12-12). A definition's text stays as published.
+
+- number: 980 # Acanthuriformes
+  specifier: Sparus auratus
+  value: { name: Sparus aurata }
+  note: The gilthead seabream is Sparus aurata Linnaeus 1758; Sparus auratus is Houttuyn's 1782 name.
+
+- number: 291 # Scandentia
+  specifier: Ptilocercus lowii
+  value: { authors: Gray }
+  note: Recorded as Gary 1848; Gray 1848 in COL, GBIF and PBDB.
+
+- number: 813 # Gondwanamorpha
+  specifier: Hymenochirus boettgeri
+  value: { parenthetical: true }
+  note: Recorded as Tornier 1896; (Tornier 1896) in GBIF and PBDB. Described as Xenopus boettgeri.
+
+- number: 814 # Shelaniinae
+  specifier: Hymenochirus boettgeri
+  value: { authors: Tornier, parenthetical: true }
+  note: Recorded as Turner 1896; (Tornier 1896) in GBIF and PBDB. Described as Xenopus boettgeri.
+
+- number: 1138 # Aculeigerum
+  specifier: Solanum alternatopinnatum
+  value: { authors: Steudel }
+  note: Recorded as Strudel 1841; Steudel 1841 in COL and GBIF.
+
+- number: 1000 # Belonoidei
+  specifier: Belone belone
+  value: { authors: Linnaeus, year: "1760" }
+  note: Recorded as (Linneaus 1761); (Linnaeus 1760) in COL, GBIF and WoRMS. Described as Esox belone.
+
+- number: 959 # Belonoidea
+  specifier: Hemiramphus far
+  value: { authors: Forsskål }
+  note: Recorded as (Farbricius in Niebuhr 1775); (Forsskål 1775) in COL, GBIF and WoRMS. Described as Esox far.
+
+- number: 1000 # Belonoidei
+  specifier: Hemiramphus far
+  value: { authors: Forsskål }
+  note: Recorded as (Farbricius in Niebuhr 1775); (Forsskål 1775) in COL, GBIF and WoRMS. Described as Esox far.
+
+- number: 322 # Darwinoptera
+  specifier: Darwinopterus modularis
+  value: { authors: "Lü, Unwin, Jin, Liu & Ji" }
+  note: Recorded as Junchang, Unwin, Jin, Liu & Ji 2010; Lü, Unwin, Jin, Liu & Ji 2010 in GBIF and PBDB. Junchang is Lü's given name.
+
+- number: 1185 # Wukongopteridae
+  specifier: Darwinopterus modularis
+  value: { authors: "Lü, Unwin, Jin, Liu & Ji", year: "2010" }
+  note: Recorded as  ; Lü, Unwin, Jin, Liu & Ji 2010 in GBIF and PBDB. Junchang is Lü's given name.
+
+- number: 1209 # Stenorhynchosuchia
+  specifier: Macrospondylus bollensis
+  value: { year: "1828" }
+  note: Recorded as (Jäger 1928); (Jäger 1828) in GBIF and PBDB.
+
+- number: 25 # Cephalochordata
+  specifier: Branchiostoma lanceolatum
+  value: { year: "1774", parenthetical: true }
+  note: Recorded as Pallas 1744; (Pallas 1774) in COL, GBIF and WoRMS. Described as Limax lanceolatus.
+
+- number: 7 # Amniota
+  specifier: Crocodylus niloticus
+  value: { parenthetical: false }
+  note: Recorded as (Laurenti 1768); Laurenti 1768 in COL, GBIF, PBDB and WoRMS.
+
+- number: 439 # Archelosauria
+  specifier: Crocodylus niloticus
+  value: { parenthetical: false }
+  note: Recorded as (Laurenti 1768); Laurenti 1768 in COL, GBIF, PBDB and WoRMS.
+
+- number: 441 # Ankylopoda
+  specifier: Crocodylus niloticus
+  value: { parenthetical: false }
+  note: Recorded as (Laurenti 1768); Laurenti 1768 in COL, GBIF, PBDB and WoRMS.
+
+- number: 997 # Sebecia
+  specifier: Crocodylus niloticus
+  value: { year: "1768" }
+  note: Recorded as Laurenti 1786; Laurenti 1768 in COL, GBIF, PBDB and WoRMS.
+
+- number: 1012 # Thalattosuchia
+  specifier: Crocodylus niloticus
+  value: { parenthetical: false }
+  note: Recorded as (Laurenti 1768); Laurenti 1768 in COL, GBIF, PBDB and WoRMS.
+
+- number: 1210 # Coelognathosuchia
+  specifier: Crocodylus niloticus
+  value: { parenthetical: false }
+  note: Recorded as (Laurenti 1768); Laurenti 1768 in COL, GBIF, PBDB and WoRMS.
+
+- number: 1211 # Tethysuchia
+  specifier: Crocodylus niloticus
+  value: { parenthetical: false }
+  note: Recorded as (Laurenti 1768); Laurenti 1768 in COL, GBIF, PBDB and WoRMS.
+
+- number: 1243 # Ophidiomotia
+  specifier: Wonambi naracoortensis
+  value: { year: "1976" }
+  note: Recorded as Smith 1876; Smith 1976 in GBIF and PBDB.
+
+- number: 1243 # Ophidiomotia
+  specifier: Mosasaurus hoffmanni
+  value: { year: "1829" }
+  note: Recorded as Mantell 1929; Mantell 1829 in PBDB.
+
+- number: 195 # Saurischia
+  specifier: Allosaurus fragilis
+  value: { year: "1877" }
+  note: Recorded as Marsh 1887; Marsh 1877 in GBIF and PBDB.
+
+- number: 639 # Ornithischia
+  specifier: Allosaurus fragilis
+  value: { year: "1877" }
+  note: Recorded as Marsh 1877a; Marsh 1877 in GBIF and PBDB.
+
+- number: 1168 # Coelurosauria
+  specifier: Allosaurus fragilis
+  value: { authors: Marsh }
+  note: Recorded as March 1877; Marsh 1877 in GBIF and PBDB.
+
+- number: 1036 # Thyreophoroidea
+  specifier: Stegosaurus stenops
+  value: { year: "1887" }
+  note: Recorded as Marsh 1877; Marsh 1887 in GBIF and PBDB.
+
+- number: 902 # Alepocephaliformes
+  specifier: Alepocephalus bairdii
+  value: { year: "1879" }
+  note: Recorded as Goode & Bean 1896; Goode & Bean 1879 in COL, GBIF and WoRMS.
+
+- number: 168 # Hydrozoa
+  specifier: Craspedacusta sowerbii
+  value: { year: "1880" }
+  note: Recorded as Lankester 1908; Lankester 1880 in COL, GBIF and WoRMS.
+
+- number: 54 # Kalyptorhynchia
+  specifier: Polycystis naegelii
+  value: { year: "1845" }
+  note: Recorded as Kölliker 1854; Kölliker 1845 in COL, GBIF and WoRMS.
+
+- number: 1160 # Scarini
+  specifier: Scarus psittacus
+  value: { year: "1775" }
+  note: Recorded as Forsskål 1840; Forsskål 1775 in COL, GBIF and WoRMS.
+
+- number: 1002 # Hegetotheriidae
+  specifier: Hegetotherium mirabile
+  value: { year: "1887" }
+  note: Recorded as Ameghino 1894; Ameghino 1887 in GBIF and PBDB.
+
+- number: 102 # Stegocephali
+  specifier: Panderichthys rhombolepis
+  value: { year: "1941" }
+  note: Recorded as Gross 1930; Gross 1941 in GBIF and PBDB.
+
+- number: 1225 # Albertosaurini
+  specifier: Gorgosaurus libratus
+  value: { year: "1914" }
+  note: Recorded as Lambe 1917; Lambe 1914 in GBIF and PBDB.
+
+- number: 1085 # Parapleurota
+  specifier: Milleretta rubidgei
+  value: { year: "1938", parenthetical: true }
+  note: Recorded as Broom 1948; (Broom 1938) in GBIF and PBDB. Described as Millerina rubidgei.
+
+- number: 1087 # Neodiapsida
+  specifier: Milleretta rubidgei
+  value: { year: "1938", parenthetical: true }
+  note: Recorded as Broom 1948; (Broom 1938) in GBIF and PBDB. Described as Millerina rubidgei.
+
+- number: 241 # Nematoda
+  specifier: Echiniscus viridissimus
+  value: { year: "1956" }
+  note: Recorded as Péterfi 1959; Péterfi 1956 in COL, GBIF and WoRMS.
+
+- number: 151 # Charophyceae
+  specifier: Entransia fimbriata
+  value: { year: "1948" }
+  note: Recorded as E. O. Hughes 1943; E. O. Hughes 1948 in GBIF and WoRMS.
+
+- number: 154 # Zygnematophyceae
+  specifier: Entransia fimbriata
+  value: { year: "1948" }
+  note: Recorded as E. O. Hughes 1943; E. O. Hughes 1948 in GBIF and WoRMS.
+
+- number: 758 # Aeolodontini
+  specifier: Mycterosuchus nasutus
+  value: { year: "1909", parenthetical: true }
+  note: Recorded as Andrews 1913; (Andrews 1909) in GBIF and PBDB. Described as Teleosaurus nasutus.
+
+- number: 908 # Cithariniformes
+  specifier: Citharinus citharus
+  value: { authors: Geoffroy Saint-Hilaire, year: "1809" }
+  note: Recorded as (Geoffroy St. Hilaire 1802); (Geoffroy Saint-Hilaire 1809) in COL, GBIF and WoRMS. Described as Salmo citharus.
+
+- number: 280 # Cuculidae
+  specifier: Piaya cayana
+  value: { year: "1766" }
+  note: Recorded as (Linnaeus 1758); (Linnaeus 1766) in COL, GBIF and WoRMS. Described as Cuculus cayanus.
+
+- number: 170 # Siphonophora
+  specifier: Apolemia uvaria
+  value: { year: "1815" }
+  note: Recorded as (Lesueur ?1811); (Lesueur 1815) in COL, GBIF and WoRMS. Described as Stephanomia uvaria.
+
+- number: 920 # Stomiatii
+  specifier: Stomias boa
+  value: { authors: Risso, year: "1810" }
+  note: Recorded as (Linnaeus 1758); (Risso 1810) in COL, GBIF, PBDB and WoRMS. Described as Esox boa.
+
+- number: 922 # Stomiiformes
+  specifier: Stomias boa
+  value: { authors: Risso, year: "1810" }
+  note: Recorded as (Linnaeus 1758); (Risso 1810) in COL, GBIF, PBDB and WoRMS. Described as Esox boa.
+
+- number: 926 # Neoteleostei
+  specifier: Stomias boa
+  value: { authors: Risso, year: "1810" }
+  note: Recorded as (Linnaeus 1758); (Risso 1810) in COL, GBIF, PBDB and WoRMS. Described as Esox boa.
+
+- number: 906 # Cyprinoidei
+  specifier: Leuciscus leuciscus
+  value: { authors: Linnaeus, year: "1758" }
+  note: Recorded as (Cuvier 1816); (Linnaeus 1758) in COL, GBIF and WoRMS. Described as Cyprinus leuciscus; Cuvier 1816 named the genus.
+
+- number: 1146 # Bottosauria
+  specifier: Bottosaurus harlani
+  value: { authors: Meyer, year: "1832", parenthetical: true }
+  note: Recorded as Agassiz 1849; (Meyer 1832) in GBIF and PBDB. Described as Crocodilus harlani; Agassiz 1849 named the genus.
+
+- number: 1150 # Purussauridae
+  specifier: Bottosaurus harlani
+  value: { authors: Meyer, year: "1832", parenthetical: true }
+  note: Recorded as Agassiz 1849; (Meyer 1832) in GBIF and PBDB. Described as Crocodilus harlani; Agassiz 1849 named the genus.
+
+- number: 1151 # Nettosuchidae
+  specifier: Bottosaurus harlani
+  value: { authors: Meyer, year: "1832", parenthetical: true }
+  note: Recorded as Agassiz 1849; (Meyer 1832) in GBIF and PBDB. Described as Crocodilus harlani; Agassiz 1849 named the genus.
+
+- number: 8 # Amorphea
+  specifier: Thalassiosira pseudonana
+  value: { authors: Hasle & Heimdal }
+  note: Recorded as Hasle & Hiemdal 1970; Hasle & Heimdal 1970 in GBIF and WoRMS.
+
+- number: 90 # Rhizaria
+  specifier: Thalassiosira pseudonana
+  value: { authors: Hasle & Heimdal, year: "1970" }
+  note: Recorded as Cleve 1873; Hasle & Heimdal 1970 in GBIF and WoRMS. Cleve 1873 named the genus.
+
+- number: 92 # Sar
+  specifier: Thalassiosira pseudonana
+  value: { authors: Hasle & Heimdal, year: "1970" }
+  note: Recorded as Cleve 1873; Hasle & Heimdal 1970 in GBIF and WoRMS. Cleve 1873 named the genus.
+
+- number: 694 # Unenlagiinia
+  specifier: Microraptor zhaoianus
+  value: { authors: "Xu, Zhou & Wang", year: "2000", parenthetical: false }
+  note: Recorded as (Sloan 1999); Xu, Zhou & Wang 2000 in GBIF and PBDB.
+
+- number: 56 # Labyrinthodontia
+  specifier: Baphetes kirkbyi
+  value: { authors: Watson, year: "1929" }
+  note: Recorded as Owen 1854; Watson 1929 in GBIF and PBDB. Owen 1854 named the genus.
+
+- number: 1166 # Australochelyidae
+  specifier: Proterochersis robusta
+  value: { authors: Fraas }
+  note: Recorded as Baur 1913; Fraas 1913 in GBIF and PBDB.
+
+- number: 194 # Dinosauria
+  specifier: Iguanodon bernissartensis
+  value: { authors: Boulenger in Beneden }
+  note: Recorded as Beneden 1881; Boulenger in Beneden 1881 in GBIF and PBDB.
+
+- number: 954 # Scombriformes
+  specifier: Arripis trutta
+  value: { authors: Forster }
+  note: Recorded as (Bloch & Schneider 1801); (Forster 1801) in COL, GBIF and WoRMS. Described as Sciaena trutta, Forster's name in Bloch & Schneider's work.
+
+- number: 977 # Centrarchiformes
+  specifier: Kuhlia marginata
+  value: { authors: Cuvier }
+  note: Recorded as (Valenciennes in Cuvier & Valenciennes 1829); (Cuvier 1829) in COL, GBIF and WoRMS. Described as Dules marginatus, in Cuvier & Valenciennes.
+
+- number: 446 # Meiolaniidae
+  specifier: Niolamia argentina
+  value: { parenthetical: true }
+  note: Recorded as Ameghino 1899; (Ameghino 1899) in GBIF and PBDB. Described as Miolania argentina; Simpson 1937 named the genus.
+
+- number: 420 # Sphagesauridae
+  specifier: Caipirasuchus montealtensis
+  value: { parenthetical: true }
+  note: Recorded as Andrade & Bertini 2008; (Andrade & Bertini 2008) in GBIF. Described as Sphagesaurus montealtensis.
+
+- number: 56 # Labyrinthodontia
+  specifier: Crassigyrinus scoticus
+  value: { parenthetical: true }
+  note: Recorded as Lydekker 1890; (Lydekker 1890) in GBIF and PBDB. Described as Macromerium scoticum; Watson 1929 named the genus.
+
+- number: 691 # Pachyrostra
+  specifier: Achelousaurus horneri
+  value: { year: "1994" }
+  note: Recorded as Sampson 1995; Sampson 1994 in GBIF and PBDB.
+
+- number: 398 # Aegotheles
+  specifier: Aegotheles insignis
+  value: { year: "1876" }
+  note: Recorded as Salvadori 1875; Salvadori 1876 in COL and GBIF.
+
+- number: 758 # Aeolodontini
+  specifier: Aeolodon priscus
+  value: { year: "1815" }
+  note: Recorded as (von Sömmerring 1814); (von Sömmerring 1815) in GBIF and PBDB.
+
+- number: 799 # Teleosaurinae
+  specifier: Aeolodon priscus
+  value: { year: "1815" }
+  note: Recorded as (von Sömmerring 1814); (von Sömmerring 1815) in GBIF and PBDB.
+
+- number: 755 # Deltafrons
+  specifier: Albanerpeton inexpectatum
+  value: { year: "1976" }
+  note: Recorded as Estes & Hoffstetter 1975; Estes & Hoffstetter 1976 in GBIF and PBDB.
+
+- number: 114 # Sauria
+  specifier: Alligator mississippiensis
+  value: { year: "1801" }
+  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF and PBDB.
+
+- number: 149 # Pterosauromorpha
+  specifier: Alligator mississippiensis
+  value: { year: "1801" }
+  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF and PBDB.
+
+- number: 173 # Archosauria
+  specifier: Alligator mississippiensis
+  value: { year: "1801" }
+  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF and PBDB.
+
+- number: 174 # Archosauriformes
+  specifier: Alligator mississippiensis
+  value: { year: "1801" }
+  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF and PBDB.
+
+- number: 175 # Archosauromorpha
+  specifier: Alligator mississippiensis
+  value: { year: "1801" }
+  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF and PBDB.
+
+- number: 405 # Ornithodira
+  specifier: Alligator mississippiensis
+  value: { year: "1801" }
+  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF and PBDB.
+
+- number: 407 # Dinosauromorpha
+  specifier: Alligator mississippiensis
+  value: { year: "1801" }
+  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF and PBDB.
+
+- number: 1010 # Chasmatosuchinae
+  specifier: Alligator mississippiensis
+  value: { year: "1801", parenthetical: true }
+  note: Recorded as Daudin 1802; (Daudin 1801) in COL, GBIF and PBDB.
+
+- number: 1038 # Silesauridae
+  specifier: Alligator mississippiensis
+  value: { year: "1801" }
+  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF and PBDB.
+
+- number: 1078 # Brachychampsini
+  specifier: Alligator mississippiensis
+  value: { year: "1801" }
+  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF and PBDB.
+
+- number: 1145 # Caimaninae
+  specifier: Alligator mississippiensis
+  value: { year: "1801" }
+  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF and PBDB.
+
+- number: 1146 # Bottosauria
+  specifier: Caiman latirostris
+  value: { year: "1801" }
+  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF, PBDB and WoRMS.
+
+- number: 1147 # Caimanini
+  specifier: Caiman latirostris
+  value: { year: "1801" }
+  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF, PBDB and WoRMS.
+
+- number: 1148 # Jacarea
+  specifier: Caiman latirostris
+  value: { year: "1801", parenthetical: true }
+  note: Recorded as Daudin 1802; (Daudin 1801) in COL, GBIF, PBDB and WoRMS.
+
+- number: 1150 # Purussauridae
+  specifier: Caiman latirostris
+  value: { year: "1801" }
+  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF, PBDB and WoRMS.
+
+- number: 1151 # Nettosuchidae
+  specifier: Caiman latirostris
+  value: { year: "1801" }
+  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF, PBDB and WoRMS.
+
+- number: 1147 # Caimanini
+  specifier: Caiman yacare
+  value: { year: "1801" }
+  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF and WoRMS.
+
+- number: 1148 # Jacarea
+  specifier: Caiman yacare
+  value: { year: "1801", parenthetical: true }
+  note: Recorded as Daudin 1802; (Daudin 1801) in COL, GBIF and WoRMS.
+
+- number: 87 # Pterobranchia
+  specifier: Atubaria heterolopha
+  value: { year: "1936" }
+  note: Recorded as Sato 1935; Sato 1936 in COL, GBIF and WoRMS.
+
+- number: 494 # Trionychia
+  specifier: Carettochelys insculpta
+  value: { year: "1886" }
+  note: Recorded as Ramsay 1887; Ramsay 1886 in COL, GBIF, PBDB and WoRMS.
+
+- number: 495 # Carettochelyidae
+  specifier: Carettochelys insculpta
+  value: { year: "1886" }
+  note: Recorded as Ramsay 1887; Ramsay 1886 in COL, GBIF, PBDB and WoRMS.
+
+- number: 497 # Trionychidae
+  specifier: Carettochelys insculpta
+  value: { year: "1886" }
+  note: Recorded as Ramsay 1887; Ramsay 1886 in COL, GBIF, PBDB and WoRMS.
+
+- number: 504 # Durocryptodira
+  specifier: Carettochelys insculpta
+  value: { year: "1886" }
+  note: Recorded as Ramsay 1887; Ramsay 1886 in COL, GBIF, PBDB and WoRMS.
+
+- number: 1093 # Amydini
+  specifier: Chitra indica
+  value: { year: "1831" }
+  note: Recorded as (Gray 1830); (Gray 1831) in COL, GBIF, PBDB and WoRMS.
+
+- number: 1094 # Apalonini
+  specifier: Chitra indica
+  value: { year: "1831" }
+  note: Recorded as (Gray 1830); (Gray 1831) in COL, GBIF, PBDB and WoRMS.
+
+- number: 1095 # Chitrini
+  specifier: Chitra indica
+  value: { year: "1831" }
+  note: Recorded as (Gray 1830); (Gray 1831) in COL, GBIF, PBDB and WoRMS.
+
+- number: 90 # Rhizaria
+  specifier: Collozoum inerme
+  value: { year: "1856" }
+  note: Recorded as (Müller 1855); (Müller 1856) in GBIF and WoRMS.
+
+- number: 149 # Pterosauromorpha
+  specifier: Compsognathus longipes
+  value: { year: "1861" }
+  note: Recorded as Wagner 1859; Wagner 1861 in GBIF and PBDB.
+
+- number: 173 # Archosauria
+  specifier: Compsognathus longipes
+  value: { year: "1861" }
+  note: Recorded as Wagner 1859; Wagner 1861 in GBIF and PBDB.
+
+- number: 405 # Ornithodira
+  specifier: Compsognathus longipes
+  value: { year: "1861" }
+  note: Recorded as Wagner 1859; Wagner 1861 in GBIF and PBDB.
+
+- number: 407 # Dinosauromorpha
+  specifier: Compsognathus longipes
+  value: { year: "1861" }
+  note: Recorded as Wagner 1859; Wagner 1861 in GBIF and PBDB.
+
+- number: 408 # Dinosauriformes
+  specifier: Compsognathus longipes
+  value: { year: "1861" }
+  note: Recorded as Wagner 1859; Wagner 1861 in GBIF and PBDB.
+
+- number: 1171 # Neocoelurosauria
+  specifier: Compsognathus longipes
+  value: { year: "1861" }
+  note: Recorded as Wagner 1859; Wagner 1861 in GBIF and PBDB.
+
+- number: 1217 # Proceratosauridae
+  specifier: Compsognathus longipes
+  value: { year: "1861" }
+  note: Recorded as Wagner 1859; Wagner 1861 in GBIF and PBDB.
+
+- number: 911 # Characiformes
+  specifier: Crenuchus spilurus
+  value: { year: "1863" }
+  note: Recorded as Günther 1864; Günther 1863 in COL, GBIF and WoRMS.
+
+- number: 759 # Machimosaurinae
+  specifier: Deslongchampsina larteti
+  value: { year: "1869" }
+  note: Recorded as (Eudes-Deslongchamps 1866); (Eudes-Deslongchamps 1869) in GBIF and PBDB.
+
+- number: 229 # Edrioasterida
+  specifier: Edrioaster bigsbyi
+  value: { year: "1858", parenthetical: true }
+  note: Recorded as Billings 1857; (Billings 1858) in GBIF and PBDB.
+
+- number: 464 # Hesperochelida
+  specifier: Emydura macquarii
+  value: { year: "1830" }
+  note: Recorded as (Gray 1831c); (Gray 1830) in COL, GBIF and WoRMS.
+
+- number: 466 # Chelinae
+  specifier: Emydura macquarii
+  value: { year: "1830" }
+  note: Recorded as (Gray 1831c); (Gray 1830) in COL, GBIF and WoRMS.
+
+- number: 467 # Hydromedusinae
+  specifier: Emydura macquarii
+  value: { year: "1830" }
+  note: Recorded as (Gray 1831c); (Gray 1830) in COL, GBIF and WoRMS.
+
+- number: 469 # Australochelida
+  specifier: Emydura macquarii
+  value: { year: "1830" }
+  note: Recorded as (Gray 1831c); (Gray 1830) in COL, GBIF and WoRMS.
+
+- number: 471 # Chelodininae
+  specifier: Emydura macquarii
+  value: { year: "1830" }
+  note: Recorded as (Gray 1831c); (Gray 1830) in COL, GBIF and WoRMS.
+
+- number: 473 # Emydurinae
+  specifier: Emydura macquarii
+  value: { year: "1830" }
+  note: Recorded as (Gray 1831c); (Gray 1830) in COL, GBIF and WoRMS.
+
+- number: 474 # Pseudemydurinae
+  specifier: Emydura macquarii
+  value: { year: "1830" }
+  note: Recorded as (Gray 1831c); (Gray 1830) in COL, GBIF and WoRMS.
+
+- number: 1256 # Euclastidae
+  specifier: Euclastes platyops
+  value: { year: "1870", parenthetical: true }
+  note: Recorded as Cope 1867; (Cope 1870) in GBIF and PBDB.
+
+- number: 956 # Blenniiformes
+  specifier: Gibbonsia metzi
+  value: { year: "1927" }
+  note: Recorded as Hubbs 1926; Hubbs 1927 in COL, GBIF and WoRMS.
+
+- number: 39 # Enteropneusta
+  specifier: Glandiceps hacksi
+  value: { year: "1886", parenthetical: true }
+  note: Recorded as Marion 1885; (Marion 1886) in COL and GBIF.
+
+- number: 333 # Ctenochasmatidae
+  specifier: Gnathosaurus subulatus
+  value: { year: "1833" }
+  note: Recorded as Meyer 1834; Meyer 1833 in GBIF and PBDB.
+
+- number: 334 # Ctenochasmatinae
+  specifier: Gnathosaurus subulatus
+  value: { year: "1833" }
+  note: Recorded as Meyer 1834; Meyer 1833 in GBIF and PBDB.
+
+- number: 337 # Gnathosaurinae
+  specifier: Gnathosaurus subulatus
+  value: { year: "1833" }
+  note: Recorded as Meyer 1834; Meyer 1833 in GBIF and PBDB.
+
+- number: 1211 # Tethysuchia
+  specifier: Goniopholis crassidens
+  value: { year: "1842" }
+  note: Recorded as Owen 1841; Owen 1842 in GBIF and PBDB.
+
+- number: 1209 # Stenorhynchosuchia
+  specifier: Goniopholis simus
+  value: { year: "1879" }
+  note: Recorded as Owen 1878; Owen 1879 in GBIF and PBDB.
+
+- number: 1210 # Coelognathosuchia
+  specifier: Goniopholis simus
+  value: { year: "1879" }
+  note: Recorded as Owen 1878; Owen 1879 in GBIF and PBDB.
+
+- number: 886 # Notacanthiformes
+  specifier: Halosaurus ovenii
+  value: { year: "1864" }
+  note: Recorded as Johnson 1863; Johnson 1864 in COL, GBIF and WoRMS.
+
+- number: 604 # Clypeodonta
+  specifier: Hypsilophodon foxii
+  value: { year: "1870" }
+  note: Recorded as Huxley 1869; Huxley 1870 in GBIF and PBDB.
+
+- number: 609 # Elasmaria
+  specifier: Hypsilophodon foxii
+  value: { year: "1870" }
+  note: Recorded as Huxley 1869; Huxley 1870 in GBIF and PBDB.
+
+- number: 624 # Hypsilophodontia
+  specifier: Hypsilophodon foxii
+  value: { year: "1870" }
+  note: Recorded as Huxley 1869; Huxley 1870 in GBIF and PBDB.
+
+- number: 625 # Hypsilophodontidae
+  specifier: Hypsilophodon foxii
+  value: { year: "1870" }
+  note: Recorded as Huxley 1869; Huxley 1870 in GBIF and PBDB.
+
+- number: 626 # Iguanodontia
+  specifier: Hypsilophodon foxii
+  value: { year: "1870" }
+  note: Recorded as Huxley 1869; Huxley 1870 in GBIF and PBDB.
+
+- number: 628 # Jeholosauridae
+  specifier: Hypsilophodon foxii
+  value: { year: "1870" }
+  note: Recorded as Huxley 1869; Huxley 1870 in GBIF and PBDB.
+
+- number: 641 # Orodrominae
+  specifier: Hypsilophodon foxii
+  value: { year: "1870" }
+  note: Recorded as Huxley 1869; Huxley 1870 in GBIF and PBDB.
+
+- number: 649 # Rhabdodontomorpha
+  specifier: Hypsilophodon foxii
+  value: { year: "1870" }
+  note: Recorded as Huxley 1869; Huxley 1870 in GBIF and PBDB.
+
+- number: 657 # Thescelosauridae
+  specifier: Hypsilophodon foxii
+  value: { year: "1870" }
+  note: Recorded as Huxley 1869; Huxley 1870 in GBIF and PBDB.
+
+- number: 658 # Thescelosaurinae
+  specifier: Hypsilophodon foxii
+  value: { year: "1870" }
+  note: Recorded as Huxley 1869; Huxley 1870 in GBIF and PBDB.
+
+- number: 1035 # Rhabdodontoidea
+  specifier: Hypsilophodon foxii
+  value: { year: "1870" }
+  note: Recorded as Huxley 1869; Huxley 1870 in GBIF and PBDB.
+
+- number: 1039 # Tenontosauridae
+  specifier: Hypsilophodon foxii
+  value: { year: "1870" }
+  note: Recorded as Huxley 1869; Huxley 1870 in GBIF and PBDB.
+
+- number: 1230 # Elasmaria
+  specifier: Hypsilophodon foxii
+  value: { year: "1870" }
+  note: Recorded as Huxley 1869; Huxley 1870 in GBIF and PBDB.
+
+- number: 1254 # Tholodontidae
+  specifier: Ichthyosaurus communis
+  value: { authors: Conybeare, year: "1821" }
+  note: Recorded as de la Beche & Conybeare 1822; Conybeare 1821 in GBIF.
+
+- number: 309 # Constrictores
+  specifier: Leptotyphlops nigricans
+  value: { year: "1839" }
+  note: Recorded as (Schlegel 1837–1844); (Schlegel 1839) in COL and GBIF.
+
+- number: 1028 # Trachelosauridae
+  specifier: Macrocnemus bassanii
+  value: { year: "1930" }
+  note: Recorded as Nopcsa 1931; Nopcsa 1930 in GBIF and PBDB.
+
+- number: 940 # Zeiformes
+  specifier: Macrurocyttus acanthopodus
+  value: { year: "1934", parenthetical: false }
+  note: Recorded as (Fowler 1933); Fowler 1934 in COL, GBIF and WoRMS.
+
+- number: 512 # Testudininae
+  specifier: Manouria emys
+  value: { authors: Schlegel & Müller, year: "1844" }
+  note: Recorded as (Schlegel & Müller 1840); (Schlegel & Müller 1844) in COL, GBIF and PBDB.
+
+- number: 514 # Testudona
+  specifier: Manouria emys
+  value: { year: "1844" }
+  note: Recorded as (Schlegel & Müller 1840); (Schlegel & Müller 1844) in COL, GBIF and PBDB.
+
+- number: 516 # Geochelona
+  specifier: Manouria emys
+  value: { authors: Schlegel & Müller, year: "1844" }
+  note: Recorded as (Schlegel & Müller 1840); (Schlegel & Müller 1844) in COL, GBIF and PBDB.
+
+- number: 676 # Seraphsinae
+  specifier: Mauryna plicata
+  value: { year: "1854" }
+  note: Recorded as (d’Archiac & Haime 1853); (d’Archiac & Haime 1854) in COL.
+
+- number: 681 # Pseudoterebellinae
+  specifier: Mauryna plicata
+  value: { year: "1854" }
+  note: Recorded as (d’Archiac & Haime 1853); (d’Archiac & Haime 1854) in COL.
+
+- number: 682 # Paraseraphs
+  specifier: Mauryna plicata
+  value: { year: "1854" }
+  note: Recorded as (d’Archiac & Haime 1853); (d’Archiac & Haime 1854) in COL.
+
+- number: 680 # Mauryna
+  specifier: Mauryna plicatum
+  value: { year: "1854", parenthetical: true }
+  note: Recorded as d’Archiac & Haime 1853; (d’Archiac & Haime 1854) in COL.
+
+- number: 914 # Acrobatosauria
+  specifier: Megalancosaurus preonensis
+  value: { year: "1981" }
+  note: Recorded as Calzavara, Muscio & Wild 1980; Calzavara, Muscio & Wild 1981 in GBIF and PBDB.
+
+- number: 1254 # Tholodontidae
+  specifier: Mixosaurus cornalianus
+  value: { year: "1886", parenthetical: true }
+  note: Recorded as Bassani 1866; (Bassani 1886) in GBIF.
+
+- number: 383 # Caprimulgimorphae
+  specifier: Musophaga violacea
+  value: { parenthetical: false }
+  note: Recorded as (Isert 1788); Isert 1788 in COL, GBIF and PBDB.
+
+- number: 703 # Musophagotides
+  specifier: Musophaga violacea
+  value: { year: "1788" }
+  note: Recorded as Isert 1789; Isert 1788 in COL, GBIF and PBDB.
+
+- number: 704 # Phaethoquornithes
+  specifier: Musophaga violacea
+  value: { year: "1788" }
+  note: Recorded as Isert 1789; Isert 1788 in COL, GBIF and PBDB.
+
+- number: 798 # Machimosaurini
+  specifier: Neosteneosaurus edwardsi
+  value: { year: "1867" }
+  note: Recorded as (Eudes-Deslongchamps 1868); (Eudes-Deslongchamps 1867) in GBIF and PBDB.
+
+- number: 660 # Tsintaosaurini
+  specifier: Pararhabdodon isonensis
+  value: { year: "1992" }
+  note: Recorded as Casanovas-Cladellas, Santafé-Llopis & Isidro-Llorens 1993; Casanovas-Cladellas, Santafé-Llopis & Isidro-Llorens 1992 in GBIF and PBDB.
+
+- number: 1014 # Neothalattosuchia
+  specifier: Pelagosaurus typus
+  value: { year: "1841" }
+  note: Recorded as Bronn 1842; Bronn 1841 in GBIF and PBDB.
+
+- number: 887 # Anguilliformes
+  specifier: Protanguilla palau
+  value: { year: "2011" }
+  note: Recorded as Johnson, Ida & Sakaue 2012; Johnson, Ida & Sakaue 2011 in GBIF.
+
+- number: 888 # Synaphobranchoidei
+  specifier: Protanguilla palau
+  value: { year: "2011" }
+  note: Recorded as Johnson, Ida & Sakaue 2012; Johnson, Ida & Sakaue 2011 in GBIF.
+
+- number: 175 # Archosauromorpha
+  specifier: Protorosaurus speneri
+  value: { year: "1832" }
+  note: Recorded as von Meyer 1830; von Meyer 1832 in GBIF and PBDB.
+
+- number: 453 # Macrobaenidae
+  specifier: Protostega gigas
+  value: { year: "1871" }
+  note: Recorded as Cope 1872b; Cope 1871 in GBIF and PBDB.
+
+- number: 454 # Sinemydidae
+  specifier: Protostega gigas
+  value: { year: "1871" }
+  note: Recorded as Cope 1872b; Cope 1871 in GBIF and PBDB.
+
+- number: 455 # Xinjiangchelyidae
+  specifier: Protostega gigas
+  value: { year: "1871" }
+  note: Recorded as Cope 1872b; Cope 1871 in GBIF and PBDB.
+
+- number: 457 # Sandownidae
+  specifier: Protostega gigas
+  value: { year: "1871" }
+  note: Recorded as Cope 1872b; Cope 1871 in GBIF and PBDB.
+
+- number: 458 # Protostegidae
+  specifier: Protostega gigas
+  value: { year: "1871" }
+  note: Recorded as Cope 1872b; Cope 1871 in GBIF and PBDB.
+
+- number: 531 # Ctenochelyidae
+  specifier: Protostega gigas
+  value: { year: "1871" }
+  note: Recorded as Cope 1872b; Cope 1871 in GBIF and PBDB.
+
+- number: 1256 # Euclastidae
+  specifier: Protostega gigas
+  value: { year: "1871" }
+  note: Recorded as Cope 1872; Cope 1871 in GBIF and PBDB.
+
+- number: 953 # Apogonoidei
+  specifier: Pseudamia gelatinosa
+  value: { year: "1956" }
+  note: Recorded as Smith 1955; Smith 1956 in COL, GBIF and WoRMS.
+
+- number: 357 # Tapejaridae
+  specifier: Sinopterus dongi
+  value: { year: "2002" }
+  note: Recorded as Wang & Zhou 2003; Wang & Zhou 2002 in GBIF and PBDB.
+
+- number: 358 # Tapejarinae
+  specifier: Sinopterus dongi
+  value: { year: "2002" }
+  note: Recorded as Wang & Zhou 2003; Wang & Zhou 2002 in GBIF and PBDB.
+
+- number: 360 # Sinopterinae
+  specifier: Sinopterus dongi
+  value: { year: "2002" }
+  note: Recorded as Wang & Zhou 2003; Wang & Zhou 2002 in GBIF and PBDB.
+
+- number: 1205 # Tapejaridae
+  specifier: Sinopterus dongi
+  value: { year: "2002" }
+  note: Recorded as Wang & Zhou 2003; Wang & Zhou 2002 in GBIF and PBDB.
+
+- number: 1206 # Sinopterinae
+  specifier: Sinopterus dongi
+  value: { year: "2002" }
+  note: Recorded as Wang & Zhou 2003; Wang & Zhou 2002 in GBIF and PBDB.
+
+- number: 1207 # Tapejarinae
+  specifier: Sinopterus dongi
+  value: { year: "2002" }
+  note: Recorded as Wang & Zhou 2003; Wang & Zhou 2002 in GBIF and PBDB.
+
+- number: 1254 # Tholodontidae
+  specifier: Tholodus schmidi
+  value: { year: "1851" }
+  note: Recorded as von Meyer 1848; von Meyer 1851 in GBIF.
+
+- number: 964 # Carangoidei
+  specifier: Toxotes jaculatrix
+  value: { year: "1767" }
+  note: Recorded as (Pallas 1769); (Pallas 1767) in COL, GBIF and WoRMS.
+
+- number: 1027 # Tanysauria
+  specifier: Trachelosaurus fischeri
+  value: { authors: Broili & Fischer, year: "1917" }
+  note: Recorded as Broili 1918; Broili & Fischer 1917 in GBIF and PBDB.
+
+- number: 1028 # Trachelosauridae
+  specifier: Trachelosaurus fischeri
+  value: { authors: Broili & Fischer, year: "1917" }
+  note: Recorded as Broili 1918; Broili & Fischer 1917 in GBIF and PBDB.
+
+- number: 1040 # Tanystropheidae
+  specifier: Trachelosaurus fischeri
+  value: { authors: Broili & Fischer, year: "1917" }
+  note: Recorded as Broili 1918; Broili & Fischer 1917 in GBIF and PBDB.
+
+- number: 16 # Archaeplastida
+  specifier: Galdieria sulphuraria
+  value: { authors: "(Galdieri) Merola in Merola et al.", year: "1982" }
+  note: Recorded as Merola in Merola et al. 1981; (Galdieri) Merola in Merola et al. 1982 in GBIF and WoRMS.
+
+- number: 93 # Rhodoplantae
+  specifier: Galdieria sulphuraria
+  value: { year: "1982" }
+  note: Recorded as (Galdieri) Merola in Merola et al. 1981; (Galdieri) Merola in Merola et al. 1982 in GBIF and WoRMS.
+
+- number: 119 # Cyanidiales
+  specifier: Galdieria sulphuraria
+  value: { year: "1982" }
+  note: Recorded as (Galdieri) Merola in Merola et al. 1981; (Galdieri) Merola in Merola et al. 1982 in GBIF and WoRMS.
+
+- number: 123 # Rhodophyta
+  specifier: Galdieria sulphuraria
+  value: { year: "1982" }
+  note: Recorded as (Galdieri) Merola in Merola et al. 1981; (Galdieri) Merola in Merola et al. 1982 in GBIF and WoRMS.
+
+- number: 190 # Ecdysozoa
+  specifier: Caenorhabditis elegans
+  value: { year: "1899" }
+  note: Recorded as (Maupas 1900); (Maupas 1899) in COL, GBIF and WoRMS.
+
+- number: 191 # Lophotrochozoa
+  specifier: Caenorhabditis elegans
+  value: { year: "1899" }
+  note: Recorded as (Maupas 1900); (Maupas 1899) in COL, GBIF and WoRMS.
