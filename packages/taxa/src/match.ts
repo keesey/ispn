@@ -50,7 +50,7 @@ export const cladeQueryName = (spelling: string) =>
 export interface Subject {
   name: string;
   realm?: Realm;
-  /** A species' authors, without the year. */
+  /** A species' authors, or a preexisting name's, without the year. */
   authors?: string;
   year?: string;
 }
@@ -63,13 +63,20 @@ export interface Choice {
   reason: string;
 }
 
+/** Ranks a clade name is never at. */
+const BELOW_GENUS = /^(species|subspecies|variety|form|forma|infraspecific name|unranked infraspecific)$/;
+
 /** Which of a database's matches the subject is, if any has its name. */
 export function choose(subject: Subject, found: Candidate[]): Choice | undefined {
+  const clade = !subject.name.includes(" ");
   const seen = new Set<string>();
   const candidates = found.filter(
     (c) =>
       fold(c.name) === fold(subject.name) &&
       (!subject.realm || !c.realm || c.realm === subject.realm) &&
+      // A record of a species (or below) by a clade's one word is a placeholder: "Thalattosuchia
+      // sp.", a species of uncertain genus.
+      !(clade && c.rank && BELOW_GENUS.test(c.rank)) &&
       !seen.has(c.id) &&
       seen.add(c.id),
   );
@@ -79,15 +86,25 @@ export function choose(subject: Subject, found: Candidate[]): Choice | undefined
     candidates: chosen,
     reason,
   });
-  // Never one whose year or authors are not the subject's, when both are known.
+  // Among several, never one whose year or authors are not the subject's, when both are known.
   const yearClash = (c: Candidate) => {
     const year = yearOf(c.authorship);
     return Boolean(subject.year && year && year !== subject.year);
   };
   if (candidates.length === 1) {
     const [c] = candidates as [Candidate];
-    if (yearClash(c)) return choice("doubtful", candidates, `its year is ${yearOf(c.authorship)}`);
-    return authorsAgree(subject.authors, c.authorship) === "no"
+    // A clade's authority varies between sources (coordinate names, disputed attributions,
+    // emendations), so for one its authors and year only tell several records apart.
+    if (clade) return choice("sure", candidates, "");
+    const agree = authorsAgree(subject.authors, c.authorship);
+    // By the same authors, a different year is a slip in one source or the other (the only
+    // record of "Pallas 1744" is Pallas 1774's), though one worth reporting.
+    if (yearClash(c)) {
+      return agree === "exactly" || agree === "yes"
+        ? choice("sure", candidates, `its year is ${yearOf(c.authorship)}`)
+        : choice("doubtful", candidates, `its year is ${yearOf(c.authorship)}`);
+    }
+    return agree === "no"
       ? choice("doubtful", candidates, `its authors are ${c.authorship}`)
       : choice("sure", candidates, "");
   }

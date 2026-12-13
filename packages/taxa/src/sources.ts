@@ -21,6 +21,8 @@ export interface Candidate {
   authorship?: string;
   /** Where the database puts it, if it says. */
   realm?: Realm;
+  /** Its rank, lowercase, if the database says: "species", "genus", "no rank". */
+  rank?: string;
   /** Anything worth showing someone checking the match: rank, status. */
   note?: string;
 }
@@ -159,6 +161,7 @@ export const gbif: Source = {
         name: m.canonicalName!,
         authorship: m.scientificName?.slice(m.canonicalName!.length).trim() || undefined,
         realm: realmOfKingdom(m.kingdom),
+        rank: m.rank?.toLowerCase(),
         note: [m.rank?.toLowerCase(), m.status?.toLowerCase(), m.kingdom]
           .filter(Boolean)
           .join(", "),
@@ -222,6 +225,7 @@ export const col: Source = {
       name: u.name,
       authorship: u.authorship,
       realm: u.code ? CODES[u.code] : undefined,
+      rank: u.rank?.toLowerCase(),
       note: [u.rank, u.status].filter(Boolean).join(", "),
     }));
   },
@@ -252,6 +256,7 @@ export const worms: Source = {
       name: r.scientificname,
       authorship: r.authority ?? undefined,
       realm: realmOfKingdom(r.kingdom),
+      rank: r.rank?.toLowerCase(),
       note: [r.rank?.toLowerCase(), r.status, r.kingdom].filter(Boolean).join(", "),
     }));
   },
@@ -303,6 +308,7 @@ export const ncbi: Source = {
         id: id!,
         name: scientific!.replace(/&amp;/g, "&"),
         realm: realmOfLineage(lineage!),
+        rank: rank!.toLowerCase(),
         note: [rank, lineage!.split(/;\s*/).slice(0, 4).join(" > ")].join(", "),
       });
     }
@@ -338,6 +344,7 @@ export const otol: Source = {
       id: String(m.taxon.ott_id),
       name: m.taxon.name,
       realm: realm === "zoological" ? realm : undefined,
+      rank: m.taxon.rank.toLowerCase() || undefined,
       note: [m.taxon.unique_name, m.taxon.rank, m.is_synonym ? "synonym" : "", ...m.taxon.flags]
         .filter(Boolean)
         .join(", "),

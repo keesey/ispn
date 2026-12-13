@@ -1,0 +1,691 @@
+# Records in taxonomic databases, checked by hand, for `regnum:taxa` (src/regnum-taxa.ts): which
+# record a species or a clade name is in a database, or that it is in none, where the matching
+# rules in @ispn/taxa can't tell or tell wrong. With --apply, a decision replaces or removes a
+# link already made.
+#
+# Each decision gives:
+#   species:   a species specifier's name, as looked up ("Siren lacertina"), for every
+#              registration that has it as a specifier
+#   or number: a clade name's registration number
+#   database:  GBIF, PBDB, COL, WoRMS, NCBI or OTOL
+#   record:    the record's identifier in the database, or null for none
+#   note:      why
+
+# ── Clade names ──────────────────────────────────────────────────────────────────────────────
+
+- number: 4 # Acrodonta
+  database: OTOL
+  record: "202365"
+  note: The lizard clade; the other is a genus of protostomes.
+
+- number: 9 # Amphibia
+  database: COL
+  record: PH
+  note: The class; the other is Perroud & Montrouzier's genus of beetles.
+
+- number: 9 # Amphibia
+  database: GBIF
+  record: "131"
+  note: The class, which Linnaeus named; not the genus record "Amphibia Linne, 1758".
+
+- number: 27 # Chlorophyta
+  database: GBIF
+  record: "36"
+  note: The phylum.
+
+- number: 41 # Ericales
+  database: GBIF
+  record: "1353"
+  note: The order.
+
+- number: 41 # Ericales
+  database: PBDB
+  record: "54919"
+  note: Two records of Berchtold & Presl's name; this is the one with its original rank.
+
+- number: 50 # Hepaticae
+  database: GBIF
+  record: "12343341"
+  note: The class.
+
+- number: 88 # Reptilia
+  database: GBIF
+  record: "358"
+  note: The class's backbone record; the others are later duplicates.
+
+- number: 96 # Serpentes
+  database: GBIF
+  record: "11205692"
+  note: The snakes; not the genus record "Serpentes Linnaeus, 1758" (Linnaeus's was an order).
+
+- number: 101 # Squamata
+  database: GBIF
+  record: "11592253"
+  note: The order; the other is a genus of flies.
+
+- number: 106 # Tetrapoda
+  database: PBDB
+  record: "53190"
+  note: Two records of Jaekel's name; this is the one with its original rank.
+
+- number: 142 # Octopoda
+  database: GBIF
+  record: "459"
+  note: The order.
+
+- number: 154 # Zygnematophyceae
+  database: WoRMS
+  record: "1634603"
+  note: The accepted record of the class.
+
+- number: 170 # Siphonophora
+  database: GBIF
+  record: "11957028"
+  note: Eschscholtz's order; the others are genera of millipedes and insects.
+
+- number: 178 # Trichoptera
+  database: COL
+  record: TR2
+  note: The order; the others are genera of flies.
+
+- number: 178 # Trichoptera
+  database: GBIF
+  record: "1003"
+  note: The order; the others are genera of flies.
+
+- number: 178 # Trichoptera
+  database: OTOL
+  record: "457402"
+  note: The order; the other is a genus of flies.
+
+- number: 204 # Calcispongia
+  database: COL
+  record: BG2GZ
+  note: The class (Johnston 1842), not Blainville's genus.
+
+- number: 204 # Calcispongia
+  database: GBIF
+  record: "12349811"
+  note: The class (Johnston 1842), not Blainville's genus.
+
+- number: 204 # Calcispongia
+  database: WoRMS
+  record: "886287"
+  note: The class (Johnston 1842), not Blainville's genus.
+
+- number: 206 # Actinopterygii
+  database: PBDB
+  record: "67345"
+  note: Two records of Cope's name; this is the older.
+
+- number: 212 # Teleostei
+  database: PBDB
+  record: "63035"
+  note: Müller's name; the other is Wagner's.
+
+- number: 255 # Gnathostomata
+  database: OTOL
+  record: "278114"
+  note: The vertebrates; the other is a superorder of echinoderms.
+
+- number: 257 # Xenarthra
+  database: GBIF
+  record: "10998477"
+  note: The mammals; the other is a genus of beetles.
+
+- number: 257 # Xenarthra
+  database: OTOL
+  record: "847764"
+  note: The mammals; the other is a genus of protostomes.
+
+- number: 289 # Branchiopoda
+  database: GBIF
+  record: "281"
+  note: The class (Latreille 1817), not Lamarck's genus.
+
+- number: 289 # Branchiopoda
+  database: WoRMS
+  record: "1069"
+  note: The class (Latreille 1817), not Lamarck's genus.
+
+- number: 342 # Nyctosauridae
+  database: PBDB
+  record: "96504"
+  note: Two records of the same name; this is the older.
+
+- number: 353 # Ornithocheirinae
+  database: PBDB
+  record: "393688"
+  note: The subfamily; the other is Ornithocheiridae's record, as a rank change.
+
+- number: 402 # Apodidae
+  database: PBDB
+  record: "39423"
+  note: The swifts; the other is Burmeister's name for tadpole shrimps.
+
+- number: 546 # Kinosternidae
+  database: PBDB
+  record: "360987"
+  note: The family; the other is recorded as a misspelling of Kinosternoidea.
+
+- number: 587 # Dolomena
+  database: GBIF
+  record: "4612045"
+  note: Wenz 1940 (RegNum has 1840); the other is Iredale's.
+
+- number: 672 # Strombina
+  database: GBIF
+  record: "3243521"
+  note: Mörch's genus, the accepted one.
+
+- number: 674 # Strombus
+  database: GBIF
+  record: null
+  note: Linnaeus's genus is not among GBIF's records of the name.
+
+- number: 684 # Terebellum
+  database: COL
+  record: 8YS9T
+  note: The accepted genus (credited to Bruguière, 1798); the others are junior homonyms.
+
+- number: 684 # Terebellum
+  database: WoRMS
+  record: "205293"
+  note: The accepted genus (credited to Bruguière, 1798); the others are junior homonyms.
+
+- number: 781 # Macropodia
+  database: COL
+  record: null
+  note: A draft with no specifiers, so which Macropodia it is can't be told.
+
+- number: 781 # Macropodia
+  database: GBIF
+  record: null
+  note: A draft with no specifiers, so which Macropodia it is can't be told.
+
+- number: 783 # Potoroinae
+  database: PBDB
+  record: "399787"
+  note: The subfamily; the other is corrected to Potoroidae.
+
+- number: 856 # Acantholippia
+  database: COL
+  record: null
+  note: Two identical synonyms of Grisebach's genus, neither preferable.
+
+- number: 862 # Phyla
+  database: OTOL
+  record: "387089"
+  note: Loureiro's genus of plants; the other is a subgenus of animals.
+
+- number: 901 # Clupeoidei
+  database: GBIF
+  record: "9679337"
+  note: The accepted record.
+
+- number: 924 # Anolis
+  database: COL
+  record: WQP
+  note: The genus.
+
+- number: 1012 # Thalattosuchia
+  database: GBIF
+  record: "4818547"
+  note: Thalattosuchia Fraas, 1901, which GBIF's matcher gives only as a higher rank; not "Thalattosuchia indet", a placeholder species.
+
+- number: 1070 # Ornithocheirinae
+  database: PBDB
+  record: "393688"
+  note: The subfamily; the other is Ornithocheiridae's record, as a rank change.
+
+- number: 1134 # Morella
+  database: COL
+  record: null
+  note: Only Loureiro's genus of Myricaceae, a homonym of Dumortier's group in Solanum.
+
+- number: 1134 # Morella
+  database: GBIF
+  record: null
+  note: Only Loureiro's genus of Myricaceae, a homonym of Dumortier's group in Solanum.
+
+- number: 1134 # Morella
+  database: NCBI
+  record: null
+  note: Only Loureiro's genus of Myricaceae, a homonym of Dumortier's group in Solanum.
+
+- number: 1134 # Morella
+  database: OTOL
+  record: null
+  note: Only homonyms (Loureiro's genus of Myricaceae and genera of fungi and animals).
+
+- number: 1134 # Morella
+  database: PBDB
+  record: null
+  note: Only Loureiro's genus of Myricaceae, a homonym of Dumortier's group in Solanum.
+
+- number: 1134 # Morella
+  database: WoRMS
+  record: null
+  note: Only Loureiro's genus of Myricaceae, a homonym of Dumortier's group in Solanum.
+
+- number: 1159 # Scarinae
+  database: OTOL
+  record: "6140332"
+  note: The parrotfishes; the other is a subfamily of protostomes.
+
+# ── Species ──────────────────────────────────────────────────────────────────────────────────
+
+- species: Arripis trutta
+  database: COL
+  record: "GV3L"
+  note: The same species, as Arripis trutta (Forster, 1801); RegNum has Bloch & Schneider 1801.
+
+- species: Arripis trutta
+  database: GBIF
+  record: "2380565"
+  note: The same species, as Arripis trutta (Forster, 1801); RegNum has Bloch & Schneider 1801.
+
+- species: Arripis trutta
+  database: WoRMS
+  record: "279693"
+  note: The same species, as Arripis trutta (Forster, 1801); RegNum has Bloch & Schneider 1801.
+
+- species: Baphetes kirkbyi
+  database: GBIF
+  record: "8661202"
+  note: The same species, as Baphetes kirkbyi Watson, 1929; RegNum has Owen 1854.
+
+- species: Baphetes kirkbyi
+  database: PBDB
+  record: "229310"
+  note: The same species, as Baphetes kirkbyi Watson 1929; RegNum has Owen 1854.
+
+- species: Bottosaurus harlani
+  database: GBIF
+  record: "8618396"
+  note: The same species, as Bottosaurus harlani (Meyer, 1832); RegNum has Agassiz 1849.
+
+- species: Bottosaurus harlani
+  database: PBDB
+  record: "247713"
+  note: The same species, as Bottosaurus harlani (Meyer 1832); RegNum has Agassiz 1849.
+
+- species: Bryum argenteum
+  database: PBDB
+  record: "512527"
+  note: The same species, as Bryum argenteum Linnaeus 1753; RegNum has Hedwig 1801.
+
+- species: Caipirasuchus montealtensis
+  database: GBIF
+  record: "8839403"
+  note: The same species, as Caipirasuchus montealtensis Iori, Marinho, Carvalho & Campos, 2013; RegNum has Andrade & Bertini 2008.
+
+- species: Cinnamomum camphora
+  database: WoRMS
+  record: "1492077"
+  note: The same species, as Cinnamomum camphora (L.) J.Presl; RegNum has (L.) T. Nees & C. H. Eberm. 1831.
+
+- species: Crassigyrinus scoticus
+  database: GBIF
+  record: "8541794"
+  note: The same species, as Crassigyrinus scoticus Watson, 1929; RegNum has Lydekker 1890.
+
+- species: Crassigyrinus scoticus
+  database: PBDB
+  record: "229317"
+  note: The same species, as Crassigyrinus scoticus Watson 1929; RegNum has Lydekker 1890.
+
+- species: Cryptobranchus alleganiensis
+  database: COL
+  record: "6BKKP"
+  note: The same species, as Cryptobranchus alleganiensis (Sonnini de Manoncourt & Latreille, 1801); RegNum has Daudin 1803.
+
+- species: Cryptobranchus alleganiensis
+  database: PBDB
+  record: "110600"
+  note: The same species, as Cryptobranchus alleganiensis (Sonnini and Latreille 1801); RegNum has Daudin 1803.
+
+- species: Dacentrurus armatus
+  database: GBIF
+  record: "4965685"
+  note: The same species, as Dacentrurus armatus (Marsh, 1877); RegNum has Owen 1875.
+
+- species: Dacentrurus armatus
+  database: PBDB
+  record: "52989"
+  note: The same species, as Dacentrurus armatus (Marsh 1877); RegNum has Owen 1875.
+
+- species: Darwinopterus modularis
+  database: GBIF
+  record: "8488370"
+  note: The same species, as Darwinopterus modularis Lü et al., 2010; RegNum has Junchang, Unwin, Jin, Liu & Ji 2010.
+
+- species: Darwinopterus modularis
+  database: PBDB
+  record: "157946"
+  note: The same species, as Darwinopterus modularis Lü et al. 2010; RegNum has Junchang, Unwin, Jin, Liu & Ji 2010.
+
+- species: Ditrichum flexicaule
+  database: GBIF
+  record: "5282360"
+  note: The same species, as Ditrichum flexicaule (Schwägr.) Hampe; RegNum has Brockmüller 1869.
+
+- species: Ditrichum flexicaule
+  database: WoRMS
+  record: "426101"
+  note: The same species, as Ditrichum flexicaule Hampe, 1867; RegNum has Brockmüller 1869.
+
+- species: Hemiramphus far
+  database: COL
+  record: "3KS7V"
+  note: The same species, as Hemiramphus far (Forsskål, 1775); RegNum has Farbricius in Niebuhr 1775.
+
+- species: Hemiramphus far
+  database: GBIF
+  record: "2368968"
+  note: The same species, as Hemiramphus far (Forsskål, 1775); RegNum has Farbricius in Niebuhr 1775.
+
+- species: Hemiramphus far
+  database: WoRMS
+  record: "126389"
+  note: The same species, as Hemiramphus far (Forsskål, 1775); RegNum has Farbricius in Niebuhr 1775.
+
+- species: Huperzia selago
+  database: COL
+  record: "6MGYH"
+  note: The same species, as Huperzia selago (L.) Bernh.; RegNum has (Linnaeus) Schrank & Martius 1829.
+
+- species: Hymenochirus boettgeri
+  database: GBIF
+  record: "2423973"
+  note: The same species, as Hymenochirus boettgeri (Tornier, 1896); RegNum has Turner 1896.
+
+- species: Hymenochirus boettgeri
+  database: PBDB
+  record: "401246"
+  note: The same species, as Hymenochirus boettgeri Tornier 1896; RegNum has Turner 1896.
+
+- species: Hypnum cupressiforme
+  database: PBDB
+  record: "512576"
+  note: The same species, as Hypnum cupressiforme Linnaeus 1753; RegNum has Hedwig 1801.
+
+- species: Iguanodon bernissartensis
+  database: GBIF
+  record: "4965972"
+  note: The same species, as Iguanodon bernissartensis Boulenger, 1881; RegNum has Beneden 1881.
+
+- species: Iguanodon bernissartensis
+  database: PBDB
+  record: "58905"
+  note: The same species, as Iguanodon bernissartensis Boulenger 1881; RegNum has Beneden 1881.
+
+- species: Jakoba libera
+  database: GBIF
+  record: "3210519"
+  note: The same species, as Jakoba libera (Ruinen, 1938); RegNum has Patterson 1990.
+
+- species: Kuhlia marginata
+  database: COL
+  record: "3RFBY"
+  note: The same species, as Kuhlia marginata (Cuvier, 1829); RegNum has Valenciennes in Cuvier & Valenciennes 1829.
+
+- species: Kuhlia marginata
+  database: GBIF
+  record: "5208682"
+  note: The same species, as Kuhlia marginata (Cuvier, 1829); RegNum has Valenciennes in Cuvier & Valenciennes 1829.
+
+- species: Kuhlia marginata
+  database: WoRMS
+  record: "278245"
+  note: The same species, as Kuhlia marginata (Cuvier, 1829); RegNum has Valenciennes in Cuvier & Valenciennes 1829.
+
+- species: Leuciscus leuciscus
+  database: COL
+  record: "6Q433"
+  note: The same species, as Leuciscus leuciscus (Linnaeus, 1758); RegNum has Cuvier 1816.
+
+- species: Leuciscus leuciscus
+  database: GBIF
+  record: "4409641"
+  note: The same species, as Leuciscus leuciscus (Linnaeus, 1758); RegNum has Cuvier 1816.
+
+- species: Leuciscus leuciscus
+  database: WoRMS
+  record: "154599"
+  note: The same species, as Leuciscus leuciscus (Linnaeus, 1758); RegNum has Cuvier 1816.
+
+- species: Macrospondylus bollensis
+  database: GBIF
+  record: "12157788"
+  note: The same species, as Macrospondylus bollensis (Cuvier, 1824); RegNum has Jaeger 1828.
+
+- species: Macrospondylus bollensis
+  database: PBDB
+  record: "245914"
+  note: The same species, as Macrospondylus bollensis (Cuvier 1824); RegNum has Jaeger 1828.
+
+- species: Microraptor zhaoianus
+  database: GBIF
+  record: "4966325"
+  note: The same species, as Microraptor zhaoianus Xu et al., 2000; RegNum has Sloan 1999.
+
+- species: Microraptor zhaoianus
+  database: PBDB
+  record: "68239"
+  note: The same species, as Microraptor zhaoianus Xu et al. 2000; RegNum has Sloan 1999.
+
+- species: Naegleria gruberi
+  database: GBIF
+  record: "3210445"
+  note: The same species, as Naegleria gruberi Schardinger, 1899; RegNum has Alexeieff 1912.
+
+- species: Nautilus scrobiculatus
+  database: PBDB
+  record: "128629"
+  note: The same species, as Nautilus scrobiculatus Solander 1786; RegNum has Lightfoot 1786.
+
+- species: Niolamia argentina
+  database: GBIF
+  record: "4964988"
+  note: The same species, as Niolamia argentina Simpson, 1937; RegNum has Ameghino 1899.
+
+- species: Niolamia argentina
+  database: PBDB
+  record: "259754"
+  note: The same species, as Niolamia argentina Simpson 1937; RegNum has Ameghino 1899.
+
+- species: Palmaria palmata
+  database: WoRMS
+  record: "145771"
+  note: The same species, as Palmaria palmata (Linnaeus) F.Weber & D.Mohr, 1805; RegNum has (Linnaeus) Kuntze 1891.
+
+- species: Peziza vesiculosa
+  database: WoRMS
+  record: "1487197"
+  note: The same species, as Peziza vesiculosa Bolton, 1790; RegNum has Bull. 1790.
+
+- species: Platysternon megacephalum
+  database: PBDB
+  record: "253397"
+  note: The same species, as Platysternon megacephalum Danilov and Parham 2008; RegNum has Gray 1831b.
+
+- species: Polacanthus foxii
+  database: GBIF
+  record: "11775456"
+  note: The same species, as Polacanthus foxii Grabau, 1921; RegNum has Owen in Anonymous 1865.
+
+- species: Polacanthus foxii
+  database: PBDB
+  record: "52785"
+  note: The same species, as Polacanthus foxii Grabau 1921; RegNum has Owen in Anonymous 1865.
+
+- species: Polypterus bichir
+  database: PBDB
+  record: "414425"
+  note: The same species, as Polypterus bichir St Hilaire 1802; RegNum has Lacepede 1803.
+
+- species: Polytrichum commune
+  database: PBDB
+  record: "512482"
+  note: The same species, as Polytrichum commune Linnaeus 1753; RegNum has Hedwig 1801.
+
+- species: Proterochersis robusta
+  database: GBIF
+  record: "4965127"
+  note: The same species, as Proterochersis robusta Fraas, 1913; RegNum has Baur 1913.
+
+- species: Proterochersis robusta
+  database: PBDB
+  record: "131561"
+  note: The same species, as Proterochersis robusta Fraas 1913; RegNum has Baur 1913.
+
+- species: Pseudoscaphirhynchus kaufmanni
+  database: PBDB
+  record: "94899"
+  note: The same species, as Pseudoscaphirhynchus kaufmanni Boghdanov 1874; RegNum has Kessler 1877.
+
+- species: Ptilocercus lowii
+  database: COL
+  record: "4Q7X6"
+  note: The same species, as Ptilocercus lowii Gray, 1848; RegNum has Gary 1848.
+
+- species: Ptilocercus lowii
+  database: GBIF
+  record: "2436257"
+  note: The same species, as Ptilocercus lowii Gray, 1848; RegNum has Gary 1848.
+
+- species: Ptilocercus lowii
+  database: PBDB
+  record: "234229"
+  note: The same species, as Ptilocercus lowii Gray 1848; RegNum has Gary 1848.
+
+- species: Rhinatrema bivittatum
+  database: COL
+  record: "4S7FZ"
+  note: The same species, as Rhinatrema bivittatum (Guérin-Méneville, 1838); RegNum has Cuvier in Guérin-Méneville 1829.
+
+- species: Rhinatrema bivittatum
+  database: GBIF
+  record: "2430890"
+  note: The same species, as Rhinatrema bivittatum (Guérin-Méneville, 1838); RegNum has Cuvier in Guérin-Méneville 1829.
+
+- species: Rhinatrema bivittatum
+  database: PBDB
+  record: "401234"
+  note: The same species, as Rhinatrema bivittatum Guerin-Meneville 1838; RegNum has Cuvier in Guérin-Méneville 1829.
+
+- species: Rigidipenna inexpectata
+  database: PBDB
+  record: "399987"
+  note: The same species, as Rigidipenna inexpectata Cleere et al. 2007; RegNum has Hartert in Sclater 1901.
+
+- species: Rozella allomycis
+  database: GBIF
+  record: "8228467"
+  note: F.K.Faust; the other is misspelled "Foust".
+
+- species: Selaginella apoda
+  database: COL
+  record: "4WBD9"
+  note: The accepted one, (L.) C.Morren; Spring's combination is not listed apart.
+
+- species: Siren lacertina
+  database: PBDB
+  record: "110834"
+  note: The same species, as Siren lacertina Linnaeus 1766; RegNum has Österdam 1766.
+
+- species: Siren lacertina
+  database: WoRMS
+  record: "1506619"
+  note: The same species, as Siren lacertina Linnaeus, 1766; RegNum has Österdam 1766.
+
+- species: Solanum alternatopinnatum
+  database: COL
+  record: "4XZG8"
+  note: The same species, as Solanum alternatopinnatum Steud.; RegNum has Strudel 1841.
+
+- species: Solanum alternatopinnatum
+  database: GBIF
+  record: "2929017"
+  note: The same species, as Solanum alternatopinnatum Steud.; RegNum has Strudel 1841.
+
+- species: Solanum macrocarpum
+  database: COL
+  record: null
+  note: Only Kudô's homonym, not Linnaeus's species.
+
+- species: Solanum macrocarpum
+  database: GBIF
+  record: null
+  note: Only Kudô's and Koidzumi's homonyms, not Linnaeus's species.
+
+- species: Sparus auratus
+  database: GBIF
+  record: null
+  note: Houttuyn's 1782 name; the gilthead seabream is Sparus aurata Linnaeus 1758, which RegNum misspells.
+
+- species: Stellaria media
+  database: COL
+  record: "4ZRH7"
+  note: The accepted one, (L.) Vill.; the others are ambiguous synonyms.
+
+- species: Stellaria media
+  database: WoRMS
+  record: "993788"
+  note: The same species, as Stellaria media (L.) Vill.; RegNum has (L.) Cirillo 1784.
+
+- species: Stomias boa
+  database: COL
+  record: "6ZV6Y"
+  note: The same species, as Stomias boa (Risso, 1810); RegNum has Linnaeus 1758.
+
+- species: Stomias boa
+  database: GBIF
+  record: "2346868"
+  note: The same species, as Stomias boa (Risso, 1810); RegNum has Linnaeus 1758.
+
+- species: Stomias boa
+  database: PBDB
+  record: "357276"
+  note: The same species, as Stomias boa Risso 1810; RegNum has Linnaeus 1758.
+
+- species: Stomias boa
+  database: WoRMS
+  record: "127374"
+  note: The same species, as Stomias boa (Risso, 1810); RegNum has Linnaeus 1758.
+
+- species: Tectona grandis
+  database: PBDB
+  record: null
+  note: '"Rao and Sahni 1967": a fossil assignment, not Linnaeus filius''s species.'
+
+- species: Terminonaris robusta
+  database: GBIF
+  record: "8611660"
+  note: The same species, as Terminonaris robusta Wu et al., 2001; RegNum has Mook 1934.
+
+- species: Terminonaris robusta
+  database: PBDB
+  record: "202533"
+  note: The same species, as Terminonaris robusta Wu et al. 2001; RegNum has Mook 1934.
+
+- species: Thalassiosira pseudonana
+  database: GBIF
+  record: "3193414"
+  note: The same species, as Thalassiosira pseudonana Hasle & Heimdal, 1970; RegNum has Cleve 1873.
+
+- species: Thalassiosira pseudonana
+  database: WoRMS
+  record: "148934"
+  note: The same species, as Thalassiosira pseudonana Hasle & Heimdal, 1970; RegNum has Cleve 1873.
+
+- species: Tursiops truncatus
+  database: PBDB
+  record: "102834"
+  note: The same species, as Tursiops truncatus (Gray 1866); RegNum has Montagu 1821.
+
+- species: Uropeltis ceylanicus
+  database: GBIF
+  record: "2448771"
+  note: The same species, as Uropeltis ceylanicus Cocteau, 1833; RegNum has Cuvier 1829.

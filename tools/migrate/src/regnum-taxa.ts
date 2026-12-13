@@ -13,10 +13,17 @@
  * Here, "differs" is a sure match to a record other than the one already linked; "questioned", a
  * linked record now doubtful. A clade name's realm is its preexisting name's code, or else the
  * code its species specifiers all share.
+ *
+ * Where someone has checked, data/regnum-taxa.yaml says which record a species or a clade name
+ * is in a database, or that none is: "decided". With --apply a decision replaces or removes a
+ * link already made.
  */
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
 import { createDb, tables as t } from "@ispn/regnum-db";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
+import { parse } from "yaml";
+import { z } from "zod";
 import "./regnum-source.ts"; // loads apps/phyloregnum/.env.local for DATABASE_URL
 import {
   type Candidate,
@@ -52,7 +59,41 @@ interface Subject {
   linked: Map<string, string>;
 }
 
-type Verdict = "sure" | "doubtful" | "differs" | "questioned";
+type Verdict = "sure" | "doubtful" | "differs" | "questioned" | "decided";
+
+/** A checked record: a species' (wherever it is a specifier) or a registered clade name's. */
+const Decision = z
+  .object({
+    species: z.string().optional(),
+    number: z.number().int().optional(),
+    database: z.string(),
+    /** Its identifier in the database's namespace, or null for none. */
+    record: z.string().nullable(),
+    note: z.string().optional(),
+  })
+  .strict()
+  .refine((d) => Boolean(d.species) !== (d.number !== undefined), "Give a species or a number.");
+type Decision = z.infer<typeof Decision>;
+
+const DECISIONS = path.join(import.meta.dirname, "../data/regnum-taxa.yaml");
+
+const decisionKey = (database: string, subject: string) => `${database}\u0000${subject}`;
+
+/** Whom a decision is about: a species by the name looked up, a clade name by its number. */
+const decisionSubject = (s: Subject) =>
+  s.kind === "specifier" ? (s.query?.name ?? "") : `#${s.number}`;
+
+function loadDecisions(): Map<string, Decision> {
+  const decisions = new Map<string, Decision>();
+  for (const raw of (parse(readFileSync(DECISIONS, "utf8")) ?? []) as unknown[]) {
+    const d = Decision.parse(raw);
+    const k = decisionKey(d.database, d.species ?? `#${d.number}`);
+    if (decisions.has(k))
+      throw new Error(`Decided twice: ${d.species ?? `#${d.number}`} in ${d.database}`);
+    decisions.set(k, d);
+  }
+  return decisions;
+}
 
 interface Proposal {
   subject: Subject;
@@ -91,9 +132,12 @@ async function loadSubjects(
         spelling: t.names.spelling,
         preexisting: t.names.preexistingSpelling,
         code: t.names.preexistingCode,
+        authors: t.names.preexistingAuthors,
+        date: t.publications.date,
       })
       .from(t.names)
-      .innerJoin(t.registrations, eq(t.registrations.id, t.names.registrationId)),
+      .innerJoin(t.registrations, eq(t.registrations.id, t.names.registrationId))
+      .leftJoin(t.publications, eq(t.publications.id, t.names.preexistingPublicationId)),
     db
       .select({
         id: t.specifierTaxonomicRecords.specifierId,
@@ -145,13 +189,21 @@ async function loadSubjects(
     const code =
       n.code && n.code !== "none" ? n.code : shared?.size === 1 ? [...shared][0] : undefined;
     const plain = cladeQueryName(name) !== undefined;
+    // The preexisting name's authors and year, as the submission form's "Find" gives them.
+    const authors = (n.authors ?? [])
+      .map((a) => a.family.trim())
+      .filter(Boolean)
+      .join(" & ");
+    const year = yearOf(n.date ?? undefined);
     return {
       kind: "name",
       id: n.id,
       number: n.number,
       status: n.status,
       label: n.preexisting && n.preexisting !== n.spelling ? `${n.spelling} (${name})` : name,
-      authority: "",
+      authority: [authors, year].filter(Boolean).join(" "),
+      authors: authors || undefined,
+      year,
       code,
       query: plain ? { name, realm: code ? REALMS[code] : undefined } : undefined,
       skipped: plain ? undefined : "not a single Latin word",
@@ -186,8 +238,39 @@ function judge(subject: Subject, source: Source, found: Candidate[]): Proposal |
   return { subject, source, verdict, candidates, reason };
 }
 
+/** What a decision makes of a subject, if it changes anything. */
+function decide(
+  subject: Subject,
+  source: Source,
+  found: Candidate[],
+  decision: Decision,
+): Proposal | undefined {
+  const existing = subject.linked.get(key(source.database, source.namespace));
+  if ((existing ?? null) === decision.record) return undefined;
+  const candidates = decision.record
+    ? [
+        found.find((c) => c.id === decision.record) ?? {
+          id: decision.record,
+          name: subject.query!.name,
+        },
+      ]
+    : [];
+  const reason = [
+    decision.record ? (existing ? `replaces ${existing}` : "") : `none (removes ${existing})`,
+    decision.note,
+  ]
+    .filter(Boolean)
+    .join("; ");
+  return { subject, source, verdict: "decided", candidates, reason };
+}
+
 /** Looks each distinct name up in one database, in turn. */
-async function run(source: Source, subjects: Subject[]): Promise<Proposal[]> {
+async function run(
+  source: Source,
+  subjects: Subject[],
+  decisions: Map<string, Decision>,
+  used: Set<string>,
+): Promise<Proposal[]> {
   const queries = new Map<string, Query>();
   for (const s of subjects) {
     if (s.query) queries.set(`${s.query.name}\u0000${s.query.realm ?? ""}`, s.query);
@@ -202,7 +285,11 @@ async function run(source: Source, subjects: Subject[]): Promise<Proposal[]> {
   console.log(`  ${source.database}: done (${queries.size} names, ${sent.get(tag) ?? 0} requests)`);
   return subjects.flatMap((s) => {
     if (!s.query) return [];
-    const proposal = judge(s, source, results.get(`${s.query.name}\u0000${s.query.realm ?? ""}`)!);
+    const found = results.get(`${s.query.name}\u0000${s.query.realm ?? ""}`)!;
+    const k = decisionKey(source.database, decisionSubject(s));
+    const decision = decisions.get(k);
+    if (decision) used.add(k);
+    const proposal = decision ? decide(s, source, found, decision) : judge(s, source, found);
     return proposal ? [proposal] : [];
   });
 }
@@ -256,7 +343,18 @@ async function main() {
     `${looked.length} of ${subjects.length} species specifiers and clade names to look up, in ` +
       `${new Set(looked.map((s) => s.query!.name)).size} names.`,
   );
-  const proposals = (await Promise.all(sources.map((s) => run(s, subjects)))).flat();
+  const decisions = loadDecisions();
+  const used = new Set<string>();
+  const proposals = (
+    await Promise.all(sources.map((s) => run(s, subjects, decisions, used)))
+  ).flat();
+  for (const [k, d] of decisions) {
+    if (!used.has(k) && sources.some((s) => s.database === d.database)) {
+      console.warn(
+        `Decided for nothing looked up: ${d.species ?? `#${d.number}`} in ${d.database}`,
+      );
+    }
+  }
 
   const rows = proposals
     // Where something is linked already, only a different sure match, or doubts about the linked
@@ -265,6 +363,7 @@ async function main() {
       (p) =>
         p.verdict === "differs" ||
         p.verdict === "questioned" ||
+        p.verdict === "decided" ||
         !p.subject.linked.has(key(p.source.database, p.source.namespace)),
     )
     .sort(
@@ -294,15 +393,15 @@ async function main() {
       "id",
     ]),
     ...rows.flatMap((p) =>
-      p.candidates.map((c) =>
+      (p.candidates.length ? p.candidates : [undefined]).map((c) =>
         csv([
           p.verdict,
           p.source.database,
           p.source.namespace,
-          c.id,
-          resolve(resolvers, p.source, c.id),
-          [c.name, c.authorship].filter(Boolean).join(" "),
-          c.note,
+          c?.id,
+          c ? resolve(resolvers, p.source, c.id) : "",
+          c ? [c.name, c.authorship].filter(Boolean).join(" ") : "",
+          c?.note,
           p.reason,
           p.subject.kind,
           p.subject.number,
@@ -320,13 +419,15 @@ async function main() {
   const count = (verdict: Verdict) => rows.filter((p) => p.verdict === verdict).length;
   console.log(
     `Wrote ${out}: ${count("sure")} sure, ${count("doubtful")} doubtful, ${count("differs")} ` +
-      `different from what is linked, ${count("questioned")} linked but doubtful. Not looked up: ${subjects.length - looked.length}.`,
+      `different from what is linked, ${count("questioned")} linked but doubtful, ` +
+      `${count("decided")} decided otherwise. Not looked up: ${subjects.length - looked.length}.`,
   );
   for (const s of sources) {
     const mine = rows.filter((p) => p.source === s);
     console.log(
       `  ${s.database}: ${mine.filter((p) => p.verdict === "sure").length} sure, ` +
-        `${mine.filter((p) => p.verdict !== "sure").length} to check`,
+        `${mine.filter((p) => p.verdict === "decided").length} decided, ` +
+        `${mine.filter((p) => p.verdict !== "sure" && p.verdict !== "decided").length} to check`,
     );
   }
 
@@ -354,7 +455,47 @@ async function main() {
         added += inserted.length;
       }
     });
-    console.log(`Linked ${added} records.`);
+    // Decisions replace or remove what is linked.
+    let removed = 0;
+    await db.transaction(async (tx) => {
+      for (const p of rows.filter((p) => p.verdict === "decided")) {
+        const namespaceId = namespaceIds.get(key(p.source.database, p.source.namespace))!;
+        if (p.subject.kind === "specifier") {
+          const gone = await tx
+            .delete(t.specifierTaxonomicRecords)
+            .where(
+              and(
+                eq(t.specifierTaxonomicRecords.specifierId, p.subject.id),
+                eq(t.specifierTaxonomicRecords.namespaceId, namespaceId),
+              ),
+            )
+            .returning({ id: t.specifierTaxonomicRecords.specifierId });
+          if (p.candidates.length) {
+            await tx
+              .insert(t.specifierTaxonomicRecords)
+              .values({ specifierId: p.subject.id, ...row(p) });
+            added++;
+          } else removed += gone.length;
+        } else {
+          const gone = await tx
+            .delete(t.nameTaxonomicRecords)
+            .where(
+              and(
+                eq(t.nameTaxonomicRecords.registrationId, p.subject.id),
+                eq(t.nameTaxonomicRecords.namespaceId, namespaceId),
+              ),
+            )
+            .returning({ id: t.nameTaxonomicRecords.registrationId });
+          if (p.candidates.length) {
+            await tx
+              .insert(t.nameTaxonomicRecords)
+              .values({ registrationId: p.subject.id, ...row(p) });
+            added++;
+          } else removed += gone.length;
+        }
+      }
+    });
+    console.log(`Linked ${added} records; removed ${removed}.`);
   }
   await db.$client.end();
 }
