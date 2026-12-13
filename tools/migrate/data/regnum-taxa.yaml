@@ -1045,3 +1045,187 @@
   database: ZooBank
   record: 91EA085B-37D6-4C2C-AE3E-DA7CA7400B0B
   note: Described as Chætodon cornutus.
+
+# ── Extant ───────────────────────────────────────────────────────────────────────────────────
+# Whether a species is extant, for regnum:taxa --extant, where its records disagree or say nothing.
+# Each gives species (as looked up), extant (true or false) and note.
+
+- species: Aeolodon priscus
+  extant: false
+  note: A Jurassic teleosaurid; PBDB marks it extant.
+
+- species: Aporrhais pespelecani
+  extant: true
+  note: The pelican's foot, living; PBDB and Open Tree mark it extinct.
+
+- species: Brachylophosaurus canadensis
+  extant: false
+  note: A Cretaceous dinosaur; NCBI Taxonomy has it for its fossil proteins.
+
+- species: Dinornis novaezealandiae
+  extant: false
+  note: A moa, extinct since about 1400; NCBI Taxonomy has it for its ancient DNA.
+
+- species: Homo sapiens
+  extant: true
+  note: Open Tree marks it extinct.
+
+- species: Paraseraphs tetanus
+  extant: false
+  note: Known from the Ypresian (Eocene) only; PBDB marks it extant all the same.
+
+- species: Perca fluviatilis
+  extant: true
+  note: The European perch; PBDB marks it extinct.
+
+- species: Podocnemis expansa
+  extant: true
+  note: The Arrau turtle; Open Tree marks it extinct.
+
+- species: Strongylocentrotus purpuratus
+  extant: true
+  note: The purple sea urchin; PBDB marks it extinct.
+
+- species: Tridentarius dentatus
+  extant: true
+  note: A living strombid; PBDB and Open Tree mark it extinct.
+
+- species: Agelacrinites hamiltonensis
+  extant: false
+  note: A Devonian edrioasteroid.
+
+- species: Amabiliplicatus plicatus
+  extant: true
+  note: A living strombid of the Red Sea.
+
+- species: Anomalepis mexicanus
+  extant: true
+  note: A living blind snake.
+
+- species: Antestrombus chipolanus
+  extant: false
+  note: From the Miocene Chipola Formation.
+
+- species: Chlamydomonas reinhardti
+  extant: true
+  note: A living green alga.
+
+- species: Clidemia rubra
+  extant: true
+  note: A living melastome.
+
+- species: Crocodilus niloticus
+  extant: true
+  note: The Nile crocodile.
+
+- species: Diameza fragilis
+  extant: false
+  note: An Eocene seraphsid.
+
+- species: Dolichopoda linderi
+  extant: true
+  note: A living cave cricket.
+
+- species: Doxander vittatus
+  extant: true
+  note: A living strombid.
+
+- species: Edpetuchistrombus aldrichi
+  extant: false
+  note: From the Miocene Chipola Formation.
+
+- species: Entorrhiza casparyana
+  extant: true
+  note: A living smut fungus.
+
+- species: Homogryllacris artinii
+  extant: true
+  note: A living raspy cricket.
+
+- species: Ichthyostega stensiöi
+  extant: false
+  note: A Devonian stegocephalian.
+
+- species: Labiostrombus epidromis
+  extant: true
+  note: A living strombid.
+
+- species: Lampteroblastus hintzei
+  extant: false
+  note: An Ordovician blastozoan.
+
+- species: Mazus japonicus
+  extant: true
+  note: A living plant.
+
+- species: Metriorhynchus brevirostris
+  extant: false
+  note: A Jurassic metriorhynchid.
+
+- species: Miniseraphs eratoides
+  extant: false
+  note: An Eocene seraphsid.
+
+- species: Morunasaurus groi
+  extant: true
+  note: A living lizard.
+
+- species: Myrcia neotomentosa
+  extant: true
+  note: A living myrtle, described in 2016.
+
+- species: Neostrombus fusiformis
+  extant: true
+  note: A living strombid of the Red Sea.
+
+- species: Pacificus dilatatus
+  extant: true
+  note: A living strombid.
+
+- species: Persististrombus nodosa
+  extant: false
+  note: A Miocene strombid.
+
+- species: Platysuchus multiscrobiculatus
+  extant: false
+  note: A Jurassic teleosaurid.
+
+- species: Polygala californica
+  extant: true
+  note: A living milkwort.
+
+- species: Pseudoterebellum diversiornatum
+  extant: false
+  note: An Eocene seraphsid.
+
+- species: Rhodella maculata
+  extant: true
+  note: A living red alga.
+
+- species: Seraphs sopitus
+  extant: false
+  note: An Eocene seraphsid.
+
+- species: Spirogyra porticalis
+  extant: true
+  note: A living green alga.
+
+- species: Thaumastosaurus servatus
+  extant: false
+  note: An Eocene frog.
+
+- species: Thetystrombus exbonellii
+  extant: false
+  note: A Neogene strombid.
+
+- species: Ulrichidiscus pulaskiensis
+  extant: false
+  note: A Paleozoic edrioasteroid.
+
+- species: Uropeltis ceylanicus
+  extant: true
+  note: A living shieldtail snake.
+
+- species: Zygnema cruciatum
+  extant: true
+  note: A living green alga.

@@ -3,7 +3,7 @@
  * Open Tree, ZooBank, IPNI, Index Fungorum) that RegNum's species specifiers and clade names are,
  * by name, and writes them as a CSV for checking:
  *
- *   yarn workspace @ispn/migrate regnum:taxa <out.csv> [--apply] [--only=GBIF,PBDB]
+ *   yarn workspace @ispn/migrate regnum:taxa <out.csv> [--apply] [--only=GBIF,PBDB] [--extant]
  *
  * Reads the database (DATABASE_URL, as regnum:import). With --apply it also links the sure
  * matches; it never replaces a link already made. Responses are cached in .cache/regnum-taxa (see
@@ -17,11 +17,18 @@
  * Where someone has checked, data/regnum-taxa.yaml says which record a species or a clade name
  * is in a database, or that none is: "decided". With --apply a decision replaces or removes a
  * link already made.
+ *
+ * With --extant it also says whether each species specifier RegNum leaves unmarked is extant, from
+ * its records (linked, or linked by this run): extinct where PBDB, WoRMS or Open Tree mark it so;
+ * extant where PBDB or WoRMS mark it so, or NCBI Taxonomy has it (NCBI has few extinct species,
+ * those with sequenced fossils). Where they disagree, or say nothing, data/regnum-taxa.yaml can
+ * decide. It writes them beside the CSV (<out>.extant.csv), and --apply marks the specifiers. It
+ * never changes a specifier RegNum marks.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { createDb, tables as t } from "@ispn/regnum-db";
-import { and, eq } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { parse } from "yaml";
 import { z } from "zod";
 import "./regnum-source.ts"; // loads apps/phyloregnum/.env.local for DATABASE_URL
@@ -53,6 +60,8 @@ interface Subject {
   year?: string;
   parenthetical?: boolean;
   code?: string;
+  /** A species specifier's mark, as RegNum has it. */
+  extant?: boolean | null;
   query?: Query;
   /** Why it isn't looked up, if it isn't. */
   skipped?: string;
@@ -76,6 +85,12 @@ const Decision = z
   .refine((d) => Boolean(d.species) !== (d.number !== undefined), "Give a species or a number.");
 type Decision = z.infer<typeof Decision>;
 
+/** Whether a species is extant, where its records disagree or say nothing. */
+const ExtantDecision = z
+  .object({ species: z.string(), extant: z.boolean(), note: z.string().optional() })
+  .strict();
+type ExtantDecision = z.infer<typeof ExtantDecision>;
+
 const DECISIONS = path.join(import.meta.dirname, "../data/regnum-taxa.yaml");
 
 const decisionKey = (database: string, subject: string) => `${database}\u0000${subject}`;
@@ -84,16 +99,26 @@ const decisionKey = (database: string, subject: string) => `${database}\u0000${s
 const decisionSubject = (s: Subject) =>
   s.kind === "specifier" ? (s.query?.name ?? "") : `#${s.number}`;
 
-function loadDecisions(): Map<string, Decision> {
+function loadDecisions(): {
+  decisions: Map<string, Decision>;
+  extant: Map<string, ExtantDecision>;
+} {
   const decisions = new Map<string, Decision>();
+  const extant = new Map<string, ExtantDecision>();
   for (const raw of (parse(readFileSync(DECISIONS, "utf8")) ?? []) as unknown[]) {
+    if (raw && typeof raw === "object" && "extant" in raw) {
+      const d = ExtantDecision.parse(raw);
+      if (extant.has(d.species)) throw new Error(`Decided twice: ${d.species} extant`);
+      extant.set(d.species, d);
+      continue;
+    }
     const d = Decision.parse(raw);
     const k = decisionKey(d.database, d.species ?? `#${d.number}`);
     if (decisions.has(k))
       throw new Error(`Decided twice: ${d.species ?? `#${d.number}`} in ${d.database}`);
     decisions.set(k, d);
   }
-  return decisions;
+  return { decisions, extant };
 }
 
 interface Proposal {
@@ -122,6 +147,7 @@ async function loadSubjects(
         year: t.specifiers.speciesYear,
         parenthetical: t.specifiers.speciesParenthetical,
         code: t.specifiers.speciesCode,
+        extant: t.specifiers.extant,
       })
       .from(t.specifiers)
       .innerJoin(t.registrations, eq(t.registrations.id, t.specifiers.registrationId))
@@ -181,6 +207,7 @@ async function loadSubjects(
       year: yearOf(s.year ?? undefined),
       parenthetical: s.parenthetical ?? false,
       code: s.code ?? undefined,
+      extant: s.extant,
       query: name ? { name, realm } : undefined,
       skipped: name ? undefined : "not a binomial or trinomial",
       linked: linked.get(s.id) ?? new Map(),
@@ -273,16 +300,18 @@ function decide(
   return { subject, source, verdict: "decided", candidates, reason };
 }
 
+const queryKey = (q: Query) => `${q.name}\u0000${q.realm ?? ""}`;
+
 /** Looks each distinct name up in one database, in turn. */
 async function run(
   source: Source,
   subjects: Subject[],
   decisions: Map<string, Decision>,
   used: Set<string>,
-): Promise<Proposal[]> {
+): Promise<{ proposals: Proposal[]; results: Map<string, Candidate[]> }> {
   const queries = new Map<string, Query>();
   for (const s of subjects) {
-    if (s.query) queries.set(`${s.query.name}\u0000${s.query.realm ?? ""}`, s.query);
+    if (s.query) queries.set(queryKey(s.query), s.query);
   }
   const results = new Map<string, Candidate[]>();
   const tag = source.database.toLowerCase();
@@ -302,9 +331,9 @@ async function run(
     `  ${source.database}: done (${queries.size} names, ${sent.get(tag) ?? 0} requests` +
       `${failed.length ? `, ${failed.length} unanswered` : ""})`,
   );
-  return subjects.flatMap((s) => {
+  const proposals = subjects.flatMap((s) => {
     if (!s.query) return [];
-    const found = results.get(`${s.query.name}\u0000${s.query.realm ?? ""}`);
+    const found = results.get(queryKey(s.query));
     if (!found) return [];
     const k = decisionKey(source.database, decisionSubject(s));
     const decision = decisions.get(k);
@@ -312,6 +341,83 @@ async function run(
     const proposal = decision ? decide(s, source, found, decision) : judge(s, source, found);
     return proposal ? [proposal] : [];
   });
+  return { proposals, results };
+}
+
+/** Whether a species specifier is extant, by what its records say. */
+interface Extant {
+  subject: Subject;
+  extant: boolean | undefined;
+  verdict: "extant" | "extinct" | "conflict" | "unknown" | "decided";
+  /** What each database says: "PBDB extinct", "NCBI has it". */
+  evidence: string[];
+}
+
+/** The databases whose records say whether a species is extant. */
+const EXTANT_SOURCES = ["PBDB", "WoRMS", "OTOL", "NCBI"];
+
+function judgeExtant(
+  subjects: Subject[],
+  runs: Map<Source, Map<string, Candidate[]>>,
+  proposals: Proposal[],
+  decisions: Map<string, ExtantDecision>,
+): Extant[] {
+  // The record each subject is linked to in each database, once this run's links are made.
+  const linkedNow = new Map<string, string | null>();
+  for (const p of proposals) {
+    if (p.verdict === "sure" || p.verdict === "decided") {
+      linkedNow.set(`${p.subject.id}\u0000${p.source.database}`, p.candidates[0]?.id ?? null);
+    }
+  }
+  const used = new Set<string>();
+  const judged = subjects
+    .filter((s) => s.kind === "specifier" && s.extant == null && s.query)
+    .map((subject): Extant => {
+      const evidence: string[] = [];
+      const says: boolean[] = [];
+      for (const [source, results] of runs) {
+        if (!EXTANT_SOURCES.includes(source.database)) continue;
+        const k = `${subject.id}\u0000${source.database}`;
+        const id = linkedNow.has(k)
+          ? linkedNow.get(k)
+          : subject.linked.get(key(source.database, source.namespace));
+        if (!id) continue;
+        if (source.database === "NCBI") {
+          evidence.push("NCBI has it");
+          says.push(true);
+          continue;
+        }
+        const record = results.get(queryKey(subject.query!))?.find((c) => c.id === id);
+        if (record?.extant === undefined) continue;
+        evidence.push(`${source.database} ${record.extant ? "extant" : "extinct"}`);
+        says.push(record.extant);
+      }
+      const decision = decisions.get(subject.query!.name);
+      if (decision) {
+        used.add(decision.species);
+        return {
+          subject,
+          extant: decision.extant,
+          verdict: "decided",
+          evidence: [...evidence, decision.note ?? ""].filter(Boolean),
+        };
+      }
+      const extant = says.includes(true);
+      const extinct = says.includes(false);
+      return {
+        subject,
+        extant: extant === extinct ? undefined : extant,
+        verdict:
+          extant && extinct ? "conflict" : extant ? "extant" : extinct ? "extinct" : "unknown",
+        evidence,
+      };
+    });
+  // A decision already applied finds its specifiers marked: only one for no specifier is stale.
+  for (const s of subjects) if (s.kind === "specifier" && s.query) used.add(s.query.name);
+  for (const species of decisions.keys()) {
+    if (!used.has(species)) console.warn(`Decided extant for no specifier: ${species}`);
+  }
+  return judged;
 }
 
 const csv = (values: (string | number | null | undefined)[]) =>
@@ -326,15 +432,20 @@ async function main() {
   const args = process.argv.slice(2);
   const out = args.find((a) => !a.startsWith("--"));
   const apply = args.includes("--apply");
+  const extant = args.includes("--extant");
   const only = args
     .find((a) => a.startsWith("--only="))
     ?.slice("--only=".length)
     .split(",");
   if (!out) {
-    console.error("Usage: regnum:taxa <out.csv> [--apply] [--only=GBIF,PBDB]");
+    console.error("Usage: regnum:taxa <out.csv> [--apply] [--only=GBIF,PBDB] [--extant]");
     process.exit(1);
   }
   const sources = SOURCES.filter((s) => !only || only.includes(s.database));
+  if (extant && EXTANT_SOURCES.some((d) => !sources.some((s) => s.database === d))) {
+    console.error(`--extant needs ${EXTANT_SOURCES.join(", ")}.`);
+    process.exit(1);
+  }
 
   const db = createDb();
   const namespaces = await db
@@ -363,11 +474,10 @@ async function main() {
     `${looked.length} of ${subjects.length} species specifiers and clade names to look up, in ` +
       `${new Set(looked.map((s) => s.query!.name)).size} names.`,
   );
-  const decisions = loadDecisions();
+  const { decisions, extant: extantDecisions } = loadDecisions();
   const used = new Set<string>();
-  const proposals = (
-    await Promise.all(sources.map((s) => run(s, subjects, decisions, used)))
-  ).flat();
+  const ran = await Promise.all(sources.map((s) => run(s, subjects, decisions, used)));
+  const proposals = ran.flatMap((r) => r.proposals);
   for (const [k, d] of decisions) {
     if (!used.has(k) && sources.some((s) => s.database === d.database)) {
       console.warn(
@@ -516,6 +626,59 @@ async function main() {
       }
     });
     console.log(`Linked ${added} records; removed ${removed}.`);
+  }
+
+  if (extant) {
+    const judged = judgeExtant(
+      subjects,
+      new Map(sources.map((s, i) => [s, ran[i]!.results])),
+      proposals,
+      extantDecisions,
+    ).sort(
+      (a, b) =>
+        a.verdict.localeCompare(b.verdict) ||
+        a.subject.label.localeCompare(b.subject.label) ||
+        (a.subject.number ?? 0) - (b.subject.number ?? 0),
+    );
+    const extantOut = out.replace(/\.csv$/, "") + ".extant.csv";
+    writeFileSync(
+      extantOut,
+      [
+        csv(["verdict", "evidence", "number", "status", "name", "authority", "id"]),
+        ...judged.map((j) =>
+          csv([
+            j.verdict,
+            j.evidence.join("; "),
+            j.subject.number,
+            j.subject.status,
+            j.subject.label,
+            j.subject.authority,
+            j.subject.id,
+          ]),
+        ),
+      ].join("\n") + "\n",
+    );
+    const tally = (v: Extant["verdict"]) => judged.filter((j) => j.verdict === v).length;
+    console.log(
+      `Wrote ${extantOut}: of ${judged.length} species specifiers RegNum leaves unmarked, ` +
+        `${tally("extant")} extant, ${tally("extinct")} extinct, ${tally("decided")} decided, ` +
+        `${tally("conflict")} disputed, ${tally("unknown")} unknown.`,
+    );
+    if (apply) {
+      let marked = 0;
+      await db.transaction(async (tx) => {
+        for (const j of judged) {
+          if (j.extant === undefined) continue;
+          const updated = await tx
+            .update(t.specifiers)
+            .set({ extant: j.extant })
+            .where(and(eq(t.specifiers.id, j.subject.id), isNull(t.specifiers.extant)))
+            .returning({ id: t.specifiers.id });
+          marked += updated.length;
+        }
+      });
+      console.log(`Marked ${marked} specifiers extant or extinct.`);
+    }
   }
   await db.$client.end();
 }

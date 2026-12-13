@@ -23577,3 +23577,102 @@
   specifier: Terminalia catappa
   value: { year: "1767" }
   note: Recorded as Linnaeus 1771; L. 1767 in IPNI and NCBI.
+
+# Species specifiers the old database marks extant or extinct wrongly, as PBDB and Open Tree mark
+# them, or NCBI Taxonomy has them, found by regnum:taxa --extant and checked by the Registration
+# Committee (2026-12-13).
+
+- number: 56 # Labyrinthodontia
+  specifier: Acanthostega gunnari
+  value: { extant: false }
+  note: Recorded as extant; a Devonian stegocephalian, extinct in PBDB and Open Tree.
+
+- number: 102 # Stegocephali
+  specifier: Eryops megacephalus
+  value: { extant: false }
+  note: Recorded as extant; a Permian temnospondyl, extinct in PBDB and Open Tree.
+
+- number: 149 # Pterosauromorpha
+  specifier: Pterodactylus antiquus
+  value: { extant: false }
+  note: Recorded as extant; a Jurassic pterosaur, extinct in PBDB and Open Tree.
+
+- number: 173 # Archosauria
+  specifier: Compsognathus longipes
+  value: { extant: false }
+  note: Recorded as extant; a Jurassic dinosaur, extinct in PBDB and Open Tree.
+
+- number: 230 # Isorophida
+  specifier: Streptaster vorticellatus
+  value: { extant: false }
+  note: Recorded as extant; a Paleozoic edrioasteroid, extinct in PBDB and Open Tree.
+
+- number: 233 # Discocystinae
+  specifier: Discocystis kaskaskiensis
+  value: { extant: false }
+  note: Recorded as extant; a Paleozoic edrioasteroid, extinct in PBDB and Open Tree.
+
+- number: 290 # Synapsida
+  specifier: Cynognathus crateronotus
+  value: { extant: false }
+  note: Recorded as extant; a Triassic cynodont, extinct in PBDB and Open Tree.
+
+- number: 306 # Preondactylia
+  specifier: Austriadactylus cristatus
+  value: { extant: false }
+  note: Recorded as extant; a Triassic pterosaur, extinct in PBDB and Open Tree.
+
+- number: 317 # Rhamphorhyncha
+  specifier: Rhamphorhynchus muensteri
+  value: { extant: false }
+  note: Recorded as extant; a Jurassic pterosaur, extinct in PBDB and Open Tree.
+
+- number: 319 # Angustinaripterini
+  specifier: Rhamphorhynchus muensteri
+  value: { extant: false }
+  note: Recorded as extant; a Jurassic pterosaur, extinct in PBDB and Open Tree.
+
+- number: 813 # Gondwanamorpha
+  specifier: Shelania pascuali
+  value: { extant: false }
+  note: Recorded as extant; a Paleocene turtle, extinct in PBDB and Open Tree.
+
+- number: 814 # Shelaniinae
+  specifier: Shelania pascuali
+  value: { extant: false }
+  note: Recorded as extant; a Paleocene turtle, extinct in PBDB and Open Tree.
+
+- number: 1025 # Eusuchia
+  specifier: Hylaeochampsa vectiana
+  value: { extant: false }
+  note: Recorded as extant; a Cretaceous crocodyliform, extinct in PBDB and Open Tree.
+
+- number: 1031 # Parapredentata
+  specifier: Silesaurus opolensis
+  value: { extant: false }
+  note: Recorded as extant; a Triassic silesaurid, extinct in PBDB and Open Tree.
+
+- number: 1033 # Prionodontia
+  specifier: Iguanodon bernissartensis
+  value: { extant: false }
+  note: Recorded as extant; a Cretaceous dinosaur, extinct in PBDB and Open Tree.
+
+- number: 1034 # Pyrodontia
+  specifier: Ceratops montanus
+  value: { extant: false }
+  note: Recorded as extant; a Cretaceous dinosaur, extinct in PBDB and Open Tree.
+
+- number: 1189 # Pachycormiformes
+  specifier: Amia calva
+  value: { extant: true }
+  note: Recorded as extinct; the bowfin, a living fish, extant in PBDB and in NCBI Taxonomy.
+
+- number: 1189 # Pachycormiformes
+  specifier: Elops saurus
+  value: { extant: true }
+  note: Recorded as extinct; the ladyfish, a living fish, extant in PBDB and in NCBI Taxonomy.
+
+- number: 760 # Amphiactinaria
+  specifier: "Cycladophora cornuta (Bailey 1856) Kruglikova 1969 (Osh129; GenBank IDs: of SSU rDNA sequence—MK396919; of LSU rDNA sequence—MK396960)"
+  value: { extant: true }
+  note: Unmarked; a living radiolarian, sequenced (GenBank MK396919, MK396960).

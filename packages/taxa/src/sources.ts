@@ -27,6 +27,8 @@ export interface Candidate {
   original?: string;
   /** Anything worth showing someone checking the match: rank, status. */
   note?: string;
+  /** Whether the record says the taxon is extant (true) or extinct (false), if it says. */
+  extant?: boolean;
 }
 
 /**
@@ -187,7 +189,16 @@ export const gbif: Source = {
 // ── Paleobiology Database ──────────────────────────────────────────────────────────────────
 
 interface PbdbTaxa {
-  records?: { oid: string; nam: string; att?: string; kgl?: string; tdf?: string; acn?: string }[];
+  records?: {
+    oid: string;
+    nam: string;
+    att?: string;
+    kgl?: string;
+    tdf?: string;
+    acn?: string;
+    /** "1" extant, "0" extinct. */
+    ext?: string;
+  }[];
 }
 
 /** The Paleobiology Database's taxa, every one with exactly the name. */
@@ -205,6 +216,7 @@ export const pbdb: Source = {
       authorship: r.att,
       realm: realmOfKingdom(r.kgl),
       note: [r.kgl, r.tdf && r.acn ? `${r.tdf} ${r.acn}` : r.tdf].filter(Boolean).join(", "),
+      extant: r.ext === "1" ? true : r.ext === "0" ? false : undefined,
     }));
   },
 };
@@ -255,6 +267,8 @@ interface AphiaRecord {
   status?: string;
   rank?: string;
   kingdom?: string | null;
+  /** 1 extinct, 0 extant, null where WoRMS doesn't say. */
+  isExtinct?: number | null;
 }
 
 /** WoRMS records with exactly the name, marine or not. */
@@ -273,6 +287,7 @@ export const worms: Source = {
       realm: realmOfKingdom(r.kingdom),
       rank: r.rank?.toLowerCase(),
       note: [r.rank?.toLowerCase(), r.status, r.kingdom].filter(Boolean).join(", "),
+      extant: r.isExtinct === 0 ? true : r.isExtinct === 1 ? false : undefined,
     }));
   },
 };
@@ -363,6 +378,12 @@ export const otol: Source = {
       note: [m.taxon.unique_name, m.taxon.rank, m.is_synonym ? "synonym" : "", ...m.taxon.flags]
         .filter(Boolean)
         .join(", "),
+      // It marks extinct taxa, and its own or an ancestor's mark is all it says: no mark doesn't
+      // mean extant.
+      extant:
+        m.taxon.flags.includes("extinct") || m.taxon.flags.includes("extinct_inherited")
+          ? false
+          : undefined,
     }));
   },
 };
