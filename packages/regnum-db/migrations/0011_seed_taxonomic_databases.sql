@@ -1,5 +1,5 @@
 -- Taxonomic and nomenclatural databases, and their namespaces. Resolvers follow PhyloPic's where
--- it has one. TreeBASE's taxon URLs no longer resolve, so it has none: its identifiers are kept.
+-- it has one. TreeBASE, moribund since 2022, is left out.
 INSERT INTO "taxonomic_databases" ("name", "abbreviation", "url") VALUES
   ('Catalogue of Life', 'COL', 'https://www.catalogueoflife.org/'),
   ('Global Biodiversity Information Facility', 'GBIF', 'https://www.gbif.org/'),
@@ -8,7 +8,6 @@ INSERT INTO "taxonomic_databases" ("name", "abbreviation", "url") VALUES
   ('National Center for Biotechnology Information', 'NCBI', 'https://www.ncbi.nlm.nih.gov/'),
   ('Open Tree of Life', 'OTOL', 'https://tree.opentreeoflife.org/'),
   ('Paleobiology Database', 'PBDB', 'https://paleobiodb.org/'),
-  ('TreeBASE', 'TreeBASE', 'https://treebase.org/'),
   ('Tropicos', 'Tropicos', 'https://www.tropicos.org/'),
   ('World Register of Marine Species', 'WoRMS', 'https://www.marinespecies.org/'),
   ('ZooBank', 'ZooBank', 'https://zoobank.org/');
@@ -23,7 +22,6 @@ FROM (VALUES
   ('NCBI', 'Taxonomy', 'https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=%s'),
   ('OTOL', 'Taxonomy', 'https://tree.opentreeoflife.org/taxonomy/browse?id=%s'),
   ('PBDB', 'Taxa', 'https://paleobiodb.org/classic/basicTaxonInfo?taxon_no=%s'),
-  ('TreeBASE', 'Taxa', NULL),
   ('Tropicos', 'Names', 'https://www.tropicos.org/name/%s'),
   ('WoRMS', 'Taxa', 'https://www.marinespecies.org/aphia.php?p=taxdetails&id=%s'),
   ('ZooBank', 'Nomenclatural Acts', 'https://zoobank.org/NomenclaturalActs/%s')
@@ -31,9 +29,9 @@ FROM (VALUES
 JOIN "taxonomic_databases" d ON d."abbreviation" = v."abbreviation";
 --> statement-breakpoint
 -- Species specifiers' records from the old RegNum's links, where one names a record in a
--- namespace above: NCBI Taxonomy IDs ("9606" or "NCBI:txid9606"), TreeBASE taxon IDs, and
--- Tropicos, PBDB and ZooBank URLs. uBio no longer exists and is left out, as are links to
--- publications, sequences and specimens. Where a specifier has two in one namespace, the first.
+-- namespace above: NCBI Taxonomy IDs ("9606" or "NCBI:txid9606") and Tropicos, PBDB and
+-- ZooBank URLs. uBio no longer exists and TreeBASE is moribund, so they are left out, as are
+-- links to publications, sequences and specimens. Where a specifier has two in one namespace, the first.
 -- The "links" column is unchanged.
 WITH "candidates" AS (
   SELECT s."id", l."position", c."abbreviation", c."namespace", c."external_id"
@@ -48,9 +46,7 @@ WITH "candidates" AS (
     ('PBDB', 'Taxa',
       substring(l."link"->>'url' FROM '^https?://paleobiodb\.org/.*[?&]taxon_no=([0-9]+)')),
     ('ZooBank', 'Nomenclatural Acts',
-      translate(substring(l."link"->>'url' FROM '^urn:lsid:zoobank\.org:act:(.+)$'), '–', '-')),
-    ('TreeBASE', 'Taxa',
-      CASE WHEN l."link"->>'source' = 'treebase' THEN l."link"->>'id' END)
+      translate(substring(l."link"->>'url' FROM '^urn:lsid:zoobank\.org:act:(.+)$'), '–', '-'))
   ) AS c ("abbreviation", "namespace", "external_id")
   WHERE s."kind" = 'species' AND c."external_id" IS NOT NULL
 )

@@ -81,7 +81,8 @@
 #   specifier:  the specifier's species name, as imported
 #   value:      the fields to change, e.g. { name: Orobanche major }, or null to remove it, or a
 #               specimen ({ kind: specimen, … }, see packages/regnum-schema) to record it as
-#               one, keeping its role and links unless given
+#               one, keeping its role and links unless given. Links given replace its links,
+#               and its taxonomic records are found in them again unless also given.
 #   note:    why.
 
 - number: 175 # Archosauromorpha
@@ -23415,3 +23416,28 @@
   specifier: Cascosternum boettgeri
   value: { name: Cacosternum boettgeri }
   note: Misspelled; Cacosternum boettgeri, as Pyxicephaloidea (558) has it.
+
+- number: 348 # Istiodactylinae
+  specifier: Istiodactylus latidens
+  value:
+    links:
+      - { source: ubio, id: "5674929" }
+      - { source: treebase, id: Tx624938 }
+      - source: other
+        url: https://science.sciencemag.org/content/15/367/67?casa_token=8EynvvMChsgAAAAA:7x31QeVlKPD9QN1FqKiImf3QZ0UVRNVsauykMVnT43H03JmXG_tjupXk-VOaoARNE5Qet_Hf96Fp
+  note: The TreeBASE taxon is Tx624938, recorded with a stray "l" (Tx624938l).
+
+- number: 349 # Istiodactylus
+  specifier: Istiodactylus latidens
+  value:
+    links:
+      - { source: ubio, id: "5674929" }
+      - { source: treebase, id: Tx624938 }
+      - source: other
+        url: https://science.sciencemag.org/content/15/367/67?casa_token=8EynvvMChsgAAAAA:7x31QeVlKPD9QN1FqKiImf3QZ0UVRNVsauykMVnT43H03JmXG_tjupXk-VOaoARNE5Qet_Hf96Fp
+  note: The TreeBASE taxon is Tx624938, recorded with a stray "l" (Tx624938l).
+
+- number: 360 # Sinopterinae
+  specifier: Tapejara wellnhofer
+  value: { name: Tapejara wellnhoferi }
+  note: Misspelled; Tapejara wellnhoferi Kellner 1989, as the other records have it.

@@ -284,11 +284,11 @@ export const PhylogenyAtUrl = z.object({
   url: z.string(),
 });
 
-/** A reference phylogeny deposited in a public repository, e.g. TreeBASE. */
+/** A reference phylogeny deposited in a public repository, e.g. Dryad. */
 export const DepositedPhylogeny = z.object({
   kind: z.literal("accession"),
   accession: z.string().describe("Its accession number in the repository."),
-  repository: z.string().describe('The repository\'s name, e.g. "TreeBASE".'),
+  repository: z.string().describe('The repository\'s name, e.g. "Dryad".'),
   repositoryUrl: z.string().describe("The repository's URL."),
 });
 

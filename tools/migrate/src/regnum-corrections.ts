@@ -23,6 +23,7 @@ import {
   SpecimenSpecifier,
   type Registration,
 } from "../../../packages/regnum-schema/src/model.ts";
+import { recordsFromLinks } from "../../../packages/regnum-schema/src/links.ts";
 import type { Row } from "./regnum-dump.ts";
 import { italicizeSpecies, outsideItalics, speciesName } from "./regnum-legacy.ts";
 
@@ -423,7 +424,14 @@ function correctSpecifier(registration: Registration, c: SpecifierCorrection): s
   if (change.name && !change.name.includes("_")) {
     change.name = italicizeSpecies(change.name, [change.name]);
   }
-  list[index] = { ...current, ...change };
+  const corrected = { ...current, ...change };
+  // Its records come from its links, unless the correction gives them.
+  if (change.links && !change.taxonomicRecords) {
+    const records = recordsFromLinks(change.links);
+    if (records) corrected.taxonomicRecords = records;
+    else delete corrected.taxonomicRecords;
+  }
+  list[index] = corrected;
   return undefined;
 }
 

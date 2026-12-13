@@ -28,7 +28,7 @@ const styles = {
     lineHeight: "1.8",
     textDecoration: "none",
   }),
-  // Where the record has no page to link to (TreeBASE).
+  // Where the record has no page to link to: its namespace has no resolver.
   unlinked: css({ color: "text.muted" }),
   link: css({
     color: "link",

@@ -176,11 +176,10 @@ The data model is designed from [Article 8](http://phylonames.org/code/articles/
 Sources:
 
 - **NCBI Taxonomy:** names of extant species. Carried over.
-- **TreeBASE:** reference phylogenies. Carried over.
 - **GBIF:** species names with authorship and year from its taxonomic backbone, and specimen records for specimen specifiers.
 - **Paleobiology Database:** fossil taxa, which NCBI covers poorly, with authorship and year.
 - **Open Tree of Life:** name matching to its taxonomy, which cross-references NCBI and GBIF identifiers, and published studies as reference phylogenies.
-- uBio is dropped.
+- uBio is dropped, and so is TreeBASE, moribund since 2022.
 
 Design:
 

@@ -831,7 +831,7 @@ export function PhylogenyEditor({
             required
             value={p.repository}
             onChange={(repository) => onChange({ ...p, repository })}
-            hint="Its name, e.g. TreeBASE."
+            hint="Its name, e.g. Dryad."
           />
           <TextField
             label="Repository URL"
