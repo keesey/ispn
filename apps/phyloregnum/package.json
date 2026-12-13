@@ -16,6 +16,7 @@
     "@citation-js/plugin-ris": "^0.9.0",
     "@ispn/regnum-db": "workspace:*",
     "@ispn/regnum-schema": "workspace:*",
+    "@ispn/taxa": "workspace:*",
     "@ispn/ui": "workspace:*",
     "next": "^16.5.1",
     "next-auth": "^5.0.0-beta.32",

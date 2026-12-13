@@ -1,15 +1,10 @@
 /**
- * Taxonomic databases' name-matching services, for regnum:taxa (regnum-taxa.ts). Each looks a
- * name up and returns the records it finds with what they say of their authorship and kingdom;
- * regnum-taxa.ts decides which, if any, is the one. Responses are cached in .cache/regnum-taxa,
- * so a rerun asks only about names it hasn't asked about.
+ * Taxonomic databases' name-matching services. Each looks a name up and returns the records it
+ * finds with what they say of their authorship and kingdom; match.ts judges which, if any, is the
+ * one. They ask through a Fetcher, so a caller can cache answers (tools/migrate keeps them on
+ * disk) and pace its requests.
  */
-import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import path from "node:path";
-
-/** Which rank-based code a name falls under, as far as telling homonyms apart goes. */
-export type Realm = "zoological" | "botanical" | "bacterial" | "viral";
+import type { Realm } from "./match.ts";
 
 export interface Query {
   /** The name as databases spell it: "Proteus anguinus", "Testudininae". */
@@ -30,62 +25,82 @@ export interface Candidate {
   note?: string;
 }
 
+/**
+ * GETs (or, with a body, POSTs) JSON, or text, for a source ("gbif"). Null for "not found" and
+ * "no content".
+ */
+export type Fetcher = (
+  source: string,
+  url: string,
+  options?: { body?: unknown; text?: boolean },
+) => Promise<unknown>;
+
 export interface Source {
   /** The database's abbreviation and the namespace's name, as in taxonomic_databases. */
   database: string;
   namespace: string;
-  /** Between requests, to stay well within the service's limits. */
-  pauseMs: number;
-  lookup(query: Query): Promise<Candidate[]>;
+  lookup(query: Query, fetch: Fetcher): Promise<Candidate[]>;
 }
 
+/** Between requests to each service, to stay well within its limits. */
+export const PAUSE_MS: Record<string, number> = {
+  gbif: 200,
+  pbdb: 500,
+  col: 300,
+  worms: 300,
+  ncbi: 400, // three requests a second without an API key
+  otol: 300,
+};
+
 const USER_AGENT = "RegNum taxonomic-database links (https://www.phyloregnum.org/)";
-const CACHE = path.resolve(import.meta.dirname, "../../../.cache/regnum-taxa");
 
-/** Requests each source has sent (not answered from the cache), so callers pause only after those. */
-export const sent = new Map<string, number>();
-
-/** GETs (or POSTs) JSON or text, through the cache. Null for "not found" and "no content". */
-async function request(
-  source: string,
-  url: string,
-  options: { body?: unknown; text?: boolean } = {},
-): Promise<unknown> {
-  const key = createHash("sha256")
-    .update(url + (options.body === undefined ? "" : JSON.stringify(options.body)))
-    .digest("hex");
-  const file = path.join(CACHE, source, `${key}.json`);
-  if (existsSync(file)) return JSON.parse(readFileSync(file, "utf8"));
-  sent.set(source, (sent.get(source) ?? 0) + 1);
-  for (let attempt = 1; ; attempt++) {
-    const response = await fetch(url, {
-      method: options.body === undefined ? "GET" : "POST",
-      headers: {
-        Accept: options.text ? "*/*" : "application/json",
-        "User-Agent": USER_AGENT,
-        ...(options.body === undefined ? {} : { "Content-Type": "application/json" }),
-      },
-      body: options.body === undefined ? undefined : JSON.stringify(options.body),
-      signal: AbortSignal.timeout(30_000),
-    }).catch((error: unknown) => error as Error);
-    if (response instanceof Error || response.status === 429 || response.status >= 500) {
-      if (attempt < 5) {
-        await new Promise((resolve) => setTimeout(resolve, 3000 * attempt));
-        continue;
+/**
+ * Asks services, retrying on rate limits, server errors and lost connections, and keeping
+ * PAUSE_MS between requests to each service (from this process). A page waiting on an answer
+ * wants fewer attempts and a shorter wait than a script.
+ */
+export function serviceFetcher({ attempts = 5, timeoutMs = 30_000 } = {}): Fetcher {
+  return async (source, url, options = {}) => {
+    for (let attempt = 1; ; attempt++) {
+      await paced(source);
+      const response = await fetch(url, {
+        method: options.body === undefined ? "GET" : "POST",
+        headers: {
+          Accept: options.text ? "*/*" : "application/json",
+          "User-Agent": USER_AGENT,
+          ...(options.body === undefined ? {} : { "Content-Type": "application/json" }),
+        },
+        body: options.body === undefined ? undefined : JSON.stringify(options.body),
+        signal: AbortSignal.timeout(timeoutMs),
+      }).catch((error: unknown) => error as Error);
+      if (response instanceof Error || response.status === 429 || response.status >= 500) {
+        if (attempt < attempts) {
+          await new Promise((resolve) => setTimeout(resolve, 3000 * attempt));
+          continue;
+        }
+        const reason = response instanceof Error ? response.message : response.status;
+        throw new Error(`${source} ${url}: ${reason}`);
       }
-      const reason = response instanceof Error ? response.message : response.status;
-      throw new Error(`${source} ${url}: ${reason}`);
-    }
-    let value: unknown = null;
-    if (response.ok && response.status !== 204) {
-      value = options.text ? await response.text() : await response.json();
-    } else if (!response.ok && response.status !== 404) {
+      if (response.ok && response.status !== 204) {
+        return options.text ? await response.text() : await response.json();
+      }
+      if (response.status === 204 || response.status === 404) return null;
       throw new Error(`${source} ${url}: ${response.status} ${await response.text()}`);
     }
-    mkdirSync(path.dirname(file), { recursive: true });
-    writeFileSync(file, JSON.stringify(value));
-    return value;
-  }
+  };
+}
+
+/** As a script asks: patiently. */
+export const fetchFromService = serviceFetcher();
+
+/** When each service may next be asked. */
+const next = new Map<string, number>();
+
+async function paced(source: string) {
+  const now = Date.now();
+  const at = Math.max(now, next.get(source) ?? 0);
+  next.set(source, at + (PAUSE_MS[source] ?? 0));
+  if (at > now) await new Promise((resolve) => setTimeout(resolve, at - now));
 }
 
 const KINGDOMS: Record<string, Realm> = {
@@ -129,8 +144,7 @@ interface GbifMatch {
 export const gbif: Source = {
   database: "GBIF",
   namespace: "Species",
-  pauseMs: 200,
-  async lookup({ name, realm }) {
+  async lookup({ name, realm }, request) {
     const kingdom = realm && ANIMALIA[realm];
     const match = (await request(
       "gbif",
@@ -162,8 +176,7 @@ interface PbdbTaxa {
 export const pbdb: Source = {
   database: "PBDB",
   namespace: "Taxa",
-  pauseMs: 500,
-  async lookup({ name }) {
+  async lookup({ name }, request) {
     const taxa = (await request(
       "pbdb",
       `https://paleobiodb.org/data1.2/taxa/list.json?show=attr,class&match_name=${encodeURIComponent(name)}`,
@@ -199,8 +212,7 @@ interface ColMatch {
 export const col: Source = {
   database: "COL",
   namespace: "Taxa",
-  pauseMs: 300,
-  async lookup({ name }) {
+  async lookup({ name }, request) {
     const match = (await request(
       "col",
       `https://api.checklistbank.org/dataset/3LR/match/nameusage?verbose=true&q=${encodeURIComponent(name)}`,
@@ -230,8 +242,7 @@ interface AphiaRecord {
 export const worms: Source = {
   database: "WoRMS",
   namespace: "Taxa",
-  pauseMs: 300,
-  async lookup({ name }) {
+  async lookup({ name }, request) {
     const records = (await request(
       "worms",
       `https://www.marinespecies.org/rest/AphiaRecordsByName/${encodeURIComponent(name)}?like=false&marine_only=false`,
@@ -268,19 +279,14 @@ function realmOfLineage(lineage: string): Realm | undefined {
 export const ncbi: Source = {
   database: "NCBI",
   namespace: "Taxonomy",
-  pauseMs: 400, // three requests a second without an API key
-  async lookup({ name }) {
+  async lookup({ name }, request) {
     const term = encodeURIComponent(`"${name}"[Scientific Name]`);
-    const before = sent.get("ncbi") ?? 0;
     const search = (await request(
       "ncbi",
       `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=taxonomy&retmode=json&term=${term}`,
     )) as ESearch;
     const ids = search.esearchresult?.idlist ?? [];
     if (!ids.length) return [];
-    if ((sent.get("ncbi") ?? 0) > before) {
-      await new Promise((resolve) => setTimeout(resolve, this.pauseMs));
-    }
     const xml = (await request(
       "ncbi",
       `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=taxonomy&retmode=xml&id=${ids.join(",")}`,
@@ -320,8 +326,7 @@ interface TnrsResult {
 export const otol: Source = {
   database: "OTOL",
   namespace: "Taxonomy",
-  pauseMs: 300,
-  async lookup({ name, realm }) {
+  async lookup({ name, realm }, request) {
     const result = (await request("otol", "https://api.opentreeoflife.org/v3/tnrs/match_names", {
       body: {
         names: [name],

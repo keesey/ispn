@@ -16,6 +16,8 @@ import { speciesShown, speciesTyped } from "./species";
 import { Checkbox, fieldStyles, ListEditor, RadioField, SelectField, TextField } from "./fields";
 import { IssueScope, useIssueProps } from "./issues";
 import { TaxonomicRecordsEditor } from "./taxonomic";
+import type { TaxonQuery } from "../taxa";
+import { speciesQueryName } from "@ispn/taxa";
 
 /** Editors for the parts of a registration that recur: people, publications, specifiers. */
 
@@ -590,6 +592,19 @@ function SpeciesNameFields({
   );
 }
 
+/** What "Find" looks a species specifier up by, once it has a binomial or trinomial. */
+function speciesQuery(s: Extract<Specifier, { kind: "species" }>): TaxonQuery | undefined {
+  const name = speciesQueryName(speciesShown(s.name));
+  return name
+    ? {
+        name,
+        code: s.code,
+        authors: s.authors.trim() || undefined,
+        year: s.year.trim() || undefined,
+      }
+    : undefined;
+}
+
 /** A species, specimen or apomorphy specifier (Art. 11), with the fields its kind requires. */
 export function SpecifierEditor({
   specifier: s,
@@ -644,6 +659,7 @@ export function SpecifierEditor({
           />
           <TaxonomicRecordsEditor
             what="species"
+            query={speciesQuery(s)}
             records={s.taxonomicRecords}
             onChange={(taxonomicRecords) => onChange({ ...s, taxonomicRecords })}
           />

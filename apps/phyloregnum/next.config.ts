@@ -18,7 +18,7 @@ const nextConfig: NextConfig = {
   // ORCID rejects "localhost" redirect URIs, so sign-in is developed at http://127.0.0.1:3001;
   // let the dev server's live reload work from there too.
   allowedDevOrigins: ["127.0.0.1"],
-  transpilePackages: ["@ispn/regnum-db", "@ispn/regnum-schema", "@ispn/ui"],
+  transpilePackages: ["@ispn/regnum-db", "@ispn/regnum-schema", "@ispn/taxa", "@ispn/ui"],
   headers: async () => [{ source: "/:path*", headers: securityHeaders }],
   // The account page replaces the old site's sign-up and log-in pages.
   redirects: async () =>
