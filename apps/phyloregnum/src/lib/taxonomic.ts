@@ -52,3 +52,8 @@ export async function linkRecords(records: TaxonomicRecord[] | undefined): Promi
     };
   });
 }
+
+/** Every taxonomic namespace, by database and name: for the form's choice of database. */
+export async function listTaxonomicNamespaces(): Promise<TaxonomicNamespace[]> {
+  return [...(await namespaces()).values()];
+}

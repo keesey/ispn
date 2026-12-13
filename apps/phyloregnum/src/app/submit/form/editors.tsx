@@ -15,6 +15,7 @@ import { parseCitation } from "./citation";
 import { speciesShown, speciesTyped } from "./species";
 import { Checkbox, fieldStyles, ListEditor, RadioField, SelectField, TextField } from "./fields";
 import { IssueScope, useIssueProps } from "./issues";
+import { TaxonomicRecordsEditor } from "./taxonomic";
 
 /** Editors for the parts of a registration that recur: people, publications, specifiers. */
 
@@ -635,11 +636,18 @@ export function SpecifierEditor({
       )}
 
       {s.kind === "species" && (
-        <SpeciesNameFields
-          label="Species name"
-          value={s}
-          onChange={(change) => onChange({ ...s, ...change })}
-        />
+        <>
+          <SpeciesNameFields
+            label="Species name"
+            value={s}
+            onChange={(change) => onChange({ ...s, ...change })}
+          />
+          <TaxonomicRecordsEditor
+            what="species"
+            records={s.taxonomicRecords}
+            onChange={(taxonomicRecords) => onChange({ ...s, taxonomicRecords })}
+          />
+        </>
       )}
 
       {s.kind === "specimen" && s.typifies && (

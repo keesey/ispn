@@ -42,6 +42,7 @@ import {
   TextField,
 } from "./fields";
 import { IssueProvider, IssueScope } from "./issues";
+import { TaxonomicRecordsEditor } from "./taxonomic";
 
 /**
  * The submission form: a name registration (new or converted name), edited in the browser and
@@ -438,18 +439,23 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
                 value={name.type === "converted" ? "converted" : "new"}
                 onChange={(type) => {
                   setOwnAuthors(false);
+                  // The name's records in taxonomic databases stay with it.
+                  const kept = name.taxonomicRecords
+                    ? { taxonomicRecords: name.taxonomicRecords }
+                    : {};
                   setName(
                     type === "converted"
                       ? {
                           type: "converted",
                           spelling: name.spelling,
+                          ...kept,
                           preexisting: {
                             spelling: name.spelling,
                             authors: [],
                             publication: emptyPublication(),
                           },
                         }
-                      : { type: "new", spelling: name.spelling },
+                      : { type: "new", spelling: name.spelling, ...kept },
                   );
                 }}
               />
@@ -597,6 +603,15 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
                 </div>
               </div>
             )}
+            <div className={cx(fieldStyles.grid, css({ marginTop: "6" }))}>
+              <IssueScope path="name">
+                <TaxonomicRecordsEditor
+                  what="clade"
+                  records={name.taxonomicRecords}
+                  onChange={(taxonomicRecords) => setName({ ...name, taxonomicRecords })}
+                />
+              </IssueScope>
+            </div>
           </Section>
 
           <Section
