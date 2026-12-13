@@ -22,6 +22,7 @@ export {
   serviceFetcher,
   SOURCES,
   worms,
+  zoobank,
   type Candidate,
   type Fetcher,
   type Query,

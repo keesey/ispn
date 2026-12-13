@@ -17,12 +17,14 @@ export interface TaxonQuery {
   /** A species' authors, or a preexisting name's, without the year. */
   authors?: string;
   year?: string;
+  /** Whether a species' authority is in parentheses (it is in another genus now). */
+  parenthetical?: boolean;
 }
 
 /** The query, if the form sent one: strings of reasonable length, and a name. */
 function readQuery(input: unknown): TaxonQuery | undefined {
   if (typeof input !== "object" || input === null) return undefined;
-  const { name, code, authors, year } = input as Record<string, unknown>;
+  const { name, code, authors, year, parenthetical } = input as Record<string, unknown>;
   const text = (value: unknown, max: number) =>
     typeof value === "string" && value.length <= max ? value.trim() || undefined : undefined;
   const query = {
@@ -30,6 +32,7 @@ function readQuery(input: unknown): TaxonQuery | undefined {
     code: text(code, 20),
     authors: text(authors, 500),
     year: text(year, 20),
+    parenthetical: typeof parenthetical === "boolean" ? parenthetical : undefined,
   };
   return query.name ? { ...query, name: query.name } : undefined;
 }
@@ -39,7 +42,7 @@ export type Found =
   | { database: string; namespace: string; error: true };
 
 // A form doesn't wait as long as a script would; nor retry as often.
-const fetcher = serviceFetcher({ attempts: 2, timeoutMs: 10_000 });
+const fetcher = serviceFetcher({ attempts: 2, timeoutMs: 10_000, maxTimeoutMs: 15_000 });
 
 const DAY = 24 * 60 * 60 * 1000;
 const LIMIT = 1000;
@@ -72,6 +75,7 @@ export async function findTaxonomicRecords(input: unknown): Promise<Found[]> {
     realm: query.code ? REALMS[query.code] : undefined,
     authors: query.authors,
     year: query.year?.match(/\d{4}/)?.[0],
+    parenthetical: query.parenthetical,
   };
   return Promise.all(
     sources.map(async (source): Promise<Found> => {

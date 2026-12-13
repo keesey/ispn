@@ -53,6 +53,8 @@ export interface Subject {
   /** A species' authors, or a preexisting name's, without the year. */
   authors?: string;
   year?: string;
+  /** Whether a species' authority is in parentheses: whether it is in another genus now. */
+  parenthetical?: boolean;
 }
 
 export interface Choice {
@@ -63,8 +65,11 @@ export interface Choice {
   reason: string;
 }
 
+const genus = (name: string) => fold(name.split(" ")[0]!);
+
 /** Ranks a clade name is never at. */
-const BELOW_GENUS = /^(species|subspecies|variety|form|forma|infraspecific name|unranked infraspecific)$/;
+const BELOW_GENUS =
+  /^(species|subspecies|variety|form|forma|infraspecific name|unranked infraspecific)$/;
 
 /** Which of a database's matches the subject is, if any has its name. */
 export function choose(subject: Subject, found: Candidate[]): Choice | undefined {
@@ -86,16 +91,23 @@ export function choose(subject: Subject, found: Candidate[]): Choice | undefined
     candidates: chosen,
     reason,
   });
-  // Among several, never one whose year or authors are not the subject's, when both are known.
   const yearClash = (c: Candidate) => {
     const year = yearOf(c.authorship);
     return Boolean(subject.year && year && year !== subject.year);
   };
+  // A protonym in its original genus if the species is still in it (no parentheses), or in
+  // another if it isn't. Not always: a genus's original spelling may differ ("Madrimosaurus",
+  // later Machimosaurus).
+  const fits = (c: Candidate) =>
+    !c.original ||
+    subject.parenthetical === undefined ||
+    (genus(c.original) === genus(subject.name)) !== subject.parenthetical;
   if (candidates.length === 1) {
     const [c] = candidates as [Candidate];
     // A clade's authority varies between sources (coordinate names, disputed attributions,
     // emendations), so for one its authors and year only tell several records apart.
     if (clade) return choice("sure", candidates, "");
+    if (!fits(c)) return choice("doubtful", candidates, `published as ${c.original}`);
     const agree = authorsAgree(subject.authors, c.authorship);
     // By the same authors, a different year is a slip in one source or the other (the only
     // record of "Pallas 1744" is Pallas 1774's), though one worth reporting.
@@ -108,9 +120,12 @@ export function choose(subject: Subject, found: Candidate[]): Choice | undefined
       ? choice("doubtful", candidates, `its authors are ${c.authorship}`)
       : choice("sure", candidates, "");
   }
-  const possible = candidates.filter(
-    (c) => !yearClash(c) && authorsAgree(subject.authors, c.authorship) !== "no",
-  );
+  // Among several, never one whose authors are not the subject's, or whose year is not, unless
+  // its authors are (a slip, as above), when they are known.
+  const possible = candidates.filter((c) => {
+    const agree = authorsAgree(subject.authors, c.authorship);
+    return fits(c) && agree !== "no" && (!yearClash(c) || agree === "exactly" || agree === "yes");
+  });
   // The one record by the subject's authors (or else from its year), or the one accepted one.
   const pick = (by: string, ...tiers: Candidate[][]) => {
     for (const tier of tiers) {
@@ -132,8 +147,15 @@ export function choose(subject: Subject, found: Candidate[]): Choice | undefined
   const sameYear = subject.year
     ? possible.filter((c) => yearOf(c.authorship) === subject.year)
     : [];
+  const inYear = (tier: Candidate[]) => tier.filter((c) => sameYear.includes(c));
   return (
-    pick(`by ${subject.authors}`, byAuthors("exactly"), byAuthors("yes")) ??
+    pick(
+      `by ${subject.authors}`,
+      inYear(byAuthors("exactly")),
+      byAuthors("exactly"),
+      inYear(byAuthors("yes")),
+      byAuthors("yes"),
+    ) ??
     pick(`from ${subject.year}`, sameYear) ??
     choice("doubtful", candidates, `${candidates.length} records`)
   );
@@ -159,7 +181,7 @@ const PARTICLE = /^(d|da|dalla|de|del|della|di|du|la|le|van|von|der|den|ten|ter)
 /** An author list's names, as comparable words: "A.DC." → decandolle; "Ørsted" → oersted. */
 function authorWords(authors: string): string[] {
   return authors
-    .replace(/[äÄ]/g, "ae")
+    .replace(/[äÄæÆ]/g, "ae")
     .replace(/[öÖøØ]/g, "oe")
     .replace(/[üÜ]/g, "ue")
     .normalize("NFD")

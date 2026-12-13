@@ -97,6 +97,8 @@ const JOINING = new Set([
 const AS_PUBLISHED = new Set([
   // The definition has "northopi" as published; the specifier has the correct "northropi".
   "1180 Quetzalcoatlus northopi",
+  // The definition has "Cascosternum" as published; the specifier has the correct "Cacosternum".
+  "571 Cascosternum boettgeri",
 ]);
 
 // Species a definition mentions without making them specifiers: "number name".

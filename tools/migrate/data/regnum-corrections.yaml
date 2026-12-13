@@ -22575,95 +22575,26 @@
   value: { year: "1976" }
   note: Recorded as Estes & Hoffstetter 1975; Estes & Hoffstetter 1976 in GBIF and PBDB.
 
-- number: 114 # Sauria
-  specifier: Alligator mississippiensis
-  value: { year: "1801" }
-  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF and PBDB.
-
-- number: 149 # Pterosauromorpha
-  specifier: Alligator mississippiensis
-  value: { year: "1801" }
-  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF and PBDB.
-
-- number: 173 # Archosauria
-  specifier: Alligator mississippiensis
-  value: { year: "1801" }
-  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF and PBDB.
-
-- number: 174 # Archosauriformes
-  specifier: Alligator mississippiensis
-  value: { year: "1801" }
-  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF and PBDB.
-
-- number: 175 # Archosauromorpha
-  specifier: Alligator mississippiensis
-  value: { year: "1801" }
-  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF and PBDB.
-
-- number: 405 # Ornithodira
-  specifier: Alligator mississippiensis
-  value: { year: "1801" }
-  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF and PBDB.
-
-- number: 407 # Dinosauromorpha
-  specifier: Alligator mississippiensis
-  value: { year: "1801" }
-  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF and PBDB.
-
 - number: 1010 # Chasmatosuchinae
   specifier: Alligator mississippiensis
-  value: { year: "1801", parenthetical: true }
-  note: Recorded as Daudin 1802; (Daudin 1801) in COL, GBIF and PBDB.
-
-- number: 1038 # Silesauridae
-  specifier: Alligator mississippiensis
-  value: { year: "1801" }
-  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF and PBDB.
-
-- number: 1078 # Brachychampsini
-  specifier: Alligator mississippiensis
-  value: { year: "1801" }
-  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF and PBDB.
-
-- number: 1145 # Caimaninae
-  specifier: Alligator mississippiensis
-  value: { year: "1801" }
-  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF and PBDB.
-
-- number: 1146 # Bottosauria
-  specifier: Caiman latirostris
-  value: { year: "1801" }
-  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF, PBDB and WoRMS.
-
-- number: 1147 # Caimanini
-  specifier: Caiman latirostris
-  value: { year: "1801" }
-  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF, PBDB and WoRMS.
+  value: { parenthetical: true }
+  note: >-
+    Recorded as Daudin 1802; originally Crocodilus mississipiensis. Daudin 1802, not 1801 as in some
+    taxonomic databases, by the Registration Committee (2026-12-13).
 
 - number: 1148 # Jacarea
   specifier: Caiman latirostris
-  value: { year: "1801", parenthetical: true }
-  note: Recorded as Daudin 1802; (Daudin 1801) in COL, GBIF, PBDB and WoRMS.
-
-- number: 1150 # Purussauridae
-  specifier: Caiman latirostris
-  value: { year: "1801" }
-  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF, PBDB and WoRMS.
-
-- number: 1151 # Nettosuchidae
-  specifier: Caiman latirostris
-  value: { year: "1801" }
-  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF, PBDB and WoRMS.
-
-- number: 1147 # Caimanini
-  specifier: Caiman yacare
-  value: { year: "1801" }
-  note: Recorded as (Daudin 1802); (Daudin 1801) in COL, GBIF and WoRMS.
+  value: { parenthetical: true }
+  note: >-
+    Recorded as Daudin 1802; originally Crocodilus latirostris. Daudin 1802, not 1801 as in some
+    taxonomic databases, by the Registration Committee (2026-12-13).
 
 - number: 1148 # Jacarea
   specifier: Caiman yacare
-  value: { year: "1801", parenthetical: true }
-  note: Recorded as Daudin 1802; (Daudin 1801) in COL, GBIF and WoRMS.
+  value: { parenthetical: true }
+  note: >-
+    Recorded as Daudin 1802; originally Crocodilus yacare. Daudin 1802, not 1801 as in some
+    taxonomic databases, by the Registration Committee (2026-12-13).
 
 - number: 87 # Pterobranchia
   specifier: Atubaria heterolopha
@@ -23144,3 +23075,343 @@
   specifier: Caenorhabditis elegans
   value: { year: "1899" }
   note: Recorded as (Maupas 1900); (Maupas 1899) in COL, GBIF and WoRMS.
+
+# Species specifiers whose parentheses disagree with the genus ZooBank records them as first
+# published in, found by regnum:taxa (2026-12-13). A definition's text stays as published.
+
+- number: 25 # Cephalochordata
+  specifier: Ciona intestinalis
+  value: { parenthetical: true }
+  note: Originally Ascidia intestinalis Linnaeus 1767, as in ZooBank.
+
+- number: 74 # Pan-Amniota
+  specifier: Pipa pipa
+  value: { parenthetical: true }
+  note: Originally Rana pipa Linnaeus 1758, as in ZooBank.
+
+- number: 106 # Tetrapoda
+  specifier: Pipa pipa
+  value: { parenthetical: true }
+  note: Originally Rana pipa Linnaeus 1758, as in ZooBank.
+
+- number: 164 # Anthozoa
+  specifier: Hydra vulgaris
+  value: { parenthetical: false }
+  note: Described in Hydra, as in ZooBank, so no parentheses.
+
+- number: 165 # Cnidaria
+  specifier: Hydra vulgaris
+  value: { parenthetical: false }
+  note: Described in Hydra, as in ZooBank, so no parentheses.
+
+- number: 168 # Hydrozoa
+  specifier: Hydra vulgaris
+  value: { parenthetical: false }
+  note: Described in Hydra, as in ZooBank, so no parentheses.
+
+- number: 169 # Hydroidolina
+  specifier: Hydra vulgaris
+  value: { parenthetical: false }
+  note: Described in Hydra, as in ZooBank, so no parentheses.
+
+- number: 171 # Medusozoa
+  specifier: Hydra vulgaris
+  value: { parenthetical: false }
+  note: Described in Hydra, as in ZooBank, so no parentheses.
+
+- number: 184 # Mesothelae
+  specifier: Araneus angulatus
+  value: { parenthetical: false }
+  note: Described in Araneus, as in ZooBank, so no parentheses.
+
+- number: 185 # Mygalomorphae
+  specifier: Araneus angulatus
+  value: { parenthetical: false }
+  note: Described in Araneus, as in ZooBank, so no parentheses.
+
+- number: 234 # Caudata
+  specifier: Salamandra salamandra
+  value: { parenthetical: true }
+  note: Originally Lacerta salamandra Linnaeus 1758, as in ZooBank.
+
+- number: 244 # Trachylina
+  specifier: Hydra vulgaris
+  value: { parenthetical: false }
+  note: Described in Hydra, as in ZooBank, so no parentheses.
+
+- number: 254 # Apo-Gnathostomata
+  specifier: Scyliorhinus canicula
+  value: { parenthetical: true }
+  note: Originally Squalus canicula Linnaeus 1758, as in ZooBank.
+
+- number: 255 # Gnathostomata
+  specifier: Scyliorhinus canicula
+  value: { parenthetical: true }
+  note: Originally Squalus canicula Linnaeus 1758, as in ZooBank.
+
+- number: 257 # Xenarthra
+  specifier: Choloepus didactylus
+  value: { parenthetical: true }
+  note: Originally Bradypus didactylus Linnaeus 1758, as in ZooBank.
+
+- number: 268 # Carnivora
+  specifier: Panthera leo
+  value: { parenthetical: true }
+  note: Originally Felis leo Linnaeus 1758, as in ZooBank.
+
+- number: 596 # Centrosaurinae
+  specifier: Triceratops horridus
+  value: { parenthetical: true }
+  note: Originally Ceratops horridus Marsh 1889, as in ZooBank.
+
+- number: 597 # Cerapoda
+  specifier: Triceratops horridus
+  value: { parenthetical: true }
+  note: Originally Ceratops horridus Marsh 1889, as in ZooBank.
+
+- number: 598 # Ceratopsia
+  specifier: Triceratops horridus
+  value: { parenthetical: true }
+  note: Originally Ceratops horridus Marsh 1889, as in ZooBank.
+
+- number: 599 # Ceratopsidae
+  specifier: Triceratops horridus
+  value: { parenthetical: true }
+  note: Originally Ceratops horridus Marsh 1889, as in ZooBank.
+
+- number: 601 # Ceratopsoidea
+  specifier: Triceratops horridus
+  value: { parenthetical: true }
+  note: Originally Ceratops horridus Marsh 1889, as in ZooBank.
+
+- number: 602 # Chaoyangsauridae
+  specifier: Triceratops horridus
+  value: { parenthetical: true }
+  note: Originally Ceratops horridus Marsh 1889, as in ZooBank.
+
+- number: 603 # Chasmosaurinae
+  specifier: Triceratops horridus
+  value: { parenthetical: true }
+  note: Originally Ceratops horridus Marsh 1889, as in ZooBank.
+
+- number: 605 # Coronosauria
+  specifier: Triceratops horridus
+  value: { parenthetical: true }
+  note: Originally Ceratops horridus Marsh 1889, as in ZooBank.
+
+- number: 610 # Euceratopsia
+  specifier: Triceratops horridus
+  value: { parenthetical: true }
+  note: Originally Ceratops horridus Marsh 1889, as in ZooBank.
+
+- number: 615 # Genasauria
+  specifier: Triceratops horridus
+  value: { parenthetical: true }
+  note: Originally Ceratops horridus Marsh 1889, as in ZooBank.
+
+- number: 622 # Heterodontosauridae
+  specifier: Triceratops horridus
+  value: { parenthetical: true }
+  note: Originally Ceratops horridus Marsh 1889, as in ZooBank.
+
+- number: 628 # Jeholosauridae
+  specifier: Triceratops horridus
+  value: { parenthetical: true }
+  note: Originally Ceratops horridus Marsh 1889, as in ZooBank.
+
+- number: 632 # Leptoceratopsidae
+  specifier: Triceratops horridus
+  value: { parenthetical: true }
+  note: Originally Ceratops horridus Marsh 1889, as in ZooBank.
+
+- number: 633 # Marginocephalia
+  specifier: Triceratops horridus
+  value: { parenthetical: true }
+  note: Originally Ceratops horridus Marsh 1889, as in ZooBank.
+
+- number: 634 # Neoceratopsia
+  specifier: Triceratops horridus
+  value: { parenthetical: true }
+  note: Originally Ceratops horridus Marsh 1889, as in ZooBank.
+
+- number: 636 # Neornithischia
+  specifier: Triceratops horridus
+  value: { parenthetical: true }
+  note: Originally Ceratops horridus Marsh 1889, as in ZooBank.
+
+- number: 640 # Ornithopoda
+  specifier: Triceratops horridus
+  value: { parenthetical: true }
+  note: Originally Ceratops horridus Marsh 1889, as in ZooBank.
+
+- number: 642 # Pachycephalosauria
+  specifier: Triceratops horridus
+  value: { parenthetical: true }
+  note: Originally Ceratops horridus Marsh 1889, as in ZooBank.
+
+- number: 647 # Protoceratopsidae
+  specifier: Triceratops horridus
+  value: { parenthetical: true }
+  note: Originally Ceratops horridus Marsh 1889, as in ZooBank.
+
+- number: 659 # Thyreophora
+  specifier: Triceratops horridus
+  value: { parenthetical: true }
+  note: Originally Ceratops horridus Marsh 1889, as in ZooBank.
+
+- number: 675 # Seraphsidae
+  specifier: Terebellum terebellum
+  value: { parenthetical: true }
+  note: Originally Conus terebellum Linné 1758, as in ZooBank.
+
+- number: 681 # Pseudoterebellinae
+  specifier: Terebellum terebellum
+  value: { parenthetical: true }
+  note: Originally Conus terebellum Linné 1758, as in ZooBank.
+
+- number: 692 # Triceratopsini
+  specifier: Triceratops horridus
+  value: { parenthetical: true }
+  note: Originally Ceratops horridus Marsh 1889, as in ZooBank.
+
+- number: 705 # Phaethontimorphae
+  specifier: Eurypyga helias
+  value: { parenthetical: true }
+  note: Originally Ardea helias Pallas 1781, as in ZooBank.
+
+- number: 747 # Saphornithischia
+  specifier: Triceratops horridus
+  value: { parenthetical: true }
+  note: Originally Ceratops horridus Marsh 1889, as in ZooBank.
+
+- number: 809 # Pipidae
+  specifier: Pipa pipa
+  value: { parenthetical: true }
+  note: Originally Rana pipa Linnaeus 1758, as in ZooBank.
+
+- number: 810 # Xenopodinomorpha
+  specifier: Pipa pipa
+  value: { parenthetical: true }
+  note: Originally Rana pipa Linnaeus 1758, as in ZooBank.
+
+- number: 811 # Pipinomorpha
+  specifier: Pipa pipa
+  value: { parenthetical: true }
+  note: Originally Rana pipa Linnaeus 1758, as in ZooBank.
+
+- number: 813 # Gondwanamorpha
+  specifier: Pipa pipa
+  value: { parenthetical: true }
+  note: Originally Rana pipa Linnaeus 1758, as in ZooBank.
+
+- number: 814 # Shelaniinae
+  specifier: Pipa pipa
+  value: { parenthetical: true }
+  note: Originally Rana pipa Linnaeus 1758, as in ZooBank.
+
+- number: 928 # Aulopiformes
+  specifier: Synodus variegatus
+  value: { parenthetical: true }
+  note: Originally Salmo variegatus Lacépède 1803, as in ZooBank.
+
+- number: 968 # Perciformes
+  specifier: Perca fluviatilis
+  value: { parenthetical: false }
+  note: Described in Perca, as in ZooBank, so no parentheses.
+
+- number: 969 # Percoidei
+  specifier: Perca fluviatilis
+  value: { parenthetical: false }
+  note: Described in Perca, as in ZooBank, so no parentheses.
+
+- number: 978 # Labriformes
+  specifier: Centrogenys vaigiensis
+  value: { parenthetical: true }
+  note: Originally Scorpaena vaigiensis Quoy & Gaimard 1824, as in ZooBank.
+
+- number: 984 # Eupercaria
+  specifier: Perca fluviatilis
+  value: { parenthetical: false }
+  note: Described in Perca, as in ZooBank, so no parentheses.
+
+- number: 1008 # Emysia
+  specifier: Emys orbicularis
+  value: { parenthetical: true }
+  note: Originally Testudo orbicularis Linnaeus 1758, as in ZooBank.
+
+- number: 1008 # Emysia
+  specifier: Terrapene carolina
+  value: { parenthetical: true }
+  note: Originally Testudo carolina Linnaeus 1758, as in ZooBank.
+
+- number: 1009 # Pan-Emysia
+  specifier: Emys orbicularis
+  value: { parenthetical: true }
+  note: Originally Testudo orbicularis Linnaeus 1758, as in ZooBank.
+
+- number: 1154 # Clepticini
+  specifier: Pseudodax moluccanus
+  value: { parenthetical: true }
+  note: Originally Odax moluccanus Valenciennes 1840, as in ZooBank.
+
+- number: 1163 # Pseudolabrinae
+  specifier: Doratonotus megalepis
+  value: { parenthetical: false }
+  note: Described in Doratonotus, as in ZooBank, so no parentheses.
+
+- number: 1232 # Pan-Galloanserae
+  specifier: Gallus gallus
+  value: { parenthetical: true }
+  note: Originally Phasianus gallus Linnaeus 1758, as in ZooBank.
+
+- number: 1233 # Pan-Anseriformes
+  specifier: Gallus gallus
+  value: { parenthetical: true }
+  note: Originally Phasianus gallus Linnaeus 1758, as in ZooBank.
+
+- number: 1234 # Anseriformes
+  specifier: Anhima cornuta
+  value: { parenthetical: true }
+  note: Originally Palamedea cornuta Linnaeus 1766, as in ZooBank.
+
+- number: 1235 # Pan-Anhimidae
+  specifier: Anhima cornuta
+  value: { parenthetical: true }
+  note: Originally Palamedea cornuta Linnaeus 1766, as in ZooBank.
+
+- number: 1238 # Pan-Galliformes
+  specifier: Gallus gallus
+  value: { parenthetical: true }
+  note: Originally Phasianus gallus Linnaeus 1758, as in ZooBank.
+
+- number: 1239 # Galliformes
+  specifier: Gallus gallus
+  value: { parenthetical: true }
+  note: Originally Phasianus gallus Linnaeus 1758, as in ZooBank.
+
+- number: 1240 # Orbigalli
+  specifier: Gallus gallus
+  value: { parenthetical: true }
+  note: Originally Phasianus gallus Linnaeus 1758, as in ZooBank.
+
+- number: 1241 # Phasianoidea
+  specifier: Numida meleagris
+  value: { parenthetical: true }
+  note: Originally Phasianus meleagris Linnaeus 1758, as in ZooBank.
+
+- number: 1253 # Anhimidae
+  specifier: Anhima cornuta
+  value: { parenthetical: true }
+  note: Originally Palamedea cornuta Linnaeus 1766, as in ZooBank.
+
+- number: 1253 # Anhimidae
+  specifier: Chauna chavaria
+  value: { parenthetical: true }
+  note: Originally Parra chavaria Linnaeus 1766, as in ZooBank.
+
+# Corrections by the Registration Committee (2026-12-13).
+
+- number: 571 # Pyxicephalidae
+  specifier: Cascosternum boettgeri
+  value: { name: Cacosternum boettgeri }
+  note: Misspelled; Cacosternum boettgeri, as Pyxicephaloidea (558) has it.

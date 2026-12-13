@@ -4,7 +4,7 @@
  * one. They ask through a Fetcher, so a caller can cache answers (tools/migrate keeps them on
  * disk) and pace its requests.
  */
-import type { Realm } from "./match.ts";
+import { fold, type Realm } from "./match.ts";
 
 export interface Query {
   /** The name as databases spell it: "Proteus anguinus", "Testudininae". */
@@ -23,6 +23,8 @@ export interface Candidate {
   realm?: Realm;
   /** Its rank, lowercase, if the database says: "species", "genus", "no rank". */
   rank?: string;
+  /** The name as first published, where the record is of that (a protonym), not the name. */
+  original?: string;
   /** Anything worth showing someone checking the match: rank, status. */
   note?: string;
 }
@@ -34,7 +36,12 @@ export interface Candidate {
 export type Fetcher = (
   source: string,
   url: string,
-  options?: { body?: unknown; text?: boolean },
+  options?: {
+    body?: unknown;
+    text?: boolean;
+    /** For a request known to be slow: longer than the fetcher's own, up to its maximum. */
+    timeoutMs?: number;
+  },
 ) => Promise<unknown>;
 
 export interface Source {
@@ -52,6 +59,7 @@ export const PAUSE_MS: Record<string, number> = {
   worms: 300,
   ncbi: 400, // three requests a second without an API key
   otol: 300,
+  zoobank: 500,
 };
 
 const USER_AGENT = "RegNum taxonomic-database links (https://www.phyloregnum.org/)";
@@ -61,8 +69,13 @@ const USER_AGENT = "RegNum taxonomic-database links (https://www.phyloregnum.org
  * PAUSE_MS between requests to each service (from this process). A page waiting on an answer
  * wants fewer attempts and a shorter wait than a script.
  */
-export function serviceFetcher({ attempts = 5, timeoutMs = 30_000 } = {}): Fetcher {
+export function serviceFetcher({
+  attempts = 5,
+  timeoutMs = 30_000,
+  maxTimeoutMs = 120_000,
+} = {}): Fetcher {
   return async (source, url, options = {}) => {
+    const wait = Math.min(Math.max(options.timeoutMs ?? 0, timeoutMs), maxTimeoutMs);
     for (let attempt = 1; ; attempt++) {
       await paced(source);
       const response = await fetch(url, {
@@ -73,7 +86,7 @@ export function serviceFetcher({ attempts = 5, timeoutMs = 30_000 } = {}): Fetch
           ...(options.body === undefined ? {} : { "Content-Type": "application/json" }),
         },
         body: options.body === undefined ? undefined : JSON.stringify(options.body),
-        signal: AbortSignal.timeout(timeoutMs),
+        signal: AbortSignal.timeout(wait),
       }).catch((error: unknown) => error as Error);
       if (response instanceof Error || response.status === 429 || response.status >= 500) {
         if (attempt < attempts) {
@@ -352,4 +365,82 @@ export const otol: Source = {
   },
 };
 
-export const SOURCES = [gbif, pbdb, col, worms, ncbi, otol];
+// ── ZooBank ────────────────────────────────────────────────────────────────────────────────
+
+interface ZooBankAct {
+  tnuuuid: string;
+  protonymuuid: string;
+  namestring: string;
+  rankgroup: string;
+  cleanprotonym: string;
+  NomenclaturalCode?: string;
+}
+
+/**
+ * ZooBank's nomenclatural acts: names as first published (protonyms), so a species is found by
+ * its epithet, in whatever genus it was published ("Phoca Rosmarus Linnæus, 1758" for Odobenus
+ * rosmarus). Zoological names only.
+ */
+export const zoobank: Source = {
+  database: "ZooBank",
+  namespace: "Nomenclatural Acts",
+  async lookup({ name, realm }, request) {
+    if (realm && realm !== "zoological") return [];
+    const words = name.split(" ");
+    const epithet = words.at(-1)!;
+    const named = (acts: ZooBankAct[] | null) =>
+      (acts ?? []).filter((a) => a.namestring.toLowerCase() === epithet.toLowerCase());
+    // The name itself, which finds a species still in its original genus; or else (as ZooBank
+    // finds other names for it too, but not always its protonym) every name with the epithet,
+    // which is slow for a short one, as ZooBank matches it within words.
+    let acts = named(
+      (await request(
+        "zoobank",
+        `https://zoobank.org/NomenclaturalActs.json/${encodeURIComponent(words.join("_"))}`,
+      )) as ZooBankAct[] | null,
+    );
+    const itself = acts.some((a) => fold(a.cleanprotonym).startsWith(fold(name) + " "));
+    if (!itself) {
+      acts = named(
+        (await request(
+          "zoobank",
+          `https://zoobank.org/NomenclaturalActs.json?search_term=${encodeURIComponent(epithet)}`,
+          { timeoutMs: 120_000 },
+        )) as ZooBankAct[] | null,
+      );
+    }
+    const found: Candidate[] = [];
+    for (const act of acts) {
+      // The protonym's own act, not later usages of it.
+      if (act.tnuuuid.toLowerCase() !== act.protonymuuid.toLowerCase()) continue;
+      if (act.NomenclaturalCode && act.NomenclaturalCode !== "ICZN") continue;
+      // "Phoca Rosmarus Linnæus, 1758": the name runs to its last word, the epithet.
+      const at = act.cleanprotonym.toLowerCase().indexOf(act.namestring.toLowerCase());
+      if (at < 0) continue;
+      const published = act.cleanprotonym.slice(0, at + act.namestring.length).trim();
+      // In brackets, ZooBank's guesses ("[Genus?] niloticus [Linnaeus, 1767]").
+      const authorship = act.cleanprotonym
+        .slice(at + act.namestring.length)
+        .replace(/[[\]]/g, "")
+        .trim();
+      const species = act.rankgroup.toLowerCase() === "species";
+      if (species !== words.length > 1) continue;
+      if (species && published.split(/\s+/).length !== words.length) continue;
+      found.push({
+        id: act.protonymuuid.toUpperCase(),
+        // As looked up, so that it matches; the protonym is kept apart.
+        name,
+        original: species ? published.replace(/^\[[^\]]*\]\s*/, "") : undefined,
+        authorship: authorship || undefined,
+        realm: "zoological",
+        rank: act.rankgroup.toLowerCase(),
+        note: [act.rankgroup.toLowerCase(), species ? `as ${published}` : ""]
+          .filter(Boolean)
+          .join(", "),
+      });
+    }
+    return found;
+  },
+};
+
+export const SOURCES = [gbif, pbdb, col, worms, ncbi, otol, zoobank];

@@ -1,7 +1,7 @@
 /**
  * Finds the records in taxonomic databases (GBIF, PBDB, Catalogue of Life, WoRMS, NCBI Taxonomy,
- * Open Tree) that RegNum's species specifiers and clade names are, by name, and writes them as
- * a CSV for checking:
+ * Open Tree, ZooBank) that RegNum's species specifiers and clade names are, by name, and writes
+ * them as a CSV for checking:
  *
  *   yarn workspace @ispn/migrate regnum:taxa <out.csv> [--apply] [--only=GBIF,PBDB]
  *
@@ -51,6 +51,7 @@ interface Subject {
   /** A species specifier's authors, without the year. */
   authors?: string;
   year?: string;
+  parenthetical?: boolean;
   code?: string;
   query?: Query;
   /** Why it isn't looked up, if it isn't. */
@@ -119,6 +120,7 @@ async function loadSubjects(
         name: t.specifiers.speciesName,
         authors: t.specifiers.speciesAuthors,
         year: t.specifiers.speciesYear,
+        parenthetical: t.specifiers.speciesParenthetical,
         code: t.specifiers.speciesCode,
       })
       .from(t.specifiers)
@@ -177,6 +179,7 @@ async function loadSubjects(
       authority: [s.authors, s.year].filter(Boolean).join(" "),
       authors: s.authors ?? undefined,
       year: yearOf(s.year ?? undefined),
+      parenthetical: s.parenthetical ?? false,
       code: s.code ?? undefined,
       query: name ? { name, realm } : undefined,
       skipped: name ? undefined : "not a binomial or trinomial",
@@ -217,7 +220,13 @@ async function loadSubjects(
 function judge(subject: Subject, source: Source, found: Candidate[]): Proposal | undefined {
   const query = subject.query!;
   const choice = choose(
-    { name: query.name, realm: query.realm, authors: subject.authors, year: subject.year },
+    {
+      name: query.name,
+      realm: query.realm,
+      authors: subject.authors,
+      year: subject.year,
+      parenthetical: subject.parenthetical,
+    },
     found,
   );
   if (!choice) return undefined;
@@ -278,14 +287,25 @@ async function run(
   const results = new Map<string, Candidate[]>();
   const tag = source.database.toLowerCase();
   let done = 0;
+  const failed: string[] = [];
   for (const [k, query] of queries) {
-    results.set(k, await source.lookup(query, cachedFetch));
+    // One that fails is left out, and asked again next time (failures aren't cached).
+    try {
+      results.set(k, await source.lookup(query, cachedFetch));
+    } catch (error) {
+      failed.push(query.name);
+      console.warn(`  ${source.database}: ${query.name}: ${(error as Error).message}`);
+    }
     if (++done % 250 === 0) console.log(`  ${source.database}: ${done} of ${queries.size} names`);
   }
-  console.log(`  ${source.database}: done (${queries.size} names, ${sent.get(tag) ?? 0} requests)`);
+  console.log(
+    `  ${source.database}: done (${queries.size} names, ${sent.get(tag) ?? 0} requests` +
+      `${failed.length ? `, ${failed.length} unanswered` : ""})`,
+  );
   return subjects.flatMap((s) => {
     if (!s.query) return [];
-    const found = results.get(`${s.query.name}\u0000${s.query.realm ?? ""}`)!;
+    const found = results.get(`${s.query.name}\u0000${s.query.realm ?? ""}`);
+    if (!found) return [];
     const k = decisionKey(source.database, decisionSubject(s));
     const decision = decisions.get(k);
     if (decision) used.add(k);

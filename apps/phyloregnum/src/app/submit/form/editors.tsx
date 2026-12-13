@@ -601,6 +601,7 @@ function speciesQuery(s: Extract<Specifier, { kind: "species" }>): TaxonQuery | 
         code: s.code,
         authors: s.authors.trim() || undefined,
         year: s.year.trim() || undefined,
+        parenthetical: s.parenthetical ?? false,
       }
     : undefined;
 }
