@@ -233,6 +233,10 @@ export function nameString(
         based && `(${based})`,
         peopleNames(name.preexisting.authors, options),
         yearOf(name.preexisting.publication),
+        // As originally spelled, if not as converted: "J. Wagner 2004 (as _Panbiota_)".
+        name.preexisting.spelling !== name.spelling
+          ? `(as _${name.preexisting.spelling}_)`
+          : undefined,
       );
       const converting = words(peopleNames(definitionalAuthors, options), yearOf(publication));
       const bracketed = converting ? `[${converting}]` : "";

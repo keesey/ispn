@@ -87,6 +87,13 @@ export function RecordSections({ registration, review = false, emendations = [] 
     registration.kind === "name" && registration.name.type === "converted"
       ? registration.name.preexisting
       : undefined;
+  /** The preexisting name as originally spelled, if not as converted: "Panbiota". */
+  const originalForm =
+    registration.kind === "name" &&
+    preexisting &&
+    preexisting.spelling !== registration.name.spelling
+      ? preexisting.spelling
+      : undefined;
   const replacement =
     registration.kind === "name" && registration.name.type === "replacement"
       ? registration.name
@@ -214,6 +221,14 @@ export function RecordSections({ registration, review = false, emendations = [] 
         <section className={recordSection} aria-labelledby="preexisting">
           <h2 id="preexisting">Preexisting name</h2>
           <dl className={styles.fields}>
+            {originalForm && (
+              <>
+                <dt>Original form</dt>
+                <dd>
+                  <i>{originalForm}</i>
+                </dd>
+              </>
+            )}
             {preexisting.parenthetical && (
               <>
                 <dt>Parenthetical author</dt>
