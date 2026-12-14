@@ -23450,6 +23450,25 @@
   value: { name: Tapejara wellnhoferi }
   note: Misspelled; Tapejara wellnhoferi Kellner 1989, as the other records have it.
 
+- number: 257 # Xenarthra
+  column: definition
+  expect: >-
+    Xenarthra refers to the clade originating in the most recent common ancestor of Dasypus
+    novemcinctus Linnaeus 1758 (Dasypodidae; armadillos), Choloepus didactylus Linnaeus 1758
+    (Folivora; sloths), and Myrmecophaga tridactyla Linnaeus 1758 (Vermilingua; anteaters).
+  value: >-
+    The crown clade originating in the most recent common ancestor of _Dasypus novemcinctus_
+    Linnaeus 1758 (_Dasypodoidea_; armadillos), _Choloepus didactylus_ Linnaeus 1758
+    (_Folivora_; sloths), and _Myrmecophaga tridactyla_ Linnaeus 1758 (_Vermilingua_;
+    anteaters).
+  note: As published.
+
+- number: 257 # Xenarthra
+  column: clade_type
+  expect: minimum-clade_standard
+  value: minimum-crown-clade
+  note: '"The crown clade originating in the most recent common ancestor of …"'
+
 # Species specifiers whose year IPNI gives otherwise, where no other taxonomic database disagrees,
 # and a preexisting name's year, found by regnum:taxa and checked by the Registration Committee
 # (2026-12-13). A definition's text stays as published.
