@@ -23676,3 +23676,163 @@
   specifier: "Cycladophora cornuta (Bailey 1856) Kruglikova 1969 (Osh129; GenBank IDs: of SSU rDNA sequence—MK396919; of LSU rDNA sequence—MK396960)"
   value: { extant: true }
   note: Unmarked; a living radiolarian, sequenced (GenBank MK396919, MK396960).
+
+# Gauthier, misspelled "Gautheir" in the old database (2026-12-13).
+
+- number: 113 # Aves
+  column: authors
+  expect: |
+    ---
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: J.
+        middle_name: A.
+        last_name: Clarke
+      ivars:
+        :@permitted: false
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: D.
+        middle_name: P.
+        last_name: Mindell
+      ivars:
+        :@permitted: false
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: K.
+        middle_name: ''
+        last_name: de Queiroz
+      ivars:
+        :@permitted: false
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: M.
+        middle_name: ''
+        last_name: Hanson
+      ivars:
+        :@permitted: false
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: M.
+        middle_name: A.
+        last_name: Norell
+      ivars:
+        :@permitted: false
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: J.
+        middle_name: A.
+        last_name: Gautheir
+      ivars:
+        :@permitted: false
+  value: |
+    ---
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: J.
+        middle_name: A.
+        last_name: Clarke
+      ivars:
+        :@permitted: false
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: D.
+        middle_name: P.
+        last_name: Mindell
+      ivars:
+        :@permitted: false
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: K.
+        middle_name: ''
+        last_name: de Queiroz
+      ivars:
+        :@permitted: false
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: M.
+        middle_name: ''
+        last_name: Hanson
+      ivars:
+        :@permitted: false
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: M.
+        middle_name: A.
+        last_name: Norell
+      ivars:
+        :@permitted: false
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: J.
+        middle_name: A.
+        last_name: Gauthier
+      ivars:
+        :@permitted: false
+  note: J. A. Gauthier, misspelled "Gautheir".
+
+- number: 114 # Sauria
+  column: authors
+  expect: |
+    ---
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: J.
+        middle_name: A.
+        last_name: Gautheir
+      ivars:
+        :@permitted: false
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: K.
+        middle_name: ''
+        last_name: de Queiroz
+      ivars:
+        :@permitted: false
+  value: |
+    ---
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: J.
+        middle_name: A.
+        last_name: Gauthier
+      ivars:
+        :@permitted: false
+    - !ruby/hash-with-ivars:ActionController::Parameters
+      elements:
+        first_name: K.
+        middle_name: ''
+        last_name: de Queiroz
+      ivars:
+        :@permitted: false
+  note: J. A. Gauthier, misspelled "Gautheir".
+
+- citation: { doi: 10.1201/9780429446276-275 }
+  value:
+    authors:
+      - { family: Gauthier, given: J. A. }
+      - { family: Padian, given: K. }
+  note: J. A. Gauthier, misspelled "Gautheir".
+
+- citation: { doi: 10.1201/9780429446276-258 }
+  value:
+    authors:
+      - { family: de Queiroz, given: K. }
+      - { family: Gauthier, given: J. A. }
+  note: J. A. Gauthier, misspelled "Gautheir".
+
+- citation: { title: Phylogenetic relationships of the lizard families }
+  value:
+    authors:
+      - { family: Estes, given: R. }
+      - { family: de Queiroz, given: K. }
+      - { family: Gauthier, given: J. }
+  note: J. Gauthier, misspelled "Gautheir".
+
+- citation: { title: Phylogenetic relationships within Squamata }
+  value:
+    authors:
+      - { family: Estes, given: R. }
+      - { family: de Queiroz, given: K. }
+      - { family: Gauthier, given: J. }
+  note: K. de Queiroz, misspelled "de Quieroz".
