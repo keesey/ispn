@@ -42,6 +42,9 @@ import {
   TextField,
 } from "./fields";
 import { IssueProvider, IssueScope } from "./issues";
+import { TaxonomicRecordsEditor } from "./taxonomic";
+import type { TaxonQuery } from "../taxa";
+import { cladeQueryName } from "@ispn/taxa";
 
 /**
  * The submission form: a name registration (new or converted name), edited in the browser and
@@ -229,6 +232,23 @@ function Section({
       {children}
     </section>
   );
+}
+
+/**
+ * What "Find" looks a converted clade name up by: its preexisting name, with that name's code,
+ * authors and year. None for a spelling databases wouldn't have.
+ */
+function cladeQuery(name: Extract<CladeName, { type: "converted" }>): TaxonQuery | undefined {
+  const p = name.preexisting;
+  const spelling = cladeQueryName(p.spelling.trim());
+  if (!spelling) return undefined;
+  const authors = p.authors.map((a) => a.family.trim()).filter(Boolean);
+  return {
+    name: spelling,
+    code: p.code && p.code !== "none" ? p.code : undefined,
+    authors: authors.length ? authors.join(" & ") : undefined,
+    year: p.publication.date?.slice(0, 4),
+  };
 }
 
 export function SubmissionForm({ initial }: { initial: NameRegistration }) {
@@ -438,11 +458,17 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
                 value={name.type === "converted" ? "converted" : "new"}
                 onChange={(type) => {
                   setOwnAuthors(false);
+                  // A name being registered new isn't in taxonomic databases yet (it may be once
+                  // it's published), so it drops any records; converting keeps them.
+                  const kept = name.taxonomicRecords
+                    ? { taxonomicRecords: name.taxonomicRecords }
+                    : {};
                   setName(
                     type === "converted"
                       ? {
                           type: "converted",
                           spelling: name.spelling,
+                          ...kept,
                           preexisting: {
                             spelling: name.spelling,
                             authors: [],
@@ -595,6 +621,18 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
                     </>
                   )}
                 </div>
+              </div>
+            )}
+            {name.type === "converted" && (
+              <div className={cx(fieldStyles.grid, css({ marginTop: "6" }))}>
+                <IssueScope path="name">
+                  <TaxonomicRecordsEditor
+                    what="preexisting name"
+                    query={cladeQuery(name)}
+                    records={name.taxonomicRecords}
+                    onChange={(taxonomicRecords) => setName({ ...name, taxonomicRecords })}
+                  />
+                </IssueScope>
               </div>
             )}
           </Section>

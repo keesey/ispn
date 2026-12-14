@@ -3,7 +3,9 @@ import { css, cx } from "@ispn/ui/css";
 import { container, note } from "@ispn/ui/recipes";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Provisions } from "@/components/Provisions";
+import { listTaxonomicNamespaces } from "@/lib/taxonomic";
 import { SubmissionForm } from "./SubmissionForm";
+import { TaxonomicNamespaces } from "./taxonomic";
 
 const styles = {
   page: css({ paddingBlock: "12" }),
@@ -25,7 +27,8 @@ function forBrowser(r: NameRegistration): NameRegistration {
 }
 
 /** The submission form with its page around it, for a new registration or a saved one. */
-export function FormPage({ registration: r }: { registration: NameRegistration }) {
+export async function FormPage({ registration: r }: { registration: NameRegistration }) {
+  const namespaces = await listTaxonomicNamespaces();
   const returned = r.status === "returned" ? r.history.at(-1) : undefined;
   return (
     <div className={cx(container(), styles.page)}>
@@ -49,7 +52,9 @@ export function FormPage({ registration: r }: { registration: NameRegistration }
           <strong>Returned for changes.</strong> {returned.comment}
         </aside>
       )}
-      <SubmissionForm initial={forBrowser(r)} />
+      <TaxonomicNamespaces namespaces={namespaces}>
+        <SubmissionForm initial={forBrowser(r)} />
+      </TaxonomicNamespaces>
     </div>
   );
 }

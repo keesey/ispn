@@ -82,6 +82,32 @@ export const publications = pgTable("publications", {
   url: text("url"),
 });
 
+/** An outside taxonomic or nomenclatural database (GBIF, NCBI Taxonomy, …). */
+export const taxonomicDatabases = pgTable("taxonomic_databases", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  /** "Global Biodiversity Information Facility". */
+  name: text("name").notNull().unique(),
+  /** "GBIF". */
+  abbreviation: text("abbreviation").notNull().unique(),
+  /** "https://www.gbif.org/". */
+  url: text("url").notNull().unique(),
+});
+
+/** A kind of record in a taxonomic database, whose identifiers are unique within it ("Species"). */
+export const taxonomicNamespaces = pgTable(
+  "taxonomic_namespaces",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    databaseId: uuid("database_id")
+      .notNull()
+      .references(() => taxonomicDatabases.id),
+    name: text("name").notNull(),
+    /** A record's URL, with "%s" for its identifier: "https://www.gbif.org/species/%s". */
+    resolver: text("resolver"),
+  },
+  (t) => [uniqueIndex("taxonomic_namespaces_name").on(t.databaseId, t.name)],
+);
+
 /** What a registration number identifies: a name, or an emendation of one (Art. 15.9). */
 export const registrations = pgTable(
   "registrations",
@@ -218,6 +244,44 @@ export const specifiers = pgTable(
     apomorphyName: text("apomorphy_name"),
   },
   (t) => [uniqueIndex("specifiers_position").on(t.registrationId, t.position)],
+);
+
+/** A name's equivalent records in taxonomic databases: at most one in each namespace. */
+export const nameTaxonomicRecords = pgTable(
+  "name_taxonomic_records",
+  {
+    registrationId: uuid("registration_id")
+      .notNull()
+      .references(() => names.registrationId, { onDelete: "cascade" }),
+    namespaceId: uuid("namespace_id")
+      .notNull()
+      .references(() => taxonomicNamespaces.id),
+    /** The record's identifier in the namespace. */
+    externalId: text("external_id").notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.registrationId, t.namespaceId] }),
+    index("name_taxonomic_records_record").on(t.namespaceId, t.externalId),
+  ],
+);
+
+/** A species specifier's records in taxonomic databases: at most one in each namespace. */
+export const specifierTaxonomicRecords = pgTable(
+  "specifier_taxonomic_records",
+  {
+    specifierId: uuid("specifier_id")
+      .notNull()
+      .references(() => specifiers.id, { onDelete: "cascade" }),
+    namespaceId: uuid("namespace_id")
+      .notNull()
+      .references(() => taxonomicNamespaces.id),
+    /** The record's identifier in the namespace. */
+    externalId: text("external_id").notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.specifierId, t.namespaceId] }),
+    index("specifier_taxonomic_records_record").on(t.namespaceId, t.externalId),
+  ],
 );
 
 /**

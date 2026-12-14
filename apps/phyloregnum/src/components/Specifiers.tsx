@@ -1,15 +1,23 @@
-import { isWebUrl, type ExternalLink, type Specifier as SpecifierData } from "@ispn/regnum-schema";
+import {
+  isWebUrl,
+  linkedRecord,
+  type ExternalLink,
+  type Specifier as SpecifierData,
+  type TaxonomicRecord,
+} from "@ispn/regnum-schema";
 import { css } from "@ispn/ui/css";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { findRecord, findRecordById, recordPath } from "@/lib/records";
 import { CodeName } from "./CodeName";
 import { Inline } from "./Inline";
+import { TaxonomicRecords } from "./TaxonomicRecords";
 
 /** Specifiers as list items, shared by the name pages and the review pages. */
 
 const styles = {
   muted: css({ color: "text.muted", fontSize: "sm" }),
+  records: css({ marginTop: "1" }),
   // Subtle badges for a specifier's role and whether it is extant.
   tags: css({ display: "inline-flex", gap: "1", marginInlineStart: "2", verticalAlign: "0.1em" }),
   tag: css({
@@ -27,7 +35,8 @@ export const specifierList = css({
   margin: "0",
   padding: "0",
   listStyle: "none",
-  "& li + li": { marginTop: "3" },
+  // Its own items only, not the lists inside them (TaxonomicRecords).
+  "& > li + li": { marginTop: "3" },
 });
 
 /** A specifier's role (Art. 11.2) and, for crown clades, whether it is extant (Art. 9.9). */
@@ -60,8 +69,14 @@ const LINK_SOURCES: Record<ExternalLink["source"], string> = {
   other: "Web",
 };
 
-function Links({ links }: { links: ExternalLink[] }) {
-  const shown = links.filter((link) => link.source !== "other" || link.url);
+/** The old RegNum's links, less those its taxonomic records now stand for. */
+function Links({ links, records = [] }: { links: ExternalLink[]; records?: TaxonomicRecord[] }) {
+  const recorded = new Set(records.map((r) => `${r.database}/${r.namespace}/${r.id}`));
+  const shown = links.filter((link) => {
+    const r = linkedRecord(link);
+    if (r && recorded.has(`${r.database}/${r.namespace}/${r.id}`)) return false;
+    return link.source !== "other" || link.url;
+  });
   if (!shown.length) return null;
   return (
     <div className={styles.muted}>
@@ -154,7 +169,13 @@ export function Specifier({ specifier }: { specifier: SpecifierData }) {
           <Inline text={detail} />
         </div>
       )}
-      <Links links={specifier.links} />
+      {specifier.kind === "species" && (
+        <TaxonomicRecords records={specifier.taxonomicRecords} className={styles.records} />
+      )}
+      <Links
+        links={specifier.links}
+        records={specifier.kind === "species" ? specifier.taxonomicRecords : undefined}
+      />
     </li>
   );
 }

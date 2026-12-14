@@ -1,0 +1,18 @@
+{
+  "name": "@ispn/taxa",
+  "private": true,
+  "description": "Looks names up in taxonomic databases (GBIF, PBDB, Catalogue of Life, WoRMS, NCBI Taxonomy, Open Tree) and judges which record is the one",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "typescript": "^6.0.3"
+  }
+}

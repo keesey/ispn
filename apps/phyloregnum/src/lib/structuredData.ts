@@ -154,8 +154,11 @@ function creativeWork(p: Publication): CreativeWork {
   };
 }
 
-/** A registered name as a schema.org TaxonName. */
-export function taxonName(record: RegNumRecord): TaxonName {
+/**
+ * A registered name as a schema.org TaxonName; `sameAs`, the pages of its records in taxonomic
+ * databases.
+ */
+export function taxonName(record: RegNumRecord, sameAs: string[] = []): TaxonName {
   const url = absolute(recordPath(record));
   const { registration } = record;
   return {
@@ -178,6 +181,7 @@ export function taxonName(record: RegNumRecord): TaxonName {
       ? { description: plainText(registration.definition.text) }
       : {}),
     ...(registration.publication ? { isBasedOn: creativeWork(registration.publication) } : {}),
+    ...(sameAs.length ? { sameAs } : {}),
     isPartOf: { "@id": WEBSITE_ID },
   };
 }

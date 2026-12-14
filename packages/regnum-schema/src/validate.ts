@@ -6,6 +6,7 @@ import {
   type NameRegistration,
   type Publication,
   type Specifier,
+  type TaxonomicRecord,
 } from "./model.ts";
 
 /**
@@ -68,7 +69,10 @@ export function checkSpelling(spelling: string, path = "name.spelling"): Issue[]
 }
 
 function checkName(name: CladeName, definition: Definition): Issue[] {
-  const issues = checkSpelling(name.spelling);
+  const issues = [
+    ...checkSpelling(name.spelling),
+    ...checkTaxonomicRecords(name.taxonomicRecords, "name"),
+  ];
   const isPan = name.spelling.startsWith("Pan-");
   if (isPan && name.type === "new" && definition.type !== "crown-based-total-clade") {
     issues.push({
@@ -134,6 +138,21 @@ function required(path: string, what: string, provision: string): Issue {
   return { severity: "error", path, message: `Required: ${what}.`, provision };
 }
 
+/** Each record in a taxonomic database needs its identifier. */
+function checkTaxonomicRecords(records: TaxonomicRecord[] | undefined, path: string): Issue[] {
+  return (records ?? []).flatMap((r, i) =>
+    r.id.trim()
+      ? []
+      : [
+          required(
+            `${path}.taxonomicRecords[${i}].id`,
+            `the identifier of the ${r.database} record`,
+            "Schema",
+          ),
+        ],
+  );
+}
+
 function checkSpecifier(s: Specifier, i: number): Issue[] {
   const path = `definition.specifiers[${i}]`;
   const issues: Issue[] = [];
@@ -146,6 +165,7 @@ function checkSpecifier(s: Specifier, i: number): Issue[] {
       need(s.authors, "the author of the species name", "Art. 11.3");
       need(s.year, "the publication year of the species name", "Art. 11.3");
       need(s.code, "the code governing the species name", "App. A");
+      issues.push(...checkTaxonomicRecords(s.taxonomicRecords, path));
       break;
     case "specimen":
       if (s.typifies) {
