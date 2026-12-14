@@ -178,6 +178,26 @@
   record: "4612045"
   note: Wenz 1940 (RegNum has 1840); the other is Iredale's.
 
+- number: 614 # Eurypoda
+  database: COL
+  record: null
+  note: Only Saunders's genus of beetles, not Sereno's clade of ornithischians.
+
+- number: 614 # Eurypoda
+  database: GBIF
+  record: null
+  note: Only Saunders's genus of beetles in the backbone, not Sereno's clade of ornithischians.
+
+- number: 614 # Eurypoda
+  database: NCBI
+  record: null
+  note: Only Saunders's genus of beetles, not Sereno's clade of ornithischians.
+
+- number: 614 # Eurypoda
+  database: OTOL
+  record: null
+  note: Only Saunders's genus of beetles, not Sereno's clade of ornithischians.
+
 - number: 672 # Strombina
   database: GBIF
   record: "3243521"
