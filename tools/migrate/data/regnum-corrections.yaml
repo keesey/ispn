@@ -71,7 +71,7 @@
 # phylogeny), matched by DOI or else by title (ignoring case and a final period):
 #   citation:  { doi: … } or { title: … }, and optionally other fields a citation must have to be
 #              corrected, e.g. { doi: …, pages: "551-525" }, to correct only the citations with
-#              that error
+#              that error; or a list of these, for a work cited in several forms
 #   value:     fields to change; null removes a field
 #   fill:      true to set only the fields a citation lacks, keeping any it has (for details
 #              found elsewhere, such as a DOI from Crossref)
@@ -23882,3 +23882,1920 @@
     }
   value: *squamata
   note: The book's title given as part of the chapter's.
+
+# Works cited in more than one form, checked against Crossref (2026-12-13): each now cited in one
+# form wherever it is cited. Where citations differ, Crossref's form decides between them (its
+# capitalization of a title, unless it loses capitals the citations have), else the form most
+# citations have; a field only some have is filled in from them. Pages that differ are left as each
+# citation has them (the page where a name is), as are year letters ("1825b"), which belong to a
+# list of references and not to the work. Every author is cited.
+
+- citation:
+    - title: Outlines of botany
+      date: "1835"
+    - title: "Outlines of botany: including a general history of the vegetable kingdom, in which plants are arranged according to the system of natural affinities"
+      date: "1835"
+  value:
+    title: "Outlines of botany: including a general history of the vegetable kingdom, in which plants are arranged according to the system of natural affinities"
+    publisher: John Churchill
+  note: One form for its citations in RegNum 2, 21, 1107, 1116.
+
+- citation:
+    doi: 10.1139/z04-190
+  value:
+    pages: 196–215
+    edition: null
+  note: One form for its citations in RegNum 6, 39, 49, 87.
+
+- citation:
+    - title: Observations on the structure of the Early Permian reptile Stereosternum temidum.
+      date: "1999"
+    - title: Observations on the structure of the Early Permian reptile Stereosternum temidum Cope.
+      date: "1999"
+  value:
+    title: Observations on the structure of the Early Permian reptile Stereosternum temidum Cope
+    pages: 7–19
+  note: One form for its citations in RegNum 7, 88.
+
+- citation:
+    doi: 10.1671/5.1
+  value:
+    pages: 56–72
+    editors: null
+  note: One form for its citations in RegNum 9, 13, 56, 62, 74, 97, 102, 106.
+
+- citation:
+    - title: Systema naturae per regna tria naturae, secundum classes, ordines, genera, species, cum characteribus, differentiis, synonymis, locis. Tomus I. Editio decima, reformata.
+      date: "1758"
+    - title: Systema Naturae, Ed. X. (Systema naturae per regna tria naturae, secundum classes, ordines, genera, species, cum characteribus, differentiis, synonymis, locis. Tomus I. Editio decima, reformata.)
+      date: "1758"
+    - title: Systema Naturae, Ed. X. (Systema naturae per regna tria naturae, secundum classes, ordines, genera, species, cum characteribus, differentiis, synonymis, locis. Tomus I. Editio decima, reformata
+      date: "1758"
+    - title: Systema naturae, per Regna tria Naturae secundum Classes, Ordines, Genera, Species, cum characteribus, differentiis, synonymis, locis.
+      date: "1758"
+    - title: Systema Naturae per Regna Tria Naturae, Secundum Classes, Ordines, Genera, Species, cum Characteribus, Differentiis, Synonymis, Locis
+      date: "1758"
+  value:
+    authors:
+      - family: Linnaeus
+        given: C.
+    title: Systema naturae per regna tria naturae, secundum classes, ordines, genera, species, cum characteribus, differentiis, synonymis, locis. Tomus I. Editio decima, reformata
+    publisher: Laurentius Salvius
+    place: Stockholm
+    volume: null
+    edition: null
+  note: "The tenth edition: one form of its title, imprint and author's name."
+
+- citation:
+    doi: 10.3374/014.053.0101
+  value:
+    pages: 3–308
+    editors: null
+    publisher: null
+    place: null
+  note: One form for its citations in RegNum 10, 96, 101, 121, 122.
+
+- citation:
+    doi: 10.3732/ajb.1000404
+  value:
+    pages: 704–730
+  note: One form for its citations in RegNum 11, 18, 57, 58, 59, 60, 65, 99, 104, 105, 159, 161, 217, 247, 248, 250, 251, 1199, 1200, 1201.
+
+- citation:
+    doi: 10.3159/1095-5674(2006)133[119:PATBOS]2.0.CO;2
+  value:
+    pages: 119–168
+    doi: 10.3159/1095-5674(2006)133[119:PATBOS]2.0.CO;2
+  note: One form for its citations in RegNum 14, 82.
+
+- citation:
+    doi: 10.2307/2419767
+  value:
+    title: "Lignophyte Phylogeny and the Evolution of Spermatophytes: A Numerical Cladistic Analysis"
+    journal: Systematic Botany
+    issue: "3"
+    pages: 443–482
+  note: One form for its citations in RegNum 14, 80.
+
+- citation:
+    doi: 10.1002/tax.563001
+  value:
+    pages: 822–846 and E1–E44
+  note: One form for its citations in RegNum 14, 15, 48, 65, 67, 75, 77, 78, 80, 81, 82, 83, 84, 108, 117, 159, 161, 217, 247, 248, 249, 250.
+
+- citation:
+    doi: 10.3732/ajb.91.10.1683
+  value:
+    title: Fossils and plant phylogeny
+    pages: 1683–1699
+  note: One form for its citations in RegNum 15, 81, 83.
+
+- citation:
+    title: The origin and early diversification of land plants—a cladistic study.
+    date: "1997"
+  value:
+    type: book
+    authors:
+      - family: Kenrick
+        given: P.
+      - family: Crane
+        given: P. R.
+    title: "The origin and early diversification of land plants: a cladistic study"
+    publisher: Smithsonian Institution Press
+    place: Washington, D.C.
+    journal: null
+    volume: null
+    pages: null
+  note: 'A book: some citations gave it the volume and pages of articles. P. Kenrick, misspelled "Kendrick" in one.'
+
+- citation:
+    doi: 10.1371/journal.pone.0128183
+  value:
+    edition: null
+  note: One form for its citations in RegNum 17, 19, 35.
+
+- citation:
+    doi: 10.1038/nature05110
+  value:
+    pages: 818–822
+  note: One form for its citations in RegNum 17, 19, 35, 45.
+
+- citation:
+    doi: 10.1016/s1055-7903(02)00240-3
+  value:
+    pages: 274–301
+    doi: 10.1016/S1055-7903(02)00240-3
+  note: One form for its citations in RegNum 18, 20, 41, 46, 58, 59, 99, 217, 247, 248.
+
+- citation:
+    title: Sistema i filogeniia tsvetkovykh rastenii (Systema et phylogenia magnoliophytorum).
+    date: "1967"
+  value:
+    title: Sistema i filogeniia tsvetkovykh rastenii (systema et phylogenia magnoliophytorum).
+    publisher: Nauka
+  note: One form for its citations in RegNum 18, 30.
+
+- citation:
+    title: Genera plantarum
+    date: "1789"
+  value:
+    authors:
+      - family: Jussieu
+        given: A. L.
+    title: Genera plantarum
+    publisher: Apud Viduam Herissant et Theophilum Barrois
+    place: Paris
+  note: One form for its citations in RegNum 20, 22, 31, 32, 40, 50, 60, 69, 98, 1201.
+
+- citation:
+    doi: 10.1111/j.1095-8339.2000.tb01588.x
+  value:
+    authors:
+      - family: Soltis
+        given: D. E.
+      - family: Soltis
+        given: P. S.
+      - family: Chase
+        given: M. W.
+      - family: Mort
+        given: M. E.
+      - family: Albach
+        given: D. C.
+      - family: Zanis
+        given: M.
+      - family: Savolainen
+        given: V.
+      - family: Hahn
+        given: W. H.
+      - family: Hoot
+        given: S. B.
+      - family: Fay
+        given: M. F.
+      - family: Axtell
+        given: M.
+      - family: Swensen
+        given: S. M.
+      - family: Prince
+        given: L. M.
+      - family: Kress
+        given: W. J.
+      - family: Nixon
+        given: K. C.
+      - family: Farris
+        given: J. S.
+    pages: 381–461
+  note: One form for its citations in RegNum 24, 41, 46, 59, 64, 68, 70, 217, 247, 248, 250.
+
+- citation:
+    doi: 10.3732/ajb.90.12.1758
+  value:
+    pages: 1758–1776
+  note: One form for its citations in RegNum 24, 48, 60, 64, 68, 117, 217, 250.
+
+- citation:
+    doi: 10.5642/aliso.20062201.06
+  value:
+    authors:
+      - family: Chase
+        given: M. W.
+      - family: Fay
+        given: M. F.
+      - family: Devey
+        given: D.
+      - family: Rønsted
+        given: N.
+      - family: Davies
+        given: J.
+      - family: Pillon
+        given: Y.
+      - family: Petersen
+        given: G.
+      - family: Seberg
+        given: O.
+      - family: Tamura
+        given: M. N.
+      - family: Asmussen
+        given: C. B.
+  note: One form for its citations in RegNum 30, 84.
+
+- citation:
+    doi: 10.5642/aliso.20062201.02
+  value:
+    authors:
+      - family: Graham
+        given: S. W.
+      - family: Zgurski
+        given: J. M.
+      - family: McPherson
+        given: M. A.
+      - family: Cherniawsky
+        given: D. M.
+      - family: Saarela
+        given: J. M.
+      - family: Horne
+        given: E. S. C.
+      - family: Smith
+        given: S. Y.
+      - family: Wong
+        given: W. A.
+      - family: O'Brien
+        given: H. E.
+      - family: Biron
+        given: V. L.
+      - family: Pires
+        given: J. C.
+      - family: Olmstead
+        given: R. G.
+      - family: Chase
+        given: M. W.
+      - family: Rai
+        given: H. S.
+  note: E. S. C. Horne (Elvira), as Crossref has it.
+
+- citation:
+    title: Přirozenosti Rostlin.
+    date: "1820"
+  value:
+    authors:
+      - family: Berchtold
+        given: F.
+      - family: Presl
+        given: J. S.
+    publisher: Krala Wiljma Endevsa
+  note: F. Berchtold, misspelled "Bercht" in one.
+
+- citation:
+    doi: 10.1038/35054555
+  value:
+    title: Horsetails and ferns are a monophyletic group and the closest living relatives to seed plants
+    pages: 618–622
+  note: One form for its citations in RegNum 43, 67, 107.
+
+- citation:
+    doi: 10.1073/pnas.1323926111
+  value:
+    pages: E4859–E4868
+  note: One form for its citations in RegNum 43, 65, 67, 160.
+
+- citation:
+    doi: 10.3732/ajb.90.3.461
+  value:
+    pages: 461–470
+  note: One form for its citations in RegNum 48, 117, 250.
+
+- citation:
+    doi: 10.1186/1471-2148-9-61
+  value:
+    url: http://www.biomedcentral.com/1471-2148/9/61
+    edition: null
+  note: One form for its citations in RegNum 48, 104, 117, 159, 161.
+
+- citation:
+    doi: 10.1186/1471-2148-7-217
+  value:
+    url: http://www.biomedcentral.com/1471-2148/7/217
+  note: One form for its citations in RegNum 48, 117.
+
+- citation:
+    doi: 10.1073/pnas.0603335103
+  value:
+    pages: 15511–15516
+  note: One form for its citations in RegNum 50, 69, 107.
+
+- citation:
+    doi: 10.2307/3558388
+  value:
+    pages: 2259–2274
+  note: One form for its citations in RegNum 59, 247, 248.
+
+- citation:
+    - title: A cladistic analysis of the higher systematic categories of the Diapsida. Ph.D. dissertation
+      date: "1984"
+    - title: A cladistic analysis of the higher systematic categories of the Diapsida.
+      date: "1984"
+    - title: ""
+      date: "1984"
+      bookTitle: A cladistic analysis of the higher systematic categories of the Diapsida.
+  value:
+    type: thesis
+    authors:
+      - family: Gauthier
+        given: J. A.
+    title: A cladistic analysis of the higher systematic categories of the Diapsida
+    publisher: University of California, Berkeley
+    place: Berkeley
+    journal: null
+    volume: null
+    bookTitle: null
+  note: A Ph.D. dissertation, cited four ways.
+
+- citation:
+    - title: "The phylogeny and classification of the tetrapods, volume 1: Amphibians, reptiles, birds"
+      date: "1988"
+    - title: The early history and relationships of the Diapsida.
+      date: "1988"
+  value:
+    title: The early history and relationships of the Diapsida
+    volume: 35A
+    bookTitle: "The Phylogeny and Classification of the Tetrapods, Volume 1: Amphibians, Reptiles, Birds"
+    publisher: Clarendon Press
+    place: Oxford
+    pages: 221–260
+    edition: null
+  note: The chapter's title and the book's were swapped in one.
+
+- citation:
+    doi: 10.1206/0003-0090(2006)297[0001:TATOL]2.0.CO;2
+  value:
+    pages: 1–291
+    doi: 10.1206/0003-0090(2006)297[0001:tatol]2.0.co;2
+  note: One form for its citations in RegNum 62, 571, 572.
+
+- citation:
+    doi: 10.1073/pnas.0813376106
+  value:
+    pages: 3853–3858
+  note: One form for its citations in RegNum 70, 105, 159, 161, 251.
+
+- citation:
+    doi: 10.1016/j.ympev.2011.06.012
+  value:
+    title: A large-scale phylogeny of Amphibia including over 2800 species, and a revised classification of extant frogs, salamanders, and caecilians
+    pages: 543–583
+  note: One form for its citations in RegNum 74, 571, 572.
+
+- citation:
+    doi: 10.1093/oso/9780195172348.003.0024
+  value:
+    bookTitle: Assembling the tree of life
+    publisher: Oxford University Press
+    pages: 384–409
+  note: One form for its citations in RegNum 74, 207, 214, 215, 224.
+
+- citation:
+    doi: 10.1017/S1477201904001518
+  value:
+    title: "Phylogeny of the Carnivora: basal relationships among the carnivoramorphans, and assessment of the position of “Miacoidea” relative to Carnivora."
+    pages: 1–28
+    edition: null
+  note: One form for its citations in RegNum 76, 267.
+
+- citation:
+    doi: 10.1017/s247526300000129x
+  value:
+    volume: "7"
+    bookTitle: Major Features of Vertebrate Evolution
+    editors:
+      - family: Prothero
+        given: D. R.
+      - family: Schoch
+        given: R. M.
+    publisher: Paleontological Society
+    place: Knoxville, Tennessee
+    pages: 129–159
+  note: Short Courses in Paleontology 7, cited as Patterson's chapter in it is.
+
+- citation:
+    doi: 10.1111/j.1529-8817.2006.00210.x
+  value:
+    pages: 482–492
+    edition: null
+  note: One form for its citations in RegNum 93, 119, 123, 125, 126, 127, 128, 129, 130, 156.
+
+- citation:
+    doi: 10.3732/ajb.91.10.1494
+  value:
+    pages: 1494–1507
+    publisher: null
+  note: One form for its citations in RegNum 93, 125, 128, 131, 135.
+
+- citation:
+    doi: 10.1002/tax.574010
+  value:
+    pages: 1159–1181
+    url: https://doi.org/10.1002/tax.574010
+  note: One form for its citations in RegNum 98, 1104, 1106, 1107, 1109, 1110, 1111, 1112, 1113, 1114, 1115, 1116, 1117, 1118, 1119, 1120, 1121, 1122, 1123, 1124, 1125, 1126.
+
+- citation:
+    doi: 10.2307/2399773
+  value:
+    authors:
+      - family: Olmstead
+        given: Richard G
+      - family: Palmer
+        given: Jeffrey D
+    title: "A Chloroplast DNA Phylogeny of the Solanaceae: Subfamilial Relationships and Character Evolution"
+    journal: Annals of the Missouri Botanical Garden
+    issue: "2"
+    pages: 346–360
+    url: https://www.jstor.org/stable/2399773
+  note: One form for its citations in RegNum 98, 1116, 1117.
+
+- citation:
+    title: Analyse des familles des plantes.
+    date: "1829"
+  value:
+    authors:
+      - family: Dumortier
+        given: B. C.
+    title: Analyse des familles des plantes
+    publisher: J. Casterman Ainé
+    place: Tournay
+  note: One form for its citations in RegNum 99, 1109, 1117, 1123.
+
+- citation:
+    doi: 10.5962/bhl.title.4911
+  value:
+    title: Die Ordnungen, Familien und Gattungen der Reptilien als Prodrom einer Naturgeschichte derselben
+    place: München
+  note: One form for its citations in RegNum 101, 1051.
+
+- citation:
+    doi: 10.1086/317578
+  value:
+    pages: S121–S153
+  note: One form for its citations in RegNum 108, 250.
+
+- citation:
+    title: "Eukaryote kingdoms: seven or nine?"
+    date: "1981"
+  value:
+    pages: 461–481
+    publisher: null
+  note: One form for its citations in RegNum 110, 116.
+
+- citation:
+    doi: 10.1038/nature15697
+  value:
+    title: A comprehensive phylogeny of birds (Aves) using targeted next-generation DNA sequencing
+    journal: Nature
+    pages: 569–573
+    url: https://www.nature.com/articles/nature15697
+    edition: null
+  note: One form for its citations in RegNum 113, 279, 383, 384, 388, 390, 391, 392, 393, 395, 397, 399, 400, 401, 416, 422, 423, 695, 699, 700, 701, 702, 704, 705, 706, 707, 708, 709, 711, 712, 713, 714, 715, 716, 717, 718, 754.
+
+- citation:
+    doi: 10.1371/journal.pone.0089165
+  value:
+    journal: PLoS ONE
+  note: One form for its citations in RegNum 114, 175.
+
+- citation:
+    doi: 10.1111/j.1096-0031.1988.tb00514.x
+  value:
+    pages: 105–209
+    edition: null
+  note: One form for its citations in RegNum 120, 174, 176, 219, 224, 226.
+
+- citation:
+    doi: 10.1111/j.1096-3642.1985.tb01796.x
+  value:
+    authors:
+      - family: Benton
+        given: M. J.
+    title: Classification and phylogeny of the diapsid reptiles
+    volume: "84"
+    issue: "2"
+    pages: 97–164
+    edition: null
+  note: One form for its citations in RegNum 122, 407.
+
+- citation:
+    doi: 10.2307/3558445
+  value:
+    pages: 1390–1400
+  note: One form for its citations in RegNum 125, 126, 127, 128, 129, 130, 156.
+
+- citation:
+    doi: 10.1139/b97-858
+  value:
+    journal: Canadian Journal of Botany
+    issue: "9"
+    pages: 1436–1447
+  note: One form for its citations in RegNum 130, 131, 135.
+
+- citation:
+    doi: 10.1016/j.ympev.2006.11.012
+  value:
+    pages: 1118–1130
+    publisher: null
+  note: One form for its citations in RegNum 131, 132, 133, 134, 135.
+
+- citation:
+    doi: 10.1016/j.ode.2004.12.002
+  value:
+    journal: Organisms Diversity & Evolution
+    pages: 253–273
+    edition: null
+  note: One form for its citations in RegNum 144, 145.
+
+- citation:
+    - title: Report on British fossil reptiles, Part II.
+      date: "1842"
+    - title: Report on British fossil reptiles. Part II.
+      date: "1842"
+  value:
+    title: Report on British fossil reptiles. Part II
+    journal: Report of the British Association for the Advancement of Science
+    volume: "11"
+    pages: 60–204
+  note: One form for its citations in RegNum 157, 194.
+
+- citation:
+    doi: 10.1016/j.cub.2014.03.030
+  value:
+    pages: 1011–1016
+    url: http://www.sciencedirect.com/science/article/pii/S0960982214003224
+    edition: null
+  note: One form for its citations in RegNum 158, 305, 306, 307, 308, 310, 311, 312, 313, 314, 315, 316, 318, 319, 320, 321, 322, 323, 324, 325, 326, 329, 330, 331, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 345, 346, 347, 348, 349, 351, 352, 353, 354, 356, 357, 358, 359, 360, 361, 362, 363, 365, 366, 367, 368, 369, 370, 372, 373, 766, 769, 770, 772, 1203.
+
+- citation:
+    doi: 10.1046/j.1420-9101.2002.00403.x
+  value:
+    title: Phylogeny of Medusozoa and the evolution of cnidarian life cycles
+    pages: 418–432
+  note: One form for its citations in RegNum 165, 171.
+
+- citation:
+    doi: 10.1206/352.1
+  value:
+    authors:
+      - family: Nesbitt
+        given: S. J.
+    pages: 1–292
+  note: One form for its citations in RegNum 173, 216.
+
+- citation:
+    title: Phylogeny and classification of spiders
+    date: "2005"
+  value:
+    title: Phylogeny and classification of spiders
+    journal: The American Arachnological Society
+    editors:
+      - family: Ubick
+        given: D.
+      - family: Paquin
+        given: P.
+      - family: Cushing
+        given: P. E.
+      - family: Roth
+        given: V.
+    pages: 18–24
+  note: One form for its citations in RegNum 182, 183, 184, 185, 186, 187.
+
+- citation:
+    doi: 10.1146/annurev.ecolsys.35.112202.130124
+  value:
+    journal: Annual Review of Ecology, Evolution, and Systematics
+    pages: 229–256
+  note: One form for its citations in RegNum 188, 190, 193.
+
+- citation:
+    doi: 10.1098/rspb.2009.0896
+  value:
+    pages: 4261–4270
+  note: One form for its citations in RegNum 188, 192.
+
+- citation:
+    doi: 10.1073/pnas.1503453112
+  value:
+    pages: 5773–5778
+  note: One form for its citations in RegNum 188, 192.
+
+- citation:
+    doi: 10.1126/science.7886451
+  value:
+    pages: 1641–1643
+  note: One form for its citations in RegNum 191.
+
+- citation:
+    doi: 10.1098/rspl.1887.0117
+  value:
+    title: On the classification of the fossil animals commonly named Dinosauria
+    pages: 165–171
+  note: One form for its citations in RegNum 195, 639.
+
+- citation:
+    doi: 10.1201/9780429063978
+  value:
+    journal: null
+  note: One form for its citations in RegNum 206, 208, 210, 212, 214.
+
+- citation:
+    - doi: 10.1017/s2475263000001264
+    - title: ""
+      date: "1994"
+      bookTitle: Bony fishes. In Major features of vertebrate evolution.
+  value:
+    title: Bony Fishes
+    bookTitle: Major Features of Vertebrate Evolution
+    publisher: Paleontological Society
+    place: Knoxville, Tennessee
+    pages: 57–84
+    doi: 10.1017/s2475263000001264
+  note: One form for its citations in RegNum 206, 210, 212, 214.
+
+- citation:
+    doi: 10.1111/j.1096-0031.1986.tb00462.x
+  value:
+    pages: 201–256
+    edition: null
+  note: One form for its citations in RegNum 206, 208, 210, 214.
+
+- citation:
+    title: Fishes of the World, 4th edition.
+    date: "2006"
+  value:
+    title: Fishes of the world, 4th edition.
+  note: One form for its citations in RegNum 206, 210, 212.
+
+- citation:
+    - title: ""
+      date: "2004"
+      bookTitle: Gnathostome fishes. In Assembling the tree of life.
+    - doi: 10.1093/oso/9780195172348.003.0025
+  value:
+    authors:
+      - family: Stiassny
+        given: M. L. J.
+      - family: Wiley
+        given: E. O.
+      - family: Johnson
+        given: G. D.
+      - family: de Carvalho
+        given: M. R. D.
+    title: Gnathostome Fishes
+    bookTitle: Assembling the tree of life
+    pages: 410–429
+    doi: 10.1093/oso/9780195172348.003.0025
+  note: One form for its citations in RegNum 206, 208, 210, 212, 214.
+
+- citation:
+    doi: 10.1073/pnas.1206625109
+  value:
+    title: Resolution of ray-finned fish phylogeny and timing of diversification
+    journal: Proceedings of the National Academy of Sciences
+    pages: 13698–13703
+    doi: 10.1073/pnas.1206625109
+    edition: null
+  note: One form for its citations in RegNum 206, 208, 210, 212, 920, 925, 926, 929.
+
+- citation:
+    doi: 10.1093/oso/9780198540472.001.0001
+  value:
+    place: Oxford
+    journal: null
+  note: One form for its citations in RegNum 207, 209, 211, 213.
+
+- citation:
+    - title: ""
+      date: "1996"
+      bookTitle: Teleostean monophyly. In Interrelationships of fishes.
+    - doi: 10.1016/b978-012670950-6/50008-4
+  value:
+    authors:
+      - family: de Pinna
+        given: M. C. C.
+    title: Teleostean Monophyly
+    bookTitle: Interrelationships of fishes
+    pages: 147–162
+    doi: 10.1016/b978-012670950-6/50008-4
+  note: One form for its citations in RegNum 212, 213.
+
+- citation:
+    - title: ""
+      date: "2001"
+      bookTitle: Interrelationships of basal osteichthyans. In Major events in early vertebrate evolution. Paleontology, phylogeny, genetics, and development.
+    - title: Interrelationships of basal osteichthyans.
+      date: "2001"
+  value:
+    title: Interrelationships of basal osteichthyans
+    bookTitle: "Major Events in Early Vertebrate Evolution: Palaeontology, Phylogeny, Genetics and Development"
+    pages: 289–314
+  note: One form for its citations in RegNum 214, 215.
+
+- citation:
+    doi: 10.4435/BSPI.2018.01
+  value:
+    url: http://paleoitalia.org/archives/file/bollettino-spi/507
+    edition: null
+  note: One form for its citations in RegNum 216, 552, 1170.
+
+- citation:
+    doi: 10.1038/nature24011
+  value:
+    title: Untangling the dinosaur family tree
+    pages: E1–E3
+  note: One form for its citations in RegNum 216, 639.
+
+- citation:
+    doi: 10.2475/ajs.s3-21.125.417
+  value:
+    pages: 417–423
+    edition: null
+    publisher: null
+  note: One form for its citations in RegNum 216, 640.
+
+- citation:
+    doi: 10.1080/02724634.1988.10011708
+  value:
+    title: Definition, diagnosis, and origin of Mammalia
+    issue: "3"
+    pages: 241–264
+    publisher: null
+  note: One form for its citations in RegNum 220, 221, 222.
+
+- citation:
+    doi: 10.1038/nature06277
+  value:
+    pages: 1011–1019
+    edition: null
+  note: One form for its citations in RegNum 221, 222.
+
+- citation:
+    title: A study of North American Edrioasteroidea.
+    date: "1976"
+  value:
+    type: article
+    authors:
+      - family: Bell
+        given: B. M.
+    title: A Study of North American Edrioasteroidea.
+    journal: New York St. Mus. Mem.
+    publisher: null
+  note: One form for its citations in RegNum 229, 230, 245.
+
+- citation:
+    doi: 10.1371/journal.pone.0007062
+  value:
+    journal: PLoS ONE
+    edition: null
+  note: One form for its citations in RegNum 260, 292, 293.
+
+- citation:
+    doi: 10.1016/j.ympev.2006.05.025
+  value:
+    pages: 165–181
+  note: One form for its citations in RegNum 270, 271.
+
+- citation:
+    doi: 10.1666/0022-3360(2004)078<0989:dapftc>2.0.co;2
+  value:
+    authors:
+      - family: Joyce
+        given: W. G.
+      - family: Parham
+        given: J. F.
+      - family: Gauthier
+        given: J. A.
+    title: Developing a protocol for the conversion of rank-based taxon names to phylogenetically defined clade names, as exemplified by turtles
+    pages: 989–1013
+    doi: 10.1666/0022-3360(2004)078<0989:dapftc>2.0.co;2
+  note: One form for its citations in RegNum 272, 275, 277, 461, 475, 477, 479, 489, 496, 505, 507, 508, 509, 521, 528, 530, 533, 540, 542, 545.
+
+- citation:
+    doi: 10.1186/s12862-016-0762-5
+  value:
+    title: A toothed turtle from the Late Jurassic of China and the global biogeographic history of turtles
+  note: One form for its citations in RegNum 273, 275, 277, 443, 444, 445, 447, 448, 489, 503.
+
+- citation:
+    doi: 10.1016/j.ympev.2017.05.008
+  value:
+    title: Multilocus phylogeny and statistical biogeography clarify the evolutionary history of major lineages of turtles
+    pages: 59–66
+    publisher: null
+  note: One form for its citations in RegNum 274, 276, 278, 462, 464, 466, 469, 471, 473, 476, 478, 485, 494, 497, 499, 500, 502, 504, 506, 508, 510, 512, 514, 516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 532, 534, 535, 536, 538, 539, 541, 543, 546, 547, 548, 550.
+
+- citation:
+    title: On the origin of genera.
+    date: "1868"
+  value:
+    authors:
+      - family: Cope
+        given: E. D.
+    title: On the origin of genera
+    journal: Proceedings of the Academy of Natural Sciences of Philadelphia
+    volume: "20"
+    pages: 242–300
+  note: One form for its citations in RegNum 278, 451, 485.
+
+- citation:
+    doi: 10.1126/science.1253451
+  value:
+    title: Whole-genome analyses resolve early branches in the tree of life of modern birds
+    pages: 1320–1331
+    url: https://science.sciencemag.org/content/346/6215/1320
+    edition: null
+  note: One form for its citations in RegNum 279, 383, 701, 703.
+
+- citation:
+    doi: 10.1093/auk/105.3.409
+  value:
+    pages: 409–423
+  note: One form for its citations in RegNum 279, 700.
+
+- citation:
+    doi: 10.1111/j.1096-3642.1874.tb02459.x
+  value:
+    type: article
+    title: On certain Muscles of Birds and their Value in Classification. Part II.
+    journal: Proceedings of the Zoological Society of London
+    volume: "42"
+    issue: "1"
+    url: https://zslpublications.onlinelibrary.wiley.com/doi/10.1111/j.1096-3642.1874.tb02459.x
+    publisher: null
+    place: null
+  note: One form for its citations in RegNum 282, 1234, 1239.
+
+- citation:
+    doi: 10.5962/bhl.title.51998
+  value:
+    publisher: T. J. Van Holkema
+  note: One form for its citations in RegNum 283, 286.
+
+- citation:
+    title: Check-list of birds of the world
+    date: "1940"
+  value:
+    authors:
+      - family: Peters
+        given: J. L.
+    title: Check-list of Birds of the World
+    publisher: Harvard University Press
+    place: Cambridge, Massachusetts
+  note: One form for its citations in RegNum 288, 400.
+
+- citation:
+    doi: 10.1038/nmicrobiol.2016.48
+  value:
+    edition: null
+  note: One form for its citations in RegNum 298, 299.
+
+- citation:
+    title: The general case of phylogenetic definitions, alternate classes of definitions, and the phylogenetic definition of Life.
+    date: "2004"
+  value:
+    type: chapter
+    bookTitle: Abstracts of the First International Phylogenetic Nomenclature Meeting
+    place: Paris
+    publisher: null
+  note: One form for its citations in RegNum 298, 299.
+
+- citation:
+    title: Phylogenetic Taxonomy of the Pterosauria
+  value:
+    authors:
+      - family: Andres
+        given: Brian
+    journal: Bulletin of Phylogenetic Taxonomy
+    volume: null
+  note: 'Unpublished: "submitted" isn''t a volume.'
+
+- citation:
+    doi: 10.1080/02724634.2020.1801703
+  value:
+    url: https://www.tandfonline.com/doi/full/10.1080/02724634.2020.1801703
+    seriesEditors: null
+  note: One form for its citations in RegNum 305, 306, 307, 308, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 378, 763, 766, 768, 769, 770, 771, 772, 1182.
+
+- citation:
+    doi: 10.1144/GSL.SP.2003.217.01.11
+  value:
+    editors:
+      - family: Buffetaut
+        given: Eric
+      - family: Mazin
+        given: Jean-Michel
+    seriesEditors: null
+  note: J.-M. Mazin, misspelled "Jean-Michael".
+
+- citation:
+    doi: 10.1144/GSL.SP.2003.217.01.10
+  value:
+    type: chapter
+    title: Pterosaur phylogeny and comments on the evolutionary history of the group
+    bookTitle: Evolution and Palaeobiology of Pterosaurs
+    editors:
+      - family: Buffetaut
+        given: Eric
+      - family: Mazin
+        given: Jean-Michel
+    publisher: Geological Society, Special Publications
+    place: London
+    pages: 105–137
+    doi: 10.1144/GSL.SP.2003.217.01.10
+    url: https://sp.lyellcollection.org/content/217/1/105.short
+  note: A chapter, cited as Unwin's in the same volume is.
+
+- citation:
+    title: The Genera of Reptiles
+    date: "1928"
+  value:
+    authors:
+      - family: Nopcsa
+        given: Franz von Felső-Szilvás
+    title: The genera of reptiles
+    volume: "1"
+    pages: 163–188
+  note: One form for its citations in RegNum 316, 326, 334, 337, 1036, 1216.
+
+- citation:
+    doi: 10.1016/j.ympev.2014.10.021
+  value:
+    title: A phylogenomic analysis of turtles
+    pages: 250–257
+  note: One form for its citations in RegNum 328, 439, 520.
+
+- citation:
+    title: "Preliminary results of a phylogenetic analysis of the Pterosauria (Diapsida: Archosauria)"
+    date: "1995"
+  value:
+    authors:
+      - family: Unwin
+        given: David M.
+    title: "Preliminary results of a phylogenetic analysis of the Pterosauria (Diapsida: Archosauria)"
+    bookTitle: Sixth Symposium on Mesozoic Terrestrial Ecosystems and Biota, Short Papers
+    place: Beijing
+    pages: 69–72
+  note: One form for its citations in RegNum 332, 355, 1181.
+
+- citation:
+    title: "The Ornithosauria: An elementary study of the bones of pterodactyles, made from fossil remains found in the Cambridge Upper Greensand, and arranged in the Woodwardian Museum of the University of Cambridge"
+    date: "1870"
+  value:
+    place: Cambridge
+    url: https://books.google.co.uk/books?hl=en&lr=&id=0M8yAQAAMAAJ&oi=fnd&pg=PR13&dq=The+Ornithosauria:+An+elementary+study+of+the+bones+of+pterodactyles,+made+from+fossil+remains+found+in+the+Cambridge+Upper+Greensand,+and+arranged+in+the+Woodwardian+Museum+of+the+University+of+Cambridge&ots=Pmz8znecHQ&sig=vnr46ULu5SFuf0j_T6ENxCrFihE#v=onepage&q=The%20Ornithosauria%3A%20An%20elementary%20study%20of%20the%20bones%20of%20pterodactyles%2C%20made%20from%20fossil%20remains%20found%20in%20the%20Cambridge%20Upper%20Greensand%2C%20and%20arranged%20in%20the%20Woodwardian%20Museum%20of%20the%20University%20of%20Cambridge&f=false
+  note: One form for its citations in RegNum 339, 351, 763.
+
+- citation:
+    title: Das Gebiss der Sauropsiden
+    date: "1896"
+  value:
+    authors:
+      - family: Burckhardt
+        given: Rud
+    volume: "5"
+    pages: 341–385
+    url: https://www.jstor.org/stable/43580866
+  note: One form for its citations in RegNum 352, 1069.
+
+- citation:
+    title: Short note on the ingroup relationships of the Tapejaridae (Pterosauria, Pterodactyloidea)
+    date: "2007"
+  value:
+    issn: 0080-3200
+  note: One form for its citations in RegNum 358, 363, 1207.
+
+- citation:
+    doi: 10.1080/02724634.1986.10011624
+  value:
+    url: https://www.tandfonline.com/doi/pdf/10.1080/02724634.1986.10011624
+  note: One form for its citations in RegNum 371, 1043.
+
+- citation:
+    title: The Mio-Pliocene pinniped Imagotaria
+    date: "1968"
+  value:
+    pages: 1843–1900
+  note: One form for its citations in RegNum 374, 376.
+
+- citation:
+    doi: 10.26049/VZ70-4-2020-03
+  value:
+    url: https://www.senckenberg.de/de/wissenschaft/publikationen/wissenschaftliche-zeitschriften/vertebrate-zoology/archiv/vz-70-4-03/
+    publisher: null
+    place: null
+  note: One form for its citations in RegNum 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 422, 423.
+
+- citation:
+    doi: 10.1093/sysbio/syx041
+  value:
+    url: https://academic.oup.com/sysbio/article/66/5/857/3091102
+  note: One form for its citations in RegNum 383, 710.
+
+- citation:
+    - title: "Avian higher‐level relationships and classification: nonpasseriforms"
+      date: "2013"
+    - title: "Avian higher-level relationships and classification: Nonpasseriforms"
+      date: "2013"
+  value:
+    authors:
+      - family: Cracraft
+        given: J.
+    title: "Avian higher-level relationships and classification: nonpasseriforms"
+    bookTitle: "The Howard and Moore Complete Checklist of the Birds of the World. 4th edition, Vol. 1: Non-passerines"
+    editors:
+      - family: Dickinson
+        given: E. C.
+      - family: Remsen
+        given: J. V.
+    place: Eastbourne
+    pages: xxi–xliii
+    seriesEditors: null
+  note: One form for its citations in RegNum 383, 701, 705, 711.
+
+- citation:
+    doi: 10.1016/j.ympev.2019.106611
+  value:
+    url: https://www.sciencedirect.com/science/article/pii/S1055790319303513
+  note: One form for its citations in RegNum 384, 388, 390, 391, 392, 393, 395, 397, 399, 400, 401, 422, 423.
+
+- citation:
+    doi: 10.3390/biology2010419
+  value:
+    pages: 419–444
+    url: https://www.mdpi.com/2079-7737/2/1/419
+    issn: 2079-7737
+  note: One form for its citations in RegNum 393, 696, 697, 709, 712, 713, 715.
+
+- citation:
+    - title: Feathered dinosaurs, flying dinosaurs, crown dinosaurs, and the name Aves
+      date: "2001"
+    - title: Feathered dinosaurs, ﬂying dinosaurs, crown dinosaurs, and the name "Aves"
+      date: "2001"
+  value:
+    authors:
+      - family: Gauthier
+        given: J.
+      - family: de Queiroz
+        given: K.
+    title: Feathered dinosaurs, flying dinosaurs, crown dinosaurs, and the name "Aves"
+    bookTitle: "New Perspectives on the Origin and Early Evolution of Birds: Proceedings of the International Symposium in Honor of John H. Ostrom"
+    editors:
+      - family: Gauthier
+        given: J.
+      - family: Gall
+        given: L. F.
+    publisher: Peabody Museum of Natural History, Yale University
+    place: New Haven, Connecticut
+    pages: 7–41
+  note: L. F. Gall, misspelled "Hall" in one.
+
+- citation:
+    title: Saurischian monophyly and the origin of birds.
+    date: "1986"
+  value:
+    title: Saurischian monophyly and the origin of birds
+    volume: "8"
+    pages: 1–55
+    edition: null
+  note: One form for its citations in RegNum 405, 552.
+
+- citation:
+    doi: 10.1371/journal.pone.0199984
+  value:
+    journal: PLOS ONE
+    edition: null
+  note: One form for its citations in RegNum 410, 988, 989, 990, 997.
+
+- citation:
+    doi: 10.1016/j.isci.2021.102744
+  value:
+    url: https://www.cell.com/action/showPdf?pii=S2589-0042%2821%2900712-4
+  note: One form for its citations in RegNum 415.
+
+- citation:
+    doi: 10.1093/molbev/msaa191
+  value:
+    date: "2020"
+    pages: 108–127
+    url: https://academic.oup.com/mbe/advance-article/doi/10.1093/molbev/msaa191/5891114
+    issn: 1537-1719
+  note: One form for its citations in RegNum 416, 695, 699, 700, 702, 703, 704, 705, 706, 707, 708, 709, 710, 711, 712, 713, 714, 715, 716, 717, 718, 754.
+
+- citation:
+    doi: 10.1080/14772019.2021.1888815
+  value:
+    pages: 265–287
+  note: One form for its citations in RegNum 417, 418, 419, 420, 556, 992, 993, 997.
+
+- citation:
+    - title: Los Notosuchia del Cretácico de América del Sur como un nuevo infraorden de los Mesosuchia (Crocodilia).
+      date: "1971"
+    - title: . Los Notosuchia del Cretácico de América del Sur como un nuevo Infraorden de los Mesosuchia (Crocodilia)
+      date: "1971"
+  value:
+    title: Los Notosuchia del Cretácico de América del Sur como un nuevo infraorden de los Mesosuchia (Crocodilia)
+    journal: Ameghiniana
+    volume: "8"
+    issue: "2"
+    pages: 83–103
+    edition: null
+  note: Ameghiniana, misspelled "Amaghiniana" in one.
+
+- citation:
+    doi: 10.1002/ajb2.1632
+  value:
+    journal: American Journal of Botany
+  note: One form for its citations in RegNum 425, 427, 428, 429, 430, 431, 432.
+
+- citation:
+    title: "Restriction-site-associated DNA sequencing resolves phylogenetic relationships in the Ocotea complex (Lauraceae): Phylogenetic classification and character evolution"
+  value:
+    authors:
+      - family: Penagos Zuluaga
+        given: Juan Carlos
+      - family: van der Werff
+        given: Henk
+      - family: Park
+        given: Brian
+      - family: Eaton
+        given: Deren A. R.
+      - family: Comita
+        given: Lisa S.
+      - family: Queenborough
+        given: Simon A.
+      - family: Donoghue
+        given: Michael J.
+  note: One form for its citations in RegNum 425, 427, 428, 429, 430, 431, 432.
+
+- citation:
+    doi: 10.1098/rsbl.2011.0477
+  value:
+    pages: 104–107
+  note: One form for its citations in RegNum 441.
+
+- citation:
+    title: Classification of the subclass Testudinata [in Russia]
+    date: "1970"
+  value:
+    authors:
+      - family: Chkhikvadze
+        given: V. M.
+    title: Classification of the subclass Testudinata [in Russian]
+    pages: 7–8
+  note: One form for its citations in RegNum 444, 466.
+
+- citation:
+    - title: On the extinct vertebrata of the Eocene of Wyoming, with notes on the geology.
+      date: "1873"
+    - title: n the extinct vertebrata of the Eocene of Wyoming, with notes on the geology.
+      date: "1873"
+  value:
+    title: On the extinct vertebrata of the Eocene of Wyoming, with notes on the geology
+  note: One form for its citations in RegNum 452, 458.
+
+- citation:
+    doi: 10.1206/0003-0090(2006)300[1:eotstt]2.0.co;2
+  value:
+    title: "Evolution of the side-necked turtles: the families Bothremydidae, Euraxemydidae, and Araripemydidae"
+    pages: 1–698
+  note: One form for its citations in RegNum 460, 481, 482, 483, 484.
+
+- citation:
+    title: Revidiertes Verzeichnis der Gattungen der rezenten Schildkröten nebst Notizen zur Nomenklatur einiger Arten
+    date: "1929"
+  value:
+    pages: 275–295
+  note: One form for its citations in RegNum 462, 550.
+
+- citation:
+    doi: 10.1671/0272-4634(2006)26[573:aroptf]2.0.co;2
+  value:
+    pages: 573–580
+  note: One form for its citations in RegNum 490, 504.
+
+- citation:
+    doi: 10.5962/bhl.title.20094
+  value:
+    authors:
+      - family: Hay
+        given: O. P.
+    pages: 1–868
+  note: One form for its citations in RegNum 498, 601.
+
+- citation:
+    doi: 10.1111/cla.12227
+  value:
+    pages: 652–683
+  note: One form for its citations in RegNum 509, 511, 513, 515, 516.
+
+- citation:
+    title: A synopsis of the genera of reptiles and amphibia, with a description of some new species
+    date: "1825"
+  value:
+    authors:
+      - family: Gray
+        given: J E
+    journal: Annals of Philosophy
+    pages: 193–217
+  note: One form for its citations in RegNum 510, 522, 809.
+
+- citation:
+    title: Notes on the classification of the Cryptodira
+    date: "1893"
+  value:
+    authors:
+      - family: Baur
+        given: G.
+  note: One form for its citations in RegNum 532, 539.
+
+- citation:
+    doi: 10.1127/njgpa/210/1998/41
+  value:
+    journal: Neues Jahrbuch für Geologie und Paläontologie - Abhandlungen
+    pages: 41–83
+    edition: null
+  note: One form for its citations in RegNum 553, 721, 726.
+
+- citation:
+    doi: 10.1038/s41559-018-0515-5
+  value:
+    pages: 850–858
+  note: One form for its citations in RegNum 558, 571, 572.
+
+- citation:
+    doi: 10.54173/F533192
+  value:
+    pages: 192–209
+    issn: 0738-9388
+  note: One form for its citations in RegNum 559, 561, 562, 563, 564, 565, 566, 567, 568, 569, 580, 581, 582, 583, 584, 586, 587, 591, 600, 621, 661, 662, 663, 664, 665, 666, 667, 668, 669, 670, 671, 672, 673, 674.
+
+- citation:
+    doi: 10.54173/f531026
+  value:
+    pages: 26–43
+    issn: 0738-9388
+  note: One form for its citations in RegNum 559, 561, 562, 563, 564, 569.
+
+- citation:
+    - title: Analyse de la nature ou tableau de l'univers et des corps organisés
+      date: "1815"
+    - doi: 10.5962/bhl.title.106607
+  value:
+    title: Analyse de la nature, ou tableau de l'univers et des corps organisés
+    publisher: Aux dépens de l'auteur
+    place: Palerme
+    doi: 10.5962/bhl.title.106607
+  note: One form for its citations in RegNum 566, 919.
+
+- citation:
+    doi: 10.1016/j.cretres.2021.104998
+  value:
+    date: 2022-01
+  note: One form for its citations in RegNum 574, 576.
+
+- citation:
+    doi: 10.54173/f521039
+  value:
+    pages: 39–59
+    issn: 0738-9388
+  note: One form for its citations in RegNum 580, 581, 582, 583, 584, 586, 587, 591, 600, 621, 661.
+
+- citation:
+    doi: 10.7717/peerj.12362
+  value:
+    url: https://doi.org/10.7717/peerj.12362
+  note: One form for its citations in RegNum 585, 588, 589, 590, 592, 593, 594, 595, 596, 597, 598, 599, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614, 615, 616, 617, 618, 619, 620, 622, 623, 624, 625, 626, 627, 628, 629, 630, 631, 632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648, 649, 650, 651, 652, 653, 654, 655, 656, 657, 658, 659, 660, 687, 688, 689, 690, 691, 692, 746, 747, 748, 749.
+
+- citation:
+    doi: 10.1016/j.cretres.2019.104334
+  value:
+    title: Osteology, phylogenetic affinities and taxonomic status of the enigmatic late Maastrichtian ornithopod taxon Orthomerus dolloi (Dinosauria, Ornithischia)
+  note: One form for its citations in RegNum 585, 595, 606, 607, 617, 619, 620, 626, 627, 656.
+
+- citation:
+    title: Phylogeny of the bird-hipped dinosaurs
+    date: "1986"
+  value:
+    authors:
+      - family: Sereno
+        given: P. C.
+  note: One form for its citations in RegNum 585, 597, 605, 606, 613, 614, 615, 633, 634, 656.
+
+- citation:
+    doi: 10.1038/s41598-019-48607-1
+  value:
+    authors:
+      - family: Kobayashi
+        given: Y.
+      - family: Nishimura
+        given: T.
+      - family: Takasaki
+        given: R.
+      - family: Chiba
+        given: K.
+      - family: Fiorillo
+        given: A. R.
+      - family: Tanaka
+        given: K.
+      - family: Tsogtbaatar
+        given: C.
+      - family: Sato
+        given: T.
+      - family: Sakurai
+        given: K.
+  note: One form for its citations in RegNum 594, 608, 616, 618, 629, 630, 631, 645, 650, 651, 660, 746.
+
+- citation:
+    title: "A new ceratopsid dinosaur (Centrosaurinae: Nasutoceratopsini) from the Fort Crittenden formation, upper cretaceous (Campanian) of Arizona"
+    date: "2018"
+  value:
+    authors:
+      - family: Dalman
+        given: S. G.
+      - family: Hodnett
+        given: J.-P. M.
+      - family: Lichtig
+        given: A. J.
+      - family: Lucas
+        given: S. G.
+    title: "A new ceratopsid dinosaur (Centrosaurinae: Nasutoceratopsini) from the Fort Crittenden Formation, Upper Cretaceous (Campanian) of Arizona"
+  note: One form for its citations in RegNum 596, 687, 688, 689, 690, 691.
+
+- citation:
+    doi: 10.1080/14772019.2017.1369185
+  value:
+    pages: 1159–1187
+  note: One form for its citations in RegNum 597, 598, 602, 610, 614, 615, 626, 628, 633, 634, 636, 640, 642, 659, 1037.
+
+- citation:
+    title: "Dinosaurs: the encyclopedia"
+  value:
+    date: "1997"
+    publisher: McFarland & Co
+  note: Glut (1997), as one citation dates it.
+
+- citation:
+    title: Discovery of a new ornithopod dinosaur from the Portezuelo Formation (Upper Cretaceous), Neuquén, Patagonia, Argentina
+    date: "2007"
+  value:
+    authors:
+      - family: Calvo
+        given: J. O.
+      - family: Porfiri
+        given: J. D.
+      - family: Novas
+        given: F. E.
+    pages: 471–483
+  note: One form for its citations in RegNum 609, 1230.
+
+- citation:
+    doi: 10.1126/science.284.5423.2137
+  value:
+    pages: 2137–2147
+    edition: null
+  note: One form for its citations in RegNum 613, 1169, 1202.
+
+- citation:
+    doi: 10.1017/S1477201908002459
+  value:
+    doi: 10.1017/s1477201908002459
+  note: One form for its citations in RegNum 623, 653, 654, 1098, 1099.
+
+- citation:
+    doi: 10.1111/pala.12291
+  value:
+    pages: 401–408
+  note: One form for its citations in RegNum 623, 653, 654, 1097, 1098, 1099.
+
+- citation:
+    doi: 10.2475/ajs.s3-19.111.253
+  value:
+    title: Principal characters of American Jurassic dinosaurs, Part III
+    volume: s3-19
+    issue: "111"
+    pages: 253–259
+  note: One form for its citations in RegNum 654, 1098.
+
+- citation:
+    doi: 10.11646/zootaxa.4990.3.1
+  value:
+    journal: Zootaxa
+    pages: 401–453
+    edition: null
+  note: One form for its citations in RegNum 675, 676, 677, 678, 679, 680, 681, 682, 683, 684.
+
+- citation:
+    title: "A revision of the family Seraphsidae (Gastropoda: Strombacea)"
+    date: "1974"
+  value:
+    title: "A revision of the family Seraphsidae (Gastropoda: Strombacea)"
+    volume: "8"
+    issue: "47"
+    pages: 1–72
+    edition: null
+  note: One form for its citations in RegNum 675, 679, 682.
+
+- citation:
+    doi: 10.1111/j.1096-3642.1900.tb00023.x
+  value:
+    pages: 149–290
+  note: One form for its citations in RegNum 695, 699.
+
+- citation:
+    doi: 10.1016/j.cub.2016.10.029
+  value:
+    pages: 68–77
+  note: One form for its citations in RegNum 696, 697, 698.
+
+- citation:
+    doi: 10.1111/j.1439-0469.2010.00586.x
+  value:
+    title: Metaves, Mirandornithes, Strisores and other novelties - a critical review of the higher-level phylogeny of neornithine birds
+    pages: 58–76
+  note: One form for its citations in RegNum 706, 714.
+
+- citation:
+    doi: 10.1111/j.1096-3642.2006.00293.x
+  value:
+    title: "Higher-order phylogeny of modern birds (Theropoda, Aves: Neornithes) based on comparative anatomy. II. Analysis and discussion"
+  note: One form for its citations in RegNum 707, 708.
+
+- citation:
+    doi: 10.1111/j.1365-2699.2011.02650.x
+  value:
+    title: "Evolution of terrestrial birds in three continents: biogeography and parallel radiations"
+    pages: 813–824
+  note: One form for its citations in RegNum 710, 716.
+
+- citation:
+    doi: 10.5710/amgh.25.08.2022.3477
+  value:
+    pages: 317–354
+    issn: 0002-7014
+    edition: null
+  note: "Ameghiniana's ISSN: 0001-3765 is the Anais da Academia Brasileira de Ciências'."
+
+- citation:
+    title: "Plasticity in the frontal of Albanerpetidae (Lissamphibia; Allocaudata): quest for the hidden diversity in the Upper Jurassic of Portugal"
+  value:
+    authors:
+      - family: Guillaume
+        given: Alexandre R. D.
+      - family: Natário
+        given: Carlos
+      - family: Moreno-Azanza
+        given: Miguel
+      - family: Mateus
+        given: Octávio
+    journal: Papers in Palaeontology
+  note: One form for its citations in RegNum 755.
+
+- citation:
+    doi: 10.1134/S0031030122040141
+  value:
+    pages: 463–470
+  note: One form for its citations in RegNum 795, 796, 797.
+
+- citation:
+    doi: 10.1093/zoolinnean/zlaa028
+  value:
+    issn: 1096-3642
+  note: One form for its citations in RegNum 795, 796, 797.
+
+- citation:
+    doi: 10.1080/03115518.2021.1922755
+  value:
+    pages: 203–216
+    issn: 0311-5518
+  note: One form for its citations in RegNum 795, 796, 797.
+
+- citation:
+    doi: 10.11646/bpn.1.1.2
+  value:
+    pages: 8–28
+  note: One form for its citations in RegNum 804, 805, 806, 807, 808.
+
+- citation:
+    doi: 10.1016/j.crpv.2019.04.003
+  value:
+    pages: 725–734
+  note: One form for its citations in RegNum 809, 814.
+
+- citation:
+    title: Alsographia Americana
+    date: "1838"
+  value:
+    authors:
+      - family: Rafinesque
+        given: Constantine Samuel
+  note: One form for its citations in RegNum 827, 828, 837.
+
+- citation:
+    title: Cornaceae in Japan
+    date: "1909"
+  value:
+    publisher: null
+    place: null
+  note: One form for its citations in RegNum 831, 838.
+
+- citation:
+    doi: 10.3897/asp.79.e70234
+  value:
+    pages: 569–585
+    url: https://thescholarship.ecu.edu/bitstream/handle/10342/10766/JenningsSystematicAssessmentofthePanopeidaeandBroaderEubrachyura.pdf?sequence=1
+  note: One form for its citations in RegNum 847, 848.
+
+- citation:
+    - title: Phylogenetics and classification of Actinopterygii
+    - title: Phylogeny and classification of Actinopterygii
+  value:
+    authors:
+      - family: Near
+        given: T. J.
+      - family: Thacker
+        given: C. E.
+    date: "2024"
+    title: Phylogenetic Classification of Living and Fossil Ray-Finned Fishes (Actinopterygii)
+    volume: "65"
+    issue: "1"
+    doi: 10.3374/014.065.0101
+  note: "Cited in press, under a working title: published in 2024 (Crossref), and cited so elsewhere."
+
+- citation:
+    title: Systematics of Aloysia (Verbenaceae). Ph.D. Dissertation
+    date: "2006"
+  value:
+    type: thesis
+    authors:
+      - family: Siedo
+        given: S.
+    title: Systematics of Aloysia (Verbenaceae)
+    publisher: University of Texas at Austin
+    place: Austin
+  note: A Ph.D. dissertation.
+
+- citation:
+    doi: 10.3732/ajb.1000144
+  value:
+    pages: 1647–1663
+  note: One form for its citations in RegNum 861, 862, 875, 878.
+
+- citation:
+    title: Species Planetarium
+    date: "1753"
+  value:
+    volume: "2"
+  note: One form for its citations in RegNum 863, 872.
+
+- citation:
+    title: De plantis in Expeditione Romanzoffiana observatis dicunt. Verbenaceae
+    date: "1832"
+  value:
+    authors:
+      - family: Chamisso
+        given: A.
+    title: De plantis in Expeditione Romanzoffiana observatis dicunt. Verbenaceae
+    journal: Linnaea
+  note: One form for its citations in RegNum 864, 869.
+
+- citation:
+    title: Prodromus
+    date: "1847"
+  value:
+    editors:
+      - family: de Candolle
+        given: A.
+    publisher: Treuttel & Würtz
+    place: Paris
+    pages: 522–700
+  note: Volume 11 of the Prodromus was edited by Alphonse de Candolle (A. P. de Candolle died in 1841).
+
+- citation:
+    title: Phyletic studies of teleostean fishes, with a provisional classification of living forms
+    date: "1966"
+  value:
+    authors:
+      - family: Greenwood
+        given: P. H.
+      - family: Rosen
+        given: D. E.
+      - family: Weitzman
+        given: S. H.
+      - family: Myers
+        given: G. S.
+    pages: 341–455
+  note: One form for its citations in RegNum 883, 884, 892, 903, 918, 933, 965, 970.
+
+- citation:
+    title: Bijdrage tot de kennis der ichthyologische fauna van het eiland Madura, met beschrijving van eenige nieuwe soorten
+    date: "1849"
+  value:
+    volume: 22 (8)
+    pages: 1–16
+  note: One form for its citations in RegNum 885, 901, 952, 963.
+
+- citation:
+    doi: 10.5962/bhl.title.13773
+  value:
+    type: chapter
+    date: "1909"
+    bookTitle: A treatise on zoology, 9
+  note: One form for its citations in RegNum 886, 887, 900, 904, 954, 968.
+
+- citation:
+    - title: Enumeratio specierum piscium hucusque in Archipelago indico observatarum, adjectis habitationibusque, ubi descriptiones earum recentiores reperiuntur, nec non speciebus Musei Bleekeriani Bengalensibus, Japonicis, Capensibus Tasmanicisque.
+      date: "1859"
+    - title: ""
+      date: "1859"
+  value:
+    title: Enumeratio specierum piscium hucusque in Archipelago indico observatarum, adjectis habitationibusque, ubi descriptiones earum recentiores reperiuntur, nec non speciebus Musei Bleekeriani Bengalensibus, Japonicis, Capensibus Tasmanicisque
+  note: One form for its citations in RegNum 889, 941, 948, 951, 955, 958, 964, 966, 971, 977, 981, 982, 1001.
+
+- citation:
+    title: Ueber die Ausarbeitung einer Fauna des Erzherzogthumes Öesterreich, nebst einer systematischen Aufzählung der in diesem Lande vorkommenden Säugethiere, Reptilien und Fische, als Prodrum einer Fauna derfelben
+    date: "1832"
+  value:
+    authors:
+      - family: Fitzinger
+        given: L. J.F.J.
+    pages: 280–340
+    place: null
+  note: One form for its citations in RegNum 890, 905, 906, 942, 969.
+
+- citation:
+    doi: 10.1038/s41586-018-0273-1
+  value:
+    pages: 392–395
+    url: https://fishtreeoflife.org/taxonomy/order/Cypriniformes/
+    issn: 1476-4687
+  note: One form for its citations in RegNum 904, 905, 906, 910, 922, 959, 974, 1000.
+
+- citation:
+    title: A classification of fish-like vertebrates
+    date: "1937"
+  value:
+    authors:
+      - family: Berg
+        given: L. S.
+    journal: Bulletin de l'Académie des Sciences de l'URSS, Classe des Sciences Mathématiques et Naturelles
+    volume: "1937"
+    issue: "4"
+    pages: 1277–1280
+  note: One form for its citations in RegNum 940, 1189.
+
+- citation:
+    doi: 10.5962/bhl.title.48624
+  value:
+    volume: "52"
+  note: One form for its citations in RegNum 974, 1079, 1152, 1160.
+
+- citation:
+    doi: 10.11646/bpn.1.3.2
+  value:
+    pages: 44–82
+    edition: null
+  note: One form for its citations in RegNum 986, 987, 991, 992, 994, 997.
+
+- citation:
+    doi: 10.3897/zookeys.28.325
+  value:
+    pages: 1–143
+  note: One form for its citations in RegNum 988.
+
+- citation:
+    doi: 10.1016/j.crpv.2018.02.002
+  value:
+    pages: 504–521
+  note: One form for its citations in RegNum 994, 1209.
+
+- citation:
+    title: New reptiles from the Eocene of South America
+    date: "1937"
+  value:
+    authors:
+      - family: Simpson
+        given: G G
+    pages: 1–3
+  note: One form for its citations in RegNum 994, 995, 1088.
+
+- citation:
+    doi: 10.1111/j.1096-3642.2007.00271.x
+  value:
+    pages: 533–567
+  note: One form for its citations in RegNum 997.
+
+- citation:
+    doi: 10.1093/zoolinnean/zlad165
+  value:
+    title: "The history, systematics, and nomenclature of Thalattosuchia (Archosauria: Crocodylomorpha)"
+    pages: 547–617
+  note: One form for its citations in RegNum 1012, 1014, 1015, 1016, 1017, 1018, 1019, 1020, 1021, 1022, 1023, 1024, 1210.
+
+- citation:
+    doi: 10.1038/s41586-021-04147-1
+  value:
+    pages: 259–263
+    url: https://www.nature.com/articles/s41586-021-04147-1
+    edition: null
+  note: One form for its citations in RegNum 1029, 1032.
+
+- citation:
+    doi: 10.1093/zoolinnean/zlac062
+  value:
+    url: https://academic.oup.com/zoolinnean/article/196/4/1273/6680019?login=false
+  note: One form for its citations in RegNum 1031, 1033.
+
+- citation:
+    doi: 10.3374/014.066.0101
+  value:
+    pages: 3–23
+    editors: null
+    publisher: null
+    place: null
+  note: One form for its citations in RegNum 1079, 1080, 1081, 1082, 1083, 1084.
+
+- citation:
+    title: PALEOZOIC REPTILE EVOLUTION AND THE ORIGIN OF THE REPTILE CROWN GROUP
+  value:
+    authors:
+      - family: Jenkins
+        given: Xavier Alexander
+  note: One form for its citations in RegNum 1086.
+
+- citation:
+    doi: 10.1073/pnas.2012215118
+  value:
+    title: A global phylogeny of turtles reveals a burst of climate-associated diversification on continental margins
+  note: One form for its citations in RegNum 1093, 1094, 1095.
+
+- citation:
+    doi: 10.1002/tax.70129
+  value:
+    url: https://doi.org/10.1002/tax.70129
+  note: One form for its citations in RegNum 1104, 1105, 1106, 1107, 1109, 1110, 1111, 1112, 1113, 1114, 1115, 1116, 1117, 1118, 1119, 1120, 1121, 1122, 1123, 1124, 1125, 1126, 1127, 1128, 1129, 1130, 1131, 1132, 1133, 1134, 1135, 1136, 1137, 1138, 1139, 1140, 1141, 1142.
+
+- citation:
+    doi: 10.1093/molbev/msl099
+  value:
+    pages: 2263–2267
+  note: One form for its citations in RegNum 1119, 1120.
+
+- citation:
+    doi: 10.1016/j.ympev.2010.09.007
+  value:
+    pages: 1226–1237
+  note: One form for its citations in RegNum 1119, 1120.
+
+- citation:
+    title: Florula belgica. Operis majoris prodromus
+    date: "1827"
+  value:
+    authors:
+      - family: Dumortier
+        given: B. C.
+    publisher: J. Casterman Ainé
+  note: One form for its citations in RegNum 1125, 1132, 1134.
+
+- citation:
+    title: Major clades in Solanum based on ndhF sequence data.
+    date: "2005"
+  value:
+    title: Major clades in Solanum based on ndhF sequence data
+    editors:
+      - family: Keating
+        given: R. C.
+      - family: Hollowell
+        given: V. C.
+      - family: Croat
+        given: T. B.
+    publisher: Botanical Garden Press
+  note: One form for its citations in RegNum 1127, 1128, 1133, 1134, 1135, 1136, 1137, 1140.
+
+- citation:
+    title: Prodromus systematis naturalis regni vegetabilis
+    date: "1852"
+  value:
+    volume: 13(1)
+    pages: 1–690
+  note: One form for its citations in RegNum 1128, 1140.
+
+- citation:
+    title: Die Haararten der Gattung Solanum L. und ihre taxonomische Verwertung
+    date: "1962"
+  value:
+    volume: "81"
+    pages: 261–336
+  note: One form for its citations in RegNum 1135, 1138.
+
+- citation:
+    doi: 10.1080/08912963.2026.2614968
+  value:
+    url: https://www.tandfonline.com/doi/full/10.1080/08912963.2026.2614968
+    issn: 1029-2381
+  note: One form for its citations in RegNum 1145, 1146, 1147, 1148, 1149, 1150, 1151.
+
+- citation:
+    doi: 10.1002/spp2.1339
+  value:
+    pages: 1205–1231
+    issn: 2056-2799
+    edition: null
+  note: One form for its citations in RegNum 1145, 1147, 1148, 1150, 1151.
+
+- citation:
+    doi: 10.1126/sciadv.adu6149
+  value:
+    url: https://www.science.org/doi/10.1126/sciadv.adu6149
+    issn: 2375-2548
+  note: One form for its citations in RegNum 1152, 1153, 1154, 1156, 1158, 1159, 1160, 1161, 1162, 1163, 1164.
+
+- citation:
+    doi: 10.1002/ar.70085
+  value:
+    authors:
+      - family: Delcourt
+        given: Rafael
+      - family: Grillo
+        given: Orlando
+      - family: Hendrickx
+        given: Christophe
+      - family: Kellermann
+        given: Maximilian
+      - family: Langer
+        given: Max
+    edition: null
+  note: One form for its citations in RegNum 1168, 1169, 1170, 1171, 1172, 1173, 1174, 1175, 1176, 1202.
+
+- citation:
+    doi: 10.1016/j.cub.2014.08.034
+  value:
+    pages: 2386–2392
+    edition: null
+  note: One form for its citations in RegNum 1168, 1169, 1170, 1171, 1172, 1173, 1202.
+
+- citation:
+    doi: 10.1093/zoolinnean/zlag009
+  value:
+    url: https://academic.oup.com/zoolinnean/article-abstract/206/2/zlag009/8500384
+  note: One form for its citations in RegNum 1189, 1190, 1191, 1192, 1193, 1194, 1195.
+
+- citation:
+    title: Phylogenetic Nomenclature of the Tyrant Lizards (Tyrannosauroidea)
+  value:
+    authors:
+      - family: Napoli
+        given: James G.
+      - family: Zanno
+        given: Lindsay E.
+  note: One form for its citations in RegNum 1217, 1218, 1219, 1220, 1222, 1223, 1225, 1226, 1228, 1229.
+
+- citation:
+    doi: 10.1038/nature14249
+  value:
+    title: Ancient proteins resolve the evolutionary history of Darwin’s South American ungulates
+    pages: 81–84
+    issn: 1476-4687
+    edition: null
+  note: One form for its citations in RegNum 1231.
+
+- citation:
+    title: "Iguanodonts from the Wealden of England: do they contribute to the discussion concerning hadrosaur origins?"
+    date: ""
+  value:
+    date: "2014"
+  note: Dated in its other citations.
+
+- citation:
+    - title: Classification of fishes, both Recent and fossil
+    - title: Classification of fishes both Recent and fossil
+  value:
+    date: "1940"
+    title: Classification of fishes, both Recent and fossil
+    journal: Travaux de l'Institut Zoologique de l'Académie des Sciences de l'URSS
+    volume: "5"
+    issue: "2"
+    pages: 87–517
+  note: 'Berg (1940): one citation gave it the date and pages of Berg (1937), "A classification of fish-like vertebrates".'

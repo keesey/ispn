@@ -73,13 +73,19 @@ interface ReferencePhylogenyCorrection {
   note?: string;
 }
 
+/** A form a work is cited in: its DOI or title, and any other fields the citation has. */
+type CitationForm = { doi?: string; title?: string } & Record<string, unknown>;
+
 /**
  * Corrects a cited work wherever any record cites it (protologue, preexisting name, reference
  * phylogeny, decision), matched by DOI or else by title. A field set to null is removed.
  */
 interface CitationCorrection {
-  /** The work, by DOI or title, and any other fields a citation must have to be corrected. */
-  citation: { doi?: string; title?: string } & Record<string, unknown>;
+  /**
+   * The work, by DOI or title, and any other fields a citation must have to be corrected; or a
+   * list of these, for a work cited in several forms, correcting the citations that match any.
+   */
+  citation: CitationForm | CitationForm[];
   value: Record<string, unknown>;
   /** Only sets the fields a citation lacks, keeping any it has. */
   fill?: boolean;
@@ -581,7 +587,8 @@ export function correctCitations(
 ) {
   for (const c of corrections) {
     if (!("citation" in c)) continue;
-    const where = `citation ${c.citation.doi ?? c.citation.title}`;
+    const forms = Array.isArray(c.citation) ? c.citation : [c.citation];
+    const where = `citation ${forms[0]?.doi ?? forms[0]?.title}`;
     const removed = Object.keys(c.value).filter((key) => c.value[key] === null);
     const parsed = Publication.partial().safeParse(
       Object.fromEntries(Object.entries(c.value).filter(([, v]) => v !== null)),
@@ -590,11 +597,15 @@ export function correctCitations(
       result.skipped.push(`${where}: ${issues(parsed.error)}`);
       continue;
     }
-    const { doi, title, ...required } = c.citation;
     const matches = (p: Publication) =>
-      (doi ? p.doi?.toLowerCase() === doi.toLowerCase() : titleKey(p.title) === titleKey(title)) &&
-      Object.entries(required).every(
-        ([key, value]) => String((p as Record<string, unknown>)[key] ?? "") === String(value),
+      forms.some(
+        ({ doi, title, ...required }) =>
+          (doi
+            ? p.doi?.toLowerCase() === doi.toLowerCase()
+            : titleKey(p.title) === titleKey(title)) &&
+          Object.entries(required).every(
+            ([key, value]) => String((p as Record<string, unknown>)[key] ?? "") === String(value),
+          ),
       );
     let count = 0;
     for (const registration of registrations) {
