@@ -23821,18 +23821,64 @@
       - { family: Gauthier, given: J. A. }
   note: J. A. Gauthier, misspelled "Gautheir".
 
-- citation: { title: Phylogenetic relationships of the lizard families }
-  value:
+# The two chapters of Estes & Pregill (1988), cited ten ways in the old database (2026-12-13):
+# each cited the same way, with the book's full title. Corrects "Gautheir" and "de Quieroz" too.
+
+- citation: { title: A phylogenetic analysis of Lepidosauromorpha }
+  value: &lepidosauromorpha
+    type: chapter
     authors:
+      - { family: Gauthier, given: J. A. }
       - { family: Estes, given: R. }
       - { family: de Queiroz, given: K. }
-      - { family: Gauthier, given: J. }
-  note: J. Gauthier, misspelled "Gautheir".
+    date: "1988"
+    title: A phylogenetic analysis of Lepidosauromorpha
+    editors:
+      - { family: Estes, given: R. }
+      - { family: Pregill, given: G. K. }
+    bookTitle: "Phylogenetic Relationships of the Lizard Families: Essays Commemorating Charles L. Camp"
+    publisher: Stanford University Press
+    place: Stanford, California
+    pages: 15–98
+    journal: null
+  note: The same chapter as the next two.
+
+- citation:
+    title: ""
+    bookTitle: A phylogenetic analysis of Lepidosauromorpha in Phylogenetic relationships of the lizard families
+  value: *lepidosauromorpha
+  note: The chapter's title was given as part of the book's.
+
+- citation: { title: The phylogenetic relationships of the lizard families, pages: 15-98 }
+  value: *lepidosauromorpha
+  note: The book's title given as the chapter's, and the chapter's as the book's.
 
 - citation: { title: Phylogenetic relationships within Squamata }
-  value:
+  value: &squamata
+    type: chapter
     authors:
       - { family: Estes, given: R. }
       - { family: de Queiroz, given: K. }
-      - { family: Gauthier, given: J. }
-  note: K. de Queiroz, misspelled "de Quieroz".
+      - { family: Gauthier, given: J. A. }
+    date: "1988"
+    title: Phylogenetic relationships within Squamata
+    editors:
+      - { family: Estes, given: R. }
+      - { family: Pregill, given: G. K. }
+    bookTitle: "Phylogenetic Relationships of the Lizard Families: Essays Commemorating Charles L. Camp"
+    publisher: Stanford University Press
+    place: Stanford, California
+    pages: 119–281
+    journal: null
+  note: K. de Queiroz, misspelled "de Quieroz" in one; one not in Nature Communications.
+
+- citation: { title: Phylogenetic relationships of the lizard families, pages: 119-281 }
+  value: *squamata
+  note: The book's title given as the chapter's, and the chapter's as the book's.
+
+- citation:
+    {
+      title: Phylogenetic relationships within Squamata in Phylogenetic Relationships of the Lizard Families,
+    }
+  value: *squamata
+  note: The book's title given as part of the chapter's.
