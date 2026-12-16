@@ -108,16 +108,16 @@ interface Unpublication {
 }
 
 /**
- * Confirms the publication of a record the old database leaves registered, or returned to its
- * submitter: the work it was registered for has appeared, so its number becomes permanent
- * (Art. 8.1). A returned record without a registration date is registered on the date given. The
- * change is recorded in its history, on that date.
+ * Confirms the publication of a record the old database leaves registered, returned to its
+ * submitter, or still awaiting review: the work it was registered for has appeared, so its number
+ * becomes permanent (Art. 8.1). A record without a registration date is registered on the date
+ * given. The change is recorded in its history, on that date.
  */
 interface PublicationConfirmation {
   number: number;
   status: "published";
   /** The status the old database has now: skipped, and reported, if it no longer does. */
-  expect: "registered" | "returned";
+  expect: "registered" | "returned" | "submitted";
   /**
    * The history event's date: when the publication was confirmed, which may be backdated to
    * match other names from the same work.
@@ -464,8 +464,8 @@ function unpublish(registration: Registration, c: Unpublication): string | undef
 
 /** Applies one confirmation of publication; returns why it couldn't be, if it couldn't. */
 function publish(registration: Registration, c: PublicationConfirmation): string | undefined {
-  if (c.expect !== "registered" && c.expect !== "returned") {
-    return "only registered or returned → published is supported";
+  if (c.expect !== "registered" && c.expect !== "returned" && c.expect !== "submitted") {
+    return "only registered, returned or submitted → published is supported";
   }
   if (registration.status !== c.expect) return `the record is now ${registration.status}`;
   const at = new Date(c.on);

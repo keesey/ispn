@@ -42,13 +42,13 @@
 #   on:      the date of the correction, for its history
 #   note:    why; shown in the history
 #
-# or confirms the publication of a record the old database leaves registered or returned, making
-# its number permanent (and a returned one without a registration date registered on the date
-# given) and recording the change in its history:
+# or confirms the publication of a record the old database leaves registered, returned or
+# submitted (awaiting review), making its number permanent (and one without a registration date
+# registered on the date given) and recording the change in its history:
 #   number:       the registration number
 #   status:       published
-#   expect:       registered or returned (skipped and reported if the old database no longer has
-#                 it so)
+#   expect:       registered, returned or submitted (skipped and reported if the old database no
+#                 longer has it so)
 #   on:           the date for its history: when the publication was confirmed, which may be
 #                 backdated to match other names from the same work
 #   publication:  the protologue, checked against the schema
@@ -734,6 +734,230 @@
   note: >-
     Published by Chen & Field (2020) with the rest of that paper's names (383–402, 422, 423);
     the old database left it registered, without its publication.
+
+- number: 695 # Palaeognathae
+  status: published
+  expect: submitted
+  on: 2022-04-22
+  publication: &sangster2022
+    type: article
+    authors:
+      - { family: Sangster, given: G. }
+      - { family: Braun, given: E. L. }
+      - { family: Johansson, given: U. S. }
+      - { family: Kimball, given: R. T. }
+      - { family: Mayr, given: G. }
+      - { family: Suh, given: A. }
+    date: "2022"
+    title: Phylogenetic definitions for 25 higher-level clade names of birds
+    journal: Avian Research
+    volume: "13"
+    pages: "100027"
+    doi: 10.1016/j.avrs.2022.100027
+  note: >-
+    Published by Sangster et al. (2022) with the rest of that paper's names (695–718, 754); the
+    old database left it awaiting review, though 704, 711, 715 and 718 were registered on this
+    date.
+
+- number: 696 # Notopalaeognathae
+  status: published
+  expect: submitted
+  on: 2022-04-22
+  publication: *sangster2022
+  note: >-
+    Published by Sangster et al. (2022) with the rest of that paper's names (695–718, 754); the
+    old database left it awaiting review, though 704, 711, 715 and 718 were registered on this
+    date.
+
+- number: 697 # Novaeratitae
+  status: published
+  expect: submitted
+  on: 2022-04-22
+  publication: *sangster2022
+  note: >-
+    Published by Sangster et al. (2022) with the rest of that paper's names (695–718, 754); the
+    old database left it awaiting review, though 704, 711, 715 and 718 were registered on this
+    date.
+
+- number: 698 # Dinocrypturi
+  status: published
+  expect: submitted
+  on: 2022-04-22
+  publication: *sangster2022
+  note: >-
+    Published by Sangster et al. (2022) with the rest of that paper's names (695–718, 754); the
+    old database left it awaiting review, though 704, 711, 715 and 718 were registered on this
+    date.
+
+- number: 699 # Neognathae
+  status: published
+  expect: submitted
+  on: 2022-04-22
+  publication: *sangster2022
+  note: >-
+    Published by Sangster et al. (2022) with the rest of that paper's names (695–718, 754); the
+    old database left it awaiting review, though 704, 711, 715 and 718 were registered on this
+    date.
+
+- number: 700 # Neoaves
+  status: published
+  expect: submitted
+  on: 2022-04-22
+  publication: *sangster2022
+  note: >-
+    Published by Sangster et al. (2022) with the rest of that paper's names (695–718, 754); the
+    old database left it awaiting review, though 704, 711, 715 and 718 were registered on this
+    date.
+
+- number: 701 # Columbimorphae
+  status: published
+  expect: submitted
+  on: 2022-04-22
+  publication: *sangster2022
+  note: >-
+    Published by Sangster et al. (2022) with the rest of that paper's names (695–718, 754); the
+    old database left it awaiting review, though 704, 711, 715 and 718 were registered on this
+    date.
+
+- number: 702 # Pteroclimesites
+  status: published
+  expect: submitted
+  on: 2022-04-22
+  publication: *sangster2022
+  note: >-
+    Published by Sangster et al. (2022) with the rest of that paper's names (695–718, 754); the
+    old database left it awaiting review, though 704, 711, 715 and 718 were registered on this
+    date.
+
+- number: 703 # Musophagotides
+  status: published
+  expect: submitted
+  on: 2022-04-22
+  publication: *sangster2022
+  note: >-
+    Published by Sangster et al. (2022) with the rest of that paper's names (695–718, 754); the
+    old database left it awaiting review, though 704, 711, 715 and 718 were registered on this
+    date.
+
+- number: 705 # Phaethontimorphae
+  status: published
+  expect: submitted
+  on: 2022-04-22
+  publication: *sangster2022
+  note: >-
+    Published by Sangster et al. (2022) with the rest of that paper's names (695–718, 754); the
+    old database left it awaiting review, though 704, 711, 715 and 718 were registered on this
+    date.
+
+- number: 706 # Aequornithes
+  status: published
+  expect: submitted
+  on: 2022-04-22
+  publication: *sangster2022
+  note: >-
+    Published by Sangster et al. (2022) with the rest of that paper's names (695–718, 754); the
+    old database left it awaiting review, though 704, 711, 715 and 718 were registered on this
+    date.
+
+- number: 707 # Procellariimorphae
+  status: published
+  expect: submitted
+  on: 2022-04-22
+  publication: *sangster2022
+  note: >-
+    Published by Sangster et al. (2022) with the rest of that paper's names (695–718, 754); the
+    old database left it awaiting review, though 704, 711, 715 and 718 were registered on this
+    date.
+
+- number: 708 # Pelecanimorphae
+  status: published
+  expect: submitted
+  on: 2022-04-22
+  publication: *sangster2022
+  note: >-
+    Published by Sangster et al. (2022) with the rest of that paper's names (695–718, 754); the
+    old database left it awaiting review, though 704, 711, 715 and 718 were registered on this
+    date.
+
+- number: 709 # Telluraves
+  status: published
+  expect: submitted
+  on: 2022-04-22
+  publication: *sangster2022
+  note: >-
+    Published by Sangster et al. (2022) with the rest of that paper's names (695–718, 754); the
+    old database left it awaiting review, though 704, 711, 715 and 718 were registered on this
+    date.
+
+- number: 710 # Afroaves
+  status: published
+  expect: submitted
+  on: 2022-04-22
+  publication: *sangster2022
+  note: >-
+    Published by Sangster et al. (2022) with the rest of that paper's names (695–718, 754); the
+    old database left it awaiting review, though 704, 711, 715 and 718 were registered on this
+    date.
+
+- number: 712 # Cavitaves
+  status: published
+  expect: submitted
+  on: 2022-04-22
+  publication: *sangster2022
+  note: >-
+    Published by Sangster et al. (2022) with the rest of that paper's names (695–718, 754); the
+    old database left it awaiting review, though 704, 711, 715 and 718 were registered on this
+    date.
+
+- number: 713 # Eucavitaves
+  status: published
+  expect: submitted
+  on: 2022-04-22
+  publication: *sangster2022
+  note: >-
+    Published by Sangster et al. (2022) with the rest of that paper's names (695–718, 754); the
+    old database left it awaiting review, though 704, 711, 715 and 718 were registered on this
+    date.
+
+- number: 714 # Picocoraciades
+  status: published
+  expect: submitted
+  on: 2022-04-22
+  publication: *sangster2022
+  note: >-
+    Published by Sangster et al. (2022) with the rest of that paper's names (695–718, 754); the
+    old database left it awaiting review, though 704, 711, 715 and 718 were registered on this
+    date.
+
+- number: 716 # Australaves
+  status: published
+  expect: submitted
+  on: 2022-04-22
+  publication: *sangster2022
+  note: >-
+    Published by Sangster et al. (2022) with the rest of that paper's names (695–718, 754); the
+    old database left it awaiting review, though 704, 711, 715 and 718 were registered on this
+    date.
+
+- number: 717 # Eufalconimorphae
+  status: published
+  expect: submitted
+  on: 2022-04-22
+  publication: *sangster2022
+  note: >-
+    Published by Sangster et al. (2022) with the rest of that paper's names (695–718, 754); the
+    old database left it awaiting review, though 704, 711, 715 and 718 were registered on this
+    date.
+
+- number: 754 # Pelecanes
+  status: published
+  expect: submitted
+  on: 2022-04-22
+  publication: *sangster2022
+  note: >-
+    Published by Sangster et al. (2022) with the rest of that paper's names (695–718, 754); the
+    old database left it awaiting review, though 704, 711, 715 and 718 were registered on this
+    date.
 
 - number: 767 # Cornus
   status: published
@@ -1860,6 +2084,220 @@
     Linnaeus's own combination: "Phaëthon" is only its original spelling, so the authority takes
     no parentheses.
 
+# Sangster et al. 2022 (Avian Research 13: 100027): its definitions as published.
+
+- number: 697 # Novaeratitae
+  column: definition
+  expect: >-
+    The least inclusive crown clade containing Apteryx australis Shaw, 1813 (Apterygiformes) and
+    Struthio Casuarius (now Casuarius casuarius) Linnaeus, 1758 (Casuariiformes). This is a
+    minimum-crown-clade definition. Abbreviated definition: min crown ∇ (Apteryx australis Shaw,
+    1813 & Casuarius casuarius (Linnaeus, 1758)).
+  value: >-
+    The least inclusive crown clade containing _Apteryx australis_ Shaw, 1813 (_Apterygiformes_)
+    and _Struthio Casuarius_ (now _Casuarius casuarius_) Linnaeus, 1758 (_Casuariiformes_).
+  note: >-
+    The definition ran on into the paper's next two sentences (the kind of definition and the
+    abbreviated definition). Italics as published.
+
+- number: 698 # Dinocrypturi
+  column: definition
+  expect: >-
+    The smallest clade containing Tetrao major (now Tinamus major) Gmelin, 1789 (Tinamiformes)
+    and Dinornis Novae-Zealandiae (now Dinornis novaezealandiae) Owen, 1843 (Dinornithiformes).
+  value: >-
+    The smallest clade containing _Tetrao major_ (now _Tinamus major_) Gmelin, 1789
+    (_Tinamiformes_) and _Dinornis Novae-Zealandiae_ (now _Dinornis novaezealandiae_) Owen, 1843
+    (_Dinornithiformes_).
+  note: Italics as published, including Dinornis Novae-Zealandiae.
+
+- number: 699 # Neognathae
+  column: definition
+  expect: >-
+    The least inclusive crown clade containing Phasianus (now Gallus) gallus (Linnaeus, 1758)
+    (Galliformes) and Fringilla domestica (now Passer domesticus) Linnaeus, 1758 (Passeriformes).
+  value: >-
+    The least inclusive crown clade containing _Phasianus_ (now _Gallus_) _gallus_ (Linnaeus,
+    1758) (_Galliformes_) and _Fringilla domestica_ (now _Passer domesticus_) Linnaeus, 1758
+    (_Passeriformes_).
+  note: Italics as published, including Phasianus (now Gallus) gallus.
+
+- number: 700 # Neoaves
+  column: definition
+  expect: >-
+    The largest crown clade including Fringilla domestica (now Passer domesticus) Linnaeus, 1758
+    (Passeriformes) but not Phasianus gallus (now Gallus gallus) Linnaeus, 1758 (Galliformes).
+  value: >-
+    The most inclusive crown clade including _Fringilla domestica_ (now _Passer domesticus_)
+    Linnaeus, 1758 (_Passeriformes_) but not _Phasianus gallus_ (now _Gallus gallus_) Linnaeus,
+    1758 (_Galliformes_).
+  note: Published as "The most inclusive crown clade", not "The largest crown clade".
+
+- number: 703 # Musophagotides
+  column: definition
+  expect: >-
+    The least inclusive crown clade containing Otis tarda Linnaeus, 1758 (Otidiformes) and
+    Musophaga violacea Isert, 1789 (Musophagiformes) but not Ardea Grus (now Grus grus) Linnaeus,
+    1758 (Gruiformes) or Mesites variegata (now Mesitornis variegatus) I. Geoffroy Saint-Hilaire,
+    1838 (Mesitornithiformes).
+  value: >-
+    The least inclusive crown clade containing _Otis tarda_ Linnaeus, 1758 (_Otidiformes_) and
+    _Musophaga violacea_ Isert, 1789 (_Musophagiformes_) but not _Ardea Grus_ (now _Grus grus_)
+    Linnaeus, 1758 (_Gruiformes_) or _Mesites variegata_ (now _Mesitornis variegatus_) I.
+    Geoffroy Saint-Hilaire, 1838 (_Mesitornithiformes_).
+  note: Italics as published, including Ardea Grus.
+
+- number: 705 # Phaethontimorphae
+  column: definition
+  expect: >-
+    The least inclusive crown clade containing Phaёthon (now Phaethon) aethereus Linnaeus, 1758
+    (Phaethontiformes), Eurypyga helias Pallas, 1781 and Rhynochetos jubatus J. Verreaux and Des
+    Murs, 1860.
+  value: >-
+    The least inclusive crown clade containing _Phaëthon_ (now _Phaethon_) _aethereus_ Linnaeus,
+    1758 (_Phaethontiformes_), _Eurypyga helias_ Pallas, 1781 and _Rhynochetos jubatus_ J.
+    Verreaux and Des Murs, 1860.
+  note: >-
+    "Phaëthon" was entered with the Cyrillic letter ё instead of the Latin ë, as in
+    Phaethoquornithes (704).
+
+- number: 705 # Phaethontimorphae
+  column: abbreviation
+  expect: Phaёthon (now Phaethon) aethereus & Eurypyga helias & Rhynochetos jubatus
+  value: Phaëthon (now Phaethon) aethereus & Eurypyga helias & Rhynochetos jubatus
+  note: The Cyrillic ё, as in the definition.
+
+- number: 705 # Phaethontimorphae
+  specifier: Phaethon aethereus
+  value: { parenthetical: false }
+  note: >-
+    Linnaeus's own combination, as in Phaethoquornithes (704), though the paper's abbreviated
+    definition puts it in parentheses here.
+
+- number: 706 # Aequornithes
+  column: definition
+  expect: >-
+    The least inclusive crown clade containing Pelecanus onocrotalus Linnaeus, 1758
+    (Pelecaniformes) and Colymbus Immer (now Gavia immer) Brünnich, 1764 (Gaviiformes).
+  value: >-
+    The least inclusive crown clade containing _Pelecanus onocrotalus_ Linnaeus, 1758
+    (_Pelecaniformes_) and _Colymbus Immer_ (now _Gavia immer_) Brünnich, 1764 (_Gaviiformes_).
+  note: Italics as published, including Colymbus Immer.
+
+- number: 709 # Telluraves
+  column: definition
+  expect: >-
+    The least inclusive crown clade containing Falco Nisus (now Accipiter nisus) Linnaeus, 1758
+    (Accipitriformes) and Fringilla domestica (now Passer domesticus) Linnaeus, 1758
+    (Passeriformes).
+  value: >-
+    The least inclusive crown clade containing _Falco Nisus_ (now _Accipiter nisus_) Linnaeus,
+    1758 (_Accipitriformes_) and _Fringilla domestica_ (now _Passer domesticus_) Linnaeus, 1758
+    (_Passeriformes_).
+  note: Italics as published, including Falco Nisus.
+
+- number: 710 # Afroaves
+  column: definition
+  expect: >-
+    The least inclusive crown clade containing Falco Nisus (now Accipiter nisus) Linnaeus, 1758
+    (Accipitriformes), Loxia Colius (now Colius colius) Linnaeus, 1766 (Coliiformes) and Picus
+    viridis Linnaeus,1758 (Piciformes) but not Fringilla domestica (now Passer domesticus)
+    Linnaeus, 1758 (Passeriformes).
+  value: >-
+    The least inclusive crown clade containing _Falco Nisus_ (now _Accipiter nisus_) Linnaeus,
+    1758 (_Accipitriformes_), _Loxia colius_ (now _Colius colius_) Linnaeus, 1766
+    (_Coliiformes_) and _Picus viridis_ Linnaeus, 1758 (_Piciformes_) but not _Fringilla
+    domestica_ (now _Passer domesticus_) Linnaeus, 1758 (_Passeriformes_).
+  note: >-
+    Published as "Loxia colius", not "Loxia Colius"; the space in "Linnaeus, 1758" was missing.
+    Italics as published, including Falco Nisus.
+
+- number: 710 # Afroaves
+  column: abbreviation
+  expect: >-
+    Falco Nisus (now Accipiter nisus) & Loxia Colius (now Colius colius) & Picus viridis ~
+    Fringilla domestica (now Passer domesticus)
+  value: >-
+    Falco Nisus (now Accipiter nisus) & Loxia colius (now Colius colius) & Picus viridis ~
+    Fringilla domestica (now Passer domesticus)
+  note: Loxia colius, as in the definition.
+
+- number: 711 # Coraciimorphae
+  column: definition
+  expect: >-
+    The least inclusive crown clade containing Loxia (now Colius) colius Linnaeus, 1766
+    (Coliiformes) and Picus viridis Linnaeus, 1758 (Piciformes) but not Falco Nisus (now Accipiter
+    nisus) Linnaeus, 1758 (Accipitriformes) or Fringilla domestica (now Passer domesticus)
+    Linnaeus, 1758 (Passeriformes).
+  value: >-
+    The least inclusive crown clade containing _Loxia_ (now _Colius_) _colius_ Linnaeus, 1766
+    (_Coliiformes_) and _Picus viridis_ Linnaeus, 1758 (_Piciformes_) but not _Falco nisus_ (now
+    _Accipiter nisus_) Linnaeus, 1758 (_Accipitriformes_) or _Fringilla domestica_ (now _Passer
+    domesticus_) Linnaeus, 1758 (_Passeriformes_).
+  note: >-
+    Published as "Falco nisus" here (not "Falco Nisus", as in Telluraves and Afroaves). Italics
+    as published, including Fringilla domestica.
+
+- number: 711 # Coraciimorphae
+  column: abbreviation
+  expect: Loxia (now Colius) colius & Picus viridis ~ Falco Nisus (now Accipiter nisus)
+  value: >-
+    Loxia (now Colius) colius & Picus viridis ~ Falco nisus (now Accipiter nisus) V Fringilla
+    domestica (now Passer domesticus)
+  note: >-
+    Falco nisus, as in the definition; and the definition's last external specifier, Passer
+    domesticus (originally Fringilla domestica), was missing.
+
+- number: 715 # Picodynastornithes
+  column: definition
+  expect: >-
+    The least inclusive crown clade containing Coracias garrulus Linnaeus, 1758
+    (Coraciidaeformes), Gracula (now Alcedo) atthis Linnaeus, 1758 (Alcedinidae) and Picus viridis
+    Linnaeus, 1758 (Piciformes).
+  value: >-
+    The least inclusive crown clade containing _Coracias garrulus_ Linnaeus, 1758 (_Coraciidae_),
+    _Gracula_ (now _Alcedo_) _atthis_ Linnaeus, 1758 (_Alcedinidae_) and _Picus viridis_
+    Linnaeus, 1758 (_Piciformes_).
+  note: Published as "(Coraciidae)", not "(Coraciidaeformes)".
+
+- number: 754 # Pelecanes
+  column: definition
+  expect: >-
+    The least inclusive crown clade containing Pelecanus onocrotalus Linnaeus, 1758
+    (Pelecaniformes) and Pelecanus leucogaster (now Sula leucogaster) Boddaert, 1783
+    (Suliformes).
+  value: >-
+    The least inclusive crown clade containing _Pelecanus onocrotalus_ Linnaeus, 1758
+    (_Pelecaniformes_) and _Pelecanus leucogaster_ (now _Sula leucogaster_) Boddaert, 1783
+    (_Suliformes_).
+  note: Italics as published, including Pelecanus leucogaster.
+
+- number: 754 # Pelecanes
+  column: abbreviation
+  expect: Pelecanus onocrotalus & Sula leucogaster
+  value: Pelecanus onocrotalus & Pelecanus leucogaster (now Sula leucogaster)
+  note: >-
+    The definition names it as Pelecanus leucogaster (now Sula leucogaster), so its specifier
+    couldn't be restored from the abbreviation.
+
+- number: 713 # Eucavitaves
+  referencePhylogeny: 2
+  expect: { title: A comprehensive phylogeny of birds (Aves) using targeted next-generation DNA sequencing }
+  value: { figure: "1" }
+  note: Prum et al. 2015, Fig. 1, as published; the figure was missing.
+
+- number: 717 # Eufalconimorphae
+  referencePhylogeny: 2
+  expect: { title: A comprehensive phylogeny of birds (Aves) using targeted next-generation DNA sequencing }
+  value: { figure: "1" }
+  note: Prum et al. 2015, Fig. 1, as published; the figure was missing.
+
+- number: 718 # Psittacopasseres
+  referencePhylogeny: 2
+  expect: { title: A comprehensive phylogeny of birds (Aves) using targeted next-generation DNA sequencing }
+  value: { figure: "1" }
+  note: Prum et al. 2015, Fig. 1, as published; the figure was missing.
+
 - number: 1130 # Pinnatifida
   specifier: Solanum tuberosum
   value: { year: "1753" }
@@ -2287,17 +2725,6 @@
     name: Paraseraphs tetanus
     authors: Jung
     year: "1974"
-    code: ICZN
-    role: external
-  note: Named in the definition; missing from the old database.
-
-- number: 711 # Coraciimorphae
-  add: specifier
-  value:
-    name: Passer domesticus
-    authors: Linnaeus
-    year: "1758"
-    parenthetical: true
     code: ICZN
     role: external
   note: Named in the definition; missing from the old database.
