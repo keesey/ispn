@@ -128,6 +128,23 @@ export function datePhylonymsChapters(r: Registration): void {
   }
 }
 
+/**
+ * Gives a preexisting name its publication's authors where the old database lists as many people
+ * as the citation does: the same people, however spelled ("K. L. Han" for "K.-L. Han", "Tuberville"
+ * for "Turbeville", "C. Linné" for "C. Linnaeus"), often because the citation was corrected from
+ * its DOI's record. The name page shows the name's authors apart from the citation only where
+ * they differ, which should mean a genuinely different authorship: some of the citation's authors
+ * credited with the name, as in "Cuvier in Cuvier & Valenciennes" (ICZN Art. 50.1.1).
+ */
+export function citePreexistingAuthors(r: Registration): void {
+  if (r.kind !== "name" || r.name.type !== "converted") return;
+  const { preexisting } = r.name;
+  const cited = preexisting.publication.authors;
+  if (cited.length && preexisting.authors.length === cited.length) {
+    preexisting.authors = cited.map((p) => ({ ...p }));
+  }
+}
+
 /** Who imported records from the snapshot, in place of a submitter's account. */
 const IMPORTER = "import:phyloregnum.org";
 
@@ -166,6 +183,7 @@ export function loadSource(dump = process.argv[2] ?? process.env.REGNUM_DUMP): S
     for (const { registration } of records) {
       italicizePhylonymsChapters(registration);
       datePhylonymsChapters(registration);
+      citePreexistingAuthors(registration);
     }
     // Clade names are italic too: every name submitted to the old database, and others that
     // definitions cite.

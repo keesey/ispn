@@ -8828,6 +8828,69 @@
       - { family: Congdon, given: B. C. }
   note: The preexisting name's authors, as Maxwell 2021 gives them; the old database had only the first.
 
+- number: 8 # Amorphea
+  add: preexisting
+  value:
+    authors:
+      - { family: Adl, given: S. M. }
+      - { family: Simpson, given: A. G. B. }
+      - { family: Lane, given: C. E. }
+      - { family: Lukeš, given: J. }
+      - { family: Bass, given: D. }
+  note: '"Lukes" in the old database; Lukeš in the publication.'
+
+- number: 92 # Sar
+  add: preexisting
+  value:
+    authors:
+      - { family: Adl, given: S. M. }
+      - { family: Simpson, given: A. G. B. }
+      - { family: Lane, given: C. E. }
+      - { family: Lukeš, given: J. }
+      - { family: Bass, given: D. }
+  note: '"Lukes" in the old database; Lukeš in the publication.'
+
+- number: 65 # Mesangiospermae
+  add: preexisting
+  value:
+    authors:
+      - { family: Cantino, given: P. D. }
+      - { family: Doyle, given: J. A. }
+      - { family: Graham, given: S. W. }
+  note: '"Grahm" in the old database.'
+
+- number: 249 # Cupressophyta
+  add: preexisting
+  value:
+    authors:
+      - { family: Cantino, given: P. D. }
+      - { family: Doyle, given: J. A. }
+      - { family: Graham, given: S. W. }
+      - { family: Judd, given: W. S. }
+      - { family: Olmstead, given: R. G. }
+  note: '"Grahm" in the old database.'
+
+- number: 105 # Superrosidae
+  add: preexisting
+  value:
+    authors:
+      - { family: Soltis, given: D. E. }
+      - { family: Smith, given: S. A. }
+      - { family: Cellinese, given: N. }
+  note: '"S. Smith" in the old database; S. A. Smith in the publication.'
+
+- number: 378 # Tupuxuaridae
+  add: preexisting
+  value:
+    authors:
+      - { family: Lü, given: Junchang }
+      - { family: Jin, given: Xingsheng }
+      - { family: Unwin, given: David M }
+      - { family: Zhao, given: Lijun }
+      - { family: Azuma, given: Yoichi }
+      - { family: Ji, given: Qiang }
+  note: '"Jen" in the old database; X. Jin in the publication.'
+
 - number: 569 # Canarium
   column: definition
   expect: >-
