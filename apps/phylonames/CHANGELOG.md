@@ -4,6 +4,12 @@ All notable changes to `@ispn/phylonames` are recorded here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- Every page loads the Google tag, so `phylonames.org` reports visits to Google Analytics.
+
 ## [3.0.1] - 2026-12-10
 
 ### Added

@@ -3,6 +3,7 @@ import "./globals.css";
 import { SiteFooter } from "@ispn/ui";
 import { css } from "@ispn/ui/css";
 import type { Metadata } from "next";
+import Script from "next/script";
 import type { ReactNode } from "react";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
@@ -22,6 +23,9 @@ export const metadata: Metadata = {
   other: { version },
 };
 
+// Google Analytics 4 measurement ID for phylonames.org.
+const GA_MEASUREMENT_ID = "G-9QLZ5MWT4T";
+
 const page = css({ display: "flex", flexDirection: "column", minHeight: "100vh" });
 const main = css({ flex: "1" });
 
@@ -37,6 +41,16 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <SiteFooter site="phylonames" />
           <JsonLd data={[ORGANIZATION, WEBSITE]} />
         </div>
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_MEASUREMENT_ID}');`}
+        </Script>
       </body>
     </html>
   );
