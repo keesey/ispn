@@ -24,6 +24,10 @@
  * those with sequenced fossils). Where they disagree, or say nothing, data/regnum-taxa.yaml can
  * decide. It writes them beside the CSV (<out>.extant.csv), and --apply marks the specifiers. It
  * never changes a specifier RegNum marks.
+ *
+ * With --apply it then saves the public records' links and marks in the repository
+ * (data/regnum-taxa-links.tsv, data/regnum-taxa-extant.tsv), where regnum:import reads them back:
+ * commit them. See taxa-links.ts.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -44,6 +48,7 @@ import {
   yearOf,
 } from "@ispn/taxa";
 import { cachedFetch, sent } from "./taxa-cache.ts";
+import { EXTANT_FILE, LINKS_FILE, saveHeld } from "./taxa-links.ts";
 
 /** A species specifier or a clade name, with what it is already linked to. */
 interface Subject {
@@ -679,6 +684,14 @@ async function main() {
       });
       console.log(`Marked ${marked} specifiers extant or extinct.`);
     }
+  }
+  if (apply) {
+    // Kept in the repository, so that regnum:import puts them back (taxa-links.ts).
+    const saved = await saveHeld(db);
+    console.log(
+      `Saved ${saved.links} links and ${saved.marks} marks on public records to ` +
+        `${path.relative(process.cwd(), LINKS_FILE)} and ${path.relative(process.cwd(), EXTANT_FILE)}.`,
+    );
   }
   await db.$client.end();
 }
