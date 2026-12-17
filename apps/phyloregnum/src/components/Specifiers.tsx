@@ -9,7 +9,7 @@ import { css } from "@ispn/ui/css";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { findRecord, findRecordById, recordPath } from "@/lib/records";
-import { CodeName } from "./CodeName";
+import { CodeBadge } from "./CodeName";
 import { Inline } from "./Inline";
 import { TaxonomicRecords } from "./TaxonomicRecords";
 
@@ -20,6 +20,8 @@ const styles = {
   records: css({ marginTop: "1" }),
   // Subtle badges for a specifier's role and whether it is extant.
   tags: css({ display: "inline-flex", gap: "1", marginInlineStart: "2", verticalAlign: "0.1em" }),
+  // The code's badge, set beside the name like the tags.
+  code: css({ marginInlineStart: "2", verticalAlign: "0.1em" }),
   tag: css({
     paddingInline: "1.5",
     borderRadius: "control",
@@ -100,8 +102,9 @@ function Links({ links, records = [] }: { links: ExternalLink[]; records?: Taxon
 }
 
 /**
- * A species name with its authority and code: "_Agama agama_ (Linnaeus 1758) (ICZN)". The
- * authority is in parentheses when the name is not in its original combination.
+ * A species name with its authority and code: "_Agama agama_ (Linnaeus 1758) [ICZN]", the code a
+ * link badge to its text. The authority is in parentheses when the name is not in its original
+ * combination.
  */
 export function SpeciesName({
   name,
@@ -122,12 +125,7 @@ export function SpeciesName({
     <>
       <Inline text={name} />
       {authority && ` ${authority}`}
-      {code && (
-        <>
-          {" "}
-          (<CodeName code={code} />)
-        </>
-      )}
+      {code && <CodeBadge code={code} className={styles.code} />}
     </>
   );
 }

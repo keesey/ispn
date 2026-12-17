@@ -1,6 +1,7 @@
 import type { TaxonomicRecord } from "@ispn/regnum-schema";
 import { css, cx } from "@ispn/ui/css";
 import { linkRecords } from "@/lib/taxonomic";
+import { LinkBadge } from "./LinkBadge";
 
 /**
  * Badges for the records in taxonomic databases that a species specifier or clade name is, each
@@ -17,24 +18,6 @@ const styles = {
     padding: "0",
     listStyle: "none",
   }),
-  badge: css({
-    display: "inline-block",
-    paddingInline: "2",
-    borderRadius: "full",
-    background: "surface.raised",
-    boxShadow: "inset 0 0 0 1px {colors.border}",
-    fontSize: "xs",
-    fontWeight: "600",
-    lineHeight: "1.8",
-    textDecoration: "none",
-  }),
-  // Where the record has no page to link to: its namespace has no resolver.
-  unlinked: css({ color: "text.muted" }),
-  link: css({
-    color: "link",
-    _hover: { color: "link.hover", boxShadow: "inset 0 0 0 1px {colors.link}" },
-    _visited: { color: "link.visited" },
-  }),
 };
 
 export async function TaxonomicRecords({
@@ -50,22 +33,9 @@ export async function TaxonomicRecords({
     <ul className={cx(styles.list, className)} aria-label="In taxonomic databases">
       {linked.map(({ label, description, href }) => (
         <li key={description}>
-          {href ? (
-            <a
-              href={href}
-              rel="external"
-              className={cx(styles.badge, styles.link)}
-              title={description}
-            >
-              {label}
-              <span className={css({ srOnly: true })}>: {description}</span>
-            </a>
-          ) : (
-            <span className={cx(styles.badge, styles.unlinked)} title={description}>
-              {label}
-              <span className={css({ srOnly: true })}>: {description}</span>
-            </span>
-          )}
+          <LinkBadge href={href} title={description} srText={`: ${description}`}>
+            {label}
+          </LinkBadge>
         </li>
       ))}
     </ul>
