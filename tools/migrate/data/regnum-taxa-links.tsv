@@ -10537,6 +10537,7 @@ number	position	name	database	namespace	record
 662	1	_Thetystrombus latus_	GBIF	Species	10971148
 662	1	_Thetystrombus latus_	NCBI	Taxonomy	387464
 662	1	_Thetystrombus latus_	WoRMS	Taxa	1428085
+662	1	_Thetystrombus latus_	ZooBank	Nomenclatural Acts	9FFD9FD7-9973-4E81-89E9-0F926479869A
 663		Persististrombus	COL	Taxa	7PCB4
 663		Persististrombus	GBIF	Species	4963458
 663		Persististrombus	NCBI	Taxonomy	2849135
@@ -10554,6 +10555,7 @@ number	position	name	database	namespace	record
 663	2	_Thetystrombus latus_	GBIF	Species	10971148
 663	2	_Thetystrombus latus_	NCBI	Taxonomy	387464
 663	2	_Thetystrombus latus_	WoRMS	Taxa	1428085
+663	2	_Thetystrombus latus_	ZooBank	Nomenclatural Acts	9FFD9FD7-9973-4E81-89E9-0F926479869A
 663	3	_Thetystrombus exbonellii_	COL	Taxa	7TCLY
 663	3	_Thetystrombus exbonellii_	GBIF	Species	10893704
 663	4	_Antestrombus chipolanus_	COL	Taxa	7Q5C2
@@ -10568,6 +10570,7 @@ number	position	name	database	namespace	record
 664	0	_Thetystrombus latus_	GBIF	Species	10971148
 664	0	_Thetystrombus latus_	NCBI	Taxonomy	387464
 664	0	_Thetystrombus latus_	WoRMS	Taxa	1428085
+664	0	_Thetystrombus latus_	ZooBank	Nomenclatural Acts	9FFD9FD7-9973-4E81-89E9-0F926479869A
 664	1	_Thetystrombus exbonellii_	COL	Taxa	7TCLY
 664	1	_Thetystrombus exbonellii_	GBIF	Species	10893704
 664	2	_Persististrombus granulatus_	COL	Taxa	6V7CB
@@ -10624,6 +10627,7 @@ number	position	name	database	namespace	record
 666	5	_Thetystrombus latus_	GBIF	Species	10971148
 666	5	_Thetystrombus latus_	NCBI	Taxonomy	387464
 666	5	_Thetystrombus latus_	WoRMS	Taxa	1428085
+666	5	_Thetystrombus latus_	ZooBank	Nomenclatural Acts	9FFD9FD7-9973-4E81-89E9-0F926479869A
 666	6	_Persististrombus granulatus_	COL	Taxa	6V7CB
 666	6	_Persististrombus granulatus_	GBIF	Species	4963460
 666	6	_Persististrombus granulatus_	NCBI	Taxonomy	387461
@@ -10857,6 +10861,7 @@ number	position	name	database	namespace	record
 672	3	_Thetystrombus latus_	GBIF	Species	10971148
 672	3	_Thetystrombus latus_	NCBI	Taxonomy	387464
 672	3	_Thetystrombus latus_	WoRMS	Taxa	1428085
+672	3	_Thetystrombus latus_	ZooBank	Nomenclatural Acts	9FFD9FD7-9973-4E81-89E9-0F926479869A
 672	4	_Persististrombus granulatus_	COL	Taxa	6V7CB
 672	4	_Persististrombus granulatus_	GBIF	Species	4963460
 672	4	_Persististrombus granulatus_	NCBI	Taxonomy	387461
