@@ -2282,19 +2282,28 @@
 
 - number: 713 # Eucavitaves
   referencePhylogeny: 2
-  expect: { title: A comprehensive phylogeny of birds (Aves) using targeted next-generation DNA sequencing }
+  expect:
+    {
+      title: A comprehensive phylogeny of birds (Aves) using targeted next-generation DNA sequencing,
+    }
   value: { figure: "1" }
   note: Prum et al. 2015, Fig. 1, as published; the figure was missing.
 
 - number: 717 # Eufalconimorphae
   referencePhylogeny: 2
-  expect: { title: A comprehensive phylogeny of birds (Aves) using targeted next-generation DNA sequencing }
+  expect:
+    {
+      title: A comprehensive phylogeny of birds (Aves) using targeted next-generation DNA sequencing,
+    }
   value: { figure: "1" }
   note: Prum et al. 2015, Fig. 1, as published; the figure was missing.
 
 - number: 718 # Psittacopasseres
   referencePhylogeny: 2
-  expect: { title: A comprehensive phylogeny of birds (Aves) using targeted next-generation DNA sequencing }
+  expect:
+    {
+      title: A comprehensive phylogeny of birds (Aves) using targeted next-generation DNA sequencing,
+    }
   value: { figure: "1" }
   note: Prum et al. 2015, Fig. 1, as published; the figure was missing.
 
