@@ -377,6 +377,9 @@ export const PreexistingName = z.object({
     .describe(
       'The code governing it, or "none" if no rank-based code does. Zoological names above the family group are governed by the ICZN, although it has few rules for them.',
     ),
+  taxonomicRecords: taxonomicRecords(
+    "The name, or the taxon it names, in taxonomic and nomenclatural databases. Only a preexisting name has them: a new clade name is in no database but RegNum.",
+  ),
 });
 export type PreexistingName = z.infer<typeof PreexistingName>;
 
@@ -385,7 +388,6 @@ const nameBase = {
     .string()
     .describe("One word, initial capital, Latin letters; hyphens only as Art. 17.1 allows."),
   conservation: ConservationStatus.optional().describe("App. A; Arts. 15.2–15.7, 22.7."),
-  taxonomicRecords: taxonomicRecords("The clade or name in taxonomic and nomenclatural databases."),
 };
 
 export const CladeName = z.discriminatedUnion("type", [

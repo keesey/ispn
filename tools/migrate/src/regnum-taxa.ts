@@ -1,7 +1,8 @@
 /**
  * Finds the records in taxonomic databases (GBIF, PBDB, Catalogue of Life, WoRMS, NCBI Taxonomy,
- * Open Tree, ZooBank, IPNI, Index Fungorum) that RegNum's species specifiers and clade names are,
- * by name, and writes them as a CSV for checking:
+ * Open Tree, ZooBank, IPNI, Index Fungorum) that RegNum's species specifiers and converted clade
+ * names' preexisting names are, by name, and writes them as a CSV for checking (new clade names
+ * are in no database but RegNum):
  *
  *   yarn workspace @ispn/migrate regnum:taxa <out.csv> [--apply] [--only=GBIF,PBDB] [--extant]
  *
@@ -170,7 +171,9 @@ async function loadSubjects(
       })
       .from(t.names)
       .innerJoin(t.registrations, eq(t.registrations.id, t.names.registrationId))
-      .leftJoin(t.publications, eq(t.publications.id, t.names.preexistingPublicationId)),
+      .leftJoin(t.publications, eq(t.publications.id, t.names.preexistingPublicationId))
+      // Only a preexisting name is in taxonomic databases: a new clade name is in none.
+      .where(eq(t.names.type, "converted")),
     db
       .select({
         id: t.specifierTaxonomicRecords.specifierId,

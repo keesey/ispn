@@ -55,7 +55,9 @@ type NamespaceId = (record: TaxonomicRecord) => string;
 /** Looks up the namespaces a registration's taxonomic records name. Unknown ones are errors. */
 async function namespaceIds(w: Writer, r: Registration): Promise<NamespaceId> {
   const named = [
-    r.kind === "name" ? r.name.taxonomicRecords : undefined,
+    r.kind === "name" && r.name.type === "converted"
+      ? r.name.preexisting.taxonomicRecords
+      : undefined,
     ...r.definition.specifiers.map((s) => (s.kind === "species" ? s.taxonomicRecords : undefined)),
   ].some((records) => records?.length);
   const ids = new Map(
@@ -249,9 +251,10 @@ async function insertName(tx: Tx, registrationId: string, n: CladeName, namespac
   } else {
     await tx.insert(t.names).values(base);
   }
-  if (n.taxonomicRecords?.length) {
+  const records = n.type === "converted" ? n.preexisting.taxonomicRecords : undefined;
+  if (records?.length) {
     await tx.insert(t.nameTaxonomicRecords).values(
-      n.taxonomicRecords.map((record) => ({
+      records.map((record) => ({
         registrationId,
         namespaceId: namespaceId(record),
         externalId: record.id,
@@ -645,7 +648,6 @@ export async function loadRegistrations(db: Db, where?: SQL): Promise<Registrati
     const nameBase = defined({
       spelling: name.spelling,
       conservation,
-      taxonomicRecords: toRecords(nameRecords.get(id)),
     });
 
     let cladeName: CladeName;
@@ -659,6 +661,7 @@ export async function loadRegistrations(db: Db, where?: SQL): Promise<Registrati
           parenthetical: orUndefined(name.preexistingParenthetical),
           publication: pub(name.preexistingPublicationId) ?? EMPTY_PUBLICATION,
           code: orUndefined(name.preexistingCode) as PreexistingName["code"],
+          taxonomicRecords: toRecords(nameRecords.get(id)),
         }),
       };
     } else if (name.type === "replacement") {

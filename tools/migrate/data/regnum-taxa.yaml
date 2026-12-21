@@ -218,31 +218,6 @@
   record: "205293"
   note: The accepted genus (credited to Bruguière, 1798); the others are junior homonyms.
 
-- number: 781 # Macropodia
-  database: COL
-  record: null
-  note: A draft with no specifiers, so which Macropodia it is can't be told.
-
-- number: 781 # Macropodia
-  database: GBIF
-  record: null
-  note: A draft with no specifiers, so which Macropodia it is can't be told.
-
-- number: 781 # Macropodia
-  database: IF
-  record: null
-  note: Only Fuckel's genus of fungi; a draft with no specifiers, so which Macropodia it is can't be told.
-
-- number: 781 # Macropodia
-  database: IPNI
-  record: null
-  note: Only Bentham's genus of Haemodoraceae; a draft with no specifiers, so which Macropodia it is can't be told.
-
-- number: 783 # Potoroinae
-  database: PBDB
-  record: "399787"
-  note: The subfamily; the other is corrected to Potoroidae.
-
 - number: 828 # Mesomora
   database: IPNI
   record: null
@@ -287,21 +262,6 @@
   database: GBIF
   record: "4818547"
   note: Thalattosuchia Fraas, 1901, which GBIF's matcher gives only as a higher rank; not "Thalattosuchia indet", a placeholder species.
-
-- number: 1070 # Ornithocheirinae
-  database: PBDB
-  record: "393688"
-  note: The subfamily; the other is Ornithocheiridae's record, as a rank change.
-
-- number: 1130 # Pinnatifida
-  database: GBIF
-  record: null
-  note: Only Stackhouse's genus of red algae (Rhodomelaceae), a homonym of the group in Solanum.
-
-- number: 1130 # Pinnatifida
-  database: WoRMS
-  record: null
-  note: Only Stackhouse's genus of red algae (Rhodomelaceae), a homonym of the group in Solanum.
 
 - number: 1134 # Morella
   database: COL

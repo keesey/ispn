@@ -458,17 +458,13 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
                 value={name.type === "converted" ? "converted" : "new"}
                 onChange={(type) => {
                   setOwnAuthors(false);
-                  // A name being registered new isn't in taxonomic databases yet (it may be once
-                  // it's published), so it drops any records; converting keeps them.
-                  const kept = name.taxonomicRecords
-                    ? { taxonomicRecords: name.taxonomicRecords }
-                    : {};
+                  // Only a preexisting name is in taxonomic databases, so a new name drops its
+                  // preexisting name's records with the rest of it.
                   setName(
                     type === "converted"
                       ? {
                           type: "converted",
                           spelling: name.spelling,
-                          ...kept,
                           preexisting: {
                             spelling: name.spelling,
                             authors: [],
@@ -625,12 +621,14 @@ export function SubmissionForm({ initial }: { initial: NameRegistration }) {
             )}
             {name.type === "converted" && (
               <div className={cx(fieldStyles.grid, css({ marginTop: "6" }))}>
-                <IssueScope path="name">
+                <IssueScope path="name.preexisting">
                   <TaxonomicRecordsEditor
                     what="preexisting name"
                     query={cladeQuery(name)}
-                    records={name.taxonomicRecords}
-                    onChange={(taxonomicRecords) => setName({ ...name, taxonomicRecords })}
+                    records={name.preexisting.taxonomicRecords}
+                    onChange={(taxonomicRecords) =>
+                      setName({ ...name, preexisting: { ...name.preexisting, taxonomicRecords } })
+                    }
                   />
                 </IssueScope>
               </div>

@@ -246,7 +246,7 @@ export const specifiers = pgTable(
   (t) => [uniqueIndex("specifiers_position").on(t.registrationId, t.position)],
 );
 
-/** A name's equivalent records in taxonomic databases: at most one in each namespace. */
+/** A converted name's preexisting name in taxonomic databases: at most one record in each namespace. */
 export const nameTaxonomicRecords = pgTable(
   "name_taxonomic_records",
   {

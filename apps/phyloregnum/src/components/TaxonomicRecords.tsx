@@ -4,7 +4,7 @@ import { linkRecords } from "@/lib/taxonomic";
 import { LinkBadge } from "./LinkBadge";
 
 /**
- * Badges for the records in taxonomic databases that a species specifier or clade name is, each
+ * Badges for the records in taxonomic databases that a species specifier or preexisting name is, each
  * linked to the record's page: "GBIF", "NCBI". The database's full name and the identifier are in
  * the tooltip and, for screen readers, after the abbreviation.
  */

@@ -9,6 +9,7 @@ import { Provisions } from "@/components/Provisions";
 import { Phylogeny } from "@/components/ReferencePhylogeny";
 import { ReplacedName } from "@/components/ReplacedName";
 import { CrownClade, Specifier, specifierList } from "@/components/Specifiers";
+import { TaxonomicRecords } from "@/components/TaxonomicRecords";
 import { definitionTypeName, peopleNames } from "@/lib/records";
 
 /** A section of a record, for other sections beside these (e.g. the review page's Validator). */
@@ -275,6 +276,14 @@ export function RecordSections({ registration, review = false, emendations = [] 
                 </>
               )
             )}
+            {preexisting.taxonomicRecords?.length ? (
+              <>
+                <dt>In databases</dt>
+                <dd>
+                  <TaxonomicRecords records={preexisting.taxonomicRecords} />
+                </dd>
+              </>
+            ) : null}
           </dl>
         </section>
       )}

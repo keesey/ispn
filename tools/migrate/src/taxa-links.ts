@@ -4,7 +4,8 @@
  * species specifiers are extant. regnum:import empties the database, so for public records
  * (registered and published) these are kept in the repository, where it reads them back:
  *
- * - data/regnum-taxa-links.tsv: a clade name's records (no position), or a species specifier's.
+ * - data/regnum-taxa-links.tsv: a converted name's preexisting name's records (no position), or a
+ *   species specifier's.
  * - data/regnum-taxa-extant.tsv: species specifiers marked extant or extinct.
  *
  * Records are keyed by registration number, which a public record keeps; a specifier by its
@@ -24,7 +25,7 @@ const DATA = path.join(import.meta.dirname, "../data");
 export const LINKS_FILE = path.join(DATA, "regnum-taxa-links.tsv");
 export const EXTANT_FILE = path.join(DATA, "regnum-taxa-extant.tsv");
 
-/** A clade name's record in a taxonomic database (no position), or a species specifier's. */
+/** A converted name's preexisting name's record (no position), or a species specifier's. */
 export interface Link {
   number: number;
   position?: number;
@@ -214,8 +215,13 @@ export function applySaved(registrations: Registration[], saved = readSaved()): 
     ];
     if (l.position === undefined) {
       const r = byNumber.get(l.number);
-      if (r?.kind === "name") r.name.taxonomicRecords = merge(r.name.taxonomicRecords);
-      else problems.push(`#${l.number}: no name imported`);
+      if (r?.kind === "name" && r.name.type === "converted") {
+        r.name.preexisting.taxonomicRecords = merge(r.name.preexisting.taxonomicRecords);
+      } else {
+        const what =
+          r?.kind === "name" ? `${r.name.spelling} is not converted` : "no name imported";
+        problems.push(`#${l.number}: ${what}`);
+      }
     } else {
       const s = species(l.number, l.position, l.name);
       if (s) s.taxonomicRecords = merge(s.taxonomicRecords);
@@ -234,8 +240,8 @@ export function expected(registrations: Registration[]): Set<string> {
   for (const r of registrations) {
     const number = r.number?.value;
     if (number === undefined) continue;
-    if (r.kind === "name") {
-      for (const rec of r.name.taxonomicRecords ?? []) {
+    if (r.kind === "name" && r.name.type === "converted") {
+      for (const rec of r.name.preexisting.taxonomicRecords ?? []) {
         keys.add(linkKey({ number, ...rec, record: rec.id, name: "" }));
       }
     }

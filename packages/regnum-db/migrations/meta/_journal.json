@@ -85,6 +85,13 @@
       "when": 1797105580342,
       "tag": "0011_seed_taxonomic_databases",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1797895457622,
+      "tag": "0012_drop_new_name_taxonomic_records",
+      "breakpoints": true
     }
   ]
 }

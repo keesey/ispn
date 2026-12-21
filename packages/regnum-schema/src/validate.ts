@@ -71,7 +71,9 @@ export function checkSpelling(spelling: string, path = "name.spelling"): Issue[]
 function checkName(name: CladeName, definition: Definition): Issue[] {
   const issues = [
     ...checkSpelling(name.spelling),
-    ...checkTaxonomicRecords(name.taxonomicRecords, "name"),
+    ...(name.type === "converted"
+      ? checkTaxonomicRecords(name.preexisting.taxonomicRecords, "name.preexisting")
+      : []),
   ];
   const isPan = name.spelling.startsWith("Pan-");
   if (isPan && name.type === "new" && definition.type !== "crown-based-total-clade") {

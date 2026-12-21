@@ -6472,7 +6472,6 @@ number	position	name	database	namespace	record
 415	7	_Cryptobranchus alleganiensis_	PBDB	Taxa	110600
 415	7	_Cryptobranchus alleganiensis_	WoRMS	Taxa	1498309
 415	7	_Cryptobranchus alleganiensis_	ZooBank	Nomenclatural Acts	CDC968A9-FA02-47E7-9D56-669578CB43CA
-416		Feraequornithes	PBDB	Taxa	450454
 416	0	_Procellaria aequinoctialis_	COL	Taxa	4MMPZ
 416	0	_Procellaria aequinoctialis_	GBIF	Species	2481495
 416	0	_Procellaria aequinoctialis_	NCBI	Taxonomy	53665
@@ -6497,7 +6496,6 @@ number	position	name	database	namespace	record
 417	1	_Notosuchus terrestris_	GBIF	Species	8439374
 417	1	_Notosuchus terrestris_	OTOL	Taxonomy	6149470
 417	1	_Notosuchus terrestris_	PBDB	Taxa	192075
-418		Eunotosuchia	PBDB	Taxa	436551
 418	0	_Notosuchus terrestris_	GBIF	Species	8439374
 418	0	_Notosuchus terrestris_	OTOL	Taxonomy	6149470
 418	0	_Notosuchus terrestris_	PBDB	Taxa	192075
@@ -6513,7 +6511,6 @@ number	position	name	database	namespace	record
 418	3	_Crocodylus niloticus_	PBDB	Taxa	158096
 418	3	_Crocodylus niloticus_	WoRMS	Taxa	1034995
 418	3	_Crocodylus niloticus_	ZooBank	Nomenclatural Acts	E2BA8C36-663A-417F-893C-0FB3746D0786
-419		Sphagesauria	PBDB	Taxa	436553
 419	0	_Sphagesaurus huenei_	GBIF	Species	8565135
 419	0	_Sphagesaurus huenei_	OTOL	Taxonomy	6158223
 419	0	_Sphagesaurus huenei_	PBDB	Taxa	191120
@@ -7441,7 +7438,6 @@ number	position	name	database	namespace	record
 467	4	_Pseudemydura umbrina_	OTOL	Taxonomy	507380
 467	4	_Pseudemydura umbrina_	PBDB	Taxa	375073
 467	4	_Pseudemydura umbrina_	ZooBank	Nomenclatural Acts	332A178D-417D-4820-86AA-11D49C30276D
-469		Australochelida	PBDB	Taxa	506074
 469	0	_Chelus fimbriata_	COL	Taxa	87WF9
 469	0	_Chelus fimbriata_	GBIF	Species	2441927
 469	0	_Chelus fimbriata_	NCBI	Taxonomy	44495
@@ -8676,7 +8672,6 @@ number	position	name	database	namespace	record
 555	2	_Vultur gryphus_	OTOL	Taxonomy	363015
 555	2	_Vultur gryphus_	PBDB	Taxa	103973
 555	2	_Vultur gryphus_	ZooBank	Nomenclatural Acts	8EBD540F-33E4-4BCE-90CF-451DDFD554F1
-556		Xenodontosuchia	PBDB	Taxa	436552
 556	0	_Sphagesaurus huenei_	GBIF	Species	8565135
 556	0	_Sphagesaurus huenei_	OTOL	Taxonomy	6158223
 556	0	_Sphagesaurus huenei_	PBDB	Taxa	191120
@@ -10947,7 +10942,6 @@ number	position	name	database	namespace	record
 675	4	_Aporrhais pespelecani_	PBDB	Taxa	114838
 675	4	_Aporrhais pespelecani_	WoRMS	Taxa	138760
 675	4	_Aporrhais pespelecani_	ZooBank	Nomenclatural Acts	FF64B34A-F660-42DB-A6A0-ABA5A5D58086
-676		Seraphsinae	COL	Taxa	8KSPH
 676	0	_Seraphs sopitus_	GBIF	Species	11207780
 676	1	_Mauryna plicata_	COL	Taxa	VS4Y3
 676	1	_Mauryna plicata_	GBIF	Species	8537409
@@ -10963,11 +10957,6 @@ number	position	name	database	namespace	record
 676	3	_Terebellum terebellum_	PBDB	Taxa	62477
 676	3	_Terebellum terebellum_	WoRMS	Taxa	215382
 676	3	_Terebellum terebellum_	ZooBank	Nomenclatural Acts	CB1FC584-DBFC-4102-A511-72577315F981
-677		Seraphs	COL	Taxa	7PGM7
-677		Seraphs	GBIF	Species	3244755
-677		Seraphs	OTOL	Taxonomy	4965120
-677		Seraphs	PBDB	Taxa	10456
-677		Seraphs	ZooBank	Nomenclatural Acts	C78C324F-51C9-4BB9-9AED-6C08E746375E
 677	0	_Seraphs sopitus_	GBIF	Species	11207780
 677	1	_Miniseraphs eratoides_	COL	Taxa	8YN6K
 677	1	_Miniseraphs eratoides_	GBIF	Species	11187749
@@ -11033,8 +11022,6 @@ number	position	name	database	namespace	record
 680	4	_Paraseraphs tetanus_	GBIF	Species	8438937
 680	4	_Paraseraphs tetanus_	OTOL	Taxonomy	6355750
 680	4	_Paraseraphs tetanus_	PBDB	Taxa	339485
-681		Pseudoterebellinae	COL	Taxa	8KSW7
-681		Pseudoterebellinae	WoRMS	Taxa	1517402
 681	0	_Terebellum terebellum_	COL	Taxa	7C28H
 681	0	_Terebellum terebellum_	GBIF	Species	5724972
 681	0	_Terebellum terebellum_	NCBI	Taxonomy	2821813
@@ -11067,8 +11054,6 @@ number	position	name	database	namespace	record
 682	3	_Terebellum terebellum_	PBDB	Taxa	62477
 682	3	_Terebellum terebellum_	WoRMS	Taxa	215382
 682	3	_Terebellum terebellum_	ZooBank	Nomenclatural Acts	CB1FC584-DBFC-4102-A511-72577315F981
-683		Pseudoterebellum	COL	Taxa	8KTGT
-683		Pseudoterebellum	GBIF	Species	11347094
 683	1	_Seraphs sopitus_	GBIF	Species	11207780
 683	2	_Paraseraphs tetanus_	COL	Taxa	8YJY5
 683	2	_Paraseraphs tetanus_	GBIF	Species	8438937
@@ -11585,7 +11570,6 @@ number	position	name	database	namespace	record
 746	2	_Parasaurolophus walkeri_	OTOL	Taxonomy	4128536
 746	2	_Parasaurolophus walkeri_	PBDB	Taxa	63256
 746	2	_Parasaurolophus walkeri_	ZooBank	Nomenclatural Acts	AB004AC2-9D9B-40ED-9218-5AD2FD9C6529
-747		Saphornithischia	PBDB	Taxa	519895
 747	0	_Heterodontosaurus tucki_	GBIF	Species	4965670
 747	0	_Heterodontosaurus tucki_	OTOL	Taxonomy	4126667
 747	0	_Heterodontosaurus tucki_	PBDB	Taxa	52902
@@ -12467,7 +12451,6 @@ number	position	name	database	namespace	record
 875	1	_Lippia rehmannii_	IPNI	Names	863792-1
 875	1	_Lippia rehmannii_	NCBI	Taxonomy	925358
 875	1	_Lippia rehmannii_	OTOL	Taxonomy	812001
-976		Caiuajarina	ZooBank	Nomenclatural Acts	1F7FECEF-58DB-4DF4-8C07-B7B7674DA995
 976	0	_Caiuajara dobruskii_	GBIF	Species	8547514
 976	0	_Caiuajara dobruskii_	OTOL	Taxonomy	6148673
 976	0	_Caiuajara dobruskii_	PBDB	Taxa	302538
@@ -12518,7 +12501,6 @@ number	position	name	database	namespace	record
 1004	0	_Propachyrucos smithwoodwardi_	PBDB	Taxa	187912
 1004	1	_Pachyrukhos moyani_	GBIF	Species	11114539
 1004	1	_Pachyrukhos moyani_	PBDB	Taxa	399315
-1005		Hemihegetotheriomorpha	PBDB	Taxa	479010
 1005	0	_Hemihegetotherium trilobus_	PBDB	Taxa	83811
 1005	1	_Hemihegetotherium achathaleptum_	PBDB	Taxa	484371
 1005	2	_Hegetotherium mirabile_	GBIF	Species	8633343
@@ -12527,7 +12509,6 @@ number	position	name	database	namespace	record
 1005	3	_Prohegetotherium sculptum_	GBIF	Species	4941771
 1005	3	_Prohegetotherium sculptum_	OTOL	Taxonomy	4944139
 1005	3	_Prohegetotherium sculptum_	PBDB	Taxa	55439
-1006		Pachyrukhini	PBDB	Taxa	479009
 1006	0	_Pachyrukhos moyani_	GBIF	Species	11114539
 1006	0	_Pachyrukhos moyani_	PBDB	Taxa	399315
 1006	1	_Tremacyllus impressus_	GBIF	Species	8524191
@@ -12564,7 +12545,6 @@ number	position	name	database	namespace	record
 1012	9	_Crocodylus niloticus_	PBDB	Taxa	158096
 1012	9	_Crocodylus niloticus_	WoRMS	Taxa	1034995
 1012	9	_Crocodylus niloticus_	ZooBank	Nomenclatural Acts	E2BA8C36-663A-417F-893C-0FB3746D0786
-1014		Neothalattosuchia	PBDB	Taxa	494690
 1014	0	_Macrospondylus bollensis_	GBIF	Species	12157788
 1014	0	_Macrospondylus bollensis_	PBDB	Taxa	245914
 1014	2	_Pelagosaurus typus_	GBIF	Species	4822314
@@ -12579,7 +12559,6 @@ number	position	name	database	namespace	record
 1015	1	_Teleosaurus cadomensis_	PBDB	Taxa	253256
 1015	2	_Macrospondylus bollensis_	GBIF	Species	12157788
 1015	2	_Macrospondylus bollensis_	PBDB	Taxa	245914
-1016		Euthalattosuchia	PBDB	Taxa	494735
 1016	0	_Zoneait nargorum_	GBIF	Species	8690970
 1016	0	_Zoneait nargorum_	PBDB	Taxa	315332
 1016	0	_Zoneait nargorum_	ZooBank	Nomenclatural Acts	A7B36F38-5DDE-4EC9-81D7-07D008B068CA
@@ -12658,8 +12637,6 @@ number	position	name	database	namespace	record
 1023	3	_Torvoneustes carpenteri_	ZooBank	Nomenclatural Acts	F4A52C14-4A89-477B-B22F-0F0D1272BA82
 1023	4	_Dakosaurus maximus_	GBIF	Species	4822316
 1023	4	_Dakosaurus maximus_	PBDB	Taxa	98438
-1024		Dakosaurina	PBDB	Taxa	494747
-1024		Dakosaurina	ZooBank	Nomenclatural Acts	66201750-04AE-43A7-B383-FE7232F08166
 1024	0	_Dakosaurus maximus_	GBIF	Species	4822316
 1024	0	_Dakosaurus maximus_	PBDB	Taxa	98438
 1024	1	_Metriorhynchus brevirostris_	GBIF	Species	11596056
@@ -12725,7 +12702,6 @@ number	position	name	database	namespace	record
 1033	2	_Scelidosaurus harrisonii_	GBIF	Species	4965749
 1033	2	_Scelidosaurus harrisonii_	OTOL	Taxonomy	4128876
 1033	2	_Scelidosaurus harrisonii_	PBDB	Taxa	53042
-1034		Pyrodontia	PBDB	Taxa	519899
 1034	0	_Ceratops montanus_	OTOL	Taxonomy	7657740
 1034	0	_Ceratops montanus_	PBDB	Taxa	52821
 1034	1	_Iguanodon bernissartensis_	GBIF	Species	4965972
@@ -12779,7 +12755,6 @@ number	position	name	database	namespace	record
 1038	2	_Iguanodon bernissartensis_	PBDB	Taxa	58905
 1038	3	_Megalosaurus bucklandii_	GBIF	Species	4822665
 1038	3	_Megalosaurus bucklandii_	PBDB	Taxa	53025
-1039		Tenontosauridae	PBDB	Taxa	509333
 1039	0	_Tenontosaurus tilletti_	GBIF	Species	4965850
 1039	0	_Tenontosaurus tilletti_	OTOL	Taxonomy	4947359
 1039	0	_Tenontosaurus tilletti_	PBDB	Taxa	52887
@@ -12998,7 +12973,6 @@ number	position	name	database	namespace	record
 1071	1	_Myrcia neotomentosa_	GBIF	Species	9031440
 1071	1	_Myrcia neotomentosa_	IPNI	Names	77160854-1
 1071	1	_Myrcia neotomentosa_	OTOL	Taxonomy	7058068
-1078		Brachychampsini	PBDB	Taxa	499644
 1078	0	_Brachychampsa montana_	GBIF	Species	4967654
 1078	0	_Brachychampsa montana_	OTOL	Taxonomy	4132179
 1078	0	_Brachychampsa montana_	PBDB	Taxa	53186
@@ -13016,7 +12990,6 @@ number	position	name	database	namespace	record
 1078	2	_Alligator mississippiensis_	PBDB	Taxa	110823
 1078	2	_Alligator mississippiensis_	WoRMS	Taxa	886665
 1078	2	_Alligator mississippiensis_	ZooBank	Nomenclatural Acts	0EF815C3-94AC-4CF9-AED7-5749204219CB
-1085		Parapleurota	PBDB	Taxa	520457
 1085	0	_Milleretta rubidgei_	GBIF	Species	4965365
 1085	0	_Milleretta rubidgei_	OTOL	Taxonomy	3606583
 1085	0	_Milleretta rubidgei_	PBDB	Taxa	121354
@@ -13126,7 +13099,6 @@ number	position	name	database	namespace	record
 1095	2	_Chitra indica_	OTOL	Taxonomy	402511
 1095	2	_Chitra indica_	PBDB	Taxa	235114
 1095	2	_Chitra indica_	WoRMS	Taxa	1527909
-1097		Neostegosauria	PBDB	Taxa	519743
 1097	0	_Kentrosaurus aethiopicus_	GBIF	Species	4965681
 1097	0	_Kentrosaurus aethiopicus_	OTOL	Taxonomy	4946399
 1097	0	_Kentrosaurus aethiopicus_	PBDB	Taxa	56490
@@ -13618,9 +13590,6 @@ number	position	name	database	namespace	record
 1128	1	_Solanum montanum_	NCBI	Taxonomy	205565
 1128	1	_Solanum montanum_	OTOL	Taxonomy	785110
 1128	1	_Solanum montanum_	PBDB	Taxa	490956
-1129		Peregrina	COL	Taxa	6L43
-1129		Peregrina	GBIF	Species	7285632
-1129		Peregrina	IPNI	Names	893477-1
 1129	0	_Solanum terminale_	COL	Taxa	4Y4G4
 1129	0	_Solanum terminale_	GBIF	Species	2932081
 1129	0	_Solanum terminale_	IPNI	Names	821239-1
