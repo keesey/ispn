@@ -10,7 +10,7 @@ import { Phylogeny } from "@/components/ReferencePhylogeny";
 import { ReplacedName } from "@/components/ReplacedName";
 import { CrownClade, Specifier, specifierList } from "@/components/Specifiers";
 import { TaxonomicRecords } from "@/components/TaxonomicRecords";
-import { definitionTypeName, peopleNames } from "@/lib/records";
+import { definitionTypeName, preexistingNameString } from "@/lib/records";
 
 /** A section of a record, for other sections beside these (e.g. the review page's Validator). */
 export const recordSection = css({
@@ -58,6 +58,16 @@ const styles = {
     "& dt": { color: "text.muted", fontSize: "sm", fontWeight: "600", paddingTop: "0.5" },
     "& dd": { margin: "0" },
   }),
+  // The preexisting name with its authorship, as the name string in the page's header.
+  preexistingName: css({
+    maxWidth: "measure",
+    color: "text.muted",
+    fontFamily: "serif",
+    fontSize: "lg",
+  }),
+  // Its records in taxonomic databases, under it, as in the header.
+  badges: css({ marginTop: "3" }),
+  preexistingFields: css({ marginTop: "4" }),
   // Smaller than the definition, as comments run to several paragraphs, with a blank line
   // between them.
   comments: css(quote, { fontSize: "lg", "& p + p": { marginTop: "1lh" } }),
@@ -87,13 +97,6 @@ export function RecordSections({ registration, review = false, emendations = [] 
   const preexisting =
     registration.kind === "name" && registration.name.type === "converted"
       ? registration.name.preexisting
-      : undefined;
-  /** The preexisting name as originally spelled, if not as converted: "Panbiota". */
-  const originalForm =
-    registration.kind === "name" &&
-    preexisting &&
-    preexisting.spelling !== registration.name.spelling
-      ? preexisting.spelling
       : undefined;
   const replacement =
     registration.kind === "name" && registration.name.type === "replacement"
@@ -221,34 +224,11 @@ export function RecordSections({ registration, review = false, emendations = [] 
       {preexisting && (
         <section className={recordSection} aria-labelledby="preexisting">
           <h2 id="preexisting">Preexisting name</h2>
-          <dl className={styles.fields}>
-            {originalForm && (
-              <>
-                <dt>Original form</dt>
-                <dd>
-                  <i>{originalForm}</i>
-                </dd>
-              </>
-            )}
-            {preexisting.parenthetical && (
-              <>
-                <dt>Parenthetical author</dt>
-                <dd>
-                  {[peopleNames(preexisting.parenthetical.authors), preexisting.parenthetical.year]
-                    .filter(Boolean)
-                    .join(" ")}
-                </dd>
-              </>
-            )}
-            {/* Only when it isn't simply the publication's authors, e.g. "Cuvier in Cuvier &
-                Valenciennes" (ICZN Art. 50.1.1). */}
-            {peopleNames(preexisting.authors) !== peopleNames(preexisting.publication.authors) &&
-              (review || preexisting.authors.length > 0) && (
-                <>
-                  <dt>Author</dt>
-                  <dd>{peopleNames(preexisting.authors) || "None"}</dd>
-                </>
-              )}
+          <p className={styles.preexistingName}>
+            <Inline text={preexistingNameString(preexisting)} />
+          </p>
+          <TaxonomicRecords records={preexisting.taxonomicRecords} className={styles.badges} />
+          <dl className={cx(styles.fields, styles.preexistingFields)}>
             {(review || preexisting.code) && (
               <>
                 <dt>Code</dt>
@@ -276,14 +256,6 @@ export function RecordSections({ registration, review = false, emendations = [] 
                 </>
               )
             )}
-            {preexisting.taxonomicRecords?.length ? (
-              <>
-                <dt>In databases</dt>
-                <dd>
-                  <TaxonomicRecords records={preexisting.taxonomicRecords} />
-                </dd>
-              </>
-            ) : null}
           </dl>
         </section>
       )}

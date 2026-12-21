@@ -10,6 +10,7 @@ import type {
   DefinitionType,
   NameRegistration,
   PersonName,
+  PreexistingName,
   Publication,
 } from "@ispn/regnum-schema";
 import { abbreviate } from "./abbreviate";
@@ -209,6 +210,28 @@ export function yearOf(publication: Publication | undefined): string | undefined
   return year && `${year}${publication?.yearSuffix ?? ""}`;
 }
 
+const words = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(" ");
+
+/** A preexisting name's authorship: any parenthetical author, its authors, and its year. */
+function preexistingAuthorship(preexisting: PreexistingName, options?: NameOptions): string {
+  const { parenthetical } = preexisting;
+  const based =
+    parenthetical && words(peopleNames(parenthetical.authors, options), parenthetical.year);
+  return words(
+    based && `(${based})`,
+    peopleNames(preexisting.authors, options),
+    yearOf(preexisting.publication),
+  );
+}
+
+/**
+ * A preexisting name as originally spelled, with its authorship: "_Panbiota_ J. Wagner 2004",
+ * "_Macrocarpium_ (Spach) Nakai 1909".
+ */
+export function preexistingNameString(preexisting: PreexistingName, options?: NameOptions): string {
+  return words(`_${preexisting.spelling}_`, preexistingAuthorship(preexisting, options));
+}
+
 /**
  * The name with its authorship and status, as the Code cites names (Arts. 19, 20): a new name
  * with its authors and the year of its protologue, "_Pan-Caniformia_ M. Wolsan, J. J. Flynn &
@@ -223,16 +246,10 @@ export function nameString(
   options?: NameOptions,
 ): string {
   const { name, definitionalAuthors, publication } = record.registration;
-  const words = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(" ");
   switch (name.type) {
     case "converted": {
-      const { parenthetical } = name.preexisting;
-      const based =
-        parenthetical && words(peopleNames(parenthetical.authors, options), parenthetical.year);
       const preexisting = words(
-        based && `(${based})`,
-        peopleNames(name.preexisting.authors, options),
-        yearOf(name.preexisting.publication),
+        preexistingAuthorship(name.preexisting, options),
         // As originally spelled, if not as converted: "J. Wagner 2004 (as _Panbiota_)".
         name.preexisting.spelling !== name.spelling
           ? `(as _${name.preexisting.spelling}_)`
