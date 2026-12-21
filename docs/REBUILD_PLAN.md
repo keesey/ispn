@@ -237,12 +237,51 @@ Not part of the initial launch: it follows once the new RegNum is live (phase 7)
 
 Phases 2 and 3 can overlap.
 
-## 8. Risks and open questions
+## 8. Risks
 
-- **FLMNH handover.** The plan assumes FLMNH provides the production database and the phyloregnum.org domain. The first export is needed at the start of phase 3.
-- **Parallel development.** FLMNH is still actively changing the current app. Agree on a freeze date for schema changes so the importer has a fixed target.
 - **Registry continuity.** RegNum is the official registry under the Code. Downtime, lost records, or changed registration numbers would affect published nomenclature. The rehearsal and verification steps exist for this.
-- **Operations.** Someone at ISPN must own the Vercel team, database backups, and reviewer and admin accounts after launch.
-- **Editors.** Confirm who will edit Society content and whether GitHub accounts are acceptable for them.
-- **Archosauria (RegNum 173), for the CPN.** Its definition, "the smallest crown clade containing _Alligator mississippiensis_ (Daudin 1802) and _Compsognathus longipes_ Wagner 1859", appears to violate Art. 9.11: _Compsognathus_ is extinct, and an extinct internal specifier in a crown-clade definition is allowed only under the conditions of that article. The old database marked _Compsognathus_ extant, which hid this; the migration corrects the mark, and `regnum:check` now warns about it. Follow up with the CPN.
-- **Old repository leak.** The public `phyloregnum` repo contains a 2013 database dump with four user emails and password hashes. FLMNH should remove it and reset those passwords now, independent of the rewrite.
+
+## 9. Launch punch list
+
+What has to be settled before the new RegNum goes live. Check items off as they're done.
+
+### Definitions that differ from RegNum's
+
+- [ ] **Confirm 31 definitions with their authors (Art. 8.3).** The migration replaces 75 registered definitions with the published text (`tools/migrate/data/regnum-corrections.yaml`). Art. 8.3 leaves the choice to the author, and the administrator corrects the registered definition only once the author says it is wrong (Note 8.3.1). If the author is dead or can't decide, Art. 8.4 applies, and a decision by anyone else must be published first. The other 44 are less doubtful: 4 had no definition in RegNum, 19 only move text between the definition and qualifying-clause columns, and 21 are typographical.
+  - Different content (16):
+    - [ ] 257: reworded; Dasypodidae becomes Dasypodoidea.
+    - [ ] 431: adds the external specifier "not _Ocotea macrophylla_ Kunth".
+    - [ ] 559, 561–568: RegNum's diagnosis-based definitions become the revised ones in Maxwell 2021 (_The Festivus_ 53(3): 192–209), the work that registered them.
+    - [ ] 661: RegNum had Dolomena's definition.
+    - [ ] 1182: RegNum had Chaoyangopteridae's definition.
+    - [ ] 1176: RegNum had a minimum-clade definition with different specifiers.
+    - [ ] 830, 832: the clade name inside the definition changes (Involucry to _Involucratae_; Eurasiancherry to _Eurasiamacrocarpium_).
+  - Small wording changes (6):
+    - [ ] 700: "largest" becomes "most inclusive".
+    - [ ] 836, 838: "ex Hance" added to the authority.
+    - [ ] 557, 864, 870: reworded.
+  - Same specifiers in a different order (9):
+    - [ ] 853–856, 865, 866, 868, 869, 871 (Verbenaceae, _Taxon_ Appendix 2).
+- [ ] **Annotate corrected records (Notes 8.3.1, 8.4.1, 8.5.1).** Wherever the registered definition is corrected, the record should carry a note saying so.
+
+### Questions for the CPN and the Council
+
+- [ ] **Archosauria (RegNum 173).** Its definition, "the smallest crown clade containing _Alligator mississippiensis_ (Daudin 1802) and _Compsognathus longipes_ Wagner 1859", appears to violate Art. 9.11: _Compsognathus_ is extinct, and an extinct internal specifier in a crown-clade definition is allowed only under the conditions of that article. The old database marked _Compsognathus_ extant, which hid this; the migration corrects the mark, and `regnum:check` now warns about it. Follow up with the CPN.
+- [ ] **Specifiers in qualifying clauses.** See [regnum-schema.md](regnum-schema.md#question-for-the-council-specifiers-in-qualifying-clauses).
+- [ ] **Panclade names with maximum-clade definitions** (Arts. 10.5, 15.10). See [regnum-schema.md](regnum-schema.md#question-for-the-council-panclade-names-with-maximum-clade-definitions).
+- [ ] **Genera cited in place of species.** See [regnum-schema.md](regnum-schema.md#question-for-the-council-genera-cited-in-place-of-species).
+- [ ] **The qualifying clause of _Neoclavifera_.** See [regnum-schema.md](regnum-schema.md#question-for-the-council-the-qualifying-clause-of-neoclavifera).
+- [ ] **Authors' email addresses (proposed App. A revision).** See [regnum-schema.md](regnum-schema.md#proposed-revision-authors-email-addresses-app-a).
+- [ ] **Notes for the Council**, for information rather than decision: abbreviating external specifiers of minimum-clade definitions; abbreviating "extinct" in place of external specifiers; Lantaneae names published while still awaiting review (the last needs the Registration Committee to act). See [regnum-schema.md](regnum-schema.md#note-for-the-council-abbreviating-external-specifiers-of-minimum-clade-definitions).
+
+### FLMNH
+
+- [ ] **Old repository leak.** The public `phyloregnum` repo contains a 2013 database dump with four user emails and password hashes. FLMNH should remove it and reset those passwords now, independent of the rewrite.
+- [ ] **Handover.** The plan assumes FLMNH provides the production database and the phyloregnum.org domain. The first export is needed at the start of phase 3.
+- [ ] **Freeze date.** FLMNH is still actively changing the current app. Agree on a freeze date for schema changes so the importer has a fixed target.
+- [ ] **phyloregnum.org mail.** Its MX records point to GoDaddy mail (`secureserver.net`). Ask FLMNH whether any addresses there are in use before they go (see Email in [Hosting](#4-hosting)).
+
+### People
+
+- [ ] **Operations.** Someone at ISPN must own the Vercel team, database backups, and reviewer and admin accounts after launch.
+- [ ] **Editors.** Confirm who will edit Society content and whether GitHub accounts are acceptable for them.
