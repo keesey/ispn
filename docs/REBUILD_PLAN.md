@@ -264,6 +264,10 @@ What has to be settled before the new RegNum goes live. Check items off as they'
     - [ ] 853–856, 865, 866, 868, 869, 871 (Verbenaceae, _Taxon_ Appendix 2).
 - [ ] **Annotate corrected records (Notes 8.3.1, 8.4.1, 8.5.1).** Wherever the registered definition is corrected, the record should carry a note saying so.
 
+### Records to check
+
+- [ ] **_Seraphs_ (RegNum 677).** Registered and published as a new clade name, but it may be a preexisting name, in which case it should be a converted clade name. Its links to COL, GBIF, OTOL, PBDB and ZooBank suggest so. Check its nomenclatural history.
+
 ### Questions for the CPN and the Council
 
 - [ ] **Archosauria (RegNum 173).** Its definition, "the smallest crown clade containing _Alligator mississippiensis_ (Daudin 1802) and _Compsognathus longipes_ Wagner 1859", appears to violate Art. 9.11: _Compsognathus_ is extinct, and an extinct internal specifier in a crown-clade definition is allowed only under the conditions of that article. The old database marked _Compsognathus_ extant, which hid this; the migration corrects the mark, and `regnum:check` now warns about it. Follow up with the CPN.

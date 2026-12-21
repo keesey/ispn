@@ -293,6 +293,16 @@
   record: "393688"
   note: The subfamily; the other is Ornithocheiridae's record, as a rank change.
 
+- number: 1130 # Pinnatifida
+  database: GBIF
+  record: null
+  note: Only Stackhouse's genus of red algae (Rhodomelaceae), a homonym of the group in Solanum.
+
+- number: 1130 # Pinnatifida
+  database: WoRMS
+  record: null
+  note: Only Stackhouse's genus of red algae (Rhodomelaceae), a homonym of the group in Solanum.
+
 - number: 1134 # Morella
   database: COL
   record: null

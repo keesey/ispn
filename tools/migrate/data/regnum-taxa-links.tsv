@@ -13651,8 +13651,6 @@ number	position	name	database	namespace	record
 1129	4	_Solanum tuberosum_	OTOL	Taxonomy	494835
 1129	4	_Solanum tuberosum_	PBDB	Taxa	490953
 1129	4	_Solanum tuberosum_	WoRMS	Taxa	1753622
-1130		Pinnatifida	GBIF	Species	4573261
-1130		Pinnatifida	WoRMS	Taxa	604748
 1130	0	_Solanum tuberosum_	COL	Taxa	4Y4K6
 1130	0	_Solanum tuberosum_	GBIF	Species	2930262
 1130	0	_Solanum tuberosum_	IPNI	Names	821337-1
