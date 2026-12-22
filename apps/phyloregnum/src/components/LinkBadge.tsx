@@ -14,6 +14,9 @@ const styles = {
     borderRadius: "full",
     background: "surface.raised",
     boxShadow: "inset 0 0 0 1px {colors.border}",
+    // Interface text, whatever it is set in: a serif name string, a specifier.
+    fontFamily: "sans",
+    fontStyle: "normal",
     fontSize: "xs",
     fontWeight: "600",
     lineHeight: "1.8",
