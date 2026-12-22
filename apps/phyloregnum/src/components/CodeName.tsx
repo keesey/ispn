@@ -39,17 +39,6 @@ CODES.ICNAFP = CODES.ICNafp!;
 const srOnly = css({ srOnly: true });
 
 /**
- * A code, linked to its text: by its abbreviation, with its full name on hover, or with `full`,
- * by its full name.
- */
-export function CodeName({ code, full = false }: { code: string; full?: boolean }) {
-  const info = CODES[code];
-  if (!info) return <>{code}</>;
-  const label = full ? info.name : <abbr title={info.name}>{info.abbreviation}</abbr>;
-  return info.url ? <a href={info.url}>{label}</a> : label;
-}
-
-/**
  * A code as a link badge beside a species name: "ICZN", with its full name on hover. To a screen
  * reader, the abbreviation in parentheses, as it was shown before.
  */

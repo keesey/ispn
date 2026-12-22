@@ -1,7 +1,7 @@
 import type { EmendationRegistration, Registration } from "@ispn/regnum-schema";
 import { css, cx } from "@ispn/ui/css";
 import { Citation } from "@/components/Citation";
-import { CodeName } from "@/components/CodeName";
+import { CodeBadge } from "@/components/CodeName";
 import { ConservationFields } from "@/components/Conservation";
 import { Emendations } from "@/components/Emendations";
 import { Inline } from "@/components/Inline";
@@ -65,6 +65,8 @@ const styles = {
     fontFamily: "serif",
     fontSize: "lg",
   }),
+  // The code's badge, beside the name, as beside a species specifier's.
+  code: css({ marginInlineStart: "2", verticalAlign: "0.1em" }),
   // Its records in taxonomic databases, under it, as in the header.
   badges: css({ marginTop: "3" }),
   preexistingFields: css({ marginTop: "4" }),
@@ -226,21 +228,12 @@ export function RecordSections({ registration, review = false, emendations = [] 
           <h2 id="preexisting">Preexisting name</h2>
           <p className={styles.preexistingName}>
             <Inline text={preexistingNameString(preexisting)} />
+            {preexisting.code && preexisting.code !== "none" && (
+              <CodeBadge code={preexisting.code} className={styles.code} />
+            )}
           </p>
           <TaxonomicRecords records={preexisting.taxonomicRecords} className={styles.badges} />
           <dl className={cx(styles.fields, styles.preexistingFields)}>
-            {(review || preexisting.code) && (
-              <>
-                <dt>Code</dt>
-                <dd>
-                  {!preexisting.code || preexisting.code === "none" ? (
-                    "None"
-                  ) : (
-                    <CodeName code={preexisting.code} full />
-                  )}
-                </dd>
-              </>
-            )}
             {preexisting.publication.title || preexisting.publication.authors.length > 0 ? (
               <>
                 <dt>Published in</dt>
