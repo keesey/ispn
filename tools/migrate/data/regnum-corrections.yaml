@@ -42,6 +42,16 @@
 #   on:      the date of the correction, for its history
 #   note:    why; shown in the history
 #
+# or withdraws a submission the old database leaves returned to its submitter, who restarted it as
+# a new submission (the old site wouldn't let them edit a returned one), recording the change in
+# its history:
+#   number:  the registration number
+#   status:  withdrawn
+#   expect:  returned (skipped and reported if the old database no longer has it so)
+#   on:      the date of the correction, for its history
+#   note:    the history's comment, linking the new submission
+# (the new submission's submitted_by can be corrected to the same account by a column correction)
+#
 # or confirms the publication of a record the old database leaves registered, returned or
 # submitted (awaiting review), making its number permanent (and one without a registration date
 # registered on the date given) and recording the change in its history:
@@ -26317,3 +26327,99 @@
     issue: "2"
     pages: 87–517
   note: 'Berg (1940): one citation gave it the date and pages of Berg (1937), "A classification of fish-like vertebrates".'
+
+- number: 1180 # Ornithocheiroidea
+  column: submitted_by
+  expect: "137"
+  value: "45"
+  note: >-
+    A restart of #339, which the old site wouldn't let its submitter edit once returned; the
+    submission is theirs.
+
+- number: 339 # Ornithocheiroidea
+  status: withdrawn
+  expect: returned
+  on: 2026-12-21
+  note: >-
+    This submission was restarted as a new submission:
+    https://www.phyloregnum.org/names/1180/Ornithocheiroidea
+
+- number: 1069 # Ornithocheiridae
+  column: submitted_by
+  expect: "113"
+  value: "45"
+  note: >-
+    A restart of #352, which the old site wouldn't let its submitter edit once returned; the
+    submission is theirs.
+
+- number: 352 # Ornithocheiridae
+  status: withdrawn
+  expect: returned
+  on: 2026-12-21
+  note: >-
+    This submission was restarted as a new submission:
+    https://www.phyloregnum.org/names/1069/Ornithocheiridae
+
+- number: 1063 # Anhangueridae
+  column: submitted_by
+  expect: "113"
+  value: "45"
+  note: >-
+    A restart of #354, which the old site wouldn't let its submitter edit once returned; the
+    submission is theirs.
+
+- number: 354 # Anhangueridae
+  status: withdrawn
+  expect: returned
+  on: 2026-12-21
+  note: >-
+    This submission was restarted as a new submission:
+    https://www.phyloregnum.org/names/1063/Anhangueridae
+
+- number: 1181 # Azhdarchoidea
+  column: submitted_by
+  expect: "137"
+  value: "45"
+  note: >-
+    A restart of #355, which the old site wouldn't let its submitter edit once returned; the
+    submission is theirs.
+
+- number: 355 # Azhdarchoidea
+  status: withdrawn
+  expect: returned
+  on: 2026-12-21
+  note: >-
+    This submission was restarted as a new submission:
+    https://www.phyloregnum.org/names/1181/Azhdarchoidea
+
+- number: 1043 # Azhdarchidae
+  column: submitted_by
+  expect: "113"
+  value: "45"
+  note: >-
+    A restart of #371, which the old site wouldn't let its submitter edit once returned; the
+    submission is theirs.
+
+- number: 371 # Azhdarchidae
+  status: withdrawn
+  expect: returned
+  on: 2026-12-21
+  note: >-
+    This submission was restarted as a new submission:
+    https://www.phyloregnum.org/names/1043/Azhdarchidae
+
+- number: 1182 # Azhdarchiformes
+  column: submitted_by
+  expect: "137"
+  value: "45"
+  note: >-
+    A restart of #771, which the old site wouldn't let its submitter edit once returned; the
+    submission is theirs.
+
+- number: 771 # Azhdarchiformes
+  status: withdrawn
+  expect: returned
+  on: 2026-12-21
+  note: >-
+    This submission was restarted as a new submission:
+    https://www.phyloregnum.org/names/1182/Azhdarchiformes

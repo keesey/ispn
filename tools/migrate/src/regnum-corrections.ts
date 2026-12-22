@@ -93,6 +93,21 @@ interface CitationCorrection {
 }
 
 /**
+ * Withdraws a submission the old database leaves returned to its submitter: one its submitter
+ * restarted as a new submission, because the old site wouldn't let them edit a returned one. The
+ * change is recorded in its history, on the date given, with the note as its comment.
+ */
+interface Withdrawal {
+  number: number;
+  status: "withdrawn";
+  /** The status the old database has now: skipped, and reported, if it no longer does. */
+  expect: "returned";
+  /** When the correction was decided: the history event's date. */
+  on: string;
+  note: string;
+}
+
+/**
  * Takes a record the old database marks as published back to registered, with a temporary
  * number and no publication: a name registered for a work it never appeared in, so it isn't
  * established (Arts. 7.2, 8.1). The change is recorded in its history, on the date given.
@@ -142,6 +157,7 @@ interface CommentItalics {
 type Correction =
   | CommentItalics
   | Unpublication
+  | Withdrawal
   | PublicationConfirmation
   | ColumnCorrection
   | Addition
@@ -260,7 +276,9 @@ export function addToRecords(
         ? "no such registration"
         : c.status === "published"
           ? publish(registration, c)
-          : unpublish(registration, c);
+          : c.status === "withdrawn"
+            ? withdraw(registration, c)
+            : unpublish(registration, c);
       if (problem) result.skipped.push(`${where}: ${problem}`);
       else result.applied++;
       continue;
@@ -456,6 +474,23 @@ function unpublish(registration: Registration, c: Unpublication): string | undef
     at: at.toISOString(),
     from: "published",
     to: "registered",
+    by: "import:corrections",
+    comment: c.note,
+  });
+  return undefined;
+}
+
+/** Applies one withdrawal; returns why it couldn't be, if it couldn't. */
+function withdraw(registration: Registration, c: Withdrawal): string | undefined {
+  if (c.expect !== "returned") return "only returned → withdrawn is supported";
+  if (registration.status !== c.expect) return `the record is now ${registration.status}`;
+  const at = new Date(c.on);
+  if (Number.isNaN(at.getTime())) return `"${c.on}" isn't a date`;
+  registration.status = "withdrawn";
+  registration.history.push({
+    at: at.toISOString(),
+    from: "returned",
+    to: "withdrawn",
     by: "import:corrections",
     comment: c.note,
   });
